@@ -1,0 +1,180 @@
+{
+ "id": "LANM",
+ "name": "Lan Master",
+ "platform": "NES",
+ "gameIds": [
+  "6D878526"
+ ],
+ "dataPoints": [
+  {
+   "id": "time",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00D4"
+   }
+  },
+  {
+   "id": "tdiv",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00D2"
+   }
+  },
+  {
+   "id": "level",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00D7"
+   }
+  },
+  {
+   "id": "onl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00D6"
+   }
+  },
+  {
+   "id": "terms",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00CC"
+   }
+  },
+  {
+   "id": "loop",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00B7"
+   }
+  },
+  {
+   "id": "sfx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00DE"
+   }
+  },
+  {
+   "id": "bgm",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00DD"
+   }
+  },
+  {
+   "id": "mcur",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00EE"
+   }
+  },
+  {
+   "id": "sx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00E6"
+   }
+  },
+  {
+   "id": "sy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00E5"
+   }
+  },
+  {
+   "id": "rot",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00D3"
+   }
+  },
+  {
+   "id": "rlo",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00CD"
+   }
+  },
+  {
+   "id": "rhi",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00CE"
+   }
+  },
+  {
+   "id": "map",
+   "type": "bytes",
+   "size": 256,
+   "addresses": {
+    "default": "0x0300"
+   }
+  },
+  {
+   "id": "code",
+   "type": "bytes",
+   "size": 4,
+   "addresses": {
+    "default": "0x00D9"
+   }
+  }
+ ],
+ "extPoints": [
+  {
+   "id": "page",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x12000"
+   }
+  },
+  {
+   "id": "mcor",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x12169"
+   }
+  },
+  {
+   "id": "tcor",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x12167"
+   }
+  },
+  {
+   "id": "ttxt",
+   "type": "bytes",
+   "size": 2,
+   "addresses": {
+    "default": "0x121A9"
+   }
+  },
+  {
+   "id": "cnum",
+   "type": "bytes",
+   "size": 4,
+   "addresses": {
+    "default": "0x12297"
+   }
+  }
+ ]
+}

@@ -11,7 +11,7 @@ import json, os, random, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rm4lib import CACHE, GID, nes_at, save, ROOT, PAL_TABLE, N_WEAPON, PW_PAIRS, CHR_OFF
+from rm4lib import CACHE, GID, nes_at, save, ROOT, PAL_TABLE, N_WEAPON, PW_PAIRS
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import gamelib
 
@@ -110,7 +110,7 @@ def password(nes, st):
 
 def font(nes):
     """フォント（パスワード画面のときの CHR-RAM：タイル $70〜 が数字，$80〜 が A〜Z．数字は 0 以外が字，英字は第2色が字で地が第3色）"""
-    tiles = gamelib.chr_tiles(None, nes.save_state()[0][CHR_OFF:CHR_OFF + 0x1000])
+    tiles = gamelib.chr_tiles(None, nes.vpeek(0, 0x1000).tobytes())
     glyphs = [(t > 0) * 1 for t in tiles[0x70:0x7A]] + [(t == 2) * 1 for t in tiles[0x80:0x9A]]
     gamelib.font_png(glyphs, os.path.join(OUT, "font.png"))
 

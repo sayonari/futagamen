@@ -207,7 +207,7 @@ final class Library {
                 .put("highlight", g.info.optString("highlight")).put("features", g.info.has("features") ? g.info.getJSONArray("features") : new JSONArray()).put("writes", g.info.optBoolean("writes"))
                 .put("kana", g.info.optString("kana")).put("caveats", g.info.has("caveats") ? g.info.getJSONArray("caveats") : new JSONArray())
                 .put("last", sp.getLong("last." + g.id, 0)).put("played", sp.getLong("played." + g.id, 0)).put("fav", sp.getBoolean("fav." + g.id, false)).put("ready", ready(g)).put("canResume", stateFile(g, 0).exists());
-            for (String k : new String[]{"kind", "titleEn", "highlightEn", "featuresEn", "guest", "author", "creditJa", "creditEn", "warnJa", "warnEn"}) if (g.info.has(k)) o.put(k, g.info.get(k));
+            for (String k : new String[]{"kind", "titleEn", "highlightEn", "featuresEn", "guest", "author", "creditJa", "creditEn", "warnJa", "warnEn", "panelFeatures", "panelFeaturesEn"}) if (g.info.has(k)) o.put(k, g.info.get(k));
             File s = new File(stateDir(g), "shot.png");
             o.put("shot", s.exists() ? "/shot/" + g.id + ".png?" + s.lastModified() : g.assetRom && hasAsset("shots/" + g.id + ".png") ? "/shot/" + g.id + ".png" : JSONObject.NULL);
             a.put(o);

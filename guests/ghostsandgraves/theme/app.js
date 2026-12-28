@@ -155,7 +155,7 @@
     o = o || {}; var p = press0 && press0[0] === id && now() - press0[1] < .14 ? 1.5 : 0; rr(x, y + 2.4, w, h, 5); fill(INK); rr(x, y + p, w, h, 5); fill(o.on ? GOLD : o.c || "#e9f7e4"); line(INK, 1.2); rr(x + 1.6, y + 1.4 + p, w - 3.2, 3, 2); fill("rgba(255,255,255,.55)");
     if (o.icon) { g.save(); g.translate(x + 12, y + h / 2 + p); o.icon(); g.restore(); } var tx = o.icon ? x + 23 : x + w / 2; txt(s, tx, y + h / 2 + p + .5, o.z || 11, o.off ? "rgba(22,56,42,.4)" : INK, o.icon ? "left" : "center", o.icon ? w - 26 : w - 6); hot(id, x - 1, y - 1, w + 2, h + 4);
   }
-  var MODE = ["", "ふつう", "シャベル禁止", "てれ屋の幽霊", "時間と競争"], MC = ["", "#2f7f56", "#8a5a34", "#7a5fc0", "#d2603a"];
+  var MODE = ["", "ふつう", "シャベル禁止", "てれ屋の幽霊", "時間と競争"], MC = ["", "#2f7f56", "#2f6fb5", "#7a5fc0", "#d2603a"];
   function shovel(k) { g.save(); g.scale(k, k); g.rotate(.7); g.beginPath(); g.moveTo(0, -7); g.lineTo(0, 1); line(INK, 3); line("#c98a4c", 1.6); g.beginPath(); g.moveTo(-3.2, 0); g.lineTo(3.2, 0); g.lineTo(3, 4); g.quadraticCurveTo(0, 9.4, -3, 4); g.closePath(); fill("#cfd6e4"); line(INK, 1); g.beginPath(); g.moveTo(-2, -7.2); g.lineTo(2, -7.2); line(INK, 2.4); g.restore(); }
   function clockIc(k) { circ(0, 0, 6.6 * k); fill("#fff"); line(INK, 1.4 * k); poly([0, -4 * k, 0, 0, 3 * k, 1.4 * k]); line(RED, 1.4 * k); }
   function side(s, r, t) {
@@ -200,7 +200,7 @@
   function sceneGame(t) { var s = cur(); if (!s) return; if (tool === 1 && s.type === 2) tool = 0; var r = look(s); meadow(); board(s, r, t, 0); side(s, r, t); if (B.y + B.h * B.c < 224) credit(); else txt("原作：Anthony Bongers　下画面：フタガメン", 6, 235, 5.6, "rgba(22,56,42,.75)", "left", 98); bubble(t); }
   function sceneOver(t) {
     meadow(); var s = snap, win = V("ok") === 1; if (s && win) s = Object.assign({}, s, { b: s.b.map(function (v, k) { return s.a[k] === 1 ? 1 : v === 1 ? 0 : v; }) }); if (s) board(s, look(s), t, win ? 1 : 2);
-    sign(6, 14, 96, 74); if (win) { txt("とけた！", 54, 32, 18, "#ffe08a", "center", 88); var d = V("time", [0, 0, 0, 0]); txt("かかった時間", 54, 53, 9, CREAM, "center", 88); if (s && s.type === 4) txt("時間内！", 54, 70, 14, CREAM, "center", 88); else txt("" + d[2] + d[3] + ":" + d[0] + d[1], 54, 70, 16, CREAM); }
+    sign(6, 14, 96, 74); if (win) { txt("とけた！", 54, 32, 18, "#ffe08a", "center", 88); var d = V("time", [0, 0, 0, 0]); if (s && s.type === 4) txt("時間内！", 54, 62, 15, CREAM, "center", 88); else txt("かかった時間", 54, 53, 9, CREAM, "center", 88), txt("" + d[2] + d[3] + ":" + d[0] + d[1], 54, 70, 16, CREAM); }
     else { txt("時間ぎれ", 54, 32, 16, "#ffb3a3", "center", 88); para("だいじょうぶ．もう一度 できる", 14, 53, 82, 9, CREAM, 12); }
     g.save(); g.translate(54, 134 + Math.sin(t * 3) * 3); ghostArt(56, win ? 2 : 1, t); g.restore();
     if (win) for (var i = 0; i < 14; i++) { var a = (t - winT) * .5 + i * .37, y = (a % 1) * 260 - 10, x = 104 + (i * 53) % 212 + Math.sin(t * 2 + i) * 6; for (var j = 0; j < 5; j++) { circ(x + Math.cos(j * 1.257 + t) * 2, y + Math.sin(j * 1.257 + t) * 2, 1.5); fill(["#f7a7b8", "#ffd96b", "#cbb8ff"][i % 3]); } circ(x, y, 1.1); fill("#fff"); }

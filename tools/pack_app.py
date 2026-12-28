@@ -19,7 +19,7 @@ def originals(top="originals"):
 
 def entry(d, gid, st, original=False):
     g = json.load(open(os.path.join(d, "game.json"))); e = {"id": gid, "title": g["title"], "crc": [g["crc"].upper()] if g.get("crc") else [], "original": original}
-    for k in ("highlight", "features", "caveats", "writes", "kana", "kind", "titleEn", "highlightEn", "featuresEn", "guest", "author", "creditJa", "creditEn", "warnJa", "warnEn", "nc", "map"):
+    for k in ("highlight", "features", "caveats", "writes", "kana", "kind", "titleEn", "highlightEn", "featuresEn", "guest", "author", "creditJa", "creditEn", "warnJa", "warnEn", "nc", "map", "panelFeatures", "panelFeaturesEn"):
         if k in st: e[k] = st[k]
         elif k in g: e[k] = g[k]
     prof, th = os.path.join(d, "profile.json"), os.path.join(d, "theme")

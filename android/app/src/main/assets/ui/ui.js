@@ -64,6 +64,7 @@ function dress(g){var m=CATALOG[g.id]||[];
   g._fe=en()?(g.featuresEn||(g.features||[]).map(enOf).filter(Boolean)):(g.features||[]);
   g._cv=(g.caveats||[]).map(function(s){return en()?enOf(s):s}).filter(Boolean); // 英訳の無い文は英語表示では出さない
   g._cr=g.guest?(en()?g.creditEn:g.creditJa)||g.author||'':g.original?T('ownCredit'):'';      // 作者と使用条件
+  g._pf=(en()?g.panelFeaturesEn:g.panelFeatures)||[];      // ほかの作者の作品で，専用の下画面があるとき
   g._wn=(en()?g.warnEn:g.warnJa)||'';      // 遊ぶ前の案内（点滅など）
   g._key=norm(en()?g._en:g._kana);
   g._hay=[norm(g._kana),norm(g.title),norm(g._en)];g._words=(g._kana+' '+g.title+' '+g._en).split(/[\s:\-・+＋]+/).map(norm);

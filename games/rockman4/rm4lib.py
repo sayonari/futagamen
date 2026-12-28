@@ -44,7 +44,6 @@ N_WEAPON = 14
 WNAMES = "P RC RJ RM TO WI BA DI RI DR DU PH BR SK".split()
 CURSOR = [0, 10, 12, 11, 2, 13, 14, 8, 5, 3, 6, 4, 1, 9]     # 武器番号 → ポーズ画面のカーソル番号 $138（表 $9B71 の逆）
 PAL_TABLE = 0x79B04    # 武器の色：4バイト×14（先頭3バイトが $631〜$633 に入る．うち後ろ2つが変わる色）
-CHR_OFF = 3406         # セーブステート内の CHR-RAM の位置（武器 BR の絵が $1900 に入った状態で ROM の絵を探して実測）
 PW_PAIRS = [(4, 12), (5, 6), (7, 13), (8, 10), (9, 11)]      # パスワードで1つの点にまとめられる2個組（武器番号）
 
 
@@ -52,8 +51,8 @@ from tables import weapon_tiles
 
 
 def chr_ram(nes, lo=0, hi=0x2000):
-    """PPU のパターンテーブル（CHR-RAM）をセーブステートから読む（解析・検証用．実機の下画面からは読めない）"""
-    return nes.save_state()[0][CHR_OFF + lo:CHR_OFF + hi]
+    """PPU のパターンテーブル（CHR-RAM）を読む（解析・検証用．セーブステートの中の位置は ROM のファイル名の長さで変わるので使わない．実機の下画面からは読めない）"""
+    return nes.vpeek(lo, hi - lo).tobytes()
 
 
 def all_weapons(nes, en=0x9C):

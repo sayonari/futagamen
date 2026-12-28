@@ -26,6 +26,17 @@
     "Rebuild homes between attacks",
     "Practice from any day"
   ],
+  "panel": true,
+  "panelFeatures": [
+    "空にさわった所へ花火が上がる",
+    "落ちる先・ねらい目の輪・危ない家が見える",
+    "練習の夜を指で選べる"
+  ],
+  "panelFeaturesEn": [
+    "Touch the sky and a firework goes there",
+    "Shows flight paths, aim rings and houses in danger",
+    "Pick practice nights by touch"
+  ],
   "creditJa": "作：Damian Yerrick　GPLv3 以降",
   "creditEn": "By Damian Yerrick. GPLv3 or later",
   "creditLong": "プログラム・絵・曲 Damian Yerrick．一部の曲 Ludwig van Beethoven．試験 Jeroen，Shiru，NovaSquirrel．GPL-3.0 以降．",

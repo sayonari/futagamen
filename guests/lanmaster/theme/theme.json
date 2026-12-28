@@ -1,0 +1,1 @@
+{"id":"LanMasterDS","type":"theme","targetProfileId":"LANM","targetConsole":"NES","screenTarget":"secondary","pollingInterval":100,"interval":3,"hideOverlay":true,"meta":{"name":"配線室","author":"Futagamen","version":"1.0.0","description":"Lan Master（作：Shiru）の配線を指で回す下画面","minAppVersion":1}}

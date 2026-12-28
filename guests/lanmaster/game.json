@@ -26,6 +26,17 @@
     "Late networks begin to degrade",
     "Continue with a pass code"
   ],
+  "panel": true,
+  "panelFeatures": [
+    "部品にさわると回る．小さい面は大きく見える",
+    "つながった線とパソコンが光り，はなれた端も分かる",
+    "決まった部品の固定と，合言葉の自動の控え"
+  ],
+  "panelFeaturesEn": [
+    "Touch a piece to rotate it; small levels are enlarged",
+    "Live wires and computers glow; loose ends are marked",
+    "Lock finished pieces; pass codes are saved for you"
+  ],
   "creditJa": "作：Shiru　公有（パブリックドメイン）",
   "creditEn": "By Shiru. Public domain",
   "creditLong": "プログラム・絵・曲 Shiru．公有．試験 Gibson，0xabad1dea，Brad，Alone Coder，mbrenaman．",

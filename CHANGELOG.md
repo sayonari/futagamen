@@ -1,6 +1,11 @@
 # Changelog / 変更履歴
 
-## 0.1.0 (unreleased / 公開前)
+## 0.1.1 (2026-12-28)
+
+- Fixed: the dedicated lower screens of Rockman 3, 4, 5 and 6 could not be prepared on Android. / 修正：Android で，ロックマン3〜6の専用の下画面が作れなかった．
+- New dedicated lower screens for three of the included homebrew games: *Ghosts And Graves*, *Lan Master* and *Thwaite*. / 追加：同梱の同人作品『Ghosts And Graves』『Lan Master』『Thwaite』に，専用の下画面を付けた（作品そのものは変更なし）．
+
+## 0.1.0 (2026-12-28)
 
 First public version. / 最初の公開版．
 

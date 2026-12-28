@@ -44,12 +44,11 @@ def find(ram, seq):
     return ["%03X" % i for i in range(0x800 - n) if list(ram[i:i + n]) == list(seq)]
 
 
-CHR_OFF = 3405   # セーブステート内の CHR-RAM の位置（タイル $90 が 5709 にあることから実測）
 
 
 def chr_ram(nes, lo=0, hi=0x2000):
-    """PPU のパターンテーブル（CHR-RAM）をセーブステートから読む（解析・検証用．実機の下画面からは読めない）"""
-    return nes.save_state()[0][CHR_OFF + lo:CHR_OFF + hi]
+    """PPU のパターンテーブル（CHR-RAM）を読む（解析・検証用．セーブステートの中の位置は ROM のファイル名の長さで変わるので使わない．実機の下画面からは読めない）"""
+    return nes.vpeek(lo, hi - lo).tobytes()
 
 
 def weapon_set(prg, bank, page):

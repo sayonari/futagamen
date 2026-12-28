@@ -26,6 +26,17 @@
     "Time Attack races the clock",
     "Progress is saved"
   ],
+  "panel": true,
+  "panelFeatures": [
+    "マスにさわって掘る・幽霊を置く．なぞってまとめて掘れる",
+    "数字と隣り合いを見張り，仮置きや点検もできる",
+    "700問の地図．解いた問題にもう一度もどれる"
+  ],
+  "panelFeaturesEn": [
+    "Touch squares to dig or place ghosts; slide to dig many",
+    "Watches numbers and touching ghosts; try ideas and check",
+    "A map of all 700 puzzles, with replay of solved ones"
+  ],
   "creditJa": "作：Anthony Bongers　Unlicense（公有）",
   "creditEn": "By Anthony Bongers. Unlicense (public domain)",
   "creditLong": "作者 Anthony Bongers．Unlicense（公有に置く宣言）．音の再生部品は FamiStudio Sound Engine（Mathieu Gauthier）．",

@@ -72,6 +72,7 @@ function sheet(g,anim){
    '<div class="pic'+(SET.aspect==='tv'?' tv':'')+'"><canvas width="512" height="480"></canvas><div class="crt"></div></div><dl class="stat">'+st+'</dl>'+
    '<div class="note'+(many?' many':'')+'"><div class="in"><div class="kindt">'+T(g._kind)+(g.original?' / '+T('original'):g.guest?' / '+T('guest'):'')+'</div><h1>'+esc(g._hl||g._title)+'</h1>'+
    (g._fe.length?'<h2>'+T(g.guest?'about':'can')+'</h2><ul>'+g._fe.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>':!g.theme?'<h2>'+T('noTheme')+'</h2>':'')+
+   (g._pf.length?'<h2>'+T('can')+'</h2><ul>'+g._pf.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>':'')+
    (g._cv.length?'<div class="cant"><h2>'+T('cant')+'</h2><ul>'+g._cv.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul></div>':'')+
    (g._wn?'<div class="tch">'+esc(g._wn)+'</div>':g.writes?'<div class="tch">'+T('touchOk')+'</div>':'')+'</div></div><div class="fold"></div>'+(g._cr?'<div class="cred">'+esc(g._cr)+'</div>':'')+'</section>');
   art($('canvas',s),g,'bg');art($('.pic canvas',s),g,'art');return s}

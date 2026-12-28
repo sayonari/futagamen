@@ -42,15 +42,14 @@ def find(ram, seq):
 
 N_CHOICE = 12
 WNAMES = "P YS WS BA FB PB KC ST CF BT JET POW".split()     # 下画面の選択肢：0〜9＝武器番号 $699，10＝ジェット，11＝パワー（合体 $9B＝1，2）
-CHR_OFF = 3415         # セーブステート内の CHR-RAM の位置（ロックマンの絵 256 バイトを ROM から取り，セーブステートから探して実測）
 SLOTS = tuple(range(0x3A1, 0x3A8))     # ロックマンの弾などの枠（1〜7．0＝空）
 
 import tables
 
 
 def chr_ram(nes, lo=0, hi=0x2000):
-    """PPU のパターンテーブル（CHR-RAM）をセーブステートから読む（解析・検証用．実機の下画面からは読めない）"""
-    return nes.save_state()[0][CHR_OFF + lo:CHR_OFF + hi]
+    """PPU のパターンテーブル（CHR-RAM）を読む（解析・検証用．セーブステートの中の位置は ROM のファイル名の長さで変わるので使わない．実機の下画面からは読めない）"""
+    return nes.vpeek(lo, hi - lo).tobytes()
 
 
 def all_weapons(nes, en=0x1B):
