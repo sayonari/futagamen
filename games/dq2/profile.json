@@ -172,5 +172,11 @@
     { "id": "w7_6", "type": "u16_le", "size": 2, "addresses": { "default": "0x07A5" } },
     { "id": "w7_7", "type": "u16_le", "size": 2, "addresses": { "default": "0x07A7" } },
     { "id": "w7_8", "type": "u16_le", "size": 2, "addresses": { "default": "0x07A9" } }
+  ],
+  "extPoints": [
+    {"id": "inb", "type": "bytes", "size": 52, "addresses": {"default": "0x0663"}},
+    {"id": "ip", "type": "u8", "size": 1, "addresses": {"default": "0x00C6"}},
+    {"id": "ptit", "type": "bytes", "size": 10, "addresses": {"default": "0x12067"}},
+    {"id": "pkey", "type": "bytes", "size": 23, "addresses": {"default": "0x12205"}}
   ]
 }

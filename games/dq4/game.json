@@ -6,7 +6,8 @@
  "profileId": "DQ4",
  "themeId": "Dq4DS",
  "steps": [
-  "capture_world.py"
+  "capture_world.py",
+  "capture_mons.py"
  ],
- "frames": 153412
+ "frames": 174200
 }

@@ -2,8 +2,8 @@
   assets/font.png           … CHR の最後の 4KB（字形 256 枚）
   assets/z2/<行>_<列>.png   … 世界（256×256 区画）を 1/2 に縮めた絵．1024 画素（32 区画）ずつに分け，何も無い所は作らない
   assets/z4/<行>_<列>.png   … 1/4 に縮めた絵．1024 画素（64 区画）ずつ
-  assets/world_s.png        … 1/16（1 区画＝4 画素．1024×1024）
-  assets/world_a.png        … 全体図（1 区画＝0.75 画素．192×192）
+  assets/atlas.png          … ロードマップの1枚（600×540．外の世界だけ．区画 X 16〜255，Y 40〜255）
+  assets/art.png，art.js    … 敵 113 体（monsters.py が ROM の表から組み立てる）と，なかまの正面の姿
   assets/data.js            … 敵の表，道具・PSI の名前，区域の表，文字コード表，作った地図の一覧
 地図の形式は maps.py．絵はすべて ROM のデータから直接組み立てる（ゲームを動かして撮ることはしない）．"""
 import json, os, sys
@@ -21,6 +21,43 @@ DEST = (142, 151)                   # 行き先の名前（マイホーム〜サ
 
 def save_png(img, path, colors=64):
     Image.fromarray(img).convert("P", palette=Image.ADAPTIVE, colors=colors).save(path, optimize=True)
+
+
+OUTDOOR = (1, 2, 18, 22)             # 外にあたる区域（地上，雪の町，山，マジカント）．theme/app.js と同じ
+# なかまの正面の姿：8×8 の絵 4 枚の番号（CHR の 1KB バンク 96 からの通し）と，頭・体の色の組．仲間の並びを入れ替えて歩かせ，画面のスプライトと照合した
+FACE = {"h0": ((2, 3, 18, 19), 0, 2), "h1": ((10, 11, 26, 27), 1, 1), "h2": ((34, 35, 50, 51), 0, 0), "h3": ((66, 67, 82, 83), 0, 0), "h4": ((10, 11, 26, 27), 0, 1)}
+FACEPAL = ((15, 22, 55), (15, 36, 55), (15, 18, 55))
+
+
+def atlas(z4, area, A):
+    """外の世界だけを残して縮め，ほかは紙の色にする．陸のふちに，印刷の線を引く"""
+    im = np.asarray(Image.fromarray(z4[640:, 256:]).resize((600, 540), Image.LANCZOS), np.float32)
+    m = np.kron(np.isin(area, OUTDOOR)[10:, 4:].astype(np.uint8), np.ones((10, 10), np.uint8)); e = np.pad(m, 1); edge = (m == 1) & ((e[:-2, 1:-1] == 0) | (e[2:, 1:-1] == 0) | (e[1:-1, :-2] == 0) | (e[1:-1, 2:] == 0))
+    im = 255 - (255 - im) * np.array([.92, .9, .96], np.float32); R = np.random.RandomState(3); paper = np.array([246, 236, 208], np.float32) + (R.rand(540, 600, 1) - .5) * 9
+    out = np.where(m[..., None] > 0, im * (.97 + R.rand(540, 600, 1) * .05), paper); out[edge] = (110, 120, 130)
+    Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(os.path.join(A, "atlas.png"), optimize=True)
+
+
+def pictures(prg, chr_, tiles, A):
+    import maps, monsters
+    pals = monsters.palettes(prg); pics = {}
+    for i in range(0x80):
+        r = prg[monsters.TAB + i * 32:monsters.TAB + i * 32 + 32]
+        if r[0x18] | r[0x19] and 0x20 <= r[0x1F] < 0x40: pics["m%d" % i] = monsters.picture(prg, chr_, i, pals)
+    for n, (t, h, b) in FACE.items():
+        p = np.zeros((16, 16, 4), np.uint8)
+        for k, q in enumerate(t):
+            for v in (1, 2, 3): p[k // 2 * 8:k // 2 * 8 + 8, k % 2 * 8:k % 2 * 8 + 8][tiles[96 * 64 + q] == v] = tuple(int(c) for c in maps.NESRGB[FACEPAL[h if k < 2 else b][v - 1]]) + (255,)
+        pics[n] = p
+    W, x, y, rh, pos = 512, 0, 0, 0, {}
+    for n in sorted(pics, key=lambda n: (-pics[n].shape[0], n)):
+        h, w = pics[n].shape[:2]
+        if x + w > W: x, y, rh = 0, y + rh + 1, 0
+        pos[n] = [x, y, w, h]; x += w + 1; rh = max(rh, h)
+    sheet = np.zeros((y + rh, W, 4), np.uint8)
+    for n, (x, y, w, h) in pos.items(): sheet[y:y + h, x:x + w] = pics[n]
+    Image.fromarray(sheet).save(os.path.join(A, "art.png"), optimize=True)
+    with open(os.path.join(A, "art.js"), "w") as f: f.write("window.ART=" + json.dumps(pos, separators=(",", ":")) + ";")
 
 
 def build(g, theme, rom):
@@ -52,9 +89,7 @@ def build(g, theme, rom):
             z4[ty * 512:ty * 512 + 512, tx * 512:tx * 512 + 512] = np.array(im.resize((512, 512), Image.BOX))
     for r in range(4):
         for c in range(4): save_png(z4[r * 1024:(r + 1) * 1024, c * 1024:(c + 1) * 1024], os.path.join(A, "z4", "%d_%d.png" % (r, c)))
-    ws = Image.fromarray(z4).resize((1024, 1024), Image.BOX)
-    ws.convert("P", palette=Image.ADAPTIVE, colors=64).save(os.path.join(A, "world_s.png"), optimize=True)
-    ws.resize((192, 192), Image.BOX).convert("P", palette=Image.ADAPTIVE, colors=64).save(os.path.join(A, "world_a.png"), optimize=True)
+    atlas(z4, area, A); pictures(prg, chr_, tiles, A)
 
     # ---- 表 ----
     names = [mtext.dec(s) for s in chr_[NAMES_CHR:NAMES_CHR + 0xC00].split(b"\0")]

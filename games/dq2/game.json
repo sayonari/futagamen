@@ -4,5 +4,9 @@
  "rom": "dq2.nes",
  "crc": "48349B0B",
  "profileId": "DQ2",
- "themeId": "Dq2DS"
+ "themeId": "Dq2DS",
+ "steps": [
+  "capture_mons.py"
+ ],
+ "frames": 12000
 }

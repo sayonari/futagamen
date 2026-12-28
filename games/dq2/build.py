@@ -1,10 +1,11 @@
 """ドラゴンクエストII の素材．どれも手元の ROM から作る（dist/ にだけ置く）．
   assets/font.png          … PRG $2D8B からの 1 ビットの字形 144 枚（数字・仮名・記号）
   assets/world/<行>_<列>.png … 世界地図 256x256 マスを 16 画素/マスで描き，1024x1024 画素ずつ 16 枚に分けたもの（ちかく表示用）
-  assets/world_s.png       … 世界地図を 4 画素/マスに縮めたもの（ひろく・ぜんたい表示用）
   assets/maps/<番号>.png   … 町・城・ほこら・洞窟・塔のマップ
   assets/data.js           … 経験値表，敵の表，名前（道具・敵・呪文），呪文の並び，出入口の表，マップの大きさ
-地図の形式は maps.py．絵はすべて ROM のデータから直接組み立てる（ゲームを動かして撮ることはしない）．"""
+  assets/atlas.png，atlas_l.png … 冒険の書に描いた世界地図（600 と 1000 画素．地形データから dq2_mapart.py が描き起こす）
+  assets/art.png，art.js    … 敵 82 体（capture_mons.py がゲームに描かせて写す．.cache/dq2/mons.png），3 人の姿，町・城・塔などの印，船
+地図の形式は maps.py．地図の絵は ROM のデータから直接組み立てる．"""
 import json, os, sys
 import numpy as np
 from PIL import Image
@@ -67,6 +68,38 @@ def save_png(img, path, colors=32):
     Image.fromarray(img).convert("P", palette=Image.ADAPTIVE, colors=colors).save(path, optimize=True)
 
 
+FACE = ((0x1DDB, 0x1DFB, 0x1DCB, 0x1DEB), (0x1FDB, 0x1FFB, 0x1FCB, 0x1FEB), (0x219B, 0x21BB, 0x218B, 0x21AB))      # 3 人の正面の姿：8×8 の絵 4 枚の場所（世界地図を下へ歩かせて，画面のスプライトと照合した）
+FACEPAL = ((0x36, 0x30, 0x11), (0x36, 0x19, 0x16), (0x36, 0x30, 0x13))
+
+
+def atlas(T, A):
+    import dq2_mapart as art
+    kinds = {1: dict(wash=(150, 206, 72), a=.72, soft=.5), 2: dict(wash=(244, 206, 132), glyph="dune", edge=.3, a=.88), 7: dict(wash=(186, 178, 86), glyph="hill", edge=.2, a=.74), 5: dict(wash=(146, 132, 122), glyph="peak", edge=.3, a=.8),
+             4: dict(wash=(30, 98, 196), coast=1, glyph="wave", a=.92), 3: dict(wash=(46, 136, 48), glyph="tree", edge=.25, a=.8), 6: dict(wash=(96, 172, 56), glyph="tree", edge=.1, a=.7), 8: dict(wash=(60, 70, 60), glyph="bog", edge=.3, a=.8), 19: dict(wash=(150, 200, 236), a=.9)}
+    G = T.copy()
+    for t in (0, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 32, 33, 34, 35): G[T == t] = 1      # 城・町・塔などは下画面が印を置く
+    for n, w, z, q in (("atlas", 600, .7, 2), ("atlas_l", 1000, 1.05, 1)): art.draw(G, w, w, kinds, seed=6, glyph=z, Q=q)[0].save(os.path.join(A, n + ".png"), optimize=True)
+
+
+def pictures(g, prg, rom, A):
+    """敵・3 人・場所の印を 1 枚にまとめる"""
+    import maps
+    m = json.load(open(os.path.join(g["cache"], "mons.json"))); im = np.array(Image.open(os.path.join(g["cache"], "mons.png")).convert("RGBA")); W = im.shape[1]; pos = {"m" + k: v for k, v in m["pos"].items()}; pics = {}
+    for c, a in enumerate(FACE):
+        T = [gamelib.chr_tiles(None, prg[o:o + 16])[0] for o in a]; q = np.block([[T[0], T[1]], [T[2], T[3]]]); p = np.zeros((16, 16, 4), np.uint8)
+        for v in (1, 2, 3): p[q == v] = maps.NESRGB[FACEPAL[c][v - 1]] + (255,)
+        pics["p%d" % c] = p
+    tl = maps.tiles(rom, 1); grass = {(136, 216, 0), (56, 135, 0)}
+    for n, ts in (("castle", ((0, 18), (16, 17))), ("town", ((14, 15),)), ("cave", ((12,),)), ("hokora", ((11,),)), ("tower", ((10,),))):
+        p = np.concatenate([np.concatenate([tl[t] for t in r], 1) for r in ts], 0)
+        pics[n] = np.dstack([p, np.array([[0 if tuple(int(v) for v in c) in grass else 255 for c in row] for row in p], np.uint8)])
+    x, y = 0, im.shape[0] + 1; add = np.zeros((40, W, 4), np.uint8)
+    for n, p in pics.items():
+        h, w = p.shape[:2]; add[:h, x:x + w] = p; pos[n] = [x, y, w, h]; x += w + 1
+    Image.fromarray(np.concatenate([im, np.zeros((1, W, 4), np.uint8), add])).save(os.path.join(A, "art.png"), optimize=True)
+    with open(os.path.join(A, "art.js"), "w") as f: f.write("window.ART=" + json.dumps(pos, separators=(",", ":")) + ";")
+
+
 def build(g, theme, rom):
     import maps
     A = os.path.join(theme, "assets")
@@ -80,7 +113,8 @@ def build(g, theme, rom):
     for r in range(4):
         for c in range(4):
             save_png(world[r * 1024:(r + 1) * 1024, c * 1024:(c + 1) * 1024], os.path.join(A, "world", "%d_%d.png" % (r, c)))
-    Image.fromarray(world).resize((1024, 1024), Image.BOX).convert("P", palette=Image.ADAPTIVE, colors=64).save(os.path.join(A, "world_s.png"), optimize=True)
+    if not os.path.exists(os.path.join(g["cache"], "mons.png")): import capture_mons; capture_mons.capture()
+    atlas(maps.world_raw(rom), A); pictures(g, prg, rom, A)
     sizes = {}
     for m in range(2, maps.NMAP):
         img = maps.render_map(rom, m)

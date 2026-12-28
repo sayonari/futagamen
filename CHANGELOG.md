@@ -1,5 +1,9 @@
 # Changelog / 変更履歴
 
+## 0.2.1 (2026-12-28)
+
+- Redrawn: *Dragon Quest II, III and IV* (a book of adventure for each, monsters with HP and about how many hits to win; II types the long password back in for you; III changes color from morning to night) and *MOTHER* (a folding road map with road signs). / 作り直し：『ドラゴンクエストII・III・IV』（作品ごとの冒険の書．敵の絵とHP，あと何回くらい．IIは長いじゅもんを代わりに入力．IIIは朝から夜へ色が変わる），『MOTHER』（道路標識つきのロードマップ）．
+
 ## 0.2.0 (2026-12-28)
 
 - New lower screen: *Milon's Secret Castle*. Hidden doors, music boxes, keys and shops on a full map, with three levels of hints. 125 games are now supported. / 新しい下画面：『迷宮組曲』．隠し扉，音符の箱，鍵，店が全体図で見える（ヒントは3段階）．対応は 125 本に．
