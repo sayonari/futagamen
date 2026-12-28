@@ -1,0 +1,170 @@
+{
+  "id": "NANKYOKU",
+  "name": "Kekkyoku Nankyoku Daibouken (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "163ECCAE"
+  ],
+  "dataPoints": [
+    {
+      "id": "mode",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0000"
+      }
+    },
+    {
+      "id": "stage",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0061"
+      }
+    },
+    {
+      "id": "s0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0057"
+      }
+    },
+    {
+      "id": "s1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0058"
+      }
+    },
+    {
+      "id": "s2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0059"
+      }
+    },
+    {
+      "id": "t0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00A9"
+      }
+    },
+    {
+      "id": "t1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00AA"
+      }
+    },
+    {
+      "id": "t2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00AB"
+      }
+    },
+    {
+      "id": "r0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00D4"
+      }
+    },
+    {
+      "id": "r1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00D5"
+      }
+    },
+    {
+      "id": "r2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00D6"
+      }
+    },
+    {
+      "id": "r3",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00D7"
+      }
+    },
+    {
+      "id": "speed",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00DA"
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "実測（エミュレータで RAM の差を取って特定）",
+      "reason": "メモリ番地"
+    }
+  ],
+  "extPoints": [
+    {
+      "id": "xScores",
+      "type": "bytes",
+      "size": 9,
+      "addresses": {
+        "default": "0x0057"
+      }
+    },
+    {
+      "id": "xPlayer",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0003"
+      }
+    },
+    {
+      "id": "xBase",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00DC"
+      }
+    },
+    {
+      "id": "xFlagSeed",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x06F1"
+      }
+    },
+    {
+      "id": "xFish",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00EF"
+      }
+    },
+    {
+      "id": "xFishFrame",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0077"
+      }
+    }
+  ]
+}

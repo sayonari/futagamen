@@ -1,0 +1,95 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>上画面</title>
+<link rel="stylesheet" href="ui.css"><style>
+#stage{background:var(--paper)}
+/* 起動 */
+#boot{position:absolute;inset:0;background:var(--paper);overflow:hidden}
+#boot .logo{position:absolute;left:210px;top:150px;overflow:visible}
+#boot p{position:absolute;left:214px;top:322px;font-size:27px;font-weight:500;animation:fade .5s 1.1s both}
+#boot .bars{position:absolute;left:0;right:0;bottom:0;height:300px;display:flex;align-items:flex-end}
+#boot .bars i{flex:1;margin-right:-1px;transform-origin:0 100%;animation:grow .5s var(--ease) both}
+@keyframes grow{from{transform:scaleY(0)}}
+/* ひらいた一枚 */
+.sheet{position:absolute;inset:0;background:var(--c);overflow:hidden}
+.sheet>canvas{position:absolute;inset:0;width:100%;height:100%}
+.back{position:absolute;left:0;top:0;width:150px;height:720px;background:var(--d);color:var(--dt)}
+.back .v{position:absolute;inset:38px 0 96px 0;writing-mode:vertical-rl;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;line-height:1.1;font-feature-settings:"vpal"}
+.back b{display:block;white-space:nowrap}.back i{display:block;font-style:normal;font-weight:500;white-space:nowrap;margin-right:10px}
+.back .ki{position:absolute;left:53px;bottom:34px}
+.pic{position:absolute;left:190px;top:64px;width:512px;height:480px;background:var(--ink)}
+.pic.tv{left:176px;width:540px;height:405px;top:100px}
+.pic::before{content:"";position:absolute;left:0;top:100%;right:-14px;height:14px;background:var(--d);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,14px 100%)}
+.pic::after{content:"";position:absolute;top:0;left:100%;bottom:-14px;width:14px;background:var(--d);clip-path:polygon(0 0,100% 14px,100% 100%,0 calc(100% - 14px))}
+.pic img,.pic canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.pic .crt{display:none;position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.30) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.38))}
+.look-crt .pic .crt{display:block}.look-crt .pic img{filter:saturate(1.15) brightness(1.08)}
+.stat{position:absolute;left:190px;top:588px;display:flex;gap:44px;color:var(--t);white-space:nowrap}
+.cred{position:absolute;left:190px;top:670px;width:550px;font-size:17px;line-height:1.28;font-weight:500;color:var(--t);text-wrap:pretty}
+.stat dt{font-size:18px;font-weight:500}.stat dd{font-size:24px;line-height:1.15}.stat dd b{font-size:46px;letter-spacing:-.01em}.stat i{font-style:normal;margin:0 8px 0 3px}
+.stat .one{font-size:27px;line-height:1.35}.stat .one small{display:block;font-size:19px;font-weight:500}
+.note{position:absolute;left:748px;top:0;width:452px;height:720px;background:var(--paper);clip-path:polygon(72px 0,100% 0,100% 100%,0 100%,0 72px)}
+.note .in{position:absolute;inset:104px 40px 40px 44px;display:flex;flex-direction:column}
+.fold{position:absolute;left:748px;top:0;width:72px;height:72px;background:var(--l);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.kindt{font-size:20px;color:var(--mute);position:absolute;top:-68px;left:52px;white-space:nowrap}
+.note h1{font-size:35px;line-height:1.36;letter-spacing:.01em;text-wrap:pretty}
+.note h2{font-size:18px;color:var(--mute);margin:30px 0 8px;font-weight:700}
+.note li{list-style:none;font-size:22px;font-weight:500;line-height:1.36;padding:9px 0 9px 28px;position:relative;text-wrap:pretty}
+.note li::before{content:"";position:absolute;left:0;top:17px;width:15px;height:15px;background:linear-gradient(135deg,var(--c) 50%,var(--d) 50%)}
+.note .tch{margin-top:auto;font-size:19px;padding-top:12px;display:flex;align-items:center;gap:12px}.note .tch::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--red)}
+.note.many h1{font-size:30px}.note.many li{font-size:20px;padding:7px 0 7px 28px}.note.many li::before{top:14px}.note.many h2{margin-top:22px}
+/* まだできないこと：折り図の折り線（破線）で区切り，まだ折っていない紙を印にする */
+.note .cant{margin-top:22px;padding-top:15px;color:var(--mute);background:repeating-linear-gradient(90deg,var(--d) 0 9px,transparent 9px 15px) 0 0/100% 2px no-repeat}
+.note .cant h2{font-size:17px;margin:0 0 3px}
+.note .cant li{font-size:18px;line-height:1.34;padding:4px 0 4px 28px}
+.note .cant li::before{left:1px;top:10px;width:12px;height:12px;background:none;box-shadow:inset 0 0 0 1.5px var(--d)}
+/* 入りきらないときは，全体を少しずつ詰める（fitNote）．文は切らない．小さい字は 17px まで */
+.note.t1 h1{font-size:32px;line-height:1.32}.note.t1 h2{margin-top:22px}.note.t1 li{font-size:21px;line-height:1.34;padding:6px 0 6px 28px}.note.t1 li::before{top:13px}
+.note.t1 .cant{margin-top:16px;padding-top:12px}.note.t1 .cant h2{margin-top:0}.note.t1 .cant li{font-size:18px;padding:3px 0 3px 28px}.note.t1 .cant li::before{top:9px}
+.note.t2 .in,.note.t3 .in{top:92px;bottom:30px}.note.t2 .kindt,.note.t3 .kindt{top:-56px}.note.t2 .tch,.note.t3 .tch{font-size:18px;padding-top:8px}
+.note.t2 h1{font-size:29px;line-height:1.3}.note.t2 h2{margin:18px 0 5px}.note.t2 li{font-size:20px;line-height:1.32;padding:5px 0 5px 28px}.note.t2 li::before{top:11px}
+.note.t2 .cant{margin-top:15px;padding-top:12px}.note.t2 .cant h2{margin:0 0 2px}.note.t2 .cant li{font-size:17px;padding:3px 0 3px 28px}.note.t2 .cant li::before{top:8px}
+.note.t3 h1{font-size:26px;line-height:1.25}.note.t3 h2{margin:12px 0 2px}.note.t3 li{font-size:18px;line-height:1.26;padding:3px 0 3px 26px}.note.t3 li::before{top:7px}
+.note.t3 .cant{margin-top:10px;padding-top:9px}.note.t3 .cant h2{margin:0 0 1px}.note.t3 .cant li{font-size:17px;padding:1px 0 1px 26px}.note.t3 .cant li::before{top:5px}
+/* 引き抜いて，ひらく */
+.wipe{position:absolute;left:0;top:0;width:1200px;height:720px;transform-origin:var(--x) 100%;animation:pull .15s ease-out both,open .2s .15s var(--ease) forwards}
+@keyframes pull{from{transform:scale(.055,0)}to{transform:scale(.055,1)}}@keyframes open{from{transform:scale(.055,1)}to{transform:scale(1,1)}}
+.anim{animation:show .01s .33s both}@keyframes show{from{visibility:hidden}}
+.anim .back .v{animation:upin .3s .35s var(--ease) both}.anim .pic{animation:upin .34s .35s var(--ease) both}.anim .stat{animation:upin .34s .43s var(--ease) both}
+.anim .note,.anim .fold{animation:side .3s .33s var(--ease) both}.anim .in>*{animation:fade .24s .5s both}
+@keyframes upin{from{transform:translateY(46px);opacity:0}}@keyframes side{from{transform:translateX(460px)}}
+</style></head><body class="upper"><div id="stage"><div id="boot"></div></div>
+<script src="text.js"></script><script src="catalog.js"></script><script src="ui.js"></script>
+<script>if(!window.app)document.write('<script src="mock.js"><\/script>')</script>
+<script>
+var stage=$('#stage'),now=null,lastT=0,X=600,shotT;
+function boot(){var b='',i,h;for(i=0;i<33;i++){h=fnv('b'+i)%100;b+='<i style="height:'+(38+Math.round(62*Math.abs(Math.sin(i*.42+h/160))))+'%;background:'+mix(ROWS[Math.floor(i/3)][2],h%2?'#FFFFFF':INK,h%3*.07)+';animation-delay:'+(i*14)+'ms"></i>'}
+  $('#boot').innerHTML='<div class="bars">'+b+'</div>'+logoSvg(780)+'<p>'+T('tagline')+'</p>'}
+function sheet(g,anim){
+  var k=g._c,p=g._p,dt=inkOn(k.d),H=586,a=vfit(p[0],H,!CJK.test(p[0])?64:p[1]?58:72,30),b=p[1]?vfit(p[1],H,30,20):0;
+  var many=g._fe.join('').length>(en()?170:84)||g._hl.length>(en()?52:26);
+  var st=!g.hasRom?'<div class="one">'+T('noRomS')+'<small>'+T('noRomT')+'</small></div>':g.played>0||g.last>0?'<div><dt>'+T('playedT')+'</dt><dd>'+fPlayed(g.played,true)+'</dd></div>'+(g.last?'<div><dt>'+T('lastT')+'</dt><dd><b>'+fDate(g.last)+'</b></dd></div>':''):'<div class="one">'+T('never')+'</div>';
+  var s=el('<section class="sheet'+(anim?' anim':'')+'" style="'+colorVars(g)+';--dt:'+dt+'"><canvas width="1200" height="720"></canvas>'+
+   '<div class="back"><div class="v"><b style="font-size:'+a+'px">'+vert(p[0])+'</b>'+(p[1]?'<i style="font-size:'+b+'px">'+vert(p[1])+'</i>':'')+'</div>'+kindIcon(g._kind,44)+'</div>'+
+   '<div class="pic'+(SET.aspect==='tv'?' tv':'')+'"><canvas width="512" height="480"></canvas><div class="crt"></div></div><dl class="stat">'+st+'</dl>'+
+   '<div class="note'+(many?' many':'')+'"><div class="in"><div class="kindt">'+T(g._kind)+(g.original?' / '+T('original'):g.guest?' / '+T('guest'):'')+'</div><h1>'+esc(g._hl||g._title)+'</h1>'+
+   (g._fe.length?'<h2>'+T(g.guest?'about':'can')+'</h2><ul>'+g._fe.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>':!g.theme?'<h2>'+T('noTheme')+'</h2>':'')+
+   (g._cv.length?'<div class="cant"><h2>'+T('cant')+'</h2><ul>'+g._cv.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul></div>':'')+
+   (g._wn?'<div class="tch">'+esc(g._wn)+'</div>':g.writes?'<div class="tch">'+T('touchOk')+'</div>':'')+'</div></div><div class="fold"></div>'+(g._cr?'<div class="cred">'+esc(g._cr)+'</div>':'')+'</section>');
+  art($('canvas',s),g,'bg');art($('.pic canvas',s),g,'art');return s}
+function fitNote(s){var n=$('.note',s),b=$('.in',n);for(var i=1;i<4&&b.scrollHeight>b.clientHeight;i++){n.classList.remove('many','t'+(i-1));n.classList.add('t'+i)}} // 入るまで詰める
+function setShot(s,g){clearTimeout(shotT);if(!g.shot)return;shotT=setTimeout(function(){var i=new Image();i.onload=function(){var c=$('.pic canvas',s);if(s.isConnected&&c)c.replaceWith(i)};i.src=g.shot},90)}
+function drop(l){l.forEach(function(e){e.remove()})}
+function show(g,still){
+  if(!g||!g.id){now=null;drop($$('.sheet,.wipe',stage));$('#boot').style.display='';boot();return}
+  dress(g);var t=performance.now(),fast=t-lastT<260,same=now&&now.id===g.id;if(same&&!still){still=true}lastT=t;now=g;
+  var old=$$('.sheet,.wipe',stage),anim=!still&&!fast&&!same,s=sheet(g,anim);
+  if(anim){var w=el('<div class="wipe" style="background:'+g._c.c+';--x:'+X+'px"></div>');stage.appendChild(w);
+    setTimeout(function(){drop(old);$('#boot').style.display=now?'none':''},350);setTimeout(function(){drop([w])},700)} // 前の一枚は，新しい色がかぶさるまで残す
+  else{drop(old);$('#boot').style.display='none'}
+  stage.appendChild(s);fitNote(s);setShot(s,g)}
+function look(){document.body.classList.toggle('look-crt',SET.look==='crt')}
+on('select',function(g){loadSet();look();show(g)});                  // 設定（ことば・画の形・味）もここで読み直す
+on('tell',function(d){if(d&&d.x!=null)X=120+d.x});           // 下画面で引き抜いた背の位置（中央そろえで 120 ずれる）
+on('settings',function(d){loadSet(d);look();applyText();if(now)show(now,true);else boot()});
+on('list',function(l){if(now&&Array.isArray(l)){var g=l.find(function(x){return x.id===now.id});if(g)show(g,true)}});
+loadSet();look();applyText();fitStage();boot();
+</script></body></html>

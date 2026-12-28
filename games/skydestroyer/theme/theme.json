@@ -1,0 +1,16 @@
+{
+  "id": "SkyDestroyerDS",
+  "type": "theme",
+  "targetProfileId": "SKYDESTROYER",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "スカイデストロイヤー 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "敵の波がすすむと太陽がわたる，空の一日．",
+    "minAppVersion": 1
+  }
+}

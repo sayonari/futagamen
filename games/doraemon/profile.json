@@ -1,0 +1,522 @@
+{
+ "id": "DORAEMON",
+ "name": "Doraemon (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "BDE3AE9B"
+ ],
+ "dataPoints": [
+  {
+   "id": "bank",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0017"
+   }
+  },
+  {
+   "id": "demo",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0027"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x002A"
+   }
+  },
+  {
+   "id": "hp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x002B"
+   }
+  },
+  {
+   "id": "mx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x002C"
+   }
+  },
+  {
+   "id": "mic",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0024"
+   }
+  },
+  {
+   "id": "sl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0037"
+   }
+  },
+  {
+   "id": "hoop",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0038"
+   }
+  },
+  {
+   "id": "z7b",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007B"
+   }
+  },
+  {
+   "id": "z7c",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007C"
+   }
+  },
+  {
+   "id": "z7d",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007D"
+   }
+  },
+  {
+   "id": "z7e",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007E"
+   }
+  },
+  {
+   "id": "z80",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0080"
+   }
+  },
+  {
+   "id": "z82",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0082"
+   }
+  },
+  {
+   "id": "z84",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0084"
+   }
+  },
+  {
+   "id": "z29",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0029"
+   }
+  },
+  {
+   "id": "za5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A5"
+   }
+  },
+  {
+   "id": "za9",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A9"
+   }
+  },
+  {
+   "id": "zb9",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00B9"
+   }
+  },
+  {
+   "id": "zba",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00BA"
+   }
+  },
+  {
+   "id": "zdf",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00DF"
+   }
+  },
+  {
+   "id": "z8c",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x008C"
+   }
+  },
+  {
+   "id": "z8d",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x008D"
+   }
+  },
+  {
+   "id": "zd0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00D0"
+   }
+  },
+  {
+   "id": "e0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0558"
+   }
+  },
+  {
+   "id": "e1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0559"
+   }
+  },
+  {
+   "id": "e2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x055A"
+   }
+  },
+  {
+   "id": "e3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x055B"
+   }
+  },
+  {
+   "id": "e4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x055C"
+   }
+  },
+  {
+   "id": "e5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x055D"
+   }
+  },
+  {
+   "id": "e6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x055E"
+   }
+  },
+  {
+   "id": "h0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0582"
+   }
+  },
+  {
+   "id": "h1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0583"
+   }
+  },
+  {
+   "id": "h2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0584"
+   }
+  },
+  {
+   "id": "h3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0585"
+   }
+  },
+  {
+   "id": "h4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0586"
+   }
+  },
+  {
+   "id": "h5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0587"
+   }
+  },
+  {
+   "id": "h6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0588"
+   }
+  },
+  {
+   "id": "or0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06B0"
+   }
+  },
+  {
+   "id": "or1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06B1"
+   }
+  },
+  {
+   "id": "or2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06B2"
+   }
+  },
+  {
+   "id": "or3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06B3"
+   }
+  },
+  {
+   "id": "or4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06B4"
+   }
+  },
+  {
+   "id": "or5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06B5"
+   }
+  },
+  {
+   "id": "or6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06B6"
+   }
+  },
+  {
+   "id": "or7",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06B7"
+   }
+  },
+  {
+   "id": "or8",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06B8"
+   }
+  },
+  {
+   "id": "or9",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06B9"
+   }
+  },
+  {
+   "id": "or10",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06BA"
+   }
+  },
+  {
+   "id": "or11",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06BB"
+   }
+  },
+  {
+   "id": "or12",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06BC"
+   }
+  },
+  {
+   "id": "ot0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06BD"
+   }
+  },
+  {
+   "id": "ot1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06BE"
+   }
+  },
+  {
+   "id": "ot2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06BF"
+   }
+  },
+  {
+   "id": "ot3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06C0"
+   }
+  },
+  {
+   "id": "ot4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06C1"
+   }
+  },
+  {
+   "id": "ot5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06C2"
+   }
+  },
+  {
+   "id": "ot6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06C3"
+   }
+  },
+  {
+   "id": "ot7",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06C4"
+   }
+  },
+  {
+   "id": "ot8",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06C5"
+   }
+  },
+  {
+   "id": "ot9",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06C6"
+   }
+  },
+  {
+   "id": "ot10",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06C7"
+   }
+  },
+  {
+   "id": "ot11",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06C8"
+   }
+  },
+  {
+   "id": "ot12",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06C9"
+   }
+  }
+ ]
+}

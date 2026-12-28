@@ -1,0 +1,24 @@
+{
+ "id": "JIMPOWER",
+ "name": "Jim Power - The Lost Dimension (2021)",
+ "platform": "NES",
+ "gameIds": [
+  "BC45F99E"
+ ],
+ "dataPoints": [
+  { "id": "play", "type": "u8", "size": 1, "addresses": { "default": "0x046A" } },
+  { "id": "alive", "type": "u8", "size": 1, "addresses": { "default": "0x0004" } },
+  { "id": "s0", "type": "u8", "size": 1, "addresses": { "default": "0x041A" } },
+  { "id": "s1", "type": "u8", "size": 1, "addresses": { "default": "0x041B" } },
+  { "id": "s2", "type": "u8", "size": 1, "addresses": { "default": "0x041C" } },
+  { "id": "s3", "type": "u8", "size": 1, "addresses": { "default": "0x041D" } },
+  { "id": "s4", "type": "u8", "size": 1, "addresses": { "default": "0x041E" } },
+  { "id": "s5", "type": "u8", "size": 1, "addresses": { "default": "0x041F" } }
+ ],
+ "credits": [
+  {
+   "name": "自前の解析（実測）",
+   "reason": "メモリ番地"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "Smb3DS",
+  "type": "theme",
+  "targetProfileId": "SMB3",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "スーパーマリオ3 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "本体の持ち物（コースの中でもその場で使える）・コース全体の先読み図・ワールドマップ・記録を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

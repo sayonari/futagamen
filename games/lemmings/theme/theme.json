@@ -1,0 +1,16 @@
+{
+  "id": "LemmingsDS",
+  "type": "theme",
+  "targetProfileId": "LEMMINGS",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "レミングス 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "職業8種の残り数とタッチでの職業えらび，出た数・救った数・必要数，残り時間，放出の速さ，面とパスワードの控えを2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

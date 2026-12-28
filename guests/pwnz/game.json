@@ -1,0 +1,51 @@
+{
+  "id": "pwnz",
+  "title": "パウン・アドベンチャーZ",
+  "titleEn": "Pwn Adventure Z",
+  "rom": "pwnz.nes",
+  "crc": "EE07D0F8",
+  "guest": true,
+  "author": "Vector 35",
+  "year": "2015",
+  "players": "1",
+  "kind": "act",
+  "kana": "ぱうんあどべんちゃーぜっと",
+  "highlight": "ゾンビだらけの広い世界で，武器と物資を集めて生き延びる",
+  "features": [
+    "自由に歩ける広い森と洞くつ",
+    "拾った材料で武器や道具を作る",
+    "店での売り買いと住人の頼み事",
+    "次々に押し寄せる大群との戦い",
+    "名前の入力で変わる3つの難しさ"
+  ],
+  "highlightEn": "Scavenge, craft and survive a world full of zombies",
+  "featuresEn": [
+    "A big world of forests and caves",
+    "Craft weapons and gear",
+    "Shops, villagers and quests",
+    "Survive attacking hordes",
+    "Three difficulties, set by your name"
+  ],
+  "creditJa": "作：Vector 35 の5人　コード GPLv3／素材 CC BY-NC-SA 4.0（非営利）",
+  "creditEn": "By five people at Vector 35. Code GPLv3 / assets CC BY-NC-SA 4.0",
+  "creditLong": "© 2015 Peter LaFosse, Andrew Lamoureux, Alex Taylor, Rusty Wagner, Jordan Wiens．プログラム・絵 LaFosse，Wagner，Wiens．表紙の絵 Lamoureux．曲 Taylor．効果音 Taylor，Wagner．コードは GPL-3.0 以降，絵・面・曲・効果音は CC BY-NC-SA 4.0．非営利に限る．変更なしで収録．",
+  "creditLongEn": "© 2015 Peter LaFosse, Andrew Lamoureux, Alex Taylor, Rusty Wagner, and Jordan Wiens, Some Rights Reserved. Code: GPL-3.0-or-later. Graphics, level design, music and sound: CC BY-NC-SA 4.0 (non-commercial use only). Included unchanged.",
+  "license": "GPL-3.0-or-later ＋ CC-BY-NC-SA-4.0",
+  "licenseUrl": "https://github.com/Vector35/PwnAdventureZ/blob/master/LICENSE.md",
+  "homeUrl": "https://github.com/Vector35/PwnAdventureZ",
+  "sourceUrl": "https://github.com/Vector35/PwnAdventureZ",
+  "version": "CSAW 2015 student",
+  "commit": "97286a5fdb218860a44c2f8c9b0106fea7f11ed1",
+  "romOriginalName": "PwnAdventureZ.nes",
+  "changed": false,
+  "nc": true,
+  "map": "ok",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE-CC-BY-NC-SA-4.0.txt",
+    "LICENSE-GPL-3.0.txt",
+    "LICENSE-audio.md",
+    "LICENSE-tiles.md",
+    "LICENSE.md"
+  ]
+}

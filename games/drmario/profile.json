@@ -1,0 +1,42 @@
+{
+ "id": "DRMARIO",
+ "name": "Dr. Mario (Japan, USA)",
+ "platform": "NES",
+ "gameIds": ["198C2F41"],
+ "dataPoints": [
+  {"id": "mode", "type": "u8", "size": 1, "addresses": {"default": "0x0046"}},
+  {"id": "players", "type": "u8", "size": 1, "addresses": {"default": "0x0727"}},
+  {"id": "demo", "type": "u8", "size": 1, "addresses": {"default": "0x0741"}},
+  {"id": "step", "type": "u8", "size": 1, "addresses": {"default": "0x0317"}},
+  {"id": "px", "type": "u8", "size": 1, "addresses": {"default": "0x0305"}},
+  {"id": "py", "type": "u8", "size": 1, "addresses": {"default": "0x0306"}},
+  {"id": "rot", "type": "u8", "size": 1, "addresses": {"default": "0x0325"}},
+  {"id": "c1", "type": "u8", "size": 1, "addresses": {"default": "0x0301"}},
+  {"id": "c2", "type": "u8", "size": 1, "addresses": {"default": "0x0302"}},
+  {"id": "n1", "type": "u8", "size": 1, "addresses": {"default": "0x031A"}},
+  {"id": "n2", "type": "u8", "size": 1, "addresses": {"default": "0x031B"}},
+  {"id": "cnt", "type": "u8", "size": 1, "addresses": {"default": "0x0327"}},
+  {"id": "level", "type": "u8", "size": 1, "addresses": {"default": "0x0316"}},
+  {"id": "speed", "type": "u8", "size": 1, "addresses": {"default": "0x030B"}},
+  {"id": "speedup", "type": "u8", "size": 1, "addresses": {"default": "0x030A"}},
+  {"id": "virus", "type": "u8", "size": 1, "addresses": {"default": "0x0324"}},
+  {"id": "vy", "type": "u8", "size": 1, "addresses": {"default": "0x0072"}},
+  {"id": "vr", "type": "u8", "size": 1, "addresses": {"default": "0x0073"}},
+  {"id": "vb", "type": "u8", "size": 1, "addresses": {"default": "0x0074"}},
+  {"id": "pills0", "type": "u8", "size": 1, "addresses": {"default": "0x0310"}},
+  {"id": "pills1", "type": "u8", "size": 1, "addresses": {"default": "0x0311"}},
+  {"id": "lines", "type": "u8", "size": 1, "addresses": {"default": "0x030F"}},
+  {"id": "lost", "type": "u8", "size": 1, "addresses": {"default": "0x0309"}},
+  {"id": "sc0", "type": "u8", "size": 1, "addresses": {"default": "0x0728"}},
+  {"id": "sc1", "type": "u8", "size": 1, "addresses": {"default": "0x0729"}},
+  {"id": "sc2", "type": "u8", "size": 1, "addresses": {"default": "0x072A"}},
+  {"id": "sc3", "type": "u8", "size": 1, "addresses": {"default": "0x072B"}},
+  {"id": "sc4", "type": "u8", "size": 1, "addresses": {"default": "0x072C"}},
+  {"id": "sc5", "type": "u8", "size": 1, "addresses": {"default": "0x072D"}},
+  {"id": "sc6", "type": "u8", "size": 1, "addresses": {"default": "0x072E"}},
+  {"id": "field", "type": "bytes", "size": 128, "addresses": {"default": "0x0400"}}
+ ],
+ "credits": [
+  { "name": "Dr. Mario の RAM 資料（Data Crystal，逆アセンブル資料）", "reason": "メモリ番地の当たり" }
+ ]
+}

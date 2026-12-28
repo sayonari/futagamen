@@ -1,0 +1,31 @@
+{
+ "id": "EXCITEBIKE",
+ "name": "Excitebike (Japan, USA)",
+ "platform": "NES",
+ "gameIds": [
+  "49AEB3A6"
+ ],
+ "dataPoints": [
+  { "id": "phase", "type": "u8", "size": 1, "addresses": { "default": "0x0041" } },
+  { "id": "track", "type": "u8", "size": 1, "addresses": { "default": "0x0042" } },
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x03F2" } },
+  { "id": "laps", "type": "u8", "size": 1, "addresses": { "default": "0x0057" } },
+  { "id": "status", "type": "u8", "size": 1, "addresses": { "default": "0x00F2" } },
+  { "id": "speed", "type": "u8", "size": 1, "addresses": { "default": "0x00F3" } },
+  { "id": "temp", "type": "u8", "size": 1, "addresses": { "default": "0x03B6" } },
+  { "id": "ed", "type": "u8", "size": 1, "addresses": { "default": "0x00ED" } },
+  { "id": "scroll", "type": "u8", "size": 1, "addresses": { "default": "0x0012" } },
+  { "id": "tm", "type": "u8", "size": 1, "addresses": { "default": "0x03D1" } },
+  { "id": "ts10", "type": "u8", "size": 1, "addresses": { "default": "0x03D3" } },
+  { "id": "ts1", "type": "u8", "size": 1, "addresses": { "default": "0x03D4" } },
+  { "id": "tc10", "type": "u8", "size": 1, "addresses": { "default": "0x03D6" } },
+  { "id": "tc1", "type": "u8", "size": 1, "addresses": { "default": "0x03D7" } }
+ ],
+ "credits": [
+  {
+   "name": "Data Crystal（Excitebike RAM map）",
+   "url": "https://datacrystal.tcrf.net/wiki/Excitebike/RAM_map",
+   "reason": "速度・状態の番地の手がかり（温度の番地はこの ROM では違ったので実測で特定）"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "id": "rockman1",
+ "title": "ロックマン",
+ "rom": "rockman1.nes",
+ "crc": "D31DC910",
+ "profileId": "ROCKMAN1",
+ "themeId": "Rockman1DS",
+ "steps": [
+  "capture.py"
+ ],
+ "frames": 14417
+}

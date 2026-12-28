@@ -1,0 +1,36 @@
+{
+ "id": "NINJARYU3",
+ "name": "Ninja Ryuuken Den III - Yomi no Hakobune (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "2F2E30F7"
+ ],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x00B4" } },
+  { "id": "pause", "type": "u8", "size": 1, "addresses": { "default": "0x006D" } },
+  { "id": "area", "type": "u8", "size": 1, "addresses": { "default": "0x005F" } },
+  { "id": "time", "type": "u8", "size": 1, "addresses": { "default": "0x00D0" } },
+  { "id": "ninpo", "type": "u8", "size": 1, "addresses": { "default": "0x00CD" } },
+  { "id": "ninpomax", "type": "u8", "size": 1, "addresses": { "default": "0x00CE" } },
+  { "id": "hp", "type": "u8", "size": 1, "addresses": { "default": "0x00A7" } },
+  { "id": "bosshp", "type": "u8", "size": 1, "addresses": { "default": "0x00A8" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x00C4" } },
+  { "id": "art", "type": "u8", "size": 1, "addresses": { "default": "0x009F" } },
+  { "id": "sword", "type": "u8", "size": 1, "addresses": { "default": "0x00A9" } },
+  { "id": "px", "type": "u8", "size": 1, "addresses": { "default": "0x0516" } },
+  { "id": "py", "type": "u8", "size": 1, "addresses": { "default": "0x058E" } },
+  { "id": "it0", "type": "u8", "size": 1, "addresses": { "default": "0x04EA" } },
+  { "id": "it1", "type": "u8", "size": 1, "addresses": { "default": "0x04EB" } },
+  { "id": "it2", "type": "u8", "size": 1, "addresses": { "default": "0x04EC" } },
+  { "id": "it3", "type": "u8", "size": 1, "addresses": { "default": "0x04ED" } },
+  { "id": "sc0", "type": "u8", "size": 1, "addresses": { "default": "0x00C1" } },
+  { "id": "sc1", "type": "u8", "size": 1, "addresses": { "default": "0x00C2" } },
+  { "id": "sc2", "type": "u8", "size": 1, "addresses": { "default": "0x00C3" } }
+ ],
+ "credits": [
+  {
+   "name": "自前の逆アセンブルと実測（games/ninjaryu3/NOTES.md）",
+   "reason": "メモリ番地"
+  }
+ ]
+}

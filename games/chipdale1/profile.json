@@ -1,0 +1,328 @@
+{
+ "id": "CHIPDALE1",
+ "name": "Chip to Dale no Daisakusen (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "D923EB5B"
+ ],
+ "dataPoints": [
+  {
+   "id": "icy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0200"
+   }
+  },
+  {
+   "id": "ic",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0201"
+   }
+  },
+  {
+   "id": "hy1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0208"
+   }
+  },
+  {
+   "id": "ht1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0209"
+   }
+  },
+  {
+   "id": "hy2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x020C"
+   }
+  },
+  {
+   "id": "ht2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x020D"
+   }
+  },
+  {
+   "id": "hy3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0210"
+   }
+  },
+  {
+   "id": "ht3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0211"
+   }
+  },
+  {
+   "id": "f100",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x05AA"
+   }
+  },
+  {
+   "id": "f10",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x05AC"
+   }
+  },
+  {
+   "id": "f1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x05AE"
+   }
+  },
+  {
+   "id": "s10",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x05B0"
+   }
+  },
+  {
+   "id": "s1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x05B2"
+   }
+  },
+  {
+   "id": "l10",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x05B4"
+   }
+  },
+  {
+   "id": "l1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x05B6"
+   }
+  },
+  {
+   "id": "zone",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0031"
+   }
+  },
+  {
+   "id": "clr0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0038"
+   }
+  },
+  {
+   "id": "clr1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0039"
+   }
+  },
+  {
+   "id": "two",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0050"
+   }
+  },
+  {
+   "id": "map",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0052"
+   }
+  },
+  {
+   "id": "act",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0054"
+   }
+  },
+  {
+   "id": "held",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0056"
+   }
+  },
+  {
+   "id": "inv",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005E"
+   }
+  },
+  {
+   "id": "a0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0420"
+   }
+  },
+  {
+   "id": "a1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0421"
+   }
+  },
+  {
+   "id": "a2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0422"
+   }
+  },
+  {
+   "id": "a3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0423"
+   }
+  },
+  {
+   "id": "a4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0424"
+   }
+  },
+  {
+   "id": "a5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0425"
+   }
+  },
+  {
+   "id": "a6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0426"
+   }
+  },
+  {
+   "id": "a7",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0427"
+   }
+  },
+  {
+   "id": "a8",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0428"
+   }
+  },
+  {
+   "id": "a9",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0429"
+   }
+  },
+  {
+   "id": "a10",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x042A"
+   }
+  },
+  {
+   "id": "a11",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x042B"
+   }
+  },
+  {
+   "id": "a12",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x042C"
+   }
+  },
+  {
+   "id": "a13",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x042D"
+   }
+  },
+  {
+   "id": "a14",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x042E"
+   }
+  },
+  {
+   "id": "a15",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x042F"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "Data Crystal「Chip 'n Dale Rescue Rangers/RAM map」",
+   "reason": "物体の表（$400〜）と $54・$5E の手がかり（日本版で実測して確認）"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "croom",
+  "title": "コンセントレーション・ルーム",
+  "titleEn": "Concentration Room",
+  "rom": "croom.nes",
+  "crc": "A27936DB",
+  "guest": true,
+  "author": "Damian Yerrick",
+  "year": "2018",
+  "players": "1-2",
+  "kind": "puz",
+  "kana": "こんせんとれーしょんるーむ",
+  "highlight": "研究所に閉じ込められた夜，絵合わせで正気を保つ",
+  "features": [
+    "覚えて当てる，誰でもわかる遊び",
+    "10枚から72枚まで選べる",
+    "相手と競う物語の遊び方",
+    "2人で交代しながら対戦",
+    "1人でじっくり全部めくる"
+  ],
+  "highlightEn": "Quarantined in a lab, stay sane by matching cards",
+  "featuresEn": [
+    "Memory matching anyone can play",
+    "From 10 up to 72 cards",
+    "Story mode with rivals to beat",
+    "Take turns with a friend",
+    "Or clear the table by yourself"
+  ],
+  "creditJa": "作：Damian Yerrick　GPLv3 以降（ROM 配布の特例つき）",
+  "creditEn": "By Damian Yerrick. GPLv3+ with an exception for exact ROM copies",
+  "creditLong": "作者 Damian Yerrick．GPL-3.0 以降．作者が公開した ROM をそのまま配る場合は，ソースなしでもよいという特例がある．",
+  "creditLongEn": "By Damian Yerrick. GPL-3.0-or-later, with a special exception allowing exact copies of the published ROM without source code.",
+  "license": "GPL-3.0-or-later",
+  "licenseUrl": "https://github.com/pinobatch/croom-nes/blob/v0.02a/README.md#legal",
+  "homeUrl": "https://pineight.com/nes/",
+  "sourceUrl": "https://github.com/pinobatch/croom-nes",
+  "version": "v0.02a",
+  "commit": "209e628564ab890d05c188e7c84f80217088aa5a",
+  "romOriginalName": "croom.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE",
+    "README-original.md"
+  ]
+}

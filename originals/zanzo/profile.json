@@ -1,0 +1,19 @@
+{
+ "id": "ZANZ",
+ "name": "ZANZO DRIVE",
+ "platform": "NES",
+ "gameIds": [
+  "12DC7BDD"
+ ],
+ "dataPoints": [
+  {
+   "id": "block",
+   "type": "bytes",
+   "size": 221,
+   "addresses": {
+    "default": "0x0700"
+   },
+   "stable": true
+  }
+ ]
+}

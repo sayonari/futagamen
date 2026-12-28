@@ -1,0 +1,1 @@
+{"id":"ZanzoDS","type":"theme","targetProfileId":"ZANZ","targetConsole":"NES","screenTarget":"secondary","pollingInterval":50,"interval":3,"hideOverlay":true,"meta":{"name":"ZANZO DRIVE・計器盤","author":"ZANZO","version":"2.0.0","description":"探知機にさわって残像をあやつる．航路図，吸収計，起爆のボタン","minAppVersion":1}}

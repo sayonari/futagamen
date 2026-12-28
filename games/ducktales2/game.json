@@ -1,0 +1,12 @@
+{
+ "id": "ducktales2",
+ "title": "わんぱくダック夢冒険2",
+ "rom": "ducktales2.nes",
+ "crc": "EDDCC468",
+ "profileId": "DUCKTALES2",
+ "themeId": "DuckTales2DS",
+ "steps": [
+  "capture_art.py"
+ ],
+ "frames": 2940
+}

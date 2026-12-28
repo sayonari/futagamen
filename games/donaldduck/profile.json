@@ -1,0 +1,40 @@
+{
+ "id": "DONALDDUCK",
+ "name": "Donald Duck (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "E66BDDCF"
+ ],
+ "dataPoints": [
+  {
+   "id": "scene",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07FE"
+   }
+  },
+  {
+   "id": "ev",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0428"
+   }
+  },
+  {
+   "id": "time",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x0448"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "実測（tools/nesrun.py）",
+   "reason": "番地はエミュレータで確かめた"
+  }
+ ]
+}

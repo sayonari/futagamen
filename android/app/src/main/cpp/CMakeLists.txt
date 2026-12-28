@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.22)
+project(futagamen CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_library(futagamen SHARED frontend.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../lib/automap/automap.cpp)
+target_include_directories(futagamen PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../lib/automap)
+target_compile_options(futagamen PRIVATE -O2 -Wall)
+target_link_options(futagamen PRIVATE -Wl,-z,max-page-size=16384)
+target_link_libraries(futagamen android aaudio log dl EGL GLESv3)

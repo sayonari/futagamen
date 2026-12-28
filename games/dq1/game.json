@@ -1,0 +1,14 @@
+{
+ "id": "dq1",
+ "title": "ドラゴンクエスト",
+ "rom": "dq1.nes",
+ "crc": "88053D25",
+ "profileId": "DQ1",
+ "themeId": "Dq1DS",
+ "steps": [
+  "capture_warp.py",
+  "capture_tiles.py 10",
+  "capture_tiles.py town"
+ ],
+ "frames": 23186
+}

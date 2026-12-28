@@ -1,0 +1,16 @@
+{
+  "id": "Donkeykong3DS",
+  "type": "theme",
+  "targetProfileId": "DONKEYKONG3",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ドンキーコング3 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "タイムの大きな表示，コングの高さメーター，花と虫の残り，記録帳を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

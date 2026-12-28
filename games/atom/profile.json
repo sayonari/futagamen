@@ -1,0 +1,96 @@
+{
+ "id": "ATOM",
+ "name": "Tetsuwan Atom (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "794CAAB6"
+ ],
+ "dataPoints": [
+  {
+   "id": "u0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0096"
+   }
+  },
+  {
+   "id": "u1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0097"
+   }
+  },
+  {
+   "id": "u2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0098"
+   }
+  },
+  {
+   "id": "u3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0099"
+   }
+  },
+  {
+   "id": "h0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0081"
+   }
+  },
+  {
+   "id": "h1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0082"
+   }
+  },
+  {
+   "id": "h2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0083"
+   }
+  },
+  {
+   "id": "h3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0084"
+   }
+  },
+  {
+   "id": "coin",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x0094"
+   }
+  },
+  {
+   "id": "stage",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005D"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "実測（tools/nesrun.py）",
+   "reason": "番地はエミュレータで確かめた"
+  }
+ ]
+}

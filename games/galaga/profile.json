@@ -1,0 +1,38 @@
+{
+ "id": "GALAGA",
+ "name": "Galaga (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "E911BCC4"
+ ],
+ "dataPoints": [
+  { "id": "play", "type": "u8", "size": 1, "addresses": { "default": "0x0062" } },
+  { "id": "pstate", "type": "u8", "size": 1, "addresses": { "default": "0x0079" } },
+  { "id": "chits", "type": "u8", "size": 1, "addresses": { "default": "0x00C4" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x0485" } },
+  { "id": "st0", "type": "u8", "size": 1, "addresses": { "default": "0x0480" } },
+  { "id": "st1", "type": "u8", "size": 1, "addresses": { "default": "0x0481" } },
+  { "id": "st2", "type": "u8", "size": 1, "addresses": { "default": "0x0482" } },
+  { "id": "sh0", "type": "u8", "size": 1, "addresses": { "default": "0x04A4" } },
+  { "id": "sh1", "type": "u8", "size": 1, "addresses": { "default": "0x04A5" } },
+  { "id": "sh2", "type": "u8", "size": 1, "addresses": { "default": "0x04A6" } },
+  { "id": "sh3", "type": "u8", "size": 1, "addresses": { "default": "0x04A7" } },
+  { "id": "ht0", "type": "u8", "size": 1, "addresses": { "default": "0x04AC" } },
+  { "id": "ht1", "type": "u8", "size": 1, "addresses": { "default": "0x04AD" } },
+  { "id": "ht2", "type": "u8", "size": 1, "addresses": { "default": "0x04AE" } },
+  { "id": "ht3", "type": "u8", "size": 1, "addresses": { "default": "0x04AF" } },
+  { "id": "d0", "type": "u8", "size": 1, "addresses": { "default": "0x00E0" } },
+  { "id": "d1", "type": "u8", "size": 1, "addresses": { "default": "0x00E1" } },
+  { "id": "d2", "type": "u8", "size": 1, "addresses": { "default": "0x00E2" } },
+  { "id": "d3", "type": "u8", "size": 1, "addresses": { "default": "0x00E3" } },
+  { "id": "d4", "type": "u8", "size": 1, "addresses": { "default": "0x00E4" } },
+  { "id": "d5", "type": "u8", "size": 1, "addresses": { "default": "0x00E5" } },
+  { "id": "d6", "type": "u8", "size": 1, "addresses": { "default": "0x00E6" } }
+ ],
+ "credits": [
+  {
+   "name": "自前の実測（NOTES.md）",
+   "reason": "メモリ番地"
+  }
+ ]
+}

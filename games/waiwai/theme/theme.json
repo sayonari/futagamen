@@ -1,0 +1,16 @@
+{
+  "id": "WaiwaiDS",
+  "type": "theme",
+  "targetProfileId": "WAIWAI",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "コナミ ワイワイワールド 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "仲間をタッチで交代・全員の体力・持ち物・ステージの進み具合・記録を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

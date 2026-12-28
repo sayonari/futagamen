@@ -1,0 +1,12 @@
+{
+ "id": "atlantis",
+ "title": "アトランチスの謎",
+ "rom": "atlantis.nes",
+ "crc": "F808AF60",
+ "profileId": "ATLANTIS",
+ "themeId": "AtlantisDS",
+ "steps": [
+  "capture_items.py"
+ ],
+ "frames": 1874
+}

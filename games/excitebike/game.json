@@ -1,0 +1,12 @@
+{
+ "id": "excitebike",
+ "title": "エキサイトバイク",
+ "rom": "excitebike.nes",
+ "crc": "49AEB3A6",
+ "profileId": "EXCITEBIKE",
+ "themeId": "ExcitebikeDS",
+ "steps": [
+  "capture_tracks.py"
+ ],
+ "frames": 20161
+}

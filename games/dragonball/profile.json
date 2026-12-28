@@ -1,0 +1,224 @@
+{
+ "id": "DRAGONBALL",
+ "name": "Dragon Ball - Daimaou Fukkatsu (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "33B899C9"
+ ],
+ "dataPoints": [
+  {
+   "id": "c0v",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0300"
+   }
+  },
+  {
+   "id": "c0t",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0301"
+   }
+  },
+  {
+   "id": "c1v",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0302"
+   }
+  },
+  {
+   "id": "c1t",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0303"
+   }
+  },
+  {
+   "id": "c2v",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0304"
+   }
+  },
+  {
+   "id": "c2t",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0305"
+   }
+  },
+  {
+   "id": "c3v",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0306"
+   }
+  },
+  {
+   "id": "c3t",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0307"
+   }
+  },
+  {
+   "id": "c4v",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0308"
+   }
+  },
+  {
+   "id": "c4t",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0309"
+   }
+  },
+  {
+   "id": "lv",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x030E"
+   }
+  },
+  {
+   "id": "hp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x030F"
+   }
+  },
+  {
+   "id": "exp",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x0310"
+   }
+  },
+  {
+   "id": "ecv",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0320"
+   }
+  },
+  {
+   "id": "ect",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0321"
+   }
+  },
+  {
+   "id": "elv",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x032E"
+   }
+  },
+  {
+   "id": "ehp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x032F"
+   }
+  },
+  {
+   "id": "emhp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0332"
+   }
+  },
+  {
+   "id": "eexp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0333"
+   }
+  },
+  {
+   "id": "items",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0352"
+   }
+  },
+  {
+   "id": "bank",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x006A"
+   }
+  },
+  {
+   "id": "px",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0090"
+   }
+  },
+  {
+   "id": "py",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0091"
+   }
+  },
+  {
+   "id": "pxh",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0092"
+   }
+  },
+  {
+   "id": "pyh",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0093"
+   }
+  },
+  {
+   "id": "steps",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x009A"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "実測のみ",
+   "reason": "番地はすべてエミュレータ上の実測（Data Crystal に RAM 表なし）"
+  }
+ ]
+}

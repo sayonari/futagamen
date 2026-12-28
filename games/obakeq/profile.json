@@ -1,0 +1,104 @@
+{
+ "id": "OBAKEQ",
+ "name": "Obake no Q Tarou - Wanwan Panic (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "330DE468"
+ ],
+ "dataPoints": [
+  {
+   "id": "mode",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0021"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004F"
+   }
+  },
+  {
+   "id": "stage",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0050"
+   }
+  },
+  {
+   "id": "power",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x002B"
+   }
+  },
+  {
+   "id": "m1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005E"
+   }
+  },
+  {
+   "id": "m0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005F"
+   }
+  },
+  {
+   "id": "s1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x006A"
+   }
+  },
+  {
+   "id": "s0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x006B"
+   }
+  },
+  {
+   "id": "gau",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0060"
+   }
+  },
+  {
+   "id": "sl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x002D"
+   }
+  },
+  {
+   "id": "sh",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x002E"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "実測（tools/nesrun.py）",
+   "reason": "番地はすべてエミュレータで確かめた"
+  }
+ ]
+}

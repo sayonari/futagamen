@@ -1,0 +1,16 @@
+{
+  "id": "KaratekaDS",
+  "type": "theme",
+  "targetProfileId": "KARATEKA",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "カラテカ 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "自分と相手の体力，何人めの相手か，倒した数，記録帳を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

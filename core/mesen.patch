@@ -1,0 +1,114 @@
+diff --git a/Core/BatteryManager.cpp b/Core/BatteryManager.cpp
+index e646bdd..5067c31 100644
+--- a/Core/BatteryManager.cpp
++++ b/Core/BatteryManager.cpp
+@@ -1,8 +1,13 @@
+ #include "stdafx.h"
+ #include "BatteryManager.h"
++#include <cstdio>
++#include <unistd.h>
+ #include "VirtualFile.h"
+ #include "../Utilities/FolderUtilities.h"
+ 
++//フタガメン：アプリが許したときだけ .sav も書く（Mac の解析では従来どおり書かない）
++bool ds_battery = false, ds_batteryError = false;
++
+ void BatteryManager::Initialize(string romName)
+ {
+ 	_romName = romName;
+@@ -35,12 +40,16 @@ void BatteryManager::SaveBattery(string extension, uint8_t* data, uint32_t lengt
+ 		return;
+ 
+ 	//Disable .sav files for libretro
+-	if(extension == ".sav")
++	if(extension == ".sav" && !ds_battery)
+ 		return;
+ 
+-	ofstream out(GetBasePath() + extension, ios::binary);
+-	if(out)
+-		out.write((char*)data, length);
++	//フタガメン：途中で電源が切れても壊れないよう，別名で書いてから置き換える
++	string path = GetBasePath() + extension, tmp = path + ".tmp";
++	FILE* f = fopen(tmp.c_str(), "wb");
++	if(!f) { ds_batteryError = true; return; }
++	bool ok = fwrite(data, 1, length, f) == length && fflush(f) == 0 && fsync(fileno(f)) == 0;
++	if(fclose(f) != 0) ok = false;
++	if(!ok || rename(tmp.c_str(), path.c_str()) != 0) { remove(tmp.c_str()); ds_batteryError = true; }
+ }
+ 
+ vector<uint8_t> BatteryManager::LoadBattery(string extension)
+diff --git a/Core/Console.cpp b/Core/Console.cpp
+index 8cd0075..eb0242c 100644
+--- a/Core/Console.cpp
++++ b/Core/Console.cpp
+@@ -152,6 +152,8 @@ bool Console::LoadMatchingRom(string romName, HashInfo hashInfo)
+ 		}
+ 	}
+ 
++	//フタガメン：状態ファイルに合わせて別の ROM を勝手に読み込まない（いま遊んでいる物と保存先が食い違うため）
++	return false;
+ 	string match = FindMatchingRom(romName, hashInfo);
+ 	if(!match.empty()) {
+ 		return Initialize(match);
+diff --git a/Core/PPU.cpp b/Core/PPU.cpp
+index 3692210..61ced00 100644
+--- a/Core/PPU.cpp
++++ b/Core/PPU.cpp
+@@ -9,6 +9,10 @@
+ #include "ControlManager.h"
+ #include "MemoryManager.h"
+ #include "Console.h"
++#include "ds_bg.h"
++
++//フタガメン：自動地図用．取り込んだ背景の記録先（null なら何もしない．core/ds_bg.h）
++DsBg* ds_bg = nullptr;
+ 
+ PPU::PPU(std::shared_ptr<Console> console)
+ {
+@@ -690,6 +694,20 @@ void PPU::LoadTileInfo()
+ 
+ 			case 7:
+ 				_nextTile.HighByte = ReadVram(_nextTile.TileAddr + 8);
++				if(ds_bg) {
++					int32_t y = _cycle >= 321 ? _scanline + 1 : _scanline, n = _cycle >= 321 ? (int32_t)(_cycle - 321) >> 3 : 2 + (int32_t)(_cycle >> 3);
++					if(y >= 0 && y < 240) {
++						DsBgLine &l = ds_bg->line[y];
++						l.lo[n] = _nextTile.LowByte; l.hi[n] = _nextTile.HighByte; l.at[n] = (uint8_t)(_nextTile.PaletteOffset >> 2);
++						if(n == 0) {
++							l.v = _state.VideoRamAddr;
++						} else if(n == 16) {
++							l.fx = _state.XScroll;
++							l.flags = 1 | (_flags.BackgroundEnabled ? 2 : 0) | (_minimumDrawBgCycle == 8 ? 4 : 0);
++							memcpy(l.pal, _paletteRAM, 16);
++						}
++					}
++				}
+ 				break;
+ 		}
+ 	}
+diff --git a/Core/iNesLoader.cpp b/Core/iNesLoader.cpp
+index 3c53644..9a32039 100644
+--- a/Core/iNesLoader.cpp
++++ b/Core/iNesLoader.cpp
+@@ -71,7 +71,7 @@ void iNesLoader::LoadRom(RomData& romData, vector<uint8_t>& romFile, NESHeader *
+ 		chrSize = header.GetChrSize();
+ 	}
+ 
+-	if(prgSize + chrSize > dataSize) {
++	if(prgSize > dataSize || chrSize > dataSize - prgSize) {	//フタガメン：足し算の桁あふれで検査をすり抜けないように
+ 		//Invalid rom file
+ 		MessageManager::Log("[iNes] Invalid file (file length does not match header information) - load operation cancelled.");
+ 		romData.Error = true;
+@@ -80,6 +80,12 @@ void iNesLoader::LoadRom(RomData& romData, vector<uint8_t>& romFile, NESHeader *
+ 		MessageManager::Log("[iNes] Warning: File is larger than excepted (based on the file header).");
+ 	}
+ 
++	if(prgSize == 0) {
++		//フタガメン：中身の無い ROM で下の while が終わらなくなるのを防ぐ
++		romData.Error = true;
++		return;
++	}
++
+ 	romData.Info.Hash.PrgCrc32 = CRC32::GetCRC(buffer, prgSize);
+ 
+ 	romData.PrgRom.insert(romData.PrgRom.end(), buffer, buffer + prgSize);

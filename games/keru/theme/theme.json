@@ -1,0 +1,16 @@
+{
+  "id": "KeruDS",
+  "type": "theme",
+  "targetProfileId": "KERU",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ケルナグール 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "1.0.0",
+    "description": "印とメモのつく全体マップ・旅の手帳・間合いで出るワザ・相手の図鑑・そだちの記録・合言葉の自動の控え",
+    "minAppVersion": 1
+  }
+}

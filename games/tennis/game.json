@@ -1,0 +1,8 @@
+{
+ "id": "tennis",
+ "title": "テニス",
+ "rom": "tennis.nes",
+ "crc": "D4D9E21A",
+ "profileId": "TENNIS",
+ "themeId": "TennisDS"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "BOUKENJIMA",
+ "name": "Takahashi Meijin no Bouken-jima (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "6A457A43"
+ ],
+ "dataPoints": [
+  { "id": "area", "type": "u8", "size": 1, "addresses": { "default": "0x0037" } },
+  { "id": "round", "type": "u8", "size": 1, "addresses": { "default": "0x0038" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x003F" } },
+  { "id": "energy", "type": "u8", "size": 1, "addresses": { "default": "0x0076" } },
+  { "id": "etick", "type": "u8", "size": 1, "addresses": { "default": "0x0077" } },
+  { "id": "weapon", "type": "u8", "size": 1, "addresses": { "default": "0x006D" } },
+  { "id": "skate", "type": "u8", "size": 1, "addresses": { "default": "0x006E" } },
+  { "id": "bonus", "type": "u8", "size": 1, "addresses": { "default": "0x004B" } },
+  { "id": "dying", "type": "u8", "size": 1, "addresses": { "default": "0x0044" } },
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x0030" } }
+ ],
+ "credits": [
+  {
+   "name": "自前の解析（実測）",
+   "reason": "メモリ番地"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "DragonsLairDS",
+  "type": "theme",
+  "targetProfileId": "DRAGONSLAIR",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ドラゴンズレア 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "倒れた所に骸骨がのこる，城への一本道．",
+    "minAppVersion": 1
+  }
+}

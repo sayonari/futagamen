@@ -1,0 +1,15 @@
+{
+ "id": "KARATEKA",
+ "name": "Karateka (Japan)",
+ "platform": "NES",
+ "gameIds": ["8BA75848"],
+ "dataPoints": [
+  {"id": "play", "type": "u8", "size": 1, "addresses": {"default": "0x00AF"}},
+  {"id": "hp", "type": "u8", "size": 1, "addresses": {"default": "0x0209"}},
+  {"id": "ehp", "type": "u8", "size": 1, "addresses": {"default": "0x0229"}},
+  {"id": "eon", "type": "u8", "size": 1, "addresses": {"default": "0x0221"}}
+ ],
+ "credits": [
+  { "name": "実測（エミュレータで RAM の差を取って特定）", "reason": "メモリ番地" }
+ ]
+}

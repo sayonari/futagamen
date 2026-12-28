@@ -1,0 +1,16 @@
+{
+  "id": "Dq3DS",
+  "type": "theme",
+  "targetProfileId": "DQ3",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ドラゴンクエストIII 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "世界地図と現在地・昼夜・4人のつよさ・もちもの・じゅもん・戦闘中の敵のHP・敵の図鑑を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

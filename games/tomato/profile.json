@@ -1,0 +1,300 @@
+{
+  "id": "TOMATO",
+  "name": "Salad no Kuni no Tomato Hime (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "016C93D8"
+  ],
+  "dataPoints": [
+    {
+      "id": "loc",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0534"
+      }
+    },
+    {
+      "id": "chap",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x03C7"
+      }
+    },
+    {
+      "id": "coins",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x03E0"
+      }
+    },
+    {
+      "id": "money",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x03E1"
+      }
+    },
+    {
+      "id": "icnt",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x04EE"
+      }
+    },
+    {
+      "id": "it0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x04EF"
+      }
+    },
+    {
+      "id": "it1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x04F0"
+      }
+    },
+    {
+      "id": "it2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x04F1"
+      }
+    },
+    {
+      "id": "it3",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x04F2"
+      }
+    },
+    {
+      "id": "it4",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x04F3"
+      }
+    },
+    {
+      "id": "it5",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x04F4"
+      }
+    },
+    {
+      "id": "it6",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x04F5"
+      }
+    },
+    {
+      "id": "it7",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x04F6"
+      }
+    },
+    {
+      "id": "it8",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x04F7"
+      }
+    },
+    {
+      "id": "it9",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x04F8"
+      }
+    },
+    {
+      "id": "it10",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x04F9"
+      }
+    },
+    {
+      "id": "it11",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x04FA"
+      }
+    },
+    {
+      "id": "mcnt",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0536"
+      }
+    },
+    {
+      "id": "mw0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0537"
+      }
+    },
+    {
+      "id": "mw1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0538"
+      }
+    },
+    {
+      "id": "mw2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0539"
+      }
+    },
+    {
+      "id": "mw3",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x053A"
+      }
+    },
+    {
+      "id": "mw4",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x053B"
+      }
+    },
+    {
+      "id": "mw5",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x053C"
+      }
+    },
+    {
+      "id": "dcnt",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0543"
+      }
+    },
+    {
+      "id": "md0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0544"
+      }
+    },
+    {
+      "id": "md1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0545"
+      }
+    },
+    {
+      "id": "md2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0546"
+      }
+    },
+    {
+      "id": "md3",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0547"
+      }
+    },
+    {
+      "id": "md4",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0548"
+      }
+    },
+    {
+      "id": "md5",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0549"
+      }
+    }
+  ],
+  "extPoints": [
+    {
+      "id": "exTextTiles",
+      "type": "bytes",
+      "size": 192,
+      "addresses": {
+        "default": "0x122a0"
+      }
+    },
+    {
+      "id": "exGlyphs",
+      "type": "bytes",
+      "size": 4096,
+      "addresses": {
+        "default": "0x10000"
+      }
+    },
+    {
+      "id": "exNT",
+      "type": "bytes",
+      "size": 1024,
+      "addresses": {
+        "default": "0x12000"
+      }
+    },
+    {
+      "id": "exCHR",
+      "type": "bytes",
+      "size": 4096,
+      "addresses": {
+        "default": "0x11000"
+      }
+    },
+    {
+      "id": "exPal",
+      "type": "bytes",
+      "size": 16,
+      "addresses": {
+        "default": "0x13F00"
+      }
+    }
+  ]
+}

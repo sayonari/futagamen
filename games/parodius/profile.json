@@ -1,0 +1,36 @@
+{
+ "id": "PARODIUS",
+ "name": "Parodius Da! (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "D467C0CC"
+ ],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x0020" } },
+  { "id": "sub", "type": "u8", "size": 1, "addresses": { "default": "0x0021" } },
+  { "id": "auto", "type": "u8", "size": 1, "addresses": { "default": "0x0097" } },
+  { "id": "char", "type": "u8", "size": 1, "addresses": { "default": "0x008F" } },
+  { "id": "pos", "type": "u8", "size": 1, "addresses": { "default": "0x0030" } },
+  { "id": "gauge", "type": "u8", "size": 1, "addresses": { "default": "0x0078" } },
+  { "id": "mask", "type": "u8", "size": 1, "addresses": { "default": "0x0079" } },
+  { "id": "eqp", "type": "u8", "size": 1, "addresses": { "default": "0x0076" } },
+  { "id": "speed", "type": "u8", "size": 1, "addresses": { "default": "0x007A" } },
+  { "id": "bell", "type": "u8", "size": 1, "addresses": { "default": "0x007B" } },
+  { "id": "sc0", "type": "u8", "size": 1, "addresses": { "default": "0x0033" } },
+  { "id": "sc1", "type": "u8", "size": 1, "addresses": { "default": "0x0034" } },
+  { "id": "sc2", "type": "u8", "size": 1, "addresses": { "default": "0x0035" } },
+  { "id": "hi0", "type": "u8", "size": 1, "addresses": { "default": "0x007D" } },
+  { "id": "hi1", "type": "u8", "size": 1, "addresses": { "default": "0x007E" } },
+  { "id": "hi2", "type": "u8", "size": 1, "addresses": { "default": "0x007F" } }
+ ],
+ "credits": [
+  {
+   "name": "自前の実測と逆アセンブル（NOTES.md）",
+   "reason": "メモリ番地"
+  }
+ ],
+ "extPoints": [
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x80"}},
+  {"id": "stage", "type": "u8", "size": 1, "addresses": {"default": "0x81"}}
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "DonaldDuckDS",
+  "type": "theme",
+  "targetProfileId": "DONALDDUCK",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ドナルドダック 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "いまの種目・残り時間・かかった時間・自己ベストまでの残り・種目ごとの自己ベストと遊んだ回数を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

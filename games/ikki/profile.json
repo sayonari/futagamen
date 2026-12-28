@@ -1,0 +1,154 @@
+{
+  "id": "IKKI",
+  "name": "Ikki (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "821FEB7A"
+  ],
+  "dataPoints": [
+    {
+      "id": "hy",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0708"
+      }
+    },
+    {
+      "id": "koban",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0709"
+      }
+    },
+    {
+      "id": "dead",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0083"
+      }
+    },
+    {
+      "id": "s0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0013"
+      }
+    },
+    {
+      "id": "s1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0014"
+      }
+    },
+    {
+      "id": "s2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0015"
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "実測（エミュレータで RAM の差を取って特定）",
+      "reason": "メモリ番地"
+    }
+  ],
+  "extPoints": [
+    {
+      "id": "xMap",
+      "type": "bytes",
+      "size": 960,
+      "addresses": {
+        "default": "0x0340"
+      }
+    },
+    {
+      "id": "xCoins",
+      "type": "bytes",
+      "size": 32,
+      "addresses": {
+        "default": "0x02C2"
+      }
+    },
+    {
+      "id": "xStage",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x028E"
+      }
+    },
+    {
+      "id": "xLives",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00C5"
+      }
+    },
+    {
+      "id": "xEffect",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00C4"
+      }
+    },
+    {
+      "id": "xPosition",
+      "type": "bytes",
+      "size": 4,
+      "addresses": {
+        "default": "0x0026"
+      }
+    },
+    {
+      "id": "xScore",
+      "type": "bytes",
+      "size": 2,
+      "addresses": {
+        "default": "0x0072"
+      }
+    },
+    {
+      "id": "xDemo",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x007C"
+      }
+    },
+    {
+      "id": "xPal",
+      "type": "bytes",
+      "size": 16,
+      "addresses": {
+        "default": "0x13F00"
+      }
+    },
+    {
+      "id": "xCam",
+      "type": "bytes",
+      "size": 2,
+      "addresses": {
+        "default": "0x00C0"
+      }
+    },
+    {
+      "id": "xSpr",
+      "type": "bytes",
+      "size": 256,
+      "addresses": {
+        "default": "0x0700"
+      }
+    }
+  ]
+}

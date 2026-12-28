@@ -1,0 +1,186 @@
+{
+ "id": "NBSS",
+ "name": "NANABOSHI SESSION",
+ "platform": "NES",
+ "gameIds": [
+  "A5F62AD2"
+ ],
+ "dataPoints": [
+  {
+   "id": "sig",
+   "type": "bytes",
+   "size": 4,
+   "addresses": {
+    "default": "0x0100"
+   }
+  },
+  {
+   "id": "scene",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x011E"
+   }
+  },
+  {
+   "id": "lag",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x011F"
+   }
+  },
+  {
+   "id": "seq",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0120"
+   }
+  },
+  {
+   "id": "ring",
+   "type": "bytes",
+   "size": 16,
+   "addresses": {
+    "default": "0x0121"
+   }
+  },
+  {
+   "id": "f",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x002A"
+   }
+  },
+  {
+   "id": "end",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x0072"
+   }
+  },
+  {
+   "id": "song",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005E"
+   }
+  },
+  {
+   "id": "diff",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005F"
+   }
+  },
+  {
+   "id": "speed",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0060"
+   }
+  },
+  {
+   "id": "adj",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0081"
+   }
+  },
+  {
+   "id": "mode",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0087"
+   }
+  },
+  {
+   "id": "auto",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005D"
+   }
+  },
+  {
+   "id": "gauge",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0061"
+   }
+  },
+  {
+   "id": "level",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003F"
+   }
+  },
+  {
+   "id": "jam",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005B"
+   }
+  },
+  {
+   "id": "pts",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x0074"
+   }
+  },
+  {
+   "id": "notes",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x0076"
+   }
+  },
+  {
+   "id": "lanes",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0022"
+   }
+  },
+  {
+   "id": "hold",
+   "type": "bytes",
+   "size": 8,
+   "addresses": {
+    "default": "0x0720"
+   }
+  },
+  {
+   "id": "num",
+   "type": "bytes",
+   "size": 24,
+   "addresses": {
+    "default": "0x0788"
+   }
+  },
+  {
+   "id": "cnt",
+   "type": "bytes",
+   "size": 8,
+   "addresses": {
+    "default": "0x0108"
+   }
+  }
+ ]
+}

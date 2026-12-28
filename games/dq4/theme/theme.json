@@ -1,0 +1,16 @@
+{
+  "id": "Dq4DS",
+  "type": "theme",
+  "targetProfileId": "DQ4",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ドラゴンクエストIV 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "世界地図・町や洞窟の本物の地図・全員のつよさ・持ち物・呪文・戦闘中の敵の HP・図鑑・しるしを2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

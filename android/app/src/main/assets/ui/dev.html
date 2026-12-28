@@ -1,0 +1,21 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>画面の確認（Mac 用）</title>
+<style>body{margin:0;background:#5b6b75;color:#fff;font:14px sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px}iframe{border:0;background:#fff}
+#t{width:calc(1200px*var(--z));height:calc(720px*var(--z))}#b{width:calc(960px*var(--z));height:calc(720px*var(--z))}p{margin:4px;padding:0 8px}select,button{font-size:14px}</style>
+<p>矢印＝十字　X＝A　Z＝B　Enter＝START　Shift＝SELECT　Q／W＝L／R　
+<select id="n"><option value="124">124本</option><option value="0">0本</option><option value="1">1本</option><option value="126">124本＋オリジナル2</option></select>
+<select id="l"><option value="ja">日本語</option><option value="en">English</option></select>
+<select id="p"><option value="menu">一覧</option><option value="pause">中断メニュー</option><option value="first">最初の案内</option></select> <button id="bd">素材づくり</button></p>
+<iframe id="t"></iframe><iframe id="b"></iframe>
+<script>
+var $=function(i){return document.getElementById(i)};
+function size(){document.body.style.setProperty('--z',Math.min(innerWidth/1200,(innerHeight-44)/1444))}addEventListener('resize',size);size();
+function go(){var q='?n='+$('n').value+'&lang='+$('l').value+($('p').value==='first'?'&first=1':'');$('t').src='top.html'+q;$('b').src=($('p').value==='pause'?'pause':'menu')+'.html'+q}
+$('n').onchange=$('l').onchange=$('p').onchange=go;go();
+// 2つの画面の間の取り次ぎ（アプリでは Java の役目）
+addEventListener('message',function(e){var m=e.data;if(!m||!m.ev)return;
+  if(m.ev==='_page'){$('b').src=m.d+'.html'+$('b').src.replace(/^[^?]*/,'').replace('&first=1','');return}
+  ['t','b'].forEach(function(i){var w=$(i).contentWindow;if(m.to===i||m.to==='all')w.postMessage({fire:m.ev,d:m.d},'*')})});
+$('bd').onclick=function(){$('b').contentWindow.postMessage({build:1},'*')};
+var K={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',x:'a',z:'b',Enter:'start',Shift:'select',q:'l',w:'r'};
+addEventListener('keydown',function(e){var k=K[e.key]||K[e.key.toLowerCase()];if(k&&e.target.tagName!=='SELECT'){$('b').contentWindow.postMessage({fire:'key',d:k},'*');e.preventDefault()}});
+</script></html>

@@ -1,0 +1,12 @@
+{
+ "id": "makaimura",
+ "title": "魔界村",
+ "rom": "makaimura.nes",
+ "crc": "BF3635CF",
+ "profileId": "MAKAIMURA",
+ "themeId": "MakaimuraDS",
+ "steps": [
+  "capture_items.py"
+ ],
+ "frames": 1412
+}

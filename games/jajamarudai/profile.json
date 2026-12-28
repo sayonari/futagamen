@@ -1,0 +1,114 @@
+{
+  "id": "JAJAMARUDAI",
+  "name": "Jajamaru no Daibouken (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "61B4295A"
+  ],
+  "dataPoints": [
+    {
+      "id": "lives",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x001F"
+      }
+    },
+    {
+      "id": "time",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0023"
+      }
+    },
+    {
+      "id": "souls",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0024"
+      }
+    },
+    {
+      "id": "kills",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0088"
+      }
+    },
+    {
+      "id": "i0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x002B"
+      }
+    },
+    {
+      "id": "i1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x002C"
+      }
+    },
+    {
+      "id": "i2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x002D"
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "自前の解析（実測）",
+      "reason": "メモリ番地"
+    }
+  ],
+  "extPoints": [
+    {
+      "id": "extNT",
+      "type": "bytes",
+      "size": 2048,
+      "addresses": {
+        "default": "0x12000"
+      }
+    },
+    {
+      "id": "extCHR",
+      "type": "bytes",
+      "size": 8192,
+      "addresses": {
+        "default": "0x10000"
+      }
+    },
+    {
+      "id": "extPal",
+      "type": "bytes",
+      "size": 32,
+      "addresses": {
+        "default": "0x13f00"
+      }
+    },
+    {
+      "id": "xCamL",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0087"
+      }
+    },
+    {
+      "id": "xCamH",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0035"
+      }
+    }
+  ]
+}

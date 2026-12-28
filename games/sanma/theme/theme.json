@@ -1,0 +1,16 @@
+{
+  "id": "SanmaDS",
+  "type": "theme",
+  "targetProfileId": "SANMA",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "さんまの名探偵 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "証言も人物も証拠もまとまる，君の捜査手帳．",
+    "minAppVersion": 1
+  }
+}

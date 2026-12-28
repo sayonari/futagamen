@@ -1,0 +1,17 @@
+{
+  "id": "HoridashiDS",
+  "type": "theme",
+  "targetProfileId": "HORIDASHI",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 50,
+  "interval": 3,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ホリダシ 道具かばん",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "2.0.0",
+    "description": "探検家の道具かばん：音波計・地図帳・鑑定台・たな・からくり",
+    "minAppVersion": 1
+  }
+}

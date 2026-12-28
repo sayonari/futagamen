@@ -1,0 +1,16 @@
+{
+  "id": "BioDanDS",
+  "type": "theme",
+  "targetProfileId": "BIODAN",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "バイオ戦士DAN インクリーザーとの闘い 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "歩いた所がつながっていく，細胞探索レーダー．",
+    "minAppVersion": 1
+  }
+}

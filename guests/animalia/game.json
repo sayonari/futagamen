@@ -1,0 +1,46 @@
+{
+  "id": "animalia",
+  "title": "アニマリア・ドリームランド",
+  "titleEn": "Animalia Dreamland",
+  "rom": "animalia.nes",
+  "crc": "F03A1A20",
+  "guest": true,
+  "author": "Pineberry Fox",
+  "year": "2022",
+  "players": "1",
+  "kind": "act",
+  "kana": "あにまりあどりーむらんど",
+  "highlight": "夢の中で動物になり，毎回変わる重力の中で結晶を集める",
+  "features": [
+    "季節も重力も毎回変わる",
+    "ふわりと浮く面，重くて跳べない面",
+    "形の楽しい18の面",
+    "面ごとに違う曲",
+    "まれに鳥になって空を飛べる"
+  ],
+  "highlightEn": "Be an animal in a dream where gravity keeps changing",
+  "featuresEn": [
+    "Seasons and gravity change each time",
+    "Float away, or barely jump",
+    "18 unique levels",
+    "Special music for each level",
+    "Rarely, you become a bird"
+  ],
+  "creditJa": "作：Pineberry Fox　MIT",
+  "creditEn": "By Pineberry Fox. MIT",
+  "creditLong": "作者 Pineberry Fox．MIT（Copyright (c) 2022 Pineberry Fox）．",
+  "creditLongEn": "By Pineberry Fox. MIT (Copyright (c) 2022 Pineberry Fox).",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/pineberryfox/animalia-dreamland/blob/main/LICENSE",
+  "homeUrl": "https://vvulpes0.itch.io/animalia-dreamland",
+  "sourceUrl": "https://github.com/pineberryfox/animalia-dreamland",
+  "version": "itch.io の公開版",
+  "commit": "",
+  "romOriginalName": "Animalia_Dreamland.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE"
+  ]
+}

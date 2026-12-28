@@ -1,0 +1,16 @@
+{
+  "id": "DuckTales2DS",
+  "type": "theme",
+  "targetProfileId": "DUCKTALES2",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "わんぱくダック夢冒険2 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "5 つの宝と地図のかけらを追う，宝の地図．",
+    "minAppVersion": 1
+  }
+}

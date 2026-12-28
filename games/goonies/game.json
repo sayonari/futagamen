@@ -1,0 +1,13 @@
+{
+ "id": "goonies",
+ "title": "グーニーズ",
+ "rom": "goonies.nes",
+ "crc": "E6DF6616",
+ "profileId": "GOONIES",
+ "themeId": "GooniesDS",
+ "steps": [
+  "capture_map.py",
+  "capture_items.py"
+ ],
+ "frames": 11222
+}

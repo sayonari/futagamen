@@ -1,0 +1,49 @@
+/* ドラゴンズレア 2画面目 ―― 騎士ダークの しくじり帳
+ *  城への道 … いまの場面の景色に，これまで倒れた場所の骸骨と，自分で立てた目印．ろうそく（体力），金貨，武器
+ *  骸骨の数 … 場面ごとに倒れた数（DS.ext のとき）
+ *  きろく   … 記録帳
+ * 読むだけ（書き込みなし）．番地は games/dragonslair/NOTES.md */
+(function () {
+  "use strict";
+  var tab = +(DS.q.get("tab") || 0), prevLives = -1, prevEn = -1, prevX = 0, flash = 0, ENMAX = 39, INK = "#3c2410", RED = "#a82014", GOLD = "#ffd050", NAMES = ["はね橋", "城の廊下"];      // 体力の上限は，開始時・復活時の実測値
+  var save = REC.init({ key: "dragonslair_ds", stages: [{ k: 0, name: "ゲーム" }], lastLife: true, hiLabel: "－", scoreLabel: "－", offWait: 40, onDeath: function () { save.x.spots.unshift([prevX, prevEn <= 2 ? 1 : 0]); save.x.spots = save.x.spots.slice(0, 40); REC.dirty(); flash = 40; DK.kick("dead"); DS.buzz(60); } });
+  if (!save.x.spots) save.x.spots = [];            // やられた位置：[横位置, 理由（0＝わな・敵，1＝体力切れ）]．新しい順に 40 件
+  function digit(t) { return t >= 0xF6 && t <= 0xFF ? t - 0xF6 : -1; } function lives(V) { var a = digit(V.l1), b = digit(V.l0); return a < 0 || b < 0 ? -1 : a * 10 + b; } function on(V) { return lives(V) >= 0; } function enOk(V) { return V.en <= ENMAX; }
+  function pages() { return [["城への道", drawRoad]].concat(DS.ext ? [["骸骨の数", drawBones]] : [], [["きろく", drawRec]]); }
+  function update(V, first) { EXT.update(V, first); var o = on(V), lv = lives(V); REC.feed({ on: o, score: 0, order: 0, stage: 0, name: "-", lives: o ? lv : undefined, keep: true }); if (o && V.en > 0 && V.en <= ENMAX && lv === prevLives) { prevEn = V.en; prevX = V.x; } prevLives = lv; }      // やられる直前の体力と位置を覚えておく
+  // ---- 絵 ----
+  function wall() { DK.put("wall", 0, 0, 320, 240, function (g, w, h) { DK.paint.stone(g, w, h, { c: "#4a3a78", gap: "#140c28", bh: 26, bw: 46, seed: 31 }); g.fillStyle = DK.rad(g, 286, 40, 6, 150, ["rgba(255,190,80,.4)", "rgba(255,150,40,0)"]); g.fillRect(0, 0, w, h); }); }
+  function scroll(x, y, w, h, k) { DK.card(x, y, w, h, { kind: "paper", c: "#f0dcac", c2: "#d8b878", line: "#7c4c1c", lw: 1.5, r: 3, key: k || "sc", seed: 9 }); }
+  function stage(k) { k = +k; return NAMES[k] || "城の奥 " + k; }
+  // ろうそく：体力の分だけ背が高い
+  function candle(g, x, by, f, low) { var h = 6 + 74 * f; g.fillStyle = "#8a5a20"; g.beginPath(); g.ellipse(x, by, 20, 5, 0, 0, 6.3); g.fill(); g.fillStyle = "#c89040"; g.beginPath(); g.ellipse(x, by - 2, 17, 4, 0, 0, 6.3); g.fill(); g.fillStyle = DK.grad(g, x - 9, 0, x + 9, 0, ["#fff8e0", "#f0d8a0", "#c09858"]); g.fillRect(x - 9, by - h, 18, h - 1); g.beginPath(); g.ellipse(x, by - h, 9, 3, 0, 0, 6.3); g.fill(); g.fillStyle = "#f8e8c0"; g.fillRect(x - 12, by - 6, 6, 5); g.fillRect(x + 6, by - h + 2, 4, Math.min(14, h * 0.5)); g.fillStyle = "#302010"; g.fillRect(x - 0.6, by - h - 5, 1.2, 5); if (f <= 0) return; var q = Math.sin(DS.tick / 3) * 1.4, z = low ? 0.65 : 1; g.fillStyle = "rgba(255,190,70," + (0.18 + 0.1 * DK.pulse(9)) + ")"; g.beginPath(); g.arc(x, by - h - 12, 22 * z, 0, 6.3); g.fill(); [["#ff7820", 1], ["#ffd850", 0.65], ["#fffce0", 0.32]].forEach(function (c) { g.fillStyle = c[0]; g.beginPath(); g.moveTo(x - 5 * c[1] * z, by - h - 6); g.quadraticCurveTo(x - 6 * c[1] * z, by - h - 14 * z, x + q, by - h - 6 - 18 * c[1] * z); g.quadraticCurveTo(x + 6 * c[1] * z, by - h - 14 * z, x + 5 * c[1] * z, by - h - 6); g.quadraticCurveTo(x, by - h - 2, x - 5 * c[1] * z, by - h - 6); g.fill(); }); }
+  function flag(g, x, y) { g.strokeStyle = "#5c3410"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 24); g.stroke(); g.fillStyle = "#f0c020"; var w = Math.sin(DS.tick / 6 + x); g.beginPath(); g.moveTo(x, y - 24); g.quadraticCurveTo(x + 7, y - 26 + w * 2, x + 14, y - 22); g.quadraticCurveTo(x + 7, y - 18 + w, x, y - 14); g.fill(); }
+  function drawRoad(V) {
+    var g = DS.g, o = on(V), lv = lives(V), i, low = o && V.en <= 8, act = DS.ext && EXT.active(V), k = act ? "" + V.exStage : EXT.last() ? EXT.last().k : null, r = DS.ext && k !== null ? EXT.s.stages[k] : null, wx = act ? EXT.x(V) : EXT.last() ? EXT.last().x : V.x, pg = DS.ext ? wx >> 8 : 0, im = DS.ext && k !== null ? EXT.photo(k + "." + pg) : null, X = 9, Y = 33, W = 224, H = 140; wall();
+    scroll(5, 5, 232, 172); DK.bold(!o ? "姫は ドラゴンの城に…" : DS.ext && k !== null ? stage(k) : "行く手には わなだらけ", 121, 12, 13, RED, "center"); DS.rect(X - 1.5, Y - 1.5, W + 3, H + 3, "#5c3410"); g.save(); g.beginPath(); g.rect(X, Y, W, H); g.clip();
+    if (im && im.width) { g.imageSmoothingEnabled = true; g.drawImage(im, 0, 16, 256, 160, X, Y, W, H); g.imageSmoothingEnabled = false; } else { DK.put("night", X, Y, W, H, function (q, w, h) { q.fillStyle = DK.grad(q, 0, 0, 0, h, ["#101c58", "#2c3c90", "#080818"]); q.fillRect(0, 0, w, h); q.fillStyle = "#c8c0ff"; q.beginPath(); q.arc(170, 28, 13, 0, 6.3); q.fill(); q.fillStyle = "#0c0c1c"; q.beginPath(); q.moveTo(0, h); q.lineTo(0, 70); q.lineTo(40, 44); q.lineTo(80, 78); q.lineTo(120, 54); q.lineTo(w, 90); q.lineTo(w, h); q.fill(); q.fillStyle = "#6a4420"; q.fillRect(0, h - 18, w, 18); q.fillStyle = "#a87030"; for (var z = 0; z < w; z += 12) q.fillRect(z, h - 18, 10.5, 4); }); if (!o) { DK.artb("drag2", X + 178, Y + 126, 1.8); DK.artb("dirk", X + 50, Y + 123, 1.4); } }
+    // 倒れた場所の骸骨
+    var L = r ? r.spots.filter(function (a) { return a.x >> 8 === pg; }).map(function (a) { return [a.x & 255, a.energy]; }) : !DS.ext ? save.x.spots : [], fy = Y + H - (im ? 12 : 16);
+    for (i = Math.min(L.length, 14) - 1; i >= 0; i--) { var bx = X + L[i][0] * W / 256; g.globalAlpha = i < 6 ? 1 : 0.55; DK.artb("bones", bx, fy + (i * 5) % 7, i === 0 ? 0.9 : 0.67); if (L[i][1]) { g.fillStyle = "#fff4d0"; g.fillRect(bx - 1.5, fy - 25, 3, 7); g.fillStyle = "#909090"; g.fillRect(bx - 0.4, fy - 28, 0.8, 3); } g.globalAlpha = 1; }
+    if (r) r.marks.filter(function (a) { return a >> 8 === pg; }).forEach(function (a) { flag(g, X + (a & 255) * W / 256, fy + 3); });
+    if (o) { var px = X + (wx & 255) * W / 256; DK.sticker(DS.tick & 4 ? "walk" : "walk3", px, fy - 27, 0.75, { edge: 1.4 }); }
+    var t = DK.t("dead", 34); if (t >= 0) { g.fillStyle = "rgba(160,0,0," + 0.5 * (1 - t) + ")"; g.fillRect(X, Y, W, H); DK.artc("skel", X + W / 2, Y + 66 - t * 20, 1.67, { a: 1 - t }); } g.restore();
+    // 右：ろうそく
+    scroll(241, 5, 74, 172); DK.bold("いのちの火", 278, 12, 10, RED, "center"); candle(g, 278, 132, o && enOk(V) ? V.en / ENMAX : o ? 1 : 0.6, low); DS.sys(!o ? "おしずかに…" : low ? "消えそうだ！" : "だんだん へるぞ", 278, 140, 9, low && DS.tick & 4 ? RED : INK, "center"); for (i = 0; i < Math.min(Math.max(lv, 0), 4); i++) DK.artc("head", 256 + i * 15, 163, 0.85); if (lv > 4) DS.sys("+" + (lv - 4), 311, 158, 8, INK, "right"); if (o && !lv) DS.sys("あとがない", 278, 158, 10, RED, "center");
+    // 下
+    scroll(5, 181, 310, 30, "b"); if (DS.ext) { var gd = act ? EXT.gold(V) : null; for (i = 0; i < 3; i++) { g.fillStyle = "#8a5808"; g.beginPath(); g.ellipse(22, 203 - i * 4, 9, 4, 0, 0, 6.3); g.fill(); g.fillStyle = GOLD; g.beginPath(); g.ellipse(22, 202 - i * 4, 8, 3.2, 0, 0, 6.3); g.fill(); } DK.bold("金貨 " + (gd === null ? "-" : gd), 37, 190, 11, INK); var w = act ? V.exWeapon : 0; DK.well(96, 185, 24, 22, "#4a3a78"); if (w <= 2) DK.artc("w" + w, 108, 196, DK.fit("w" + w, 20, 18, 1.33)); DK.bold(["短剣", "おの", "火の玉"][w] || "", 126, 190, 11, INK); DK.btn("mark", 218, 184, 92, 24, "ここに 旗を", false, { c: "#8c3018", c2: "#5c1c0c" }); } else { DS.sys("ここまで たおれた数 " + save.deaths, 16, 190, 11, INK); if (save.x.spots.length) DS.sys(save.x.spots[0][1] ? "さっきは 火が 消えた" : "さっきは わなか 敵に…", 304, 190, 10, RED, "right"); }
+  }
+  function drawBones(V) {
+    var g = DS.g, S = EXT.s.stages, ks = Object.keys(S), i; wall(); scroll(5, 5, 310, 206, "big"); DK.bold("騎士ダーク ここに 眠る", 160, 13, 14, RED, "center"); if (!ks.length) { DK.artb("dirk", 120, 160, 2); DK.artb("drag", 210, 160, 2); DS.sys("まだ 一度も たおれていない", 160, 172, 12, INK, "center"); return; }
+    ks.slice(0, 5).forEach(function (k, j) { var r = S[k], y = 34 + j * 35, im = EXT.photo(k + ".0"); DS.rect(13, y, 50, 31, "#5c3410"); if (im && im.width) { g.imageSmoothingEnabled = true; g.drawImage(im, 14, y + 1, 48, 29); g.imageSmoothingEnabled = false; } DK.bold(stage(k), 72, y + 2, 12, INK); for (i = 0; i < Math.min(r.deaths, 9); i++) DK.art("bones", 72 + i * 19, y + 18, 0.4); if (!r.deaths) DS.sys("無傷", 72, y + 17, 10, "#7c6440"); DK.bold(r.deaths + " 回", 304, y + 3, 13, r.deaths ? RED : INK, "right"); if (r.maxGold) DS.sys("金貨 " + r.maxGold, 304, y + 19, 9, "#a06808", "right"); });
+  }
+  function drawRec() {
+    var ne = save.x.spots.filter(function (e) { return e[1]; }).length, rows = [["城へ いどんだ", save.games + " 回"], ["たおれた", save.deaths + " 回"], ["火が 消えて", ne + " 回"], ["さまよった時間", REC.secs(save.time)]], i; wall(); scroll(5, 5, 310, 84, "r1"); DK.artb("throw", 46, 82, 1); rows.forEach(function (r, j) { DS.sys(r[0], 100, 13 + j * 18, 12, INK); DK.bold(r[1], 304, 13 + j * 18, 12, RED, "right"); });
+    scroll(5, 93, 310, 118, "r2"); DK.bold("最近の 冒険", 15, 99, 11, RED); if (!save.hist.length) { DK.artb("crawl", 160, 176, 1.67); DS.sys("これから はじまる", 160, 184, 11, INK, "center"); } save.hist.slice(0, 6).forEach(function (e, j) { var y = 117 + j * 15; DS.sys((j + 1) + "", 18, y, 10, "#7c6440"); for (i = 0; i < Math.min(e.d, 8); i++) DK.art("bones", 36 + i * 18, y + 2, 0.38); DS.sys(e.d + " 回 たおれた", 240, y, 10, INK, "right"); DS.sys(REC.secs(e.t), 304, y, 10, INK, "right"); });
+  }
+  DS.start({
+    assets: { art: "assets/art.png" }, init: function (V) { var d = { l1: 0, l0: 0, en: 0, x: 0 }; for (var k in d) if (!(k in V)) V[k] = d[k]; }, update: update,
+    draw: function (g, V) { if (flash > 0) flash--; var p = pages(); if (!p[tab]) tab = 0; p[tab][1](V); DK.tabs(p.map(function (q) { return q[0]; }), tab, { bg: "#120c20", on: "#f0dcac", on2: "#d8b878", off: "#6a4a90", off2: "#46306c", inkOn: RED, inkOff: "#e8d8ff", line: "#201038", icons: ["head", "bones", "drag"] }); },
+    tap: function (id) { if (!id) return; if (id.indexOf("tab:") === 0) tab = +id.slice(4); else if (id === "mark") { if (EXT.mark(DS.V)) DS.buzz(20); } else REC.tap(id); }
+  });
+})();

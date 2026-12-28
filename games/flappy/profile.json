@@ -1,0 +1,24 @@
+{
+ "id": "FLAPPY",
+ "name": "Flappy (Japan)",
+ "platform": "NES",
+ "gameIds": ["CF701DA4"],
+ "dataPoints": [
+  {"id": "side", "type": "u8", "size": 1, "addresses": {"default": "0x0030"}},
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x0031"}},
+  {"id": "tlo", "type": "u8", "size": 1, "addresses": {"default": "0x004B"}},
+  {"id": "thi", "type": "u8", "size": 1, "addresses": {"default": "0x004C"}},
+  {"id": "slo", "type": "u8", "size": 1, "addresses": {"default": "0x004D"}},
+  {"id": "shi", "type": "u8", "size": 1, "addresses": {"default": "0x004E"}},
+  {"id": "hlo", "type": "u8", "size": 1, "addresses": {"default": "0x004F"}},
+  {"id": "hhi", "type": "u8", "size": 1, "addresses": {"default": "0x0050"}},
+  {"id": "clr", "type": "u8", "size": 1, "addresses": {"default": "0x0082"}},
+  {"id": "dead", "type": "u8", "size": 1, "addresses": {"default": "0x0074"}},
+  {"id": "bonus", "type": "u8", "size": 1, "addresses": {"default": "0x0075"}},
+  {"id": "bside", "type": "u8", "size": 1, "addresses": {"default": "0x0076"}},
+  {"id": "two", "type": "u8", "size": 1, "addresses": {"default": "0x0087"}},
+  {"id": "demo", "type": "u8", "size": 1, "addresses": {"default": "0x0084"}},
+  {"id": "x", "type": "u8", "size": 1, "addresses": {"default": "0x0029"}},
+  {"id": "y", "type": "u8", "size": 1, "addresses": {"default": "0x002A"}}
+ ]
+}

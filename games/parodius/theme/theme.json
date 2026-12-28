@@ -1,0 +1,16 @@
+{
+  "id": "ParodiusDS",
+  "type": "theme",
+  "targetProfileId": "PARODIUS",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "パロディウスだ！ 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.2.0",
+    "description": "残機・面別記録・装備ゲージ・カプセルストック",
+    "minAppVersion": 1
+  }
+}

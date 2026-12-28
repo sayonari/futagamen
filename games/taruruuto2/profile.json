@@ -1,0 +1,112 @@
+{
+ "id": "TARURUUTO2",
+ "name": "Magical Taruruuto-kun 2 - Mahou Daibouken (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "B7F28915"
+ ],
+ "credits": [
+  {
+   "name": "（外部資料なし）",
+   "reason": "番地はすべてエミュレータでの実測"
+  }
+ ],
+ "dataPoints": [
+  {
+   "id": "mode",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x006E"
+   }
+  },
+  {
+   "id": "chap",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0100"
+   }
+  },
+  {
+   "id": "stage",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0108"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0102"
+   }
+  },
+  {
+   "id": "tk0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0103"
+   }
+  },
+  {
+   "id": "tk1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0104"
+   }
+  },
+  {
+   "id": "s0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0105"
+   }
+  },
+  {
+   "id": "s1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0106"
+   }
+  },
+  {
+   "id": "s2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0107"
+   }
+  },
+  {
+   "id": "sec",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x002E"
+   }
+  },
+  {
+   "id": "min",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x002F"
+   }
+  },
+  {
+   "id": "who",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00B2"
+   }
+  }
+ ]
+}

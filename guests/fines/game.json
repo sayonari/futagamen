@@ -1,0 +1,46 @@
+{
+  "id": "fines",
+  "title": "フィネス（大会版）",
+  "titleEn": "FINes (NESDev Compo 2021 Edition)",
+  "rom": "fines.nes",
+  "crc": "D3F81C76",
+  "guest": true,
+  "author": "Adam Gastineau（agg23）",
+  "year": "2021",
+  "players": "1",
+  "kind": "etc",
+  "kana": "ふぃねす",
+  "highlight": "餌と水草と水質に気を配り，小さな水槽を長く楽しむ",
+  "features": [
+    "魚が群れて泳ぐ静かな眺め",
+    "餌・水草・水質のつり合い",
+    "魚を買い，ふやし，売る",
+    "水草を好きな所へ植える",
+    "眺めるだけの鑑賞の遊び方"
+  ],
+  "highlightEn": "Keep a small aquarium healthy and enjoy the view",
+  "featuresEn": [
+    "Watch your fish swim and school",
+    "Balance food, plants and water",
+    "Buy, breed and sell fish",
+    "Place plants where you like",
+    "Spectator mode just for watching"
+  ],
+  "creditJa": "作：Adam Gastineau（agg23）　曲：Erithe　MIT",
+  "creditEn": "By Adam Gastineau (agg23), music by Erithe. MIT",
+  "creditLong": "作者 Adam Gastineau（agg23）．題名の曲 Erithe．音の再生部品は FamiStudio Sound Engine（Mathieu Gauthier）．MIT．電池記録は無い（作者の説明）．",
+  "creditLongEn": "By Adam Gastineau (agg23). Title music: Erithe. Sound engine: FamiStudio Sound Engine by Mathieu Gauthier. MIT. The game itself has no save feature.",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/agg23/FINes/blob/1.0.1/LICENSE",
+  "homeUrl": "https://github.com/agg23/FINes",
+  "sourceUrl": "https://github.com/agg23/FINes",
+  "version": "1.0.1",
+  "commit": "1e7bc43bfeee67198d2dc21dcbf625552ce8866c",
+  "romOriginalName": "FINes.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE"
+  ]
+}

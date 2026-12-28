@@ -1,0 +1,12 @@
+{
+ "id": "dq4",
+ "title": "ドラゴンクエストIV 導かれし者たち",
+ "rom": "dq4.nes",
+ "crc": "2DD71ACB",
+ "profileId": "DQ4",
+ "themeId": "Dq4DS",
+ "steps": [
+  "capture_world.py"
+ ],
+ "frames": 153412
+}

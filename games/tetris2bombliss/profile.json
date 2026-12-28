@@ -1,0 +1,27 @@
+{
+ "id": "TETRIS2BOMBLISS",
+ "name": "Tetris 2 + Bombliss (Japan)",
+ "platform": "NES",
+ "gameIds": ["3FF44F87"],
+ "dataPoints": [
+  {"id": "a4", "type": "u8", "size": 1, "addresses": {"default": "0x00A4"}},
+  {"id": "level", "type": "u8", "size": 1, "addresses": {"default": "0x00A7"}},
+  {"id": "b1", "type": "u8", "size": 1, "addresses": {"default": "0x00B1"}},
+  {"id": "bx", "type": "u8", "size": 1, "addresses": {"default": "0x00BB"}},
+  {"id": "by", "type": "u8", "size": 1, "addresses": {"default": "0x00BD"}},
+  {"id": "rot", "type": "u8", "size": 1, "addresses": {"default": "0x00B9"}},
+  {"id": "type", "type": "u8", "size": 1, "addresses": {"default": "0x00B7"}},
+  {"id": "cls", "type": "u8", "size": 1, "addresses": {"default": "0x00B5"}},
+  {"id": "plo", "type": "u8", "size": 1, "addresses": {"default": "0x00BF"}},
+  {"id": "phi", "type": "u8", "size": 1, "addresses": {"default": "0x00C1"}},
+  {"id": "next", "type": "u8", "size": 1, "addresses": {"default": "0x00CD"}},
+  {"id": "cnt", "type": "u8", "size": 1, "addresses": {"default": "0x030A"}},
+  {"id": "sc0", "type": "u8", "size": 1, "addresses": {"default": "0x00F6"}},
+  {"id": "sc1", "type": "u8", "size": 1, "addresses": {"default": "0x00F7"}},
+  {"id": "sc2", "type": "u8", "size": 1, "addresses": {"default": "0x00F8"}},
+  {"id": "ln0", "type": "u8", "size": 1, "addresses": {"default": "0x00F9"}},
+  {"id": "ln1", "type": "u8", "size": 1, "addresses": {"default": "0x00FA"}},
+  {"id": "field", "type": "bytes", "size": 220, "addresses": {"default": "0x0320"}}
+ ],
+ "credits": []
+}

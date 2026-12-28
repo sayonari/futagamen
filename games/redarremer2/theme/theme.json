@@ -1,0 +1,16 @@
+{
+  "id": "RedArremer2DS",
+  "type": "theme",
+  "targetProfileId": "REDARREMER2",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "レッドアリーマーII 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "魔法の札にさわって，その場で持ち替える．",
+    "minAppVersion": 1
+  }
+}

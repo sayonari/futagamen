@@ -1,0 +1,16 @@
+{
+  "id": "ChipDale2DS",
+  "type": "theme",
+  "targetProfileId": "CHIPDALE2",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "チップとデールの大作戦2 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "コルクボードで作戦会議．大冒険の道が見える．",
+    "minAppVersion": 1
+  }
+}

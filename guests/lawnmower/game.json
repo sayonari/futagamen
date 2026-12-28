@@ -1,0 +1,46 @@
+{
+  "id": "lawnmower",
+  "title": "ローンモウアー",
+  "titleEn": "Lawn Mower",
+  "rom": "lawnmower.nes",
+  "crc": "5ED924F3",
+  "guest": true,
+  "author": "Shiru",
+  "year": "2011",
+  "players": "1",
+  "kind": "act",
+  "kana": "ろーんもうあー",
+  "highlight": "燃料が切れる前に，庭の芝を1マス残らず刈り取ろう",
+  "features": [
+    "すぐ始められる明快な目標",
+    "無駄のない刈り方を考える",
+    "速く走るか丁寧に刈るか",
+    "花や石をよけて燃料を守る",
+    "10の庭を順番に仕上げる"
+  ],
+  "highlightEn": "Mow every last tile before the fuel runs out",
+  "featuresEn": [
+    "Pick up and play in seconds",
+    "Plan the most efficient route",
+    "Speed up or steer with care",
+    "Dodge flowers and stones",
+    "Ten lawns to finish"
+  ],
+  "creditJa": "作：Shiru　公有（パブリックドメイン）",
+  "creditEn": "By Shiru. Public domain",
+  "creditLong": "プログラム・絵・曲 Shiru．公有．試験 Alone Coder，B00daW，Pinball Wizzard，MrFTBN．",
+  "creditLongEn": "Code, graphics and music: Shiru. Public domain. Testing: Alone Coder, B00daW, Pinball Wizzard, MrFTBN.",
+  "license": "Public Domain",
+  "licenseUrl": "https://shiru.untergrund.net/files/src/lawn_mower_src.zip",
+  "homeUrl": "https://shiru.untergrund.net/software.shtml",
+  "sourceUrl": "https://shiru.untergrund.net/files/src/lawn_mower_src.zip",
+  "version": "",
+  "commit": "",
+  "romOriginalName": "Lawn_Mower.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE.md"
+  ]
+}

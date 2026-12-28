@@ -1,0 +1,16 @@
+{
+  "id": "PinballDS",
+  "type": "theme",
+  "targetProfileId": "PINBALL",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ピンボール 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "トランプも卵も，役のそろい具合が手元で光る．",
+    "minAppVersion": 1
+  }
+}

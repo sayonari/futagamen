@@ -1,0 +1,13 @@
+{
+ "id": "kirby",
+ "title": "星のカービィ 夢の泉の物語",
+ "rom": "kirby.nes",
+ "crc": "E4A7D436",
+ "profileId": "KIRBYYUME",
+ "themeId": "KirbyDS",
+ "steps": [
+  "capture_states.py",
+  "capture_cards.py"
+ ],
+ "frames": 18308
+}

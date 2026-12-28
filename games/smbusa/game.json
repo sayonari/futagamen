@@ -1,0 +1,12 @@
+{
+ "id": "smbusa",
+ "title": "スーパーマリオUSA",
+ "rom": "smbusa.nes",
+ "crc": "80FB7E6B",
+ "profileId": "SMBUSA",
+ "themeId": "SmbUsaDS",
+ "steps": [
+  "capture_chars.py"
+ ],
+ "frames": 3175
+}

@@ -1,0 +1,22 @@
+window.DS_EN = {
+  "ずめん": "Map",
+  "きろく": "Records",
+  "ゲームが始まると，ここに面の情報が出ます": "Stage info appears during play",
+  "のこり": "Left",
+  "この面：クリア # 回（最高 #）": "Clears # (best #)",
+  "この面：まだクリアなし": "Stage not cleared yet",
+  "グリン": "Gurin",
+  "マロン": "Malon",
+  "{}が くもの巣につかまった！ もう # 羽で助ける（A）": "{} is webbed! Rescue with the other # (A)",
+  "2 羽は左右対称の位置": "Both penguins are mirrored",
+  "対称からのずれ：横 # マス，縦 # マス": "Mirror offset: # across, # down",
+  "グリン（緑）とマロン（ピンク）は，左右が逆に動きます．2 羽を同時にゴールのハートへ．下画面には迷路の写しと，まん中で折り返した相手の位置が出ます．": "Gurin (green) and Malon (pink) move in opposite horizontal directions. Get both to the heart together. This map shows each partner's mirrored position.",
+  "この機械では迷路の並びを受け取れませんでした（まとめ読みに未対応）．": "Maze data unavailable (bulk reads not supported)",
+  "十字キーを押すと": "D-pad moves",
+  "× は かべで進めない向き．片方だけ進めると，ずれを直せます": "X: blocked by a wall. Move just one penguin to realign them",
+  "うすい色＝まん中で折り返した相手．重なれば左右対称": "Faint: mirrored partner. Overlap means aligned",
+  "緑＝クリア（数字は残りタイムの最高）　赤＝ミスだけ": "Green: clear (best time left). Red: deaths only",
+  "クリア # 面　いちばん先 ROUND #　ミス # 回": "Clears #  Best round #  Deaths #",
+  "もう1回で消す": "Confirm",
+  "記録を消す": "Erase"
+};

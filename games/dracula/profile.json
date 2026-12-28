@@ -1,0 +1,29 @@
+{
+ "id": "DRACULAKUN",
+ "name": "Akumajou Special - Boku Dracula-kun (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "C1FBF659"
+ ],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x0018" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x0032" } },
+  { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0x003C" } },
+  { "id": "hpmax", "type": "u8", "size": 1, "addresses": { "default": "0x0066" } },
+  { "id": "hp", "type": "u8", "size": 1, "addresses": { "default": "0x00AA" } },
+  { "id": "weapon", "type": "u8", "size": 1, "addresses": { "default": "0x00AC" } }
+ ],
+ "credits": [
+  {
+   "name": "自前の解析（実測）",
+   "reason": "メモリ番地"
+  }
+ ],
+  "extPoints": [
+    {"id": "coinBCD", "type": "u8", "size": 1, "addresses": {"default": "0x5d"}},
+    {"id": "coinHundreds", "type": "u8", "size": 1, "addresses": {"default": "0x5e"}},
+    {"id": "transform", "type": "u8", "size": 1, "addresses": {"default": "0xa8"}},
+    {"id": "shots", "type": "bytes", "size": 4, "addresses": {"default": "0x0734"}},
+    {"id": "miniPhase", "type": "u8", "size": 1, "addresses": {"default": "0x0019"}}
+  ]
+}

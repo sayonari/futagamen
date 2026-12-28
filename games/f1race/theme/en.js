@@ -1,0 +1,20 @@
+window.DS_EN = {
+  "このサーキットの図は未取得": "Circuit map unavailable",
+  "十字キー下で HI へ！": "Down: shift to HI!",
+  "十字キー上で LOW へ": "Up: shift to LOW",
+  "HI：最高速がのびる": "HI: more top speed",
+  "LOW：加速がよい": "LOW: faster pickup",
+  "最高 # km/h": "Top # km/h",
+  "前の周 # 秒": "Last lap # s",
+  "前の周 --.- 秒": "Last lap --.- s",
+  "ベスト # 秒": "Best # s",
+  "ベスト --.- 秒": "Best --.- s",
+  "ゴールまで": "To the finish",
+  "このサーキット": "This circuit",
+  "ゴール # 回": "Finishes #",
+  "残り最高 #": "Best left #",
+  "残り最高 --": "Best left --",
+  "サーキット別の記録（○＝ゴールした回数／残り＝ゴール時の残り時間の最高／周＝1 周の最速・秒）": "Circuit records (O: finishes / Left: best time left / Lap: fastest lap in seconds)",
+  "残り": "Left",
+  "周": "Lap"
+};

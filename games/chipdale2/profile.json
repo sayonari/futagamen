@@ -1,0 +1,101 @@
+{
+  "id": "CHIPDALE2",
+  "name": "Chip to Dale no Daisakusen 2 (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "99686DAD"
+  ],
+  "dataPoints": [
+    {
+      "id": "hp",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00A7"
+      }
+    },
+    {
+      "id": "hpmax",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00A9"
+      }
+    },
+    {
+      "id": "credit",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0076"
+      }
+    },
+    {
+      "id": "rr",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00A3"
+      }
+    },
+    {
+      "id": "scene",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0073"
+      }
+    },
+    {
+      "id": "two",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0070"
+      }
+    }
+  ],
+  "credits": [],
+  "extPoints": [
+    {
+      "id": "extNT",
+      "type": "bytes",
+      "size": 2048,
+      "addresses": {
+        "default": "0x12000"
+      }
+    },
+    {
+      "id": "extCHR",
+      "type": "bytes",
+      "size": 8192,
+      "addresses": {
+        "default": "0x10000"
+      }
+    },
+    {
+      "id": "extPal",
+      "type": "bytes",
+      "size": 32,
+      "addresses": {
+        "default": "0x13f00"
+      }
+    },
+    {
+      "id": "extCarry",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x2e4"
+      }
+    },
+    {
+      "id": "xCam",
+      "type": "bytes",
+      "size": 3,
+      "addresses": {
+        "default": "0x00AC"
+      }
+    }
+  ]
+}

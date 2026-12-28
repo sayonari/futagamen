@@ -1,0 +1,51 @@
+/* 色紙と折り目．角は丸めない．影はぼかさず，折り返しの濃い色で見せる */
+:root{--ink:#14212B;--paper:#FCFDFB;--ground:#DDE8E9;--ground2:#C9D8DA;--mute:#4C5F6B;--red:#E8472E;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--ground);touch-action:manipulation}
+body{font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans",sans-serif;font-weight:700;color:var(--ink);user-select:none;-webkit-user-select:none;font-feature-settings:"palt";line-height:1.4}
+html[lang=en] body{font-family:Roboto,"Noto Sans","Helvetica Neue","Noto Sans CJK JP","Hiragino Sans",sans-serif}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--ground)}
+.lower #stage{width:960px;height:720px}.upper #stage{width:1200px;height:720px}
+.ph,h1,h2,p,li{word-break:auto-phrase}
+button{font:inherit;color:inherit;background:none;border:0;text-align:inherit;cursor:pointer}
+u{text-decoration:none}.tcy{text-combine-upright:all}.up{text-orientation:upright;letter-spacing:-.08em}
+.scroll{overflow:auto;scrollbar-width:none;overscroll-behavior:contain;position:relative}.scroll::-webkit-scrollbar{display:none}
+
+/* 押せる紙：右下の角が折れている */
+.bt{position:relative;min-height:64px;padding:0 26px;font-size:22px;line-height:1.15;background:var(--b,var(--paper));color:var(--bt,var(--ink));clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center;transition:transform .12s var(--ease)}
+.bt::after{content:"";position:absolute;right:0;bottom:0;width:18px;height:18px;background:var(--bd,var(--ground2));clip-path:polygon(0 0,100% 0,0 100%)}
+.bt:active,.bt.hit{transform:translateY(4px)}
+.bt.pri{--b:var(--ink);--bt:var(--paper);--bd:#5B6D79}
+.bt:disabled{opacity:.35}
+/* パッドの選択わく */
+.pad .fo{outline:5px solid var(--ink);outline-offset:-5px}
+.pad .bt.fo{outline:0;box-shadow:none;background:var(--ink);color:var(--paper)}
+.pad .bt.pri.fo{background:var(--red);--bd:#9C2A18}
+
+/* 背 */
+.sp{position:absolute;width:66px;background:var(--c);color:var(--t);transition:transform .16s var(--ease);cursor:pointer;text-align:left}
+.sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--d);opacity:.55}
+.sp .tx{position:absolute;left:5px;right:0;top:13px;writing-mode:vertical-rl;text-orientation:mixed;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;flex-wrap:nowrap;overflow:hidden;line-height:1.12;font-feature-settings:"vpal"}
+.sp .tx b,.sp .tx i{display:block;white-space:nowrap;font-style:normal;max-height:100%}
+.sp .tx i{white-space:nowrap;overflow:hidden;margin-right:3px;font-weight:500}
+.sp .tx .w{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.sp.fv .tx{top:27px}
+.sp .ki{position:absolute;left:23px;bottom:11px}
+.sp .dot{position:absolute;left:30px;bottom:40px;width:10px;height:10px;border-radius:50%;background:currentColor}
+.sp .ear{display:none;position:absolute;right:0;top:0;width:24px;height:24px;background:linear-gradient(45deg,var(--l) 50%,var(--e,var(--ground)) 50%)}
+.sp.fv .ear{display:block}
+.sp.no{background:var(--paper);color:var(--mute);box-shadow:inset 0 0 0 2px var(--c)}
+.sp.no::before{background:var(--c);opacity:1}
+.sp.no .ear{background:linear-gradient(45deg,var(--c) 50%,var(--ground) 50%)}
+
+/* 重なる画面 */
+.veil{position:absolute;inset:0;background:rgba(20,33,43,.55);display:flex;align-items:flex-end;z-index:40;animation:fade .14s}
+.ask{width:100%;background:var(--paper);padding:44px 56px 48px;animation:rise .22s var(--ease)}
+.ask h2{font-size:34px;line-height:1.25}.ask p{font-size:21px;font-weight:500;margin:14px 0 30px;max-width:34em;line-height:1.6}
+.ask .row{display:flex;gap:16px;justify-content:flex-end}.ask .bt{min-width:220px;min-height:76px}.ask .bt:not(.pri){--b:var(--ground)}
+.full{position:absolute;inset:0;background:var(--ground);z-index:20;animation:rise .24s var(--ease)}
+.out{animation:gone .16s forwards!important}
+.toast{position:absolute;left:0;bottom:0;padding:20px 40px 20px 28px;font-size:23px;background:var(--ink);color:var(--paper);z-index:60;animation:rise .2s var(--ease);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+@keyframes fade{from{opacity:0}}@keyframes rise{from{transform:translateY(60px);opacity:0}}@keyframes gone{to{opacity:0;transform:translateY(24px)}}
+.logo line{stroke-dasharray:1;animation:tape .22s calc(var(--i)*55ms + .3s) both ease-out}@keyframes tape{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important}}

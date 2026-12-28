@@ -1,0 +1,16 @@
+{
+  "id": "MariobrosClassicDS",
+  "type": "theme",
+  "targetProfileId": "MARIOBROSCLASSIC",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "マリオブラザーズ クラシック 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "フェーズ，POW の残り，敵の種類と数，連続キック，ボーナス面のコイン，記録帳を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

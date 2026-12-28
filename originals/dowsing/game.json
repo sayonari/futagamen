@@ -1,0 +1,29 @@
+{
+  "id": "dowsing",
+  "title": "ホリダシ — 地底の灯",
+  "kana": "ほりだし",
+  "rom": "dist/horidashi.nes",
+  "crc": "E26C5CCC",
+  "profileId": "HORIDASHI",
+  "themeId": "HoridashiDS",
+  "original": true,
+  "highlight": "下の道具かばんで地面の音を聴き，宝をみがく地底探検",
+  "features": [
+    "音波計で地中の宝と空洞をさぐる",
+    "歩いた所が鉛筆画になる革の地図帳",
+    "掘り出し物の泥を指でこすって鑑定",
+    "下で水門を回すと上の水位が変わる",
+    "描いた線のとおり相棒のモグラが進む",
+    "36の宝がならぶ図鑑のたな"
+  ],
+  "titleEn": "Horidashi: The Light Below",
+  "highlightEn": "Listen to the ground on your lower screen, dig up treasure and polish it clean",
+  "featuresEn": [
+    "Sound out treasure with a brass sonar",
+    "A leather map that sketches itself",
+    "Rub the mud off your finds",
+    "Turn gates below, move water above",
+    "Draw a path and Mog the mole digs it",
+    "A shelf for all 36 treasures"
+  ]
+}

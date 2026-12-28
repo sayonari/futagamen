@@ -1,0 +1,56 @@
+{
+ "id": "AMAZONDIET",
+ "name": "amazon_diet_JP",
+ "platform": "NES",
+ "gameIds": [
+  "B88866EC"
+ ],
+ "dataPoints": [
+  {
+   "id": "scene",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x030D"
+   }
+  },
+  {
+   "id": "water",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0345"
+   }
+  },
+  {
+   "id": "drops",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0346"
+   }
+  },
+  {
+   "id": "stage",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x034B"
+   }
+  },
+  {
+   "id": "hit",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x034F"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "実測（tools/nesrun.py）",
+   "reason": "番地はエミュレータで確かめた"
+  }
+ ]
+}

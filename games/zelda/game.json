@@ -1,0 +1,13 @@
+{
+ "id": "zelda",
+ "title": "ゼルダの伝説1",
+ "rom": "zelda.nes",
+ "crc": "7AE0BF3C",
+ "profileId": "ZELDA1",
+ "themeId": "ZeldaDS",
+ "steps": [
+  "capture_overworld.py",
+  "capture_assets.py"
+ ],
+ "frames": 30398
+}

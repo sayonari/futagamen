@@ -1,0 +1,8 @@
+{
+ "id": "tetrisflash",
+ "title": "テトリスフラッシュ",
+ "rom": "tetrisflash.nes",
+ "crc": "2746B39E",
+ "profileId": "TETRISFLASH",
+ "themeId": "TetrisFlashDS"
+}

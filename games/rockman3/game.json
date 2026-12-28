@@ -1,0 +1,12 @@
+{
+ "id": "rockman3",
+ "title": "ロックマン3 Dr.ワイリーの最期!?",
+ "rom": "rockman3.nes",
+ "crc": "D9F1E47C",
+ "profileId": "ROCKMAN3",
+ "themeId": "Rockman3DS",
+ "steps": [
+  "capture.py"
+ ],
+ "frames": 66385
+}

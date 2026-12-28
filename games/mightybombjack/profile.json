@@ -1,0 +1,33 @@
+{
+ "id": "MIGHTYBOMBJACK",
+ "name": "Mighty Bomb Jack (Japan) (Rev 1)",
+ "platform": "NES",
+ "gameIds": [
+  "D40FA953"
+ ],
+ "dataPoints": [
+  { "id": "time", "type": "u8", "size": 1, "addresses": { "default": "0x00A4" } },
+  { "id": "power", "type": "u8", "size": 1, "addresses": { "default": "0x03E0" } },
+  { "id": "jumps", "type": "u8", "size": 1, "addresses": { "default": "0x03E1" } },
+  { "id": "coins", "type": "u8", "size": 1, "addresses": { "default": "0x03E2" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x03E4" } },
+  { "id": "secret", "type": "u8", "size": 1, "addresses": { "default": "0x03E5" } },
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x0044" } },
+  { "id": "room", "type": "u8", "size": 1, "addresses": { "default": "0x03BF" } },
+  { "id": "palace", "type": "u8", "size": 1, "addresses": { "default": "0x03CC" } },
+  { "id": "tflag", "type": "u8", "size": 1, "addresses": { "default": "0x0317" } },
+  { "id": "tleft", "type": "u8", "size": 1, "addresses": { "default": "0x0319" } },
+  { "id": "bombs", "type": "u8", "size": 1, "addresses": { "default": "0x00AF" } },
+  { "id": "fire", "type": "u8", "size": 1, "addresses": { "default": "0x00AE" } }
+ ],
+ "credits": [
+  {
+   "name": "Data Crystal「Mighty Bomb Jack/RAM map」",
+   "reason": "メモリ番地の手がかり（日本版で実測して確認）"
+  },
+  {
+   "name": "ROM の逆アセンブル（自分で解析）",
+   "reason": "部屋番号・場面・拷問部屋の残り回数・ボムの数の番地"
+  }
+ ]
+}

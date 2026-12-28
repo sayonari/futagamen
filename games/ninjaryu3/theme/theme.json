@@ -1,0 +1,16 @@
+{
+  "id": "NinjaRyu3DS",
+  "type": "theme",
+  "targetProfileId": "NINJARYU3",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "忍者龍剣伝III 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "忍術のストックとタッチ持ち替え・体力とボスの体力・忍力の残り回数・剣の強化・章ごとのやられた回数を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

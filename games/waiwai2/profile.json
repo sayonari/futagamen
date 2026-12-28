@@ -1,0 +1,31 @@
+{
+ "id": "WAIWAI2",
+ "name": "Wai Wai World 2 - SOS!! Paseri Jou (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "8B03F74D"
+ ],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x07D6" } },
+  { "id": "world", "type": "u8", "size": 1, "addresses": { "default": "0x07D7" } },
+  { "id": "hp", "type": "u8", "size": 1, "addresses": { "default": "0x07E2" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x07DD" } },
+  { "id": "ecnt", "type": "u8", "size": 1, "addresses": { "default": "0x07D0" } },
+  { "id": "t0", "type": "u8", "size": 1, "addresses": { "default": "0x07F0" } },
+  { "id": "t1", "type": "u8", "size": 1, "addresses": { "default": "0x07F1" } },
+  { "id": "t2", "type": "u8", "size": 1, "addresses": { "default": "0x07F2" } },
+  { "id": "hl", "type": "u8", "size": 1, "addresses": { "default": "0x07E4" } },
+  { "id": "roul", "type": "u8", "size": 1, "addresses": { "default": "0x07E6" } },
+  { "id": "rc", "type": "u8", "size": 1, "addresses": { "default": "0x07E8" } },
+  { "id": "slot", "type": "u8", "size": 1, "addresses": { "default": "0x056E" } },
+  { "id": "flags", "type": "u8", "size": 1, "addresses": { "default": "0x018E" } },
+  { "id": "timer", "type": "u8", "size": 1, "addresses": { "default": "0x01A5" } },
+  { "id": "st", "type": "u8", "size": 1, "addresses": { "default": "0x0084" } }
+ ],
+ "credits": [
+  {
+   "name": "実測（Mesen コア）と逆アセンブル",
+   "reason": "メモリ番地はすべて日本版で調べた"
+  }
+ ]
+}

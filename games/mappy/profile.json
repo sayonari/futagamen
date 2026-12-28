@@ -1,0 +1,32 @@
+{
+ "id": "MAPPY",
+ "name": "Mappy (Japan)",
+ "platform": "NES",
+ "gameIds": ["5D1301C5"],
+ "dataPoints": [
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x0070"}},
+  {"id": "round", "type": "u8", "size": 1, "addresses": {"default": "0x0077"}},
+  {"id": "items", "type": "u8", "size": 1, "addresses": {"default": "0x007B"}},
+  {"id": "sc2", "type": "u8", "size": 1, "addresses": {"default": "0x0072"}},
+  {"id": "sc1", "type": "u8", "size": 1, "addresses": {"default": "0x0073"}},
+  {"id": "sc0", "type": "u8", "size": 1, "addresses": {"default": "0x0074"}},
+  {"id": "o0x", "type": "u8", "size": 1, "addresses": {"default": "0x0401"}},
+  {"id": "o0y", "type": "u8", "size": 1, "addresses": {"default": "0x0403"}},
+  {"id": "o0k", "type": "u8", "size": 1, "addresses": {"default": "0x0405"}},
+  {"id": "o1x", "type": "u8", "size": 1, "addresses": {"default": "0x0411"}},
+  {"id": "o1y", "type": "u8", "size": 1, "addresses": {"default": "0x0413"}},
+  {"id": "o1k", "type": "u8", "size": 1, "addresses": {"default": "0x0415"}},
+  {"id": "o2x", "type": "u8", "size": 1, "addresses": {"default": "0x0421"}},
+  {"id": "o2y", "type": "u8", "size": 1, "addresses": {"default": "0x0423"}},
+  {"id": "o2k", "type": "u8", "size": 1, "addresses": {"default": "0x0425"}},
+  {"id": "o3x", "type": "u8", "size": 1, "addresses": {"default": "0x0431"}},
+  {"id": "o3y", "type": "u8", "size": 1, "addresses": {"default": "0x0433"}},
+  {"id": "o3k", "type": "u8", "size": 1, "addresses": {"default": "0x0435"}},
+  {"id": "o4x", "type": "u8", "size": 1, "addresses": {"default": "0x0441"}},
+  {"id": "o4y", "type": "u8", "size": 1, "addresses": {"default": "0x0443"}},
+  {"id": "o4k", "type": "u8", "size": 1, "addresses": {"default": "0x0445"}},
+  {"id": "o5x", "type": "u8", "size": 1, "addresses": {"default": "0x0451"}},
+  {"id": "o5y", "type": "u8", "size": 1, "addresses": {"default": "0x0453"}},
+  {"id": "o5k", "type": "u8", "size": 1, "addresses": {"default": "0x0455"}}
+ ]
+}

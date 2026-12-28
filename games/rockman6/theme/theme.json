@@ -1,0 +1,16 @@
+{
+  "id": "Rockman6DS",
+  "type": "theme",
+  "targetProfileId": "ROCKMAN6",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ロックマン6 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "武器・ビート・ラッシュ合体（ジェット／パワー）のタッチ切り替え，チャージの目盛り，エネルギー一覧，BEAT の文字板，ボスの体力と効く武器，パスワードの自動表示を2画面目に出す",
+    "minAppVersion": 1
+  }
+}

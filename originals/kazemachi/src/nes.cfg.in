@@ -1,0 +1,25 @@
+MEMORY {
+  ZP:   start=$0000, size=$0100, type=rw;
+  RAM:  start=$0300, size=$0300, type=rw;
+  IOB:  start=$0600, size=$0200, type=rw;
+  B0:   start=$8000, size=$2000, fill=yes, fillval=$FF, file=%O;
+  B1:   start=$8000, size=$2000, fill=yes, fillval=$FF, file=%O;
+  B2:   start=$8000, size=$2000, fill=yes, fillval=$FF, file=%O;
+  B3:   start=$A000, size=$2000, fill=yes, fillval=$FF, file=%O;
+  B4:   start=$A000, size=$2000, fill=yes, fillval=$FF, file=%O;
+@SCMEM@
+  FIX:  start=$C000, size=$4000, fill=yes, fillval=$FF, file=%O;
+}
+SEGMENTS {
+  ZEROPAGE: load=ZP, type=zp;
+  BSS:   load=RAM, type=bss;
+  IO:    load=IOB, type=bss;
+  ENEMY: load=B0, type=ro;
+  BOSS:  load=B1, type=ro;
+  SCENE: load=B2, type=ro, optional=yes;
+  MUS:   load=B3, type=ro;
+  STG:   load=B4, type=ro;
+@SCSEG@
+  CODE:  load=FIX, type=ro;
+  VEC:   load=FIX, type=ro, start=$FFFA;
+}

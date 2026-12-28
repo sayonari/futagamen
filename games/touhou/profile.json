@@ -1,0 +1,26 @@
+{
+ "id": "TOUHOU",
+ "name": "TouhouRououmu",
+ "platform": "NES",
+ "gameIds": [
+  "2C2FD400"
+ ],
+ "dataPoints": [
+  { "id": "play", "type": "u8", "size": 1, "addresses": { "default": "0x0068" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x006A" } },
+  { "id": "bomb", "type": "u8", "size": 1, "addresses": { "default": "0x006C" } },
+  { "id": "power", "type": "u8", "size": 1, "addresses": { "default": "0x006E" } },
+  { "id": "cherry", "type": "u16_le", "size": 2, "addresses": { "default": "0x0070" } },
+  { "id": "cplus", "type": "u16_le", "size": 2, "addresses": { "default": "0x0072" } },
+  { "id": "cmax", "type": "u16_le", "size": 2, "addresses": { "default": "0x0074" } },
+  { "id": "graze", "type": "u16_le", "size": 2, "addresses": { "default": "0x0078" } },
+  { "id": "point", "type": "u8", "size": 1, "addresses": { "default": "0x007C" } },
+  { "id": "ptarget", "type": "u8", "size": 1, "addresses": { "default": "0x007E" } }
+ ],
+ "credits": [
+  {
+   "name": "自前の解析（実測）",
+   "reason": "メモリ番地"
+  }
+ ]
+}

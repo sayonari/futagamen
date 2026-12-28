@@ -1,0 +1,38 @@
+{
+ "id": "GOLF",
+ "name": "Golf (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "5C9063E0"
+ ],
+ "dataPoints": [
+  {"id": "par", "type": "u8", "size": 1, "addresses": {"default": "0x0083"}},
+  {"id": "hole", "type": "u8", "size": 1, "addresses": {"default": "0x002B"}},
+  {"id": "shot", "type": "u8", "size": 1, "addresses": {"default": "0x002C"}},
+  {"id": "total", "type": "u8", "size": 1, "addresses": {"default": "0x000F"}},
+  {"id": "partot", "type": "u8", "size": 1, "addresses": {"default": "0x0014"}},
+  {"id": "best", "type": "u8", "size": 1, "addresses": {"default": "0x000E"}},
+  {"id": "nh", "type": "u8", "size": 1, "addresses": {"default": "0x0088"}},
+  {"id": "club", "type": "u8", "size": 1, "addresses": {"default": "0x0017"}},
+  {"id": "dir", "type": "u8", "size": 1, "addresses": {"default": "0x0044"}},
+  {"id": "bx", "type": "u8", "size": 1, "addresses": {"default": "0x0038"}},
+  {"id": "by", "type": "u8", "size": 1, "addresses": {"default": "0x003B"}},
+  {"id": "pinx", "type": "u8", "size": 1, "addresses": {"default": "0x0066"}},
+  {"id": "piny", "type": "u8", "size": 1, "addresses": {"default": "0x0065"}},
+  {"id": "w0", "type": "u8", "size": 1, "addresses": {"default": "0x001B"}},
+  {"id": "w1", "type": "u8", "size": 1, "addresses": {"default": "0x001C"}},
+  {"id": "rest", "type": "u8", "size": 1, "addresses": {"default": "0x0008"}},
+  {"id": "o0t", "type": "u8", "size": 1, "addresses": {"default": "0x0201"}},
+  {"id": "o0x", "type": "u8", "size": 1, "addresses": {"default": "0x0203"}},
+  {"id": "wy", "type": "u8", "size": 1, "addresses": {"default": "0x0210"}},
+  {"id": "wt", "type": "u8", "size": 1, "addresses": {"default": "0x0211"}},
+  {"id": "wa", "type": "u8", "size": 1, "addresses": {"default": "0x0212"}},
+  {"id": "wx", "type": "u8", "size": 1, "addresses": {"default": "0x0213"}}
+ ],
+ "credits": [
+  {
+   "name": "実測（エミュレータで RAM の差を取って特定）",
+   "reason": "メモリ番地"
+  }
+ ]
+}

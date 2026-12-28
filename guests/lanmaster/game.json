@@ -1,0 +1,46 @@
+{
+  "id": "lanmaster",
+  "title": "ランマスター",
+  "titleEn": "Lan Master",
+  "rom": "lanmaster.nes",
+  "crc": "8AF59FF8",
+  "guest": true,
+  "author": "Shiru",
+  "year": "2011",
+  "players": "1",
+  "kind": "puz",
+  "kana": "らんますたー",
+  "highlight": "線の切れ端を回して，全部のパソコンをつなぐパズル",
+  "features": [
+    "回すだけのわかりやすい操作",
+    "少しずつ複雑になる50面",
+    "つながる瞬間が気持ちいい",
+    "後半は配線が乱れてくる",
+    "合言葉で続きから遊べる"
+  ],
+  "highlightEn": "Rotate the wires until every computer is online",
+  "featuresEn": [
+    "Simple: just rotate the pieces",
+    "50 levels, step by step",
+    "That satisfying moment it connects",
+    "Late networks begin to degrade",
+    "Continue with a pass code"
+  ],
+  "creditJa": "作：Shiru　公有（パブリックドメイン）",
+  "creditEn": "By Shiru. Public domain",
+  "creditLong": "プログラム・絵・曲 Shiru．公有．試験 Gibson，0xabad1dea，Brad，Alone Coder，mbrenaman．",
+  "creditLongEn": "Code, graphics and music: Shiru. Public domain. Testing: Gibson, 0xabad1dea, Brad, Alone Coder, mbrenaman.",
+  "license": "Public Domain",
+  "licenseUrl": "https://shiru.untergrund.net/files/src/lan_master_src.zip",
+  "homeUrl": "https://shiru.untergrund.net/software.shtml",
+  "sourceUrl": "https://shiru.untergrund.net/files/src/lan_master_src.zip",
+  "version": "2015年の修正版",
+  "commit": "",
+  "romOriginalName": "Lan_Master.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE.md"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "HORIDASHI",
+ "name": "Horidashi - The Light Below",
+ "platform": "NES",
+ "gameIds": [
+  "E26C5CCC"
+ ],
+ "dataPoints": [
+  {
+   "id": "state",
+   "type": "bytes",
+   "size": 256,
+   "addresses": {
+    "default": "0x0700"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+   "reason": "自作ゲーム．番地表は README.md"
+  }
+ ]
+}

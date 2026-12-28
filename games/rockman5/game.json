@@ -1,0 +1,12 @@
+{
+ "id": "rockman5",
+ "title": "ロックマン5 ブルースの罠!?",
+ "rom": "rockman5.nes",
+ "crc": "FDDF2135",
+ "profileId": "ROCKMAN5",
+ "themeId": "Rockman5DS",
+ "steps": [
+  "capture.py"
+ ],
+ "frames": 65489
+}

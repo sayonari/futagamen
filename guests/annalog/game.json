@@ -1,0 +1,49 @@
+{
+  "id": "annalog",
+  "title": "アナログ",
+  "titleEn": "Annalog",
+  "rom": "annalog.nes",
+  "crc": "FA06BBF5",
+  "guest": true,
+  "author": "Matthew D. Steele",
+  "year": "2026",
+  "players": "1",
+  "kind": "act",
+  "kana": "あなろぐ",
+  "highlight": "機械に短い命令を書いて動かす，謎解き探索アクション",
+  "features": [
+    "自分で書いた命令で機械が動く",
+    "13の地域それぞれに違う曲",
+    "8体の大きな敵と，3通りの結末",
+    "行動が広がるほど命令も増える",
+    "途中経過を自動で記録"
+  ],
+  "highlightEn": "Reprogram ancient machines to explore a lost world",
+  "featuresEn": [
+    "Write tiny programs to run machines",
+    "13 regions, each with its own music",
+    "Eight bosses and three endings",
+    "Unlock new commands as you explore",
+    "Automatic saving"
+  ],
+  "creditJa": "作：Matthew D. Steele　曲：Jon Moran ほか　GPLv3",
+  "creditEn": "By Matthew D. Steele, music by Jon Moran et al. GPLv3",
+  "creditLong": "作者 Matthew D. Steele（公開元 The Retro Room Games）．曲 Jon Moran，Matthew Steele．全体は GPL-3.0 以降．素材の一部は別の作者の物で，効果音の跳ぶ声・痛がる声は Luke Sharples（CC BY 4.0），倒れる声は drotzruhn（CC BY 4.0），あひるの声は qubodup（CC BY 4.0），顔の絵は CobraLad（CC BY 3.0）と Exuin（CC0），ほかに KJose，gpag1，Walter Odington，SamsterBirdies（CC0），Adam Saltsman（公有），Daivuk，Hyell（自由に使ってよいと作者が明記）．一覧は THIRD-PARTY.md．",
+  "creditLongEn": "By Matthew D. Steele, published by The Retro Room Games. Music: Jon Moran, Matthew Steele. GPL-3.0-or-later as a whole. Contains modified assets by Luke Sharples, drotzruhn, qubodup (CC BY 4.0), CobraLad (CC BY 3.0), Exuin, KJose, gpag1, Walter Odington, SamsterBirdies (CC0), Adam Saltsman (public domain), Daivuk and Hyell (free to use, stated by the authors). See THIRD-PARTY.md.",
+  "license": "GPL-3.0-or-later",
+  "licenseUrl": "https://github.com/mdsteele/annalog/blob/v1.0.0/LICENSE",
+  "homeUrl": "https://mdsteele.itch.io/annalog",
+  "sourceUrl": "https://github.com/mdsteele/annalog",
+  "version": "v1.0.0",
+  "commit": "dbfe2d391f48080c643ec822d39be2f059729a8e",
+  "romOriginalName": "annalog-v1.0.0.nes",
+  "changed": false,
+  "map": "good",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE",
+    "LICENSE-CC-BY-3.0.txt",
+    "LICENSE-CC-BY-4.0.txt",
+    "THIRD-PARTY.md"
+  ]
+}

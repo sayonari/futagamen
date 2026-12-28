@@ -1,0 +1,26 @@
+{
+ "id": "MACHRIDER",
+ "name": "Mach Rider (Japan, USA)",
+ "platform": "NES",
+ "gameIds": ["59977A46"],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x001E" } },
+  { "id": "gear", "type": "u8", "size": 1, "addresses": { "default": "0x0032" } },
+  { "id": "spd", "type": "u8", "size": 1, "addresses": { "default": "0x0043" } },
+  { "id": "e_lo", "type": "u8", "size": 1, "addresses": { "default": "0x005C" } },
+  { "id": "e_hi", "type": "u8", "size": 1, "addresses": { "default": "0x005D" } },
+  { "id": "go_lo", "type": "u8", "size": 1, "addresses": { "default": "0x00D4" } },
+  { "id": "go_hi", "type": "u8", "size": 1, "addresses": { "default": "0x00D5" } },
+  { "id": "dist", "type": "u8", "size": 1, "addresses": { "default": "0x0067" } },
+  { "id": "tbcd", "type": "u8", "size": 1, "addresses": { "default": "0x0065" } },
+  { "id": "t100", "type": "u8", "size": 1, "addresses": { "default": "0x0066" } },
+  { "id": "sc0", "type": "u8", "size": 1, "addresses": { "default": "0x0000" } },
+  { "id": "sc1", "type": "u8", "size": 1, "addresses": { "default": "0x0001" } },
+  { "id": "sc2", "type": "u8", "size": 1, "addresses": { "default": "0x0002" } },
+  { "id": "sc3", "type": "u8", "size": 1, "addresses": { "default": "0x0003" } },
+  { "id": "sc4", "type": "u8", "size": 1, "addresses": { "default": "0x0004" } }
+ ],
+ "credits": [
+  { "name": "自前の実測（Mesen コア）", "reason": "番地はエミュレータで調べた" }
+ ]
+}

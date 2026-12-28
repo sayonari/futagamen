@@ -1,0 +1,16 @@
+{
+  "id": "DragonBallDS",
+  "type": "theme",
+  "targetProfileId": "DRAGONBALL",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ドラゴンボール 大魔王復活 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "手札（星・漢字・数）といちばん強いカードの目印，体力・レベル・経験値，戦闘中の敵の体力と出したカード，すごろく盤の歩いたマスの地図，レベルごとの負けた回数を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

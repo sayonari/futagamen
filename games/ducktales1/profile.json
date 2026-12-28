@@ -1,0 +1,288 @@
+{
+ "id": "DUCKTALES1",
+ "name": "DuckTales (Europe)",
+ "platform": "NES",
+ "gameIds": [
+  "D029F841"
+ ],
+ "dataPoints": [
+  {
+   "id": "mode",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00C5"
+   }
+  },
+  {
+   "id": "stage",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00F6"
+   }
+  },
+  {
+   "id": "tre",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A0"
+   }
+  },
+  {
+   "id": "ly",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0360"
+   }
+  },
+  {
+   "id": "lt",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0361"
+   }
+  },
+  {
+   "id": "cxl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00F2"
+   }
+  },
+  {
+   "id": "cxp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00F3"
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00F8"
+   }
+  },
+  {
+   "id": "cyp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00F9"
+   }
+  },
+  {
+   "id": "hy0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0340"
+   }
+  },
+  {
+   "id": "ha0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0342"
+   }
+  },
+  {
+   "id": "hy1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0344"
+   }
+  },
+  {
+   "id": "ha1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0346"
+   }
+  },
+  {
+   "id": "hy2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0348"
+   }
+  },
+  {
+   "id": "ha2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x034A"
+   }
+  },
+  {
+   "id": "hy3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x034C"
+   }
+  },
+  {
+   "id": "ha3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x034E"
+   }
+  },
+  {
+   "id": "hy4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0350"
+   }
+  },
+  {
+   "id": "ha4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0352"
+   }
+  },
+  {
+   "id": "m0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0324"
+   }
+  },
+  {
+   "id": "m1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0325"
+   }
+  },
+  {
+   "id": "m2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0326"
+   }
+  },
+  {
+   "id": "m3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0327"
+   }
+  },
+  {
+   "id": "m4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0328"
+   }
+  },
+  {
+   "id": "m5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0329"
+   }
+  },
+  {
+   "id": "m6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x032A"
+   }
+  },
+  {
+   "id": "t0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0334"
+   }
+  },
+  {
+   "id": "t1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0335"
+   }
+  },
+  {
+   "id": "t2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0336"
+   }
+  },
+  {
+   "id": "t3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0337"
+   }
+  },
+  {
+   "id": "t4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0338"
+   }
+  },
+  {
+   "id": "t5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0339"
+   }
+  },
+  {
+   "id": "t6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x033A"
+   }
+  },
+  {
+   "id": "t7",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x033B"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "実測と ROM の逆アセンブル（tools/dis.py）",
+   "reason": "公開の RAM 表は見つからず，全番地を自分で調べた"
+  }
+ ]
+}

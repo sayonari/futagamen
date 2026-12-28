@@ -1,0 +1,16 @@
+{
+  "id": "BinaryLandDS",
+  "type": "theme",
+  "targetProfileId": "BINARYLAND",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "バイナリィランド 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "面・残り時間・2羽の位置（左右対称の図）・クリア記録を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

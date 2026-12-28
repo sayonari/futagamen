@@ -1,0 +1,217 @@
+package io.github.sayonari.futagamen;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.res.AssetManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.provider.DocumentsContract;
+import android.database.Cursor;
+import android.util.Log;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import java.util.zip.CRC32;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+import org.json.*;
+
+/** ゲームの台帳：対応している下画面（assets/packs/index.json），使う人の ROM，保存データ，遊んだ記録 */
+final class Library {
+    static final class Point { String id, type; int addr, size; }
+    static final class Game {
+        String id, title, crc = "";   // crc＝実際に使う ROM の中身の指紋（保存先もこれで分ける）
+        boolean theme, original; JSONObject info = new JSONObject();
+        List<Point> points = new ArrayList<>(); int interval = 6;
+        String uri, zipEntry;         // 使う人が選んだフォルダの ROM
+        boolean builds; String build = ""; List<String> steps = new ArrayList<>(); int frames; String romName = "", dist = "";   // 端末の中で素材を作る手順
+        boolean assetRom;             // 同梱（オリジナル作品）
+        boolean hasRom() { return uri != null || assetRom; }
+    }
+    interface Progress { void at(int done, String name); }
+
+    final Context ctx; final AssetManager am; final File dir; final SharedPreferences sp;
+    volatile Map<String, Game> games = new LinkedHashMap<>();      // 作り直すときは新しい表に差し替える（ほかの係が読んでいる途中で中身が変わらないように）
+    private Map<String, String> byCrc = new HashMap<>();
+
+    Library(Context c) {
+        ctx = c.getApplicationContext(); am = ctx.getAssets(); dir = ctx.getFilesDir(); sp = ctx.getSharedPreferences("app", 0);
+        reload();
+    }
+
+    // ---- 小道具 ----
+    static final int MAX_ROM = 8 << 20;
+    static byte[] readAll(InputStream in) throws IOException { return readAll(in, 64 << 20); }
+    /** max を超えたら失敗にする（大きすぎるファイルや細工された ZIP で固まらないように） */
+    static byte[] readAll(InputStream in, int max) throws IOException { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[65536]; int n; while ((n = in.read(b)) > 0) { if (o.size() + n > max) throw new IOException("too large"); o.write(b, 0, n); } return o.toByteArray(); }
+    byte[] asset(String p) { try (InputStream in = am.open(p)) { return readAll(in); } catch (IOException e) { return null; } }
+    boolean hasAsset(String p) { try { am.open(p).close(); return true; } catch (IOException e) { return false; } }
+    static byte[] file(File f) { if (!f.exists()) return null; try (InputStream in = new FileInputStream(f)) { return readAll(in); } catch (IOException e) { return null; } }
+    static boolean write(File f, byte[] b) {       // 途中で電源が切れても壊れないよう，別名で書いてから置き換える
+        if (b == null) return false;
+        File p = f.getParentFile(); if (p != null) p.mkdirs();
+        File t = new File(f.getPath() + ".tmp");
+        try (FileOutputStream o = new FileOutputStream(t)) { o.write(b); o.getFD().sync(); } catch (IOException e) { Log.e("futagamen", "write " + f, e); t.delete(); return false; }
+        if (!t.renameTo(f)) { Log.e("futagamen", "rename " + f); return false; } return true;
+    }
+    static String crc(byte[] rom) { CRC32 c = new CRC32(); c.update(rom, 16, rom.length - 16); return String.format("%08X", c.getValue()); }
+    /** iNES の印があり，プログラムの大きさが 0 でなく，中身がそれに足りている */
+    static boolean isNes(byte[] b) {
+        if (b == null || b.length <= 16 || b.length > MAX_ROM || b[0] != 'N' || b[1] != 'E' || b[2] != 'S' || b[3] != 0x1A) return false;
+        boolean v2 = (b[7] & 0x0C) == 8; int lo = b[4] & 255, hi = v2 ? b[9] & 15 : 0;
+        if (hi == 15 || v2 && (b[9] & 0xF0) == 0xF0) return false;      // 指数で書く特殊な大きさは扱わない
+        long prg = (hi << 8 | lo) * 16384L; return prg > 0 && b.length - 16 >= Math.min(prg, 16384);
+    }
+
+    // ---- 対応表 ----
+    private void loadPacks(Map<String, Game> games) {
+        try {
+            byte[] ix = asset("packs/index.json"); if (ix == null) return;
+            byte[] bv = asset("packs/version.txt"); if (bv != null) buildVersion = new String(bv, StandardCharsets.UTF_8).trim();
+            JSONArray a = new JSONArray(new String(ix, StandardCharsets.UTF_8));
+            for (int i = 0; i < a.length(); i++) {
+                JSONObject o = a.getJSONObject(i); Game g = new Game(); g.id = o.getString("id"); g.title = o.getString("title"); g.info = o;
+                g.theme = o.optBoolean("theme"); g.original = o.optBoolean("original"); g.interval = Math.max(1, Math.min(60, o.optInt("interval", 6)));
+                JSONArray ps = o.optJSONArray("points");
+                for (int k = 0; ps != null && k < ps.length(); k++) { JSONArray p = ps.getJSONArray(k); Point q = new Point(); q.id = p.getString(0); q.addr = p.getInt(1); q.size = p.getInt(2); q.type = p.getString(3); g.points.add(q); }
+                JSONArray cs = o.optJSONArray("crc"); for (int k = 0; cs != null && k < cs.length(); k++) byCrc.put(cs.getString(k), g.id);
+                g.builds = o.optBoolean("builds"); g.build = o.optString("build"); g.frames = o.optInt("frames"); g.romName = o.optString("rom"); g.dist = o.optString("dist"); JSONArray ss = o.optJSONArray("steps"); for (int k = 0; ss != null && k < ss.length(); k++) g.steps.add(ss.getString(k));
+                g.assetRom = hasAsset("roms/" + g.id + ".nes"); if (cs != null && cs.length() > 0) g.crc = cs.getString(0);
+                games.put(g.id, g);
+            }
+        } catch (JSONException e) { Log.e("futagamen", "packs", e); }
+    }
+    private void loadRomIndex(Map<String, Game> games) {
+        byte[] b = file(new File(dir, "roms.json")); if (b == null) return;
+        try { JSONArray a = new JSONArray(new String(b, StandardCharsets.UTF_8)); for (int i = 0; i < a.length(); i++) addRom(games, a.getJSONObject(i)); } catch (JSONException e) { Log.e("futagamen", "roms", e); }
+    }
+    private void addRom(Map<String, Game> games, JSONObject o) {
+        String crc = o.optString("crc"), id = byCrc.get(crc); Game g = id == null ? null : games.get(id);
+        if (g == null) { g = new Game(); g.id = "rom-" + crc; g.title = o.optString("name").replaceAll("(?i)\\.(nes|zip)$", ""); games.put(g.id, g); }
+        if (g.uri != null) return;
+        if (!g.id.startsWith("rom-") && sp.contains("last.rom-" + crc)) {      // 前の版では未対応だった ROM：遊んだ記録とお気に入りを引き継ぐ
+            SharedPreferences.Editor e = sp.edit(); String r = "rom-" + crc; if (!sp.contains("last." + g.id)) e.putLong("last." + g.id, sp.getLong("last." + r, 0)).putLong("played." + g.id, sp.getLong("played." + r, 0)).putBoolean("fav." + g.id, sp.getBoolean("fav." + r, false));
+            e.remove("last." + r).remove("played." + r).remove("fav." + r).apply(); }
+        g.crc = crc; g.uri = o.optString("uri"); g.zipEntry = o.has("entry") ? o.optString("entry") : null;
+    }
+
+    /** 選んだフォルダの下を全部調べ，ROM の台帳を作り直す（ROM 自体は写さず，場所だけ覚える） */
+    private long told;
+    void scan(Uri tree, Progress pg) {
+        JSONArray out = new JSONArray(); Set<String> seen = new HashSet<>(); Deque<String> q = new ArrayDeque<>(); q.add(DocumentsContract.getTreeDocumentId(tree)); int n = 0;
+        while (!q.isEmpty()) {
+            String doc = q.poll();
+            try (Cursor c = ctx.getContentResolver().query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, doc),
+                    new String[]{DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME, DocumentsContract.Document.COLUMN_MIME_TYPE, DocumentsContract.Document.COLUMN_SIZE}, null, null, null)) {
+                while (c != null && c.moveToNext()) {
+                    String id = c.getString(0), name = c.getString(1), mime = c.getString(2); long size = c.getLong(3);
+                    if (DocumentsContract.Document.MIME_TYPE_DIR.equals(mime)) { q.add(id); continue; }
+                    String l = name == null ? "" : name.toLowerCase(Locale.ROOT); boolean zip = l.endsWith(".zip");
+                    if (!l.endsWith(".nes") && !zip || size > MAX_ROM) continue;
+                    Uri u = DocumentsContract.buildDocumentUriUsingTree(tree, id);
+                    try {
+                        try (InputStream in = ctx.getContentResolver().openInputStream(u)) {
+                            if (!zip) add(out, seen, readAll(in, MAX_ROM), name, u, null);
+                            else unzip(in, null, (en, b) -> { try { add(out, seen, b, name, u, en); } catch (JSONException ignored) {} });
+                        }
+                    } catch (Exception e) { Log.w("futagamen", "skip " + name + " " + e); }
+                    ++n; long now = android.os.SystemClock.elapsedRealtime(); if (now - told > 200) { told = now; pg.at(n, name); }
+                }
+            } catch (Exception e) { Log.w("futagamen", "scan " + e); }
+        }
+        write(new File(dir, "roms.json"), out.toString().getBytes(StandardCharsets.UTF_8));
+    }
+    /** 試験用：アプリ用フォルダに adb で置いた ROM を登録する */
+    void scanDir(File d) { JSONArray out = new JSONArray(); Set<String> seen = new HashSet<>(); File[] fs = d == null ? null : d.listFiles(); if (fs != null) for (File f : fs) try { byte[] b = file(f); if (b != null) add(out, seen, b, f.getName(), Uri.fromFile(f), null); } catch (JSONException ignored) {} write(new File(dir, "roms.json"), out.toString().getBytes(StandardCharsets.UTF_8)); }
+    private interface Entry { void at(String name, byte[] rom); }
+    /** ZIP の中の .nes を順に渡す．want があればそれだけ．1つの大きさ，数，全部の量に上限を付ける */
+    private static void unzip(InputStream in, String want, Entry f) throws IOException {
+        try (ZipInputStream z = new ZipInputStream(in)) {
+            ZipEntry e; int n = 0; long total = 0; byte[] b = new byte[65536];
+            while ((e = z.getNextEntry()) != null && ++n <= 2000) {
+                boolean take = want != null ? e.getName().equals(want) : e.getName().toLowerCase(Locale.ROOT).endsWith(".nes"); ByteArrayOutputStream o = take ? new ByteArrayOutputStream() : null; int r;
+                while ((r = z.read(b)) > 0) { total += r; if (total > 256L << 20) throw new IOException("zip too large"); if (o != null) { if (o.size() + r > MAX_ROM) o = null; else o.write(b, 0, r); } }
+                if (o != null) { f.at(e.getName(), o.toByteArray()); if (want != null) return; }
+            }
+        }
+    }
+    private void add(JSONArray out, Set<String> seen, byte[] rom, String name, Uri u, String entry) throws JSONException {
+        if (!isNes(rom)) return; String c = crc(rom); if (!seen.add(c)) return;
+        JSONObject o = new JSONObject().put("crc", c).put("name", entry != null ? new File(entry).getName() : name).put("uri", u.toString()); if (entry != null) o.put("entry", entry); out.put(o);
+    }
+    void reload() { Map<String, Game> m = new LinkedHashMap<>(); byCrc = new HashMap<>(); loadPacks(m); loadRomIndex(m); games = m; }
+
+    /** ROM を読む．登録したときと中身が変わっていたら null（別のゲームの保存と混ざらないように，起動しない） */
+    byte[] rom(Game g) {
+        byte[][] r = {null};
+        if (g.uri != null) try (InputStream in = ctx.getContentResolver().openInputStream(Uri.parse(g.uri))) {
+            if (g.zipEntry == null) r[0] = readAll(in, MAX_ROM); else unzip(in, g.zipEntry, (n, b) -> r[0] = b);
+        } catch (Exception e) { Log.e("futagamen", "rom", e); }
+        else if (g.assetRom) r[0] = asset("roms/" + g.id + ".nes");
+        if (!isNes(r[0])) return null; String c = crc(r[0]); if (g.crc.isEmpty()) g.crc = c; if (!c.equals(g.crc)) { Log.w("futagamen", "rom changed " + g.id + " " + c); return null; }
+        return r[0];
+    }
+
+    // ---- 素材 ----
+    String buildVersion = "0";
+    private String buildKey(Game g) { return g.crc + "/" + g.build; }
+    /** 素材がそろっていて，専用の下画面を出せるか */
+    boolean ready(Game g) { return g.theme && (!g.builds || hasAsset("gen/" + g.id + "/ok.txt") || sp.getString("gen." + g.id, "").equals(buildKey(g)) && local("gen/" + g.id).isDirectory()); }
+    boolean needsBuild(Game g) { return g.theme && g.builds && g.hasRom() && !ready(g) && !sp.getString("genng." + g.id, "").equals(buildKey(g)); }
+    void markBuild(Game g, boolean ok) { sp.edit().putString((ok ? "gen." : "genng.") + g.id, buildKey(g)).remove((ok ? "genng." : "gen.") + g.id).commit(); }
+    /** ROM を選び直したときなど：前にできなかったものを，もう一度試す */
+    void retryBuilds() { android.content.SharedPreferences.Editor e = sp.edit(); for (String k : sp.getAll().keySet()) if (k.startsWith("genng.")) e.remove(k); e.apply(); }
+
+    // ---- 保存 ----
+    /** 保存の名前．市販の ROM は中身の指紋だけ（あとの版でそのゲームに対応しても変わらない）．同梱の自作は，直して指紋が変わっても電池保存を引き継げるよう id */
+    private static String key(Game g) { return g.original || g.info.optBoolean("guest") || g.crc.isEmpty() ? g.id : g.crc; }
+    /** 電池保存（端末のバックアップに入る） */
+    File saveDir(Game g) { return new File(dir, "save/" + key(g)); }
+    /** 途中保存・画面の絵・自動地図．ゲームの絵を含むので，端末のバックアップには入れない */
+    File stateDir(Game g) { return local("state/" + key(g)); }
+    File stateFile(Game g, int slot) { return new File(stateDir(g), "s" + slot + (g.original ? "-" + g.crc : "") + ".st"); }
+    File picture(String id, String name) { Game g = games.get(id); return g == null ? null : new File(stateDir(g), name); }
+    /** ROM の写しと作った素材は，端末のバックアップ（クラウド）に入らない場所に置く */
+    File local(String p) { return new File(ctx.getNoBackupFilesDir(), p); }
+    // 状態の入れ物：印 8 ＋ ROM の指紋 8 ＋ 中身の検算値 8 ＋ 中身．壊れたものや別の ROM のものをコアに渡すと落ちるので，ここで止める
+    private static byte[] head(String rom, byte[] s, int off) { CRC32 c = new CRC32(); c.update(s, off, s.length - off); return ("FTGMST2 " + (rom + "        ").substring(0, 8) + String.format("%08X", c.getValue())).getBytes(StandardCharsets.US_ASCII); }
+    boolean putState(Game g, int slot, byte[] s) { byte[] h = head(g.crc, s, 0), b = new byte[24 + s.length]; System.arraycopy(h, 0, b, 0, 24); System.arraycopy(s, 0, b, 24, s.length); return write(stateFile(g, slot), b); }
+    byte[] getState(Game g, int slot) { byte[] b = file(stateFile(g, slot)); return b == null || b.length < 88 || !Arrays.equals(Arrays.copyOf(b, 24), head(g.crc, b, 24)) ? null : Arrays.copyOfRange(b, 24, b.length); }
+    /** 始める前に，前回までの電池保存を1世代ぶん控える．短く壊れていたら控えから戻し，true を返す（元は .bad に残す） */
+    boolean keepOld(Game g) {
+        boolean back = false; File[] fs = saveDir(g).listFiles((x, n) -> n.startsWith("game.") && !n.endsWith(".old") && !n.endsWith(".tmp") && !n.endsWith(".bad")); if (fs == null) return false;
+        for (File f : fs) {
+            File o = new File(f.getPath() + ".old"); byte[] b = file(f), p = file(o);
+            if (b != null && p != null && b.length < p.length) { write(new File(f.getPath() + ".bad"), b); if (write(f, p)) back = true; }
+            else if (!blank(b)) write(o, b);
+        }
+        return back;
+    }
+    /** 空，または全部 0．良い控えを，壊れたり消えたりした中身で潰さないための見分け */
+    private static boolean blank(byte[] b) { if (b == null) return true; for (byte x : b) if (x != 0) return false; return true; }
+    void putShot(File f, int[] argb) {
+        Bitmap b = Bitmap.createBitmap(argb, 256, 240, Bitmap.Config.ARGB_8888); ByteArrayOutputStream o = new ByteArrayOutputStream(); b.compress(Bitmap.CompressFormat.PNG, 100, o); write(f, o.toByteArray());
+    }
+    JSONArray states(Game g) {
+        JSONArray a = new JSONArray(); String id = g.id;
+        for (int i = 0; i < 10; i++) { File f = stateFile(g, i); if (f.exists()) try { a.put(new JSONObject().put("slot", i).put("time", f.lastModified()).put("shot", "/state/" + id + "/" + i + ".png?" + f.lastModified())); } catch (JSONException ignored) {} }
+        return a;
+    }
+
+    String listJson() {
+        JSONArray a = new JSONArray();
+        for (Game g : games.values()) try {
+            JSONObject o = new JSONObject().put("id", g.id).put("title", g.title).put("theme", g.theme ? g.id : JSONObject.NULL).put("hasRom", g.hasRom()).put("original", g.original)
+                .put("highlight", g.info.optString("highlight")).put("features", g.info.has("features") ? g.info.getJSONArray("features") : new JSONArray()).put("writes", g.info.optBoolean("writes"))
+                .put("kana", g.info.optString("kana")).put("caveats", g.info.has("caveats") ? g.info.getJSONArray("caveats") : new JSONArray())
+                .put("last", sp.getLong("last." + g.id, 0)).put("played", sp.getLong("played." + g.id, 0)).put("fav", sp.getBoolean("fav." + g.id, false)).put("ready", ready(g)).put("canResume", stateFile(g, 0).exists());
+            for (String k : new String[]{"kind", "titleEn", "highlightEn", "featuresEn", "guest", "author", "creditJa", "creditEn", "warnJa", "warnEn"}) if (g.info.has(k)) o.put(k, g.info.get(k));
+            File s = new File(stateDir(g), "shot.png");
+            o.put("shot", s.exists() ? "/shot/" + g.id + ".png?" + s.lastModified() : g.assetRom && hasAsset("shots/" + g.id + ".png") ? "/shot/" + g.id + ".png" : JSONObject.NULL);
+            a.put(o);
+        } catch (JSONException ignored) {}
+        return a.toString();
+    }
+}

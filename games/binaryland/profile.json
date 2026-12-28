@@ -1,0 +1,21 @@
+{
+ "id": "BINARYLAND",
+ "name": "Binary Land (Japan)",
+ "platform": "NES",
+ "gameIds": ["F5F435B1"],
+ "dataPoints": [
+  {"id": "round", "type": "u8", "size": 1, "addresses": {"default": "0x001D"}},
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x001E"}},
+  {"id": "t2", "type": "u8", "size": 1, "addresses": {"default": "0x0055"}},
+  {"id": "t1", "type": "u8", "size": 1, "addresses": {"default": "0x0056"}},
+  {"id": "t0", "type": "u8", "size": 1, "addresses": {"default": "0x0057"}},
+  {"id": "gx", "type": "u8", "size": 1, "addresses": {"default": "0x0502"}},
+  {"id": "gy", "type": "u8", "size": 1, "addresses": {"default": "0x0503"}},
+  {"id": "mx", "type": "u8", "size": 1, "addresses": {"default": "0x050A"}},
+  {"id": "my", "type": "u8", "size": 1, "addresses": {"default": "0x050B"}},
+  {"id": "gs", "type": "u8", "size": 1, "addresses": {"default": "0x0500"}},
+  {"id": "ms", "type": "u8", "size": 1, "addresses": {"default": "0x0508"}},
+  {"id": "map", "type": "bytes", "size": 204, "addresses": {"default": "0x0400"}},
+  {"id": "objs", "type": "bytes", "size": 48, "addresses": {"default": "0x0510"}}
+ ]
+}

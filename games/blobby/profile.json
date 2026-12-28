@@ -1,0 +1,160 @@
+{
+ "id": "BLOBBY",
+ "name": "Fushigi na Blobby - Blobania no Kiki (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "1B7BD879"
+ ],
+ "dataPoints": [
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A3"
+   }
+  },
+  {
+   "id": "sel",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0099"
+   }
+  },
+  {
+   "id": "takara",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x034C"
+   }
+  },
+  {
+   "id": "col",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00EF"
+   }
+  },
+  {
+   "id": "c0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02BF"
+   }
+  },
+  {
+   "id": "c1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02C1"
+   }
+  },
+  {
+   "id": "c2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02C3"
+   }
+  },
+  {
+   "id": "c3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02C5"
+   }
+  },
+  {
+   "id": "c4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02C7"
+   }
+  },
+  {
+   "id": "c5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02C9"
+   }
+  },
+  {
+   "id": "c6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02CB"
+   }
+  },
+  {
+   "id": "c7",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02CD"
+   }
+  },
+  {
+   "id": "c8",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02CF"
+   }
+  },
+  {
+   "id": "c9",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02D1"
+   }
+  },
+  {
+   "id": "c10",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02D3"
+   }
+  },
+  {
+   "id": "c11",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02D5"
+   }
+  },
+  {
+   "id": "c12",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02D7"
+   }
+  },
+  {
+   "id": "c13",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x02D9"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "実測（tools/nesrun.py）",
+   "reason": "番地はエミュレータで確かめた"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 通信の権限は持たない（ネットには一切つながない） -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.gamepad" android:required="false" />
+    <application android:label="@string/app_name" android:icon="@drawable/icon" android:theme="@style/App" android:appCategory="game"
+        android:allowBackup="true" android:resizeableActivity="true" android:largeHeap="true">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|density|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- 素材づくり．エミュのコアは1プロセスに1つなので，本体と別のプロセスで動かし，1手順ごとに終わらせる -->
+        <service android:name=".BuildService" android:process=":build" android:exported="false" />
+    </application>
+</manifest>

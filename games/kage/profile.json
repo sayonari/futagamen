@@ -1,0 +1,42 @@
+{
+  "id": "KAGE",
+  "name": "Kage (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "98977591"
+  ],
+  "dataPoints": [
+    {
+      "id": "hp",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x06F0"
+      }
+    },
+    {
+      "id": "sub",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0662"
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "自前の解析（実測）",
+      "reason": "メモリ番地"
+    }
+  ],
+  "extPoints": [
+    {
+      "id": "xSpr",
+      "type": "bytes",
+      "size": 256,
+      "addresses": {
+        "default": "0x0200"
+      }
+    }
+  ]
+}

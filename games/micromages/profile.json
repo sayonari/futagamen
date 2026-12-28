@@ -1,0 +1,100 @@
+{
+ "id": "MICROMAGES",
+ "name": "Micro Mages",
+ "platform": "NES",
+ "gameIds": [
+  "4E6B9078"
+ ],
+ "dataPoints": [
+  {
+   "id": "mode",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x001A"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0072"
+   }
+  },
+  {
+   "id": "lv",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00BC"
+   }
+  },
+  {
+   "id": "diff",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x006F"
+   }
+  },
+  {
+   "id": "chest",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007F"
+   }
+  },
+  {
+   "id": "fairy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0440"
+   }
+  },
+  {
+   "id": "cl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00CC"
+   }
+  },
+  {
+   "id": "ch",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00CE"
+   }
+  },
+  {
+   "id": "s1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x05F5"
+   }
+  },
+  {
+   "id": "s2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x05FA"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "Data Crystal「Micro Mages/RAM map」",
+   "reason": "残機・面・むずかしさ・宝箱・妖精の番地（実測で確認）"
+  },
+  {
+   "name": "実測（tools/nesrun.py）",
+   "reason": "カメラ位置・得点・プレイ中の見分け"
+  }
+ ]
+}

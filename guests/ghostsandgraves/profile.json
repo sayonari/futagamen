@@ -1,0 +1,188 @@
+{
+ "id": "GAGV",
+ "name": "Ghosts And Graves",
+ "platform": "NES",
+ "gameIds": [
+  "793B09F7"
+ ],
+ "dataPoints": [
+  {
+   "id": "type",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0031"
+   }
+  },
+  {
+   "id": "h",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0036"
+   }
+  },
+  {
+   "id": "w",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0037"
+   }
+  },
+  {
+   "id": "ok",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005D"
+   }
+  },
+  {
+   "id": "cx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0060"
+   }
+  },
+  {
+   "id": "cy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0061"
+   }
+  },
+  {
+   "id": "wait",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0070"
+   }
+  },
+  {
+   "id": "twait",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0078"
+   }
+  },
+  {
+   "id": "step",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0079"
+   }
+  },
+  {
+   "id": "prev",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007A"
+   }
+  },
+  {
+   "id": "scr",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007B"
+   }
+  },
+  {
+   "id": "tmode",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x002C"
+   }
+  },
+  {
+   "id": "all",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x001C"
+   }
+  },
+  {
+   "id": "cols",
+   "type": "bytes",
+   "size": 10,
+   "addresses": {
+    "default": "0x003C"
+   }
+  },
+  {
+   "id": "rows",
+   "type": "bytes",
+   "size": 11,
+   "addresses": {
+    "default": "0x0046"
+   }
+  },
+  {
+   "id": "board",
+   "type": "bytes",
+   "size": 110,
+   "addresses": {
+    "default": "0x066E"
+   }
+  },
+  {
+   "id": "ans",
+   "type": "bytes",
+   "size": 110,
+   "addresses": {
+    "default": "0x0600"
+   }
+  },
+  {
+   "id": "time",
+   "type": "bytes",
+   "size": 4,
+   "addresses": {
+    "default": "0x0028"
+   }
+  }
+ ],
+ "extPoints": [
+  {
+   "id": "world",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x6000"
+   }
+  },
+  {
+   "id": "level",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x6001"
+   }
+  },
+  {
+   "id": "tut",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x6002"
+   }
+  },
+  {
+   "id": "magic",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x6003"
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "LEMMINGS",
+ "name": "Lemmings (USA)",
+ "platform": "NES",
+ "gameIds": ["A69F29FA"],
+ "dataPoints": [
+  {"id": "sel", "type": "u8", "size": 1, "addresses": {"default": "0x00E4"}},
+  {"id": "c0", "type": "u8", "size": 1, "addresses": {"default": "0x00B5"}},
+  {"id": "c1", "type": "u8", "size": 1, "addresses": {"default": "0x00B6"}},
+  {"id": "c2", "type": "u8", "size": 1, "addresses": {"default": "0x00B7"}},
+  {"id": "c3", "type": "u8", "size": 1, "addresses": {"default": "0x00B8"}},
+  {"id": "c4", "type": "u8", "size": 1, "addresses": {"default": "0x00B9"}},
+  {"id": "c5", "type": "u8", "size": 1, "addresses": {"default": "0x00BA"}},
+  {"id": "c6", "type": "u8", "size": 1, "addresses": {"default": "0x00BB"}},
+  {"id": "c7", "type": "u8", "size": 1, "addresses": {"default": "0x00BC"}},
+  {"id": "tm", "type": "u8", "size": 1, "addresses": {"default": "0x00BD"}},
+  {"id": "ts1", "type": "u8", "size": 1, "addresses": {"default": "0x00BE"}},
+  {"id": "ts0", "type": "u8", "size": 1, "addresses": {"default": "0x00BF"}},
+  {"id": "need", "type": "u8", "size": 1, "addresses": {"default": "0x00B2"}},
+  {"id": "total", "type": "u8", "size": 1, "addresses": {"default": "0x00E1"}},
+  {"id": "rest", "type": "u8", "size": 1, "addresses": {"default": "0x00B3"}},
+  {"id": "active", "type": "u8", "size": 1, "addresses": {"default": "0x00F5"}},
+  {"id": "saved", "type": "u8", "size": 1, "addresses": {"default": "0x00DD"}},
+  {"id": "lvl", "type": "u8", "size": 1, "addresses": {"default": "0x0089"}},
+  {"id": "s0y", "type": "u8", "size": 1, "addresses": {"default": "0x0200"}}
+ ]
+}

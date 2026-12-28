@@ -1,0 +1,53 @@
+{
+ "id": "ROCKMAN5",
+ "name": "Rockman 5 - Blues no Wana! (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "FDDF2135"
+ ],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x0026" } },
+  { "id": "lgauge", "type": "u8", "size": 1, "addresses": { "default": "0x002D" } },
+  { "id": "bgauge", "type": "u8", "size": 1, "addresses": { "default": "0x002F" } },
+  { "id": "state", "type": "u8", "size": 1, "addresses": { "default": "0x0030" } },
+  { "id": "weapon", "type": "u8", "size": 1, "addresses": { "default": "0x0032" } },
+  { "id": "charge", "type": "u8", "size": 1, "addresses": { "default": "0x0038" } },
+  { "id": "f54", "type": "u8", "size": 1, "addresses": { "default": "0x0054" } },
+  { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0x006C" } },
+  { "id": "letters", "type": "u8", "size": 1, "addresses": { "default": "0x006D" } },
+  { "id": "beat", "type": "u8", "size": 1, "addresses": { "default": "0x006E" } },
+  { "id": "hp", "type": "u8", "size": 1, "addresses": { "default": "0x00B0" } },
+  { "id": "en1", "type": "u8", "size": 1, "addresses": { "default": "0x00B1" } },
+  { "id": "en2", "type": "u8", "size": 1, "addresses": { "default": "0x00B2" } },
+  { "id": "en3", "type": "u8", "size": 1, "addresses": { "default": "0x00B3" } },
+  { "id": "en4", "type": "u8", "size": 1, "addresses": { "default": "0x00B4" } },
+  { "id": "en5", "type": "u8", "size": 1, "addresses": { "default": "0x00B5" } },
+  { "id": "en6", "type": "u8", "size": 1, "addresses": { "default": "0x00B6" } },
+  { "id": "en7", "type": "u8", "size": 1, "addresses": { "default": "0x00B7" } },
+  { "id": "en8", "type": "u8", "size": 1, "addresses": { "default": "0x00B8" } },
+  { "id": "en9", "type": "u8", "size": 1, "addresses": { "default": "0x00B9" } },
+  { "id": "en10", "type": "u8", "size": 1, "addresses": { "default": "0x00BA" } },
+  { "id": "en11", "type": "u8", "size": 1, "addresses": { "default": "0x00BB" } },
+  { "id": "en12", "type": "u8", "size": 1, "addresses": { "default": "0x00BC" } },
+  { "id": "etank", "type": "u8", "size": 1, "addresses": { "default": "0x00BD" } },
+  { "id": "mtank", "type": "u8", "size": 1, "addresses": { "default": "0x00BE" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x00BF" } },
+  { "id": "sprbank", "type": "u8", "size": 1, "addresses": { "default": "0x00ED" } },
+  { "id": "pflag", "type": "u8", "size": 1, "addresses": { "default": "0x0300" } },
+  { "id": "o1", "type": "u8", "size": 1, "addresses": { "default": "0x0301" } },
+  { "id": "o2", "type": "u8", "size": 1, "addresses": { "default": "0x0302" } },
+  { "id": "o3", "type": "u8", "size": 1, "addresses": { "default": "0x0303" } },
+  { "id": "o4", "type": "u8", "size": 1, "addresses": { "default": "0x0304" } },
+  { "id": "o5", "type": "u8", "size": 1, "addresses": { "default": "0x0305" } },
+  { "id": "bossid", "type": "u8", "size": 1, "addresses": { "default": "0x0308" } },
+  { "id": "bosshp", "type": "u8", "size": 1, "addresses": { "default": "0x0458" } },
+  { "id": "pal1", "type": "u8", "size": 1, "addresses": { "default": "0x0612" } },
+  { "id": "pal2", "type": "u8", "size": 1, "addresses": { "default": "0x0613" } }
+ ],
+ "credits": [
+  {
+   "name": "Data Crystal（Mega Man 5 RAM map）",
+   "reason": "メモリ番地の手がかり（日本版で実測して確認）"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "MicroMagesDS",
+  "type": "theme",
+  "targetProfileId": "MICROMAGES",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "Micro Mages 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "塔をのぼった高さ・やられた高さの記録・残機・妖精・宝箱の数・面ごとのやられた回数を2画面目に表示する（1人用）",
+    "minAppVersion": 1
+  }
+}

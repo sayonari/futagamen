@@ -1,0 +1,39 @@
+{
+  "id": "YOUKAI",
+  "name": "Youkai Douchuuki (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "C811DC7A"
+  ],
+  "dataPoints": [
+    { "id": "power", "type": "u8", "size": 1, "addresses": { "default": "0x03C3" } },
+    { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0x00D0" } },
+    { "id": "pi0", "type": "u8", "size": 1, "addresses": { "default": "0x03CE" } },
+    { "id": "pi1", "type": "u8", "size": 1, "addresses": { "default": "0x03CF" } },
+    { "id": "pi2", "type": "u8", "size": 1, "addresses": { "default": "0x03D0" } },
+    { "id": "pi3", "type": "u8", "size": 1, "addresses": { "default": "0x03D1" } },
+    { "id": "pi4", "type": "u8", "size": 1, "addresses": { "default": "0x03D2" } },
+    { "id": "pend", "type": "u8", "size": 1, "addresses": { "default": "0x03CD" } },
+    { "id": "pend2", "type": "u8", "size": 1, "addresses": { "default": "0x03D3" } },
+    { "id": "mo0", "type": "u8", "size": 1, "addresses": { "default": "0x03DA" } },
+    { "id": "mo1", "type": "u8", "size": 1, "addresses": { "default": "0x03DB" } },
+    { "id": "mo2", "type": "u8", "size": 1, "addresses": { "default": "0x03DC" } },
+    { "id": "mo3", "type": "u8", "size": 1, "addresses": { "default": "0x03DD" } },
+    { "id": "mo4", "type": "u8", "size": 1, "addresses": { "default": "0x03DE" } },
+    { "id": "it0", "type": "u8", "size": 1, "addresses": { "default": "0x03F1" } },
+    { "id": "it1", "type": "u8", "size": 1, "addresses": { "default": "0x03F2" } },
+    { "id": "it2", "type": "u8", "size": 1, "addresses": { "default": "0x03F3" } },
+    { "id": "it3", "type": "u8", "size": 1, "addresses": { "default": "0x03F4" } },
+    { "id": "it4", "type": "u8", "size": 1, "addresses": { "default": "0x03F5" } },
+    { "id": "it5", "type": "u8", "size": 1, "addresses": { "default": "0x03F6" } },
+    { "id": "it6", "type": "u8", "size": 1, "addresses": { "default": "0x03F7" } },
+    { "id": "it7", "type": "u8", "size": 1, "addresses": { "default": "0x03F8" } },
+    { "id": "it8", "type": "u8", "size": 1, "addresses": { "default": "0x03F9" } },
+    { "id": "it9", "type": "u8", "size": 1, "addresses": { "default": "0x03FA" } },
+    { "id": "it10", "type": "u8", "size": 1, "addresses": { "default": "0x03FB" } },
+    { "id": "it11", "type": "u8", "size": 1, "addresses": { "default": "0x03FC" } }
+  ],
+  "extPoints": [
+    { "id": "piQueue", "type": "bytes", "size": 7, "addresses": { "default": "0x03CD" } }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "ghostsandgraves",
+  "title": "ゴースト・アンド・グレイブス",
+  "titleEn": "Ghosts And Graves",
+  "rom": "ghostsandgraves.nes",
+  "crc": "A14EA54A",
+  "guest": true,
+  "author": "Anthony Bongers",
+  "year": "2025",
+  "players": "1",
+  "kind": "puz",
+  "kana": "ごーすとあんどぐれいぶす",
+  "highlight": "墓の隣に幽霊を1体ずつ．数字を手がかりに解く700問",
+  "features": [
+    "25の世界，全700問の大ボリューム",
+    "数字が隠れる「照れ屋」の問題",
+    "掘って確かめられない上級問題",
+    "時間と競う問題もある",
+    "解いた所まで自動で記録"
+  ],
+  "highlightEn": "One ghost beside each grave: 700 logic puzzles",
+  "featuresEn": [
+    "25 worlds, 700 puzzles",
+    "Shy Ghost: some numbers are hidden",
+    "No Shovel: pure logic only",
+    "Time Attack races the clock",
+    "Progress is saved"
+  ],
+  "creditJa": "作：Anthony Bongers　Unlicense（公有）",
+  "creditEn": "By Anthony Bongers. Unlicense (public domain)",
+  "creditLong": "作者 Anthony Bongers．Unlicense（公有に置く宣言）．音の再生部品は FamiStudio Sound Engine（Mathieu Gauthier）．",
+  "creditLongEn": "By Anthony Bongers. Released under the Unlicense. Sound engine: FamiStudio Sound Engine by Mathieu Gauthier.",
+  "license": "Unlicense",
+  "licenseUrl": "https://github.com/AnthonyBongers/GhostsAndGraves/blob/release_1.0.3/LICENSE",
+  "homeUrl": "https://github.com/AnthonyBongers/GhostsAndGraves",
+  "sourceUrl": "https://github.com/AnthonyBongers/GhostsAndGraves",
+  "version": "1.0.3",
+  "commit": "73551ab5cfc3414f4227f156762ebaf5aa87b8b4",
+  "romOriginalName": "Ghosts_And_Graves.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE"
+  ]
+}

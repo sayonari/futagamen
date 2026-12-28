@@ -1,0 +1,16 @@
+{
+  "id": "Tetris2UsaDS",
+  "type": "theme",
+  "targetProfileId": "TETRIS2USA",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "テトリス2（北米版）2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.2.0",
+    "description": "盤面・色別残数・フラッシュ・接地予測・安全条件付きホールドと記録",
+    "minAppVersion": 1
+  }
+}

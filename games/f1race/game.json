@@ -1,0 +1,12 @@
+{
+ "id": "f1race",
+ "title": "F1レース",
+ "rom": "f1race.nes",
+ "crc": "E0604F76",
+ "profileId": "F1RACE",
+ "themeId": "F1RaceDS",
+ "steps": [
+  "capture_circuits.py"
+ ],
+ "frames": 200635
+}

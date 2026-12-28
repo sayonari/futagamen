@@ -1,0 +1,33 @@
+# 効果音 (本体矩形波2 = @S, ノイズ = @X)．数値が大きいほど優先
+sfx shot 1
+@S: @fxdec v10 S30 o6 g%5
+sfx hit 2
+@S: @fxdec v12 S-20 o4 c%4
+sfx boom 4
+@X: @nfxdec v13 n8%3 n10%4 n12%6 n14%8
+@S: @fxdec v10 S60 o4 c%8
+sfx die 9
+@X: @nfxlong v15 n6%6 n9%8 n11%10 n13%14 n15%20
+@S: @fxlong v12 S40 o5 c%40
+sfx mirage 5
+@S: @fx25 v13 o5 c%3 e%3 g%3 o6 c%3 e%3 g%6
+sfx blast 8
+@X: @nfxlong v15 n4%4 n7%6 n10%10 n13%16
+@S: @fxlong v13 S-12 o3 c%30
+sfx absorb 3
+@S: @fxdec v13 S-40 o5 e%5
+sfx item 6
+@S: @fx25 v13 o6 c%4 g%4 o7 c%8
+sfx eshot 1
+@X: @nfxdec v13 n2%3
+sfx tink 2
+@S: @fxdec v13 o7 e%2 o7 b%3
+sfx warn 9
+@S: @fx v14 o5 [a%10 r%4 a%10 r%4 f%10 r%4 f%10 r%4]3
+sfx bossboom 9
+@X: @nfxlong v15 [n12%8 n14%10 n10%6 n15%12]4 n15%30
+@S: @fxlong v13 S30 o4 [c%20 o3 g%20]3
+sfx select 3
+@S: @fx25 v12 o6 e%3
+sfx start 7
+@S: @fx25 v13 o5 c%4 g%4 o6 c%4 e%4 g%10

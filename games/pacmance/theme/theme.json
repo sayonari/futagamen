@@ -1,0 +1,16 @@
+{
+  "id": "PacmanceDS",
+  "type": "theme",
+  "targetProfileId": "PACMANCE",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "パックマンCE 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "残り時間の大きな表示，得点のペースと最終得点の見こみ，モードべつの自己ベストを2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

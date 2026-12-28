@@ -1,0 +1,13 @@
+{
+ "id": "golf",
+ "title": "ゴルフ",
+ "rom": "golf.nes",
+ "crc": "5C9063E0",
+ "profileId": "GOLF",
+ "themeId": "GolfDS",
+ "steps": [
+  "capture_green.py",
+  "capture_holes.py"
+ ],
+ "frames": 27428
+}

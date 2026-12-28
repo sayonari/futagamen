@@ -1,0 +1,12 @@
+{
+ "id": "youkai",
+ "title": "妖怪道中記",
+ "rom": "youkai.nes",
+ "crc": "C811DC7A",
+ "profileId": "YOUKAI",
+ "themeId": "YoukaiDS",
+ "steps": [
+  "capture_icons.py"
+ ],
+ "frames": 1050
+}

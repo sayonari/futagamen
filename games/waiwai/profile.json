@@ -1,0 +1,39 @@
+{
+ "id": "WAIWAI",
+ "name": "Wai Wai World (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "8A96E00D"
+ ],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x0030" } },
+  { "id": "base", "type": "u8", "size": 1, "addresses": { "default": "0x003B" } },
+  { "id": "pause", "type": "u8", "size": 1, "addresses": { "default": "0x0025" } },
+  { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0x0036" } },
+  { "id": "req", "type": "u8", "size": 1, "addresses": { "default": "0x0066" } },
+  { "id": "two", "type": "u8", "size": 1, "addresses": { "default": "0x001D" } },
+  { "id": "sel", "type": "u8", "size": 1, "addresses": { "default": "0x07C8" } },
+  { "id": "cur", "type": "u8", "size": 1, "addresses": { "default": "0x07CA" } },
+  { "id": "sel2", "type": "u8", "size": 1, "addresses": { "default": "0x07C9" } },
+  { "id": "hp0", "type": "u8", "size": 1, "addresses": { "default": "0x07D0" } },
+  { "id": "hp1", "type": "u8", "size": 1, "addresses": { "default": "0x07D1" } },
+  { "id": "hp2", "type": "u8", "size": 1, "addresses": { "default": "0x07D2" } },
+  { "id": "hp3", "type": "u8", "size": 1, "addresses": { "default": "0x07D3" } },
+  { "id": "hp4", "type": "u8", "size": 1, "addresses": { "default": "0x07D4" } },
+  { "id": "hp5", "type": "u8", "size": 1, "addresses": { "default": "0x07D5" } },
+  { "id": "hp6", "type": "u8", "size": 1, "addresses": { "default": "0x07D6" } },
+  { "id": "hp7", "type": "u8", "size": 1, "addresses": { "default": "0x07D7" } },
+  { "id": "got", "type": "u8", "size": 1, "addresses": { "default": "0x07D8" } },
+  { "id": "viper", "type": "u8", "size": 1, "addresses": { "default": "0x07DB" } },
+  { "id": "twin", "type": "u8", "size": 1, "addresses": { "default": "0x07DC" } },
+  { "id": "bl", "type": "u8", "size": 1, "addresses": { "default": "0x07DD" } },
+  { "id": "bh", "type": "u8", "size": 1, "addresses": { "default": "0x07DE" } },
+  { "id": "keys", "type": "u8", "size": 1, "addresses": { "default": "0x07DF" } }
+ ],
+ "credits": [
+  {
+   "name": "実測（Mesen コア）と逆アセンブル",
+   "reason": "メモリ番地はすべて日本版で調べた"
+  }
+ ]
+}

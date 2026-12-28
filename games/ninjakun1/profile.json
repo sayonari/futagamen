@@ -1,0 +1,72 @@
+{
+ "id": "NINJAKUN1",
+ "name": "Ninja-kun - Majou no Bouken (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "A222F5A0"
+ ],
+ "dataPoints": [
+  {
+   "id": "mode",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x001C"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0021"
+   }
+  },
+  {
+   "id": "scene",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0022"
+   }
+  },
+  {
+   "id": "time",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x002A"
+   }
+  },
+  {
+   "id": "kill",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0025"
+   }
+  },
+  {
+   "id": "sl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0060"
+   }
+  },
+  {
+   "id": "sh",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0061"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "実測（tools/nesrun.py）",
+   "reason": "番地はすべてエミュレータで確かめた"
+  }
+ ]
+}

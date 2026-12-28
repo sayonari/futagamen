@@ -1,0 +1,88 @@
+{
+ "id": "CITYCONNECTION",
+ "name": "City Connection (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "20F98977"
+ ],
+ "dataPoints": [
+  {
+   "id": "demo",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0031"
+   }
+  },
+  {
+   "id": "sc",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0037"
+   }
+  },
+  {
+   "id": "sch",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0038"
+   }
+  },
+  {
+   "id": "stage",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003D"
+   }
+  },
+  {
+   "id": "title",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005F"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A2"
+   }
+  },
+  {
+   "id": "oil",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A4"
+   }
+  },
+  {
+   "id": "km",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A5"
+   }
+  },
+  {
+   "id": "kmh",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A6"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "自前の実測",
+   "reason": "メモリ番地"
+  }
+ ]
+}

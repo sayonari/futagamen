@@ -1,0 +1,136 @@
+{
+ "id": "DONKEYKONG3",
+ "name": "Donkey Kong 3 (World)",
+ "platform": "NES",
+ "gameIds": [
+  "B3D74C0D"
+ ],
+ "dataPoints": [
+  {
+   "id": "sc0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0081"
+   }
+  },
+  {
+   "id": "sc1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0082"
+   }
+  },
+  {
+   "id": "sc2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0083"
+   }
+  },
+  {
+   "id": "time",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004E"
+   }
+  },
+  {
+   "id": "attract",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003A"
+   }
+  },
+  {
+   "id": "round",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0061"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0092"
+   }
+  },
+  {
+   "id": "bugs",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x006A"
+   }
+  },
+  {
+   "id": "flowers",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0075"
+   }
+  },
+  {
+   "id": "f0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0070"
+   }
+  },
+  {
+   "id": "f1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0071"
+   }
+  },
+  {
+   "id": "f2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0072"
+   }
+  },
+  {
+   "id": "f3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0073"
+   }
+  },
+  {
+   "id": "f4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0074"
+   }
+  },
+  {
+   "id": "kong",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00C2"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "自前の実測",
+   "reason": "メモリ番地"
+  }
+ ]
+}

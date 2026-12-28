@@ -1,0 +1,13 @@
+{
+ "id":"ZGUNDAM","name":"Kidou Senshi Z Gundam - Hot Scramble (Japan)","platform":"NES","gameIds":["CE07194F"],
+ "dataPoints":[
+  {"id":"energy","type":"u8","size":1,"addresses":{"default":"0x007E"}},
+  {"id":"power1","type":"u8","size":1,"addresses":{"default":"0x0079"}},
+  {"id":"power2","type":"u8","size":1,"addresses":{"default":"0x007A"}},
+  {"id":"stage","type":"u8","size":1,"addresses":{"default":"0x0010"}}
+ ],
+ "extPoints":[
+  {"id":"scoreDigits","type":"bytes","size":8,"addresses":{"default":"0x0008"}},
+  {"id":"hud","type":"bytes","size":128,"addresses":{"default":"0x12B00"}}
+ ]
+}

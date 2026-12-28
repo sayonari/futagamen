@@ -1,0 +1,16 @@
+{
+  "id": "DuckhuntDS",
+  "type": "theme",
+  "targetProfileId": "DUCKHUNT",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ダックハント 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "ラウンド，何羽めか，残りの弾，当てた数，得点，記録帳を2画面目に表示する（読めた範囲）",
+    "minAppVersion": 1
+  }
+}

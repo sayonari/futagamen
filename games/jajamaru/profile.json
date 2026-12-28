@@ -1,0 +1,21 @@
+{
+ "id": "JAJAMARU",
+ "name": "Ninja Jajamaru-kun (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "D97595A3"
+ ],
+ "dataPoints": [
+  { "id": "scene", "type": "u8", "size": 1, "addresses": { "default": "0x0022" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x0021" } },
+  { "id": "petals", "type": "u8", "size": 1, "addresses": { "default": "0x0026" } },
+  { "id": "items", "type": "u8", "size": 1, "addresses": { "default": "0x002F" } },
+  { "id": "time", "type": "u8", "size": 1, "addresses": { "default": "0x002A" } }
+ ],
+ "credits": [
+  {
+   "name": "自前の解析（実測）",
+   "reason": "メモリ番地"
+  }
+ ]
+}

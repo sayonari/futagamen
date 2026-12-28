@@ -1,0 +1,122 @@
+{
+  "id": "KINGKONG2",
+  "name": "King Kong 2 - Ikari no Megaton Punch (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "B06C0674"
+  ],
+  "dataPoints": [
+    {
+      "id": "ll",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0062"
+      }
+    },
+    {
+      "id": "lh",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0063"
+      }
+    },
+    {
+      "id": "lives",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0035"
+      }
+    },
+    {
+      "id": "world",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x004A"
+      }
+    },
+    {
+      "id": "room",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0070"
+      }
+    },
+    {
+      "id": "rock",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0547"
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "実測（tools/nesrun.py）",
+      "reason": "番地はすべてエミュレータで確かめた"
+    }
+  ],
+  "extPoints": [
+    {
+      "id": "exRoom",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x4b"
+      }
+    },
+    {
+      "id": "exX",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x503"
+      }
+    },
+    {
+      "id": "exY",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x505"
+      }
+    },
+    {
+      "id": "exKeys",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0054"
+      }
+    },
+    {
+      "id": "exNT",
+      "type": "bytes",
+      "size": 1024,
+      "addresses": {
+        "default": "0x12000"
+      }
+    },
+    {
+      "id": "exCHR",
+      "type": "bytes",
+      "size": 4096,
+      "addresses": {
+        "default": "0x11000"
+      }
+    },
+    {
+      "id": "exPal",
+      "type": "bytes",
+      "size": 16,
+      "addresses": {
+        "default": "0x13F00"
+      }
+    }
+  ]
+}

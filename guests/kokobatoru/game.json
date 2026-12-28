@@ -1,0 +1,46 @@
+{
+  "id": "kokobatoru",
+  "title": "ココバトル2",
+  "titleEn": "Coco Battle Royale II (Japanese edition)",
+  "rom": "kokobatoru.nes",
+  "crc": "E17701EA",
+  "guest": true,
+  "author": "Rodrigo Dornelles（PsyWave Games）",
+  "year": "2022",
+  "players": "1-4",
+  "kind": "act",
+  "kana": "ここばとる2",
+  "highlight": "にわとりの群れにまぎれた相手を見抜いて倒す，生き残り戦",
+  "features": [
+    "人が動かす鳥はどれかを見抜く",
+    "自分も群れのふりをして近づく",
+    "1試合が短くて何度も遊べる",
+    "最大4人で遊べる作り",
+    "にぎやかなにわとり20羽"
+  ],
+  "highlightEn": "Find the real rivals in a flock of roosters",
+  "featuresEn": [
+    "Spot which bird is a real player",
+    "Blend in, then strike",
+    "Quick rounds",
+    "Made for up to four players",
+    "Twenty noisy roosters"
+  ],
+  "creditJa": "作：Rodrigo Dornelles（PsyWave Games）　GPLv3",
+  "creditEn": "By Rodrigo Dornelles (PsyWave Games). GPLv3",
+  "creditLong": "作者 Rodrigo Dornelles（PsyWave Games）．GPL-3.0．部品として neslib・FamiTone2（Shiru），4人用の操作の読み取り（Micro Mages の作者が公開した部品）を使用．",
+  "creditLongEn": "By Rodrigo Dornelles (PsyWave Games). GPL-3.0. Uses neslib and FamiTone2 by Shiru, and the public 4-player controller routine by the authors of Micro Mages.",
+  "license": "GPL-3.0",
+  "licenseUrl": "https://github.com/psywave-games/coco-battle-royale-2/blob/0.4.0/LICENSE",
+  "homeUrl": "https://psywave-games.github.io/coco-battle-royale-2/",
+  "sourceUrl": "https://github.com/psywave-games/coco-battle-royale-2",
+  "version": "0.4.0",
+  "commit": "468e078a3eb063940def0c29143bcd3c748e5672",
+  "romOriginalName": "kokobatoru221106.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "NinjaKun2DS",
+  "type": "theme",
+  "targetProfileId": "NINJAKUN2",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "忍者くん 阿修羅ノ章 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "歩いた所が浮かびあがる，忍者くんの旅の地図．",
+    "minAppVersion": 1
+  }
+}

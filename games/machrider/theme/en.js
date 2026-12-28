@@ -1,0 +1,21 @@
+window.DS_EN = {
+  "ゲーム画面には出ない値": "Not shown in the game",
+  "十字キー上下で切り替え": "D-pad Up/Down to shift",
+  "最高速度 #": "Top speed #",
+  "クラッシュ # 回（# 回でおよそ # 減る）": "Crashes # (about #3 energy each)",
+  "あと # 回で尽きる": "# more crashes until empty",
+  "ゴール予想（今のペース）": "Finish estimate (current pace)",
+  "走り出すと計算します": "Calculated once you start",
+  "ゴールまで # 秒": "Finish in # sec",
+  "ゴールまで 止まっている": "Finish: stopped",
+  "エネルギー # 秒ぶん": "Energy: # sec left",
+  "エネルギー 減っていない": "Energy: not draining",
+  "○ このまま行けば届く": "○ On pace to finish",
+  "× 足りない．急げ！": "× Not enough. Hurry!",
+  "これまでの最長 # km": "Best distance # km",
+  "モード別の記録": "Records by mode",
+  "あそんだ回数 #": "Plays #",
+  "走った距離の最長 # km": "Longest ride # km",
+  "DIST の最長 # km": "Best DIST # km",
+  "区間クリア # 回": "Sectors cleared #"
+};

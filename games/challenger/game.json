@@ -1,0 +1,13 @@
+{
+ "id": "challenger",
+ "title": "チャレンジャー",
+ "rom": "challenger.nes",
+ "crc": "73418721",
+ "profileId": "CHALLENGER",
+ "themeId": "ChallengerDS",
+ "steps": [
+  "capture_world.py",
+  "capture_items.py"
+ ],
+ "frames": 10937
+}

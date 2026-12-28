@@ -1,0 +1,16 @@
+{
+  "id": "DoraemonDS",
+  "type": "theme",
+  "targetProfileId": "DORAEMON",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ドラえもん 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "エネルギー・残機・ひみつ道具（タッチで持ち替え）・仲間・ボスの体力・ワールドごとの進み具合と自動地図・マイクの代わりのボタン・かくしヒント・やられた回数を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

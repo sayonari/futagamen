@@ -1,0 +1,106 @@
+{
+  "id": "DRAGONSLAIR",
+  "name": "Dragon's Lair (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "C48DDB52"
+  ],
+  "dataPoints": [
+    {
+      "id": "l1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x05C9"
+      }
+    },
+    {
+      "id": "l0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x05CA"
+      }
+    },
+    {
+      "id": "en",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0335"
+      }
+    },
+    {
+      "id": "x",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x033E"
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "自前の解析（実測）",
+      "reason": "メモリ番地"
+    }
+  ],
+  "extPoints": [
+    {
+      "id": "exStage",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x5a9"
+      }
+    },
+    {
+      "id": "exWeapon",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x5ab"
+      }
+    },
+    {
+      "id": "exWorldX",
+      "type": "bytes",
+      "size": 2,
+      "addresses": {
+        "default": "0x348"
+      }
+    },
+    {
+      "id": "exNT",
+      "type": "bytes",
+      "size": 1024,
+      "addresses": {
+        "default": "0x12000"
+      }
+    },
+    {
+      "id": "exCHR",
+      "type": "bytes",
+      "size": 4096,
+      "addresses": {
+        "default": "0x10000"
+      }
+    },
+    {
+      "id": "exPal",
+      "type": "bytes",
+      "size": 16,
+      "addresses": {
+        "default": "0x13F00"
+      }
+    },
+    {
+      "id": "exHud",
+      "type": "bytes",
+      "size": 256,
+      "addresses": {
+        "default": "0x12000"
+      }
+    }
+  ]
+}

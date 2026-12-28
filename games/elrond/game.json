@@ -1,0 +1,12 @@
+{
+ "id": "elrond",
+ "title": "伝説の騎士エルロンド",
+ "rom": "elrond.nes",
+ "crc": "A72FDE03",
+ "profileId": "ELROND",
+ "themeId": "ElrondDS",
+ "steps": [
+  "capture_art.py"
+ ],
+ "frames": 1910
+}

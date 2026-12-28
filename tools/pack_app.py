@@ -1,0 +1,75 @@
+"""アプリ（android/）に入れるものを組み立てる．
+  python3 tools/pack_app.py            … dist/app/packs/（配布してよいもの：下画面のプログラムと番地の表．原作由来の素材は入れない）"""
+import json, os, re, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gamelib
+R = gamelib.ROOT; APP = os.path.join(R, "dist", "app")
+
+
+def originals(top="originals"):
+    """同梱する作品のフォルダ名．originals＝自作，guests＝再配布が許されたほかの作者の作品"""
+    out = []
+    for d in sorted(os.listdir(os.path.join(R, top))) if os.path.isdir(os.path.join(R, top)) else []:
+        j = os.path.join(R, top, d, "game.json")
+        try: ok = os.path.exists(os.path.join(R, top, d, json.load(open(j))["rom"]))      # 作りかけ（ROM がまだ無い）は入れない
+        except (OSError, ValueError, KeyError): ok = False
+        if ok: out.append(d)
+    return out
+
+
+def entry(d, gid, st, original=False):
+    g = json.load(open(os.path.join(d, "game.json"))); e = {"id": gid, "title": g["title"], "crc": [g["crc"].upper()] if g.get("crc") else [], "original": original}
+    for k in ("highlight", "features", "caveats", "writes", "kana", "kind", "titleEn", "highlightEn", "featuresEn", "guest", "author", "creditJa", "creditEn", "warnJa", "warnEn", "nc", "map"):
+        if k in st: e[k] = st[k]
+        elif k in g: e[k] = g[k]
+    prof, th = os.path.join(d, "profile.json"), os.path.join(d, "theme")
+    e["theme"] = os.path.exists(prof) and os.path.exists(os.path.join(th, "app.js"))
+    if e["theme"]:
+        p = json.load(open(prof)); e["crc"] = sorted(set(e["crc"]) | {c.upper() for c in p.get("gameIds", [])})
+        e["points"] = [[q["id"], int(q["addresses"]["default"], 16), q["size"], q["type"]] for q in p["dataPoints"] + p.get("extPoints", [])]
+        t = json.load(open(os.path.join(th, "theme.json"))) if os.path.exists(os.path.join(th, "theme.json")) else {}
+        if "interval" in t: e["interval"] = t["interval"]
+        dst = os.path.join(APP, "packs", gid); shutil.copytree(th, dst, ignore=shutil.ignore_patterns("__pycache__", "theme.json", ".DS_Store")); shutil.copy(os.path.join(R, "lib", "ds.js"), dst)
+    e["builds"] = e["theme"] and not original and os.path.exists(os.path.join(d, "build.py"))
+    if e["builds"]:      # 素材づくりの版：そのゲームの素材を左右するものだけの指紋（変わったゲームだけ，端末で作り直す）
+        import glob, hashlib
+        h = hashlib.sha1(); fs = [f for f in sorted(glob.glob(os.path.join(d, "*.py")) + [os.path.join(d, "game.json")]) if not re.match(r"(shots|verify|test_|ext_test|e2e)", os.path.basename(f))]
+        if re.search(r"app\.js|theme/|\.js", open(os.path.join(d, "build.py")).read()): fs += sorted(glob.glob(os.path.join(th, "*.js")))      # build がプログラム自体を組み立てるゲーム
+        for f in fs + [os.path.join(R, "tools", x) for x in ("nesrun.py", "gamelib.py", "build.py")]: h.update(open(f, "rb").read())
+        e["build"] = h.hexdigest()[:12]
+    if e["builds"]: e["steps"] = g.get("steps", []); e["frames"] = g.get("frames", 0); e["rom"] = g["rom"]; e["dist"] = "%s_%s" % (g["profileId"], g["themeId"])
+    return e, g
+
+
+def main():
+    shutil.rmtree(APP, ignore_errors=True); os.makedirs(os.path.join(APP, "packs")); st = {s["id"]: s for s in json.load(open(os.path.join(R, "docs", "status.json")))}
+    os.makedirs(os.path.join(APP, "ui")); shutil.copy(os.path.join(R, "lib", "automap", "automap.js"), os.path.join(APP, "ui"))      # 自動地図の下画面
+    ix = []
+    for gid in originals():
+        d = gid; gid = json.load(open(os.path.join(R, "originals", d, "game.json")))["id"]
+        e, g = entry(os.path.join(R, "originals", d), gid, {}, True); ix.append(e); os.makedirs(os.path.join(APP, "roms"), exist_ok=True)
+        rom = os.path.join(R, "originals", d, g["rom"]); shutil.copy(rom, os.path.join(APP, "roms", gid + ".nes"))
+    more = ["\n\n\nほかの作者の作品 / Games by other authors\n別々の作品を，それぞれの条件のまま，並べて収録しています．非営利の条件の作品は，有料で配るときは外してください．\nSeparate works, included unchanged under their own licenses. Remove the non-commercial ones if you charge money.\n"]
+    for d in originals("guests"):      # ほかの作者の作品：1バイトも変えず，条件の全文も一緒に入れる
+        p = os.path.join(R, "guests", d); gid = json.load(open(os.path.join(p, "game.json")))["id"]; e, g = entry(p, gid, {}); ix.append(e); import zlib; rb = open(os.path.join(p, g["rom"]), "rb").read(); assert "%08X" % zlib.crc32(rb) == g["crc"], gid; e["crc"] = ["%08X" % zlib.crc32(rb[16:])]      # guests の crc はファイル全体，アプリは見出し 16 バイトを除いた中身の指紋
+        os.makedirs(os.path.join(APP, "roms"), exist_ok=True)
+        assert g.get("guest") and g.get("creditJa") and g.get("creditEn"), gid; shutil.copy(os.path.join(p, g["rom"]), os.path.join(APP, "roms", gid + ".nes"))
+        more.append("\n\n" + "=" * 60 + "\n%s\n%s\n%s\n%s\n%s\n" % (g["titleEn"], g["creditLong"], g["creditLongEn"], g.get("homeUrl", ""), "変更なしで収録 / Included unchanged"))
+        for f in sorted(os.listdir(p)):      # 条件の全文．GPLv3 の本文はアプリの分と同じなので，1つにまとめる
+            if not f.startswith(("LICENSE", "SOURCE", "THIRD-PARTY")): continue
+            x = open(os.path.join(p, f), encoding="utf-8").read(); more.append("\n---- %s ----\n" % f + ("（GNU GPL version 3．全文は，このページの上のほうにあります / full text: see above）\n" if re.search(r"GNU GENERAL PUBLIC LICENSE\s+Version 3", x[:400]) else x))
+    open(os.path.join(APP, "guests.txt"), "w", encoding="utf-8").write("".join(more))
+    for gid in gamelib.games():
+        e, g = entry(os.path.join(R, "games", gid), gid, st.get(gid, {})); ix.append(e)
+    # 端末の中へ広げるスクリプト一式の指紋（1つでも変われば広げ直す．素材を作り直すかどうかは，ゲームごとの build で決まる）
+    import glob, hashlib
+    h = hashlib.sha1()
+    for p in sorted(glob.glob(os.path.join(R, "games", "*", "*.py")) + glob.glob(os.path.join(R, "games", "*", "*.json")) + glob.glob(os.path.join(R, "games", "*", "theme", "**", "*"), recursive=True) + [os.path.join(R, "lib", "ds.js")] + [os.path.join(R, "tools", x) for x in ("nesrun.py", "gamelib.py", "build.py")]):
+        if os.path.isfile(p): h.update(os.path.relpath(p, R).encode()); h.update(open(p, "rb").read())
+    open(os.path.join(APP, "packs", "version.txt"), "w").write(h.hexdigest()[:12])
+    json.dump(ix, open(os.path.join(APP, "packs", "index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    print("対応 %d 本（下画面あり %d）" % (len(ix), sum(e["theme"] for e in ix)))
+
+
+if __name__ == "__main__":
+    main()

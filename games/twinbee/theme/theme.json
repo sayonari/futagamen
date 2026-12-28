@@ -1,0 +1,16 @@
+{
+  "id": "TwinbeeDS",
+  "type": "theme",
+  "targetProfileId": "TWINBEE",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ツインビー 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.2.0",
+    "description": "装備（スピード・ツイン砲・3 方向・バリア・分身），ベルのストック，ベルを撃った回数と「あと何発で何色」，記録を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "rockman6",
+ "title": "ロックマン6 史上最大の戦い!!",
+ "rom": "rockman6.nes",
+ "crc": "2D664D99",
+ "profileId": "ROCKMAN6",
+ "themeId": "Rockman6DS",
+ "steps": [
+  "capture.py"
+ ],
+ "frames": 24683
+}

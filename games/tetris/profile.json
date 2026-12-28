@@ -1,0 +1,33 @@
+{
+ "id": "TETRIS",
+ "name": "Tetris (USA, Nintendo)",
+ "platform": "NES",
+ "gameIds": ["1394F57E"],
+ "dataPoints": [
+  {"id": "mode", "type": "u8", "size": 1, "addresses": {"default": "0x00C0"}},
+  {"id": "gtype", "type": "u8", "size": 1, "addresses": {"default": "0x00C1"}},
+  {"id": "pstate", "type": "u8", "size": 1, "addresses": {"default": "0x0068"}},
+  {"id": "px", "type": "u8", "size": 1, "addresses": {"default": "0x0060"}},
+  {"id": "py", "type": "u8", "size": 1, "addresses": {"default": "0x0061"}},
+  {"id": "piece", "type": "u8", "size": 1, "addresses": {"default": "0x0062"}},
+  {"id": "level", "type": "u8", "size": 1, "addresses": {"default": "0x0064"}},
+  {"id": "lines0", "type": "u8", "size": 1, "addresses": {"default": "0x0070"}},
+  {"id": "lines1", "type": "u8", "size": 1, "addresses": {"default": "0x0071"}},
+  {"id": "score0", "type": "u8", "size": 1, "addresses": {"default": "0x0073"}},
+  {"id": "score1", "type": "u8", "size": 1, "addresses": {"default": "0x0074"}},
+  {"id": "score2", "type": "u8", "size": 1, "addresses": {"default": "0x0075"}},
+  {"id": "next", "type": "u8", "size": 1, "addresses": {"default": "0x00BF"}},
+  {"id": "cnt", "type": "u8", "size": 1, "addresses": {"default": "0x001A"}},
+  {"id": "st0", "type": "u16_le", "size": 2, "addresses": {"default": "0x03F0"}},
+  {"id": "st1", "type": "u16_le", "size": 2, "addresses": {"default": "0x03F2"}},
+  {"id": "st2", "type": "u16_le", "size": 2, "addresses": {"default": "0x03F4"}},
+  {"id": "st3", "type": "u16_le", "size": 2, "addresses": {"default": "0x03F6"}},
+  {"id": "st4", "type": "u16_le", "size": 2, "addresses": {"default": "0x03F8"}},
+  {"id": "st5", "type": "u16_le", "size": 2, "addresses": {"default": "0x03FA"}},
+  {"id": "st6", "type": "u16_le", "size": 2, "addresses": {"default": "0x03FC"}},
+  {"id": "field", "type": "bytes", "size": 200, "addresses": {"default": "0x0400"}}
+ ],
+ "credits": [
+  { "name": "NES Tetris の RAM 資料（Data Crystal，逆アセンブル資料）", "reason": "メモリ番地の名前" }
+ ]
+}

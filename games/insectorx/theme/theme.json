@@ -1,0 +1,16 @@
+{
+  "id": "InsectorXDS",
+  "type": "theme",
+  "targetProfileId": "INSECTORX",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "インセクターX 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "いまの武器が，手元の空でも本当に撃ちまくる．",
+    "minAppVersion": 1
+  }
+}

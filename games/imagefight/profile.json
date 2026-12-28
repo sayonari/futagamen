@@ -1,0 +1,90 @@
+{
+  "id": "IMAGEFIGHT",
+  "name": "Image Fight (USA)",
+  "platform": "NES",
+  "gameIds": [
+    "058F23A2"
+  ],
+  "dataPoints": [
+    {
+      "id": "lives",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0048"
+      }
+    },
+    {
+      "id": "speed",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0400"
+      }
+    },
+    {
+      "id": "demo",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0091"
+      }
+    },
+    {
+      "id": "m1f",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x001F"
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "自前の実測と逆アセンブル（games/imagefight/NOTES.md）",
+      "reason": "メモリ番地"
+    }
+  ],
+  "extPoints": [
+    {
+      "id": "xStage",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0012"
+      }
+    },
+    {
+      "id": "xPlayer",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0014"
+      }
+    },
+    {
+      "id": "xPods",
+      "type": "bytes",
+      "size": 12,
+      "addresses": {
+        "default": "0x0404"
+      }
+    },
+    {
+      "id": "xScore1",
+      "type": "bytes",
+      "size": 6,
+      "addresses": {
+        "default": "0x0338"
+      }
+    },
+    {
+      "id": "xScore2",
+      "type": "bytes",
+      "size": 6,
+      "addresses": {
+        "default": "0x0348"
+      }
+    }
+  ]
+}

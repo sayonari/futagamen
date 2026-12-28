@@ -1,0 +1,12 @@
+{
+ "id": "tetris2bombliss",
+ "title": "テトリス2＋ボンブリス",
+ "rom": "tetris2bombliss.nes",
+ "crc": "3FF44F87",
+ "profileId": "TETRIS2BOMBLISS",
+ "themeId": "Tetris2BomblissDS",
+ "steps": [
+  "capture_font.py"
+ ],
+ "frames": 2041
+}

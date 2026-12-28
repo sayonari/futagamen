@@ -1,0 +1,13 @@
+{
+ "id": "joymech",
+ "title": "ジョイメカファイト",
+ "rom": "joymech.nes",
+ "crc": "708EA2BE",
+ "profileId": "JOYMECH",
+ "themeId": "JoyMechDS",
+ "steps": [
+  "capture_moves.py",
+  "capture_quest.py"
+ ],
+ "frames": 339147
+}

@@ -1,0 +1,48 @@
+{
+  "id": "airhockey",
+  "title": "エアホッケー",
+  "titleEn": "Air Hockey",
+  "rom": "airhockey.nes",
+  "crc": "E5333593",
+  "guest": true,
+  "author": "Brandon Thacker",
+  "year": "2026",
+  "players": "1-2",
+  "kind": "spo",
+  "kana": "えあほっけー",
+  "highlight": "なめらかに滑る円盤を打ち合う，熱いエアホッケー",
+  "features": [
+    "円盤のはね返りが気持ちいい",
+    "強さを選べる相手は3段階",
+    "雰囲気の違う3種類の盤",
+    "2人ならすぐに白熱の対戦",
+    "得点の瞬間をもう一度再生"
+  ],
+  "highlightEn": "Fast, smooth air hockey against the CPU or a friend",
+  "featuresEn": [
+    "Lively puck physics",
+    "Three CPU skill levels",
+    "Three rink themes",
+    "Great for two players",
+    "Instant replay of every goal"
+  ],
+  "creditJa": "作：Brandon Thacker　曲：Grayson Solis　MIT",
+  "creditEn": "By Brandon Thacker, music by Grayson Solis. MIT",
+  "creditLong": "プログラム・設計・絵 Brandon Thacker．曲・効果音 Grayson Solis．絵の助言 grigoreen．開発の手伝い OpenAI Codex（作者の表示）．MIT．",
+  "creditLongEn": "Programming, design and art: Brandon Thacker. Music and sound: Grayson Solis. Art consulting: grigoreen. Development assistance: OpenAI Codex (as credited by the author). MIT.",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/BThacker/nes_air_hockey_public/blob/main/LICENSE",
+  "homeUrl": "https://bthacker.itch.io/air-hockey-nes-black-box",
+  "sourceUrl": "https://github.com/BThacker/nes_air_hockey_public",
+  "version": "rev1A",
+  "commit": "",
+  "romOriginalName": "Air_Hockey_rev1A.nes",
+  "changed": false,
+  "warnJa": "1人用では，円盤が相手側の右半分で止まると CPU が動かなくなることがあります（原作の不具合）．中断の画面からやめられます．",
+  "warnEn": "Known issue in the original: in one-player games the CPU may stop when the puck rests on the right half of its side. You can leave from the pause menu.",
+  "map": "none",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE"
+  ]
+}

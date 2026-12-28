@@ -1,0 +1,59 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>中断メニュー</title>
+<link rel="stylesheet" href="ui.css"><style>
+#side{position:absolute;left:0;top:0;width:276px;height:720px;background:var(--c);color:var(--t);display:flex;flex-direction:column}
+#side header{height:196px;padding:26px 22px 0 26px;overflow:hidden}
+#side header p{font-size:18px;font-weight:500}#side h1{font-size:27px;line-height:1.28;margin-top:6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;text-wrap:pretty}
+#side h1.s{font-size:22px}
+#side button{height:96px;padding:0 26px;font-size:25px;display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--d);position:relative}
+#side button.go{height:140px;background:var(--ink);color:var(--paper);font-size:32px;border:0}
+#side button.go::after{content:"";width:0;height:0;border:16px solid transparent;border-left:24px solid #FFC928;border-right:0}
+#side button:active{background:var(--d)}
+#side .ff{width:30px;height:22px;background:currentColor;clip-path:polygon(0 0,50% 50%,50% 0,100% 50%,50% 100%,50% 50%,0 100%)}
+.pad #side .fo{outline:0;background:var(--paper);color:var(--ink)}.pad #side .go.fo{background:var(--red);color:var(--paper)}
+#tabs{position:absolute;left:276px;top:0;width:684px;height:76px;display:flex}
+#tabs button{flex:1;font-size:25px;text-align:center;background:var(--ground2);color:var(--mute)}#tabs button.on{background:var(--ground);color:var(--ink);box-shadow:inset 0 7px 0 var(--red)}
+#hint{position:absolute;left:300px;top:84px;font-size:18px;font-weight:500;color:var(--mute)}
+#slots{position:absolute;left:300px;top:120px;width:636px;display:grid;grid-template-columns:repeat(4,150px);gap:12px;}
+.sl{width:150px;height:184px;background:var(--paper);position:relative;transition:transform .12s var(--ease)}
+.sl:active,.sl.hit{transform:translateY(3px)}
+.sl .im{display:block;width:150px;height:128px;background:var(--ground2) linear-gradient(to top right,transparent 49.6%,#B3C6C9 49.7%,#B3C6C9 50.4%,transparent 50.5%)}
+.sl .im,.sl img{position:absolute;left:0;top:0}.sl img{display:block;width:150px;height:128px;object-fit:cover;image-rendering:pixelated}
+.sl b{position:absolute;left:0;top:0;min-width:34px;height:32px;padding:0 9px;font-size:19px;line-height:32px;background:var(--ink);color:var(--paper);text-align:center}
+.sl span{position:absolute;left:10px;right:4px;bottom:7px;font-size:16px;line-height:1.35;white-space:nowrap}.sl span i{display:block;font-style:normal;font-weight:500;color:var(--mute)}
+.sl.no{background:none}.sl.no .im{background-color:transparent;box-shadow:inset 0 0 0 2px #B3C6C9}.sl.no b{background:#7E929C}.sl:disabled{opacity:.5}
+.sl.auto b{background:var(--red)}
+.pad .sl.fo{outline:6px solid var(--ink);outline-offset:0}
+#side header .cr{font-size:16px;line-height:1.35;font-weight:500;margin-top:8px;text-wrap:pretty}
+</style></head><body class="lower"><div id="stage"><div id="home"><div id="side"></div><div id="tabs"></div><div id="hint"></div><div id="slots"></div></div></div>
+<script src="text.js"></script><script src="catalog.js"></script><script src="ui.js"></script>
+<script>if(!window.app)document.write('<script src="mock.js"><\/script>')</script>
+<script>
+var G=null,mode='save',ST=[],home={el:$('#home'),key:key,close:cont};LAYERS.push(home);
+function cont(){call('closeMenu')}
+function side(){var k=G?G._title:T('appName');if(G)$('#side').setAttribute('style',colorVars(G));else $('#side').setAttribute('style','--c:#58BCEB;--t:#14212B;--l:#A9DDF5;--d:#3A8FB6');
+  $('#side').innerHTML='<header><p>'+T('paused')+'</p><h1'+(k.length>(en()?30:17)?' class="s"':'')+'>'+(G?G._p.map(esc).join('<br>'):esc(k))+'</h1>'+(G&&G._cr?'<p class="cr">'+esc(G._cr)+'</p>':'')+'</header><button class="go" data-f data-first data-o="cont">'+T('cont')+'</button>'+
+   '<button data-f data-o="fast">'+T('fast')+'<span class="ff"></span></button><button data-f data-o="reset">'+T('reset')+'</button><button data-f data-o="quit">'+T('quit')+'</button>'}
+function slots(){$('#tabs').innerHTML='<button data-f data-m="save"'+(mode==='save'?' class="on"':'')+'>'+T('save')+'</button><button data-f data-m="load"'+(mode==='load'?' class="on"':'')+'>'+T('load')+'</button>';
+  $('#hint').textContent=T(mode+'Hint');var h='',i;
+  for(i=1;i<=10;i++){var n=i%10,s=ST.find(function(x){return +x.slot===n}),dis=mode==='save'?n===0:!s;      // 1〜9 は手で保存，最後に自動（0）
+    h+='<button class="sl'+(s?'':' no')+(n?'':' auto')+'" data-f data-n="'+n+'"'+(dis?' disabled':'')+'>'+(s&&s.shot?'<img src="'+esc(s.shot)+'">':'<span class="im"></span>')+'<b>'+(n||T('auto'))+'</b><span>'+(s?fDate(s.time)+'<i>'+fClock(s.time)+'</i>':T('empty'))+'</span></button>'}
+  $('#slots').innerHTML=h}
+function read(){ST=callJson('states',[]);if(!Array.isArray(ST))ST=[]}
+function paint(f){side();slots();focusOn($(f||'.go',home.el),home.el)}
+function name(n){return n?T('slotN',{n:n}):T('autoN')}
+function key(k){if(k==='l'||k==='r'){mode=mode==='save'?'load':'save';slots();focusOn($('.sl:not(:disabled)',home.el)||$('#tabs .on'),home.el);return true}if(k==='start'||k==='select'){cont();return true}}
+$('#home').onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var o=b.dataset.o,n=b.dataset.n;
+  if(b.dataset.m){mode=b.dataset.m;slots();focusOn($('#tabs .on'),home.el);return}
+  if(o==='cont')cont();
+  else if(o==='fast')call('fast',true)
+  else if(o==='reset')confirmBox(T('resetQ'),T('resetT'),T('reset'),function(){call('reset')});
+  else if(o==='quit')confirmBox(T('quitQ'),T('quitT'),T('quit'),function(){call('quit')});
+  else if(n!=null){n=+n;var s=ST.find(function(x){return +x.slot===n});
+    var sv=function(){call('saveState',n);buzz(15)},ld=function(){call('loadState',n)};
+    if(mode==='save')s?confirmBox(T('overQ',{n:n}),T('overT',{d:fDate(s.time)+' '+fClock(s.time)}),T('over'),sv):sv();else if(s)confirmBox(T('loadQ',{n:name(n)}),T('loadT'),T('load'),ld)}};
+function open(d){loadSet();applyText();d=d||{};var l=callJson('list',[]),g=d.id?l.find(function(x){return x.id===d.id}):l.slice().sort(function(a,b){return b.last-a.last})[0];
+  G=g?dress(g):null;while(LAYERS.length>1)unlayer(LAYERS[LAYERS.length-1]);mode='save';read();paint()}
+on('state',function(d){read();slots();if(d&&d.slot!=null){focusOn($('[data-n="'+d.slot+'"]'),home.el);if(d.ok!==false)toast(T('saved'))}});
+on('settings',function(d){loadSet(d);applyText();if(G)dress(G);paint()});
+fitStage();open({id:call('current')});
+</script></body></html>

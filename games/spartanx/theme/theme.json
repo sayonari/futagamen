@@ -1,0 +1,16 @@
+{
+  "id": "SpartanxDS",
+  "type": "theme",
+  "targetProfileId": "SPARTANX",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "スパルタンX 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "自分とボスの体力，階，残り時間，倒した敵の数，階ごとのやられた回数，記録帳を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

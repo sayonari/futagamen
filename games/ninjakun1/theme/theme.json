@@ -1,0 +1,16 @@
+{
+  "id": "NinjaKun1DS",
+  "type": "theme",
+  "targetProfileId": "NINJAKUN1",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "忍者くん 魔城の冒険 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "面・残り人数・残り時間・倒した敵の数と残り・スコア・面ごとのやられた回数（時間切れと敵の内訳）を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

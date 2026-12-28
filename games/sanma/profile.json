@@ -1,0 +1,116 @@
+{
+  "id": "SANMA",
+  "name": "Sanma no Mei Tantei (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "F41ADD60"
+  ],
+  "dataPoints": [
+    {
+      "id": "bank",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00FB"
+      }
+    },
+    {
+      "id": "who",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x003E"
+      }
+    },
+    {
+      "id": "sy",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0200"
+      }
+    },
+    {
+      "id": "sx",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0203"
+      }
+    },
+    {
+      "id": "place",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x001D"
+      }
+    },
+    {
+      "id": "inv1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0409"
+      }
+    },
+    {
+      "id": "inv2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x040A"
+      }
+    }
+  ],
+  "extPoints": [
+    {
+      "id": "exText",
+      "type": "bytes",
+      "size": 224,
+      "addresses": {
+        "default": "0x122a0"
+      }
+    },
+    {
+      "id": "exMsg",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x48"
+      }
+    },
+    {
+      "id": "exMsgBank",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x56"
+      }
+    },
+    {
+      "id": "exNT",
+      "type": "bytes",
+      "size": 1024,
+      "addresses": {
+        "default": "0x12000"
+      }
+    },
+    {
+      "id": "exCHR",
+      "type": "bytes",
+      "size": 4096,
+      "addresses": {
+        "default": "0x11000"
+      }
+    },
+    {
+      "id": "exPal",
+      "type": "bytes",
+      "size": 16,
+      "addresses": {
+        "default": "0x13F00"
+      }
+    }
+  ]
+}

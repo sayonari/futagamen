@@ -1,0 +1,37 @@
+{
+ "id": "MAKAIMURA",
+ "name": "Makai Mura (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "BF3635CF"
+ ],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x00CD" } },
+  { "id": "demo", "type": "u8", "size": 1, "addresses": { "default": "0x0094" } },
+  { "id": "pl", "type": "u8", "size": 1, "addresses": { "default": "0x00BA" } },
+  { "id": "area", "type": "u8", "size": 1, "addresses": { "default": "0x00C2" } },
+  { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0x00CF" } },
+  { "id": "loop1", "type": "u8", "size": 1, "addresses": { "default": "0x00AA" } },
+  { "id": "loop2", "type": "u8", "size": 1, "addresses": { "default": "0x00AB" } },
+  { "id": "weapon", "type": "u8", "size": 1, "addresses": { "default": "0x053A" } },
+  { "id": "wkeep1", "type": "u8", "size": 1, "addresses": { "default": "0x00C5" } },
+  { "id": "wkeep2", "type": "u8", "size": 1, "addresses": { "default": "0x00C6" } },
+  { "id": "f0", "type": "u8", "size": 1, "addresses": { "default": "0x04F0" } },
+  { "id": "f3", "type": "u8", "size": 1, "addresses": { "default": "0x04F3" } },
+  { "id": "s0", "type": "u8", "size": 1, "addresses": { "default": "0x0522" } },
+  { "id": "s3", "type": "u8", "size": 1, "addresses": { "default": "0x0525" } },
+  { "id": "xh", "type": "u8", "size": 1, "addresses": { "default": "0x0583" } },
+  { "id": "xl", "type": "u8", "size": 1, "addresses": { "default": "0x05AF" } },
+  { "id": "yh", "type": "u8", "size": 1, "addresses": { "default": "0x056D" } },
+  { "id": "yl", "type": "u8", "size": 1, "addresses": { "default": "0x0599" } },
+  { "id": "tm", "type": "u8", "size": 1, "addresses": { "default": "0x06F6" } },
+  { "id": "ts10", "type": "u8", "size": 1, "addresses": { "default": "0x06FA" } },
+  { "id": "ts1", "type": "u8", "size": 1, "addresses": { "default": "0x06FC" } },
+  { "id": "lives1", "type": "u8", "size": 1, "addresses": { "default": "0x0719" } },
+  { "id": "lives2", "type": "u8", "size": 1, "addresses": { "default": "0x071A" } },
+  { "id": "boss", "type": "u8", "size": 1, "addresses": { "default": "0x071D" } }
+ ],
+ "credits": [
+  { "name": "自前の逆アセンブルと実測（games/makaimura/NOTES.md）", "reason": "メモリ番地" }
+ ]
+}

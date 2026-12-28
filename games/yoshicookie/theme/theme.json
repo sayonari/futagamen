@@ -1,0 +1,16 @@
+{
+  "id": "YoshiCookieDS",
+  "type": "theme",
+  "targetProfileId": "YOSHICOOKIE",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ヨッシーのクッキー 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "クッキーの種類ごとの枚数とメーター，そろいかけの列，ラウンド・ステージの記録を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

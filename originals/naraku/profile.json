@@ -1,0 +1,570 @@
+{
+ "id": "NRKU",
+ "name": "奈落の裏方",
+ "platform": "NES",
+ "gameIds": [
+  "EDD8BBBB"
+ ],
+ "dataPoints": [
+  {
+   "id": "sig0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0600"
+   }
+  },
+  {
+   "id": "sig1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0601"
+   }
+  },
+  {
+   "id": "sig2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0602"
+   }
+  },
+  {
+   "id": "sig3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0603"
+   }
+  },
+  {
+   "id": "mode",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0604"
+   }
+  },
+  {
+   "id": "act",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0605"
+   }
+  },
+  {
+   "id": "side",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0606"
+   }
+  },
+  {
+   "id": "ph",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0607"
+   }
+  },
+  {
+   "id": "hp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0608"
+   }
+  },
+  {
+   "id": "hpm",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0609"
+   }
+  },
+  {
+   "id": "heat",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x060A"
+   }
+  },
+  {
+   "id": "lv",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x060B"
+   }
+  },
+  {
+   "id": "score",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x060C"
+   }
+  },
+  {
+   "id": "ki",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x060E"
+   }
+  },
+  {
+   "id": "kim",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x060F"
+   }
+  },
+  {
+   "id": "boss",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0610"
+   }
+  },
+  {
+   "id": "bhp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0611"
+   }
+  },
+  {
+   "id": "bmax",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0612"
+   }
+  },
+  {
+   "id": "hx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0613"
+   }
+  },
+  {
+   "id": "hy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0614"
+   }
+  },
+  {
+   "id": "hst",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0615"
+   }
+  },
+  {
+   "id": "clk",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0616"
+   }
+  },
+  {
+   "id": "auto",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0617"
+   }
+  },
+  {
+   "id": "pause",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0618"
+   }
+  },
+  {
+   "id": "tools",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0619"
+   }
+  },
+  {
+   "id": "h0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x061A"
+   }
+  },
+  {
+   "id": "h1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x061B"
+   }
+  },
+  {
+   "id": "h2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x061C"
+   }
+  },
+  {
+   "id": "bon",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x061D"
+   }
+  },
+  {
+   "id": "lx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x061E"
+   }
+  },
+  {
+   "id": "snow",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x061F"
+   }
+  },
+  {
+   "id": "cq",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0620"
+   }
+  },
+  {
+   "id": "cp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0621"
+   }
+  },
+  {
+   "id": "cr",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0622"
+   }
+  },
+  {
+   "id": "cn",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0623"
+   }
+  },
+  {
+   "id": "cs",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0624"
+   }
+  },
+  {
+   "id": "res",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0625"
+   }
+  },
+  {
+   "id": "rs",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0626"
+   }
+  },
+  {
+   "id": "shid",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0627"
+   }
+  },
+  {
+   "id": "shs",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0628"
+   }
+  },
+  {
+   "id": "laf",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0629"
+   }
+  },
+  {
+   "id": "call",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x062A"
+   }
+  },
+  {
+   "id": "calll",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x062B"
+   }
+  },
+  {
+   "id": "cap",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x062C"
+   }
+  },
+  {
+   "id": "lang",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x062D"
+   }
+  },
+  {
+   "id": "lag",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x062E"
+   }
+  },
+  {
+   "id": "rank",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x062F"
+   }
+  },
+  {
+   "id": "clr",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0630"
+   }
+  },
+  {
+   "id": "form",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0631"
+   }
+  },
+  {
+   "id": "best",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x063E"
+   }
+  },
+  {
+   "id": "cues",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x063F"
+   }
+  },
+  {
+   "id": "lrs",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0640"
+   }
+  },
+  {
+   "id": "bx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0641"
+   }
+  },
+  {
+   "id": "bopen",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0642"
+   }
+  },
+  {
+   "id": "dark",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0643"
+   }
+  },
+  {
+   "id": "hits",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0644"
+   }
+  },
+  {
+   "id": "opt",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0646"
+   }
+  },
+  {
+   "id": "diff",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0647"
+   }
+  },
+  {
+   "id": "ex0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0632"
+   }
+  },
+  {
+   "id": "et0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0638"
+   }
+  },
+  {
+   "id": "ex1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0633"
+   }
+  },
+  {
+   "id": "et1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0639"
+   }
+  },
+  {
+   "id": "ex2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0634"
+   }
+  },
+  {
+   "id": "et2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x063A"
+   }
+  },
+  {
+   "id": "ex3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0635"
+   }
+  },
+  {
+   "id": "et3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x063B"
+   }
+  },
+  {
+   "id": "ex4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0636"
+   }
+  },
+  {
+   "id": "et4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x063C"
+   }
+  },
+  {
+   "id": "ex5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0637"
+   }
+  },
+  {
+   "id": "et5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x063D"
+   }
+  }
+ ]
+}

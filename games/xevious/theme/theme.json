@@ -1,0 +1,16 @@
+{
+  "id": "XeviousDS",
+  "type": "theme",
+  "targetProfileId": "XEVIOUS",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ゼビウス 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.2.0",
+    "description": "16 エリアの帯と今の位置，隠れキャラの場所（かくす／見せる），倒した敵の種類ごとの数，記録を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

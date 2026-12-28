@@ -1,0 +1,48 @@
+{
+  "id": "vaadivasal",
+  "title": "ヴァーディヴァーサル",
+  "titleEn": "Vaadivasal",
+  "rom": "vaadivasal.nes",
+  "crc": "AF0C7B80",
+  "guest": true,
+  "author": "Dinesh Richard",
+  "year": "2025",
+  "players": "1",
+  "kind": "act",
+  "kana": "ゔぁーでぃゔぁーさる",
+  "highlight": "突進をかわし，疲れた牛のこぶにつかまる．南インドの祭り",
+  "features": [
+    "伝統の祭りジャッリカットゥが題材",
+    "かわして待ち，一瞬で飛びつく",
+    "合図どおりに押す緊張の5連続",
+    "だんだん手ごわくなる25頭",
+    "タミル語で作られた作品"
+  ],
+  "highlightEn": "Dodge the charge, then hold on: a South Indian festival",
+  "featuresEn": [
+    "Based on the tradition of Jallikattu",
+    "Dodge, wait, then leap",
+    "Tense five-button sequences",
+    "25 bulls, tougher and tougher",
+    "Made in the Tamil language"
+  ],
+  "creditJa": "作：Dinesh Richard　MIT",
+  "creditEn": "By Dinesh Richard. MIT",
+  "creditLong": "プログラム・絵・曲・効果音 Dinesh Richard．MIT．音の再生部品は FamiStudio Sound Engine（Mathieu Gauthier）．",
+  "creditLongEn": "Program, graphics, music and sound: Dinesh Richard. MIT. Sound engine: FamiStudio Sound Engine by Mathieu Gauthier.",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/DineshRichard/Vaadivasal-NES/blob/main/LICENSE",
+  "homeUrl": "https://dineshrichard.itch.io/vaadivasal",
+  "sourceUrl": "https://github.com/DineshRichard/Vaadivasal-NES",
+  "version": "itch.io の公開版",
+  "commit": "",
+  "romOriginalName": "vaadivasal.nes",
+  "changed": false,
+  "warnJa": "画面の文字はタミル語です．南インドの伝統行事（牛追い）を題材にしています．",
+  "warnEn": "The on-screen text is in Tamil. The game is about a traditional South Indian bull-taming festival.",
+  "map": "none",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE"
+  ]
+}

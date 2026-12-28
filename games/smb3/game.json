@@ -1,0 +1,13 @@
+{
+ "id": "smb3",
+ "title": "スーパーマリオブラザーズ3",
+ "rom": "smb3.nes",
+ "crc": "E7DDFEE3",
+ "profileId": "SMB3",
+ "themeId": "Smb3DS",
+ "steps": [
+  "capture_items.py",
+  "capture_maps.py"
+ ],
+ "frames": 10899
+}

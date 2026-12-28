@@ -1,0 +1,106 @@
+{
+  "id": "BATTLEKID1",
+  "name": "Battle Kid - Fortress of Peril (JU) (Mapper 2) [!]",
+  "platform": "NES",
+  "gameIds": [
+    "FA5D5A4D"
+  ],
+  "dataPoints": [
+    {
+      "id": "hp",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x006E"
+      }
+    },
+    {
+      "id": "hpmax",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x006F"
+      }
+    },
+    {
+      "id": "room",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x003C"
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "実測（tools/nesrun.py）",
+      "reason": "番地はすべてエミュレータで確かめた"
+    }
+  ],
+  "extPoints": [
+    {
+      "id": "exMode",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x19"
+      }
+    },
+    {
+      "id": "exY",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x39"
+      }
+    },
+    {
+      "id": "exX",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x3a"
+      }
+    },
+    {
+      "id": "exDeaths",
+      "type": "bytes",
+      "size": 2,
+      "addresses": {
+        "default": "0x97"
+      }
+    },
+    {
+      "id": "exPassword",
+      "type": "bytes",
+      "size": 10,
+      "addresses": {
+        "default": "0x122f0"
+      }
+    },
+    {
+      "id": "exNT",
+      "type": "bytes",
+      "size": 1024,
+      "addresses": {
+        "default": "0x12000"
+      }
+    },
+    {
+      "id": "exCHR",
+      "type": "bytes",
+      "size": 4096,
+      "addresses": {
+        "default": "0x10000"
+      }
+    },
+    {
+      "id": "exPal",
+      "type": "bytes",
+      "size": 16,
+      "addresses": {
+        "default": "0x13F00"
+      }
+    }
+  ]
+}

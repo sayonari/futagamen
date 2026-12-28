@@ -1,0 +1,75 @@
+{
+ "id": "ROCKMAN1",
+ "name": "Rockman (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "D31DC910"
+ ],
+ "dataPoints": [
+  { "id": "busy", "type": "u8", "size": 1, "addresses": { "default": "0x001F" } },
+  { "id": "scrollx", "type": "u8", "size": 1, "addresses": { "default": "0x001A" } },
+  { "id": "screen", "type": "u8", "size": 1, "addresses": { "default": "0x001B" } },
+  { "id": "trans", "type": "u8", "size": 1, "addresses": { "default": "0x0026" } },
+  { "id": "objs", "type": "u8", "size": 1, "addresses": { "default": "0x002F" } },
+  { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0x0031" } },
+  { "id": "palgo", "type": "u8", "size": 1, "addresses": { "default": "0x0037" } },
+  { "id": "bstate", "type": "u8", "size": 1, "addresses": { "default": "0x003E" } },
+  { "id": "bank", "type": "u8", "size": 1, "addresses": { "default": "0x0042" } },
+  { "id": "got", "type": "u8", "size": 1, "addresses": { "default": "0x005D" } },
+  { "id": "xfer", "type": "u8", "size": 1, "addresses": { "default": "0x005E" } },
+  { "id": "weapon", "type": "u8", "size": 1, "addresses": { "default": "0x005F" } },
+  { "id": "shot", "type": "u8", "size": 1, "addresses": { "default": "0x0060" } },
+  { "id": "hp", "type": "u8", "size": 1, "addresses": { "default": "0x006A" } },
+  { "id": "en1", "type": "u8", "size": 1, "addresses": { "default": "0x006B" } },
+  { "id": "en2", "type": "u8", "size": 1, "addresses": { "default": "0x006C" } },
+  { "id": "en3", "type": "u8", "size": 1, "addresses": { "default": "0x006D" } },
+  { "id": "en4", "type": "u8", "size": 1, "addresses": { "default": "0x006E" } },
+  { "id": "en5", "type": "u8", "size": 1, "addresses": { "default": "0x006F" } },
+  { "id": "en6", "type": "u8", "size": 1, "addresses": { "default": "0x0070" } },
+  { "id": "en7", "type": "u8", "size": 1, "addresses": { "default": "0x0071" } },
+  { "id": "sc0", "type": "u8", "size": 1, "addresses": { "default": "0x0072" } },
+  { "id": "sc1", "type": "u8", "size": 1, "addresses": { "default": "0x0073" } },
+  { "id": "sc2", "type": "u8", "size": 1, "addresses": { "default": "0x0074" } },
+  { "id": "sc3", "type": "u8", "size": 1, "addresses": { "default": "0x0075" } },
+  { "id": "sc4", "type": "u8", "size": 1, "addresses": { "default": "0x0076" } },
+  { "id": "sc5", "type": "u8", "size": 1, "addresses": { "default": "0x0077" } },
+  { "id": "sc6", "type": "u8", "size": 1, "addresses": { "default": "0x0078" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x00A6" } },
+  { "id": "bossid", "type": "u8", "size": 1, "addresses": { "default": "0x00AC" } },
+  { "id": "buf0", "type": "u8", "size": 1, "addresses": { "default": "0x0380" } },
+  { "id": "buf1", "type": "u8", "size": 1, "addresses": { "default": "0x0381" } },
+  { "id": "buf2", "type": "u8", "size": 1, "addresses": { "default": "0x0382" } },
+  { "id": "buf3", "type": "u8", "size": 1, "addresses": { "default": "0x0383" } },
+  { "id": "buf4", "type": "u8", "size": 1, "addresses": { "default": "0x0384" } },
+  { "id": "buf5", "type": "u8", "size": 1, "addresses": { "default": "0x0385" } },
+  { "id": "buf6", "type": "u8", "size": 1, "addresses": { "default": "0x0386" } },
+  { "id": "buf7", "type": "u8", "size": 1, "addresses": { "default": "0x0387" } },
+  { "id": "buf8", "type": "u8", "size": 1, "addresses": { "default": "0x0388" } },
+  { "id": "buf9", "type": "u8", "size": 1, "addresses": { "default": "0x0389" } },
+  { "id": "buf10", "type": "u8", "size": 1, "addresses": { "default": "0x038A" } },
+  { "id": "buf11", "type": "u8", "size": 1, "addresses": { "default": "0x038B" } },
+  { "id": "buf12", "type": "u8", "size": 1, "addresses": { "default": "0x038C" } },
+  { "id": "buf13", "type": "u8", "size": 1, "addresses": { "default": "0x038D" } },
+  { "id": "buf14", "type": "u8", "size": 1, "addresses": { "default": "0x038E" } },
+  { "id": "buf15", "type": "u8", "size": 1, "addresses": { "default": "0x038F" } },
+  { "id": "buf16", "type": "u8", "size": 1, "addresses": { "default": "0x0390" } },
+  { "id": "buf17", "type": "u8", "size": 1, "addresses": { "default": "0x0391" } },
+  { "id": "pal1", "type": "u8", "size": 1, "addresses": { "default": "0x03E1" } },
+  { "id": "pal2", "type": "u8", "size": 1, "addresses": { "default": "0x03E2" } },
+  { "id": "py", "type": "u8", "size": 1, "addresses": { "default": "0x0600" } },
+  { "id": "bosshp", "type": "u8", "size": 1, "addresses": { "default": "0x06C1" } }
+ ],
+ "extPoints": [
+  { "id": "wchr", "type": "bytes", "size": 256, "addresses": { "default": "0x10E00" } }
+ ],
+ "credits": [
+  {
+   "name": "Data Crystal（Mega Man RAM map）",
+   "reason": "メモリ番地の手がかり（日本版で実測して確認）"
+  },
+  {
+   "name": "TASVideos（Rockman / Data）",
+   "reason": "物体の枠の並びの手がかり"
+  }
+ ]
+}

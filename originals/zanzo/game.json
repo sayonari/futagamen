@@ -1,0 +1,28 @@
+{
+  "id": "zanzo",
+  "title": "ZANZO DRIVE",
+  "rom": "dist/zanzo.nes",
+  "crc": "12DC7BDD",
+  "profileId": "ZANZ",
+  "themeId": "ZanzoDS",
+  "original": true,
+  "kana": "ざんぞうどらいぶ",
+  "kind": "シューティング",
+  "highlight": "下の計器盤で残像をあやつり，敵弾を吸わせて起爆する横スクロールシューティング",
+  "features": [
+    "指でさした所へ残像が飛ぶ",
+    "弾を吸わせるほど起爆が大きくなる",
+    "先の地形と敵が航路図に出る",
+    "画面いっぱいの大物5体と5つの空",
+    "難しさ3つ・上だけでも遊べる"
+  ],
+  "titleEn": "Zanzo Drive",
+  "highlightEn": "Steer your afterimage from the cockpit below, soak up enemy fire, then set it off",
+  "featuresEn": [
+    "Point, and your afterimage flies there",
+    "The more it soaks up, the bigger the blast",
+    "A flight chart shows what lies ahead",
+    "Five zones, five screen-filling bosses",
+    "Three difficulties; the top screen is enough"
+  ]
+}

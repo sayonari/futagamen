@@ -1,0 +1,16 @@
+{
+  "id": "TomatoDS",
+  "type": "theme",
+  "targetProfileId": "TOMATO",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "サラダの国のトマト姫 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "サラダ王国の旅が，そのまま絵本になっていく．",
+    "minAppVersion": 1
+  }
+}

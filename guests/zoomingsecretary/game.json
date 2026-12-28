@@ -1,0 +1,47 @@
+{
+  "id": "zoomingsecretary",
+  "title": "ズーミング・セクレタリー",
+  "titleEn": "Zooming Secretary",
+  "rom": "zoomingsecretary.nes",
+  "crc": "947972D0",
+  "guest": true,
+  "author": "PinWizz（Alexei Bespalko），Shiru",
+  "year": "2011",
+  "players": "1",
+  "kind": "act",
+  "kana": "ずーみんぐせくれたりー",
+  "highlight": "鳴りやまない電話に走って答える，新人秘書のドタバタ劇",
+  "features": [
+    "必要な話題を覚えて電話へ走る",
+    "同時に鳴る電話のさばき方",
+    "個性の強い同僚たちが邪魔をする",
+    "コーヒーで元気に駆け回る",
+    "電話のたびに出る小さな豆知識"
+  ],
+  "highlightEn": "A new secretary dashes to answer every ringing phone",
+  "featuresEn": [
+    "Grab the right topic, then run",
+    "Juggle several calls at once",
+    "Quirky coworkers get in the way",
+    "Coffee gives you a boost",
+    "Fun facts with every call"
+  ],
+  "creditJa": "作：PinWizz（Alexei Bespalko），Shiru　CC BY",
+  "creditEn": "By PinWizz (Alexei Bespalko) and Shiru. CC BY",
+  "creditLong": "絵・見た目の設計・文 PinWizz（Alexei Bespalko），プログラム・遊びの設計・音 Shiru．CC BY（作者は版の番号を書いていない．題名画面の表示は「CC BY 2011 PINWIZZ & SHIRU」）．変更なしで収録．",
+  "creditLongEn": "Visual design, graphics and text: PinWizz (Alexei Bespalko). Code, gameplay and sound: Shiru. Creative Commons Attribution (the authors give no version number; the title screen says \"CC BY 2011 PINWIZZ & SHIRU\"). Included unchanged.",
+  "license": "CC BY（版の表記なし）",
+  "licenseUrl": "https://shiru.untergrund.net/files/nes/zooming_secretary.zip",
+  "homeUrl": "https://shiru.untergrund.net/software.shtml",
+  "sourceUrl": "https://shiru.untergrund.net/files/src/zooming_secretary_src.zip",
+  "version": "v1.02",
+  "commit": "",
+  "romOriginalName": "Zooming_Secretary.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE-CC-BY-3.0-reference.txt",
+    "LICENSE.md"
+  ]
+}

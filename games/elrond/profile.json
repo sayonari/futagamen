@@ -1,0 +1,153 @@
+{
+  "id": "ELROND",
+  "name": "Densetsu no Kishi - Elrond (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "A72FDE03"
+  ],
+  "dataPoints": [
+    {
+      "id": "life",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0078"
+      }
+    },
+    {
+      "id": "gh",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0074"
+      }
+    },
+    {
+      "id": "gl",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0075"
+      }
+    },
+    {
+      "id": "slot",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0079"
+      }
+    },
+    {
+      "id": "area",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0670"
+      }
+    },
+    {
+      "id": "xl",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00BA"
+      }
+    },
+    {
+      "id": "xh",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00BB"
+      }
+    },
+    {
+      "id": "yl",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00BC"
+      }
+    },
+    {
+      "id": "yh",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00BD"
+      }
+    },
+    {
+      "id": "i0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x063F"
+      }
+    },
+    {
+      "id": "i1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0640"
+      }
+    },
+    {
+      "id": "i2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0641"
+      }
+    },
+    {
+      "id": "i3",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0642"
+      }
+    },
+    {
+      "id": "i4",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0643"
+      }
+    },
+    {
+      "id": "k0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0644"
+      }
+    },
+    {
+      "id": "k1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0645"
+      }
+    },
+    {
+      "id": "k2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0646"
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "Data Crystal「Wizards & Warriors/RAM map」",
+      "reason": "北米版の番地表を手がかりにし，日本版でのずれを実測して決めた"
+    }
+  ],
+  "extPoints": []
+}

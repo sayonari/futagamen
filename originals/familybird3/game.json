@@ -1,0 +1,28 @@
+{
+  "id": "familybird3",
+  "title": "FamilyBird 3 — おんぷの星をさがして",
+  "rom": "dist/familybird3.nes",
+  "crc": "5E755D3E",
+  "profileId": "FBD3",
+  "themeId": "FamilyBird3DS",
+  "original": true,
+  "kana": "ふぁみりーばーどすりー",
+  "kind": "アクション",
+  "highlight": "下画面をさわって羽ばたく小鳥の旅．取ったおんぷがあなたの曲になる",
+  "features": [
+    "画面をさわるだけで遊べる",
+    "次の関門が下に先に見える",
+    "取った高さが五線譜の音になる",
+    "5つの国と2体のあるじ",
+    "やさしいモード・日本語と英語"
+  ],
+  "titleEn": "FamilyBird 3: The Search for the Note Stars",
+  "highlightEn": "Tap below to flap. The notes you catch become a tune of your own",
+  "featuresEn": [
+    "Play by just tapping",
+    "See the next gates before they come",
+    "Your flight path writes a melody",
+    "Five lands and two guardians",
+    "Easy mode, English and Japanese"
+  ]
+}

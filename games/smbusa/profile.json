@@ -1,0 +1,40 @@
+{
+ "id": "SMBUSA",
+ "name": "Super Mario USA (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "80FB7E6B"
+ ],
+ "dataPoints": [
+  { "id": "chr", "type": "u8", "size": 1, "addresses": { "default": "0x008F" } },
+  { "id": "life", "type": "u8", "size": 1, "addresses": { "default": "0x04C2" } },
+  { "id": "maxl", "type": "u8", "size": 1, "addresses": { "default": "0x04C3" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x04ED" } },
+  { "id": "cherry", "type": "u8", "size": 1, "addresses": { "default": "0x062A" } },
+  { "id": "coin", "type": "u8", "size": 1, "addresses": { "default": "0x062B" } },
+  { "id": "level", "type": "u8", "size": 1, "addresses": { "default": "0x0531" } },
+  { "id": "area", "type": "u8", "size": 1, "addresses": { "default": "0x0532" } },
+  { "id": "world", "type": "u8", "size": 1, "addresses": { "default": "0x0635" } },
+  { "id": "hold", "type": "u8", "size": 1, "addresses": { "default": "0x009C" } },
+  { "id": "state", "type": "u8", "size": 1, "addresses": { "default": "0x0050" } }
+ ],
+ "credits": [
+  {
+   "name": "Super Mario Bros. 2 (USA) の RAM 資料（Data Crystal ほか）",
+   "reason": "メモリ番地の手がかり（使った番地は日本版で実測）"
+  }
+ ],
+  "extPoints": [
+    {"id": "render", "type": "u8", "size": 1, "addresses": {"default": "0x100"}},
+    {"id": "started", "type": "u8", "size": 1, "addresses": {"default": "0x6f3"}},
+    {"id": "small", "type": "u8", "size": 1, "addresses": {"default": "0x6f6"}},
+    {"id": "charbank", "type": "u8", "size": 1, "addresses": {"default": "0x6f9"}},
+    {"id": "lock", "type": "u8", "size": 1, "addresses": {"default": "0xd8"}},
+    {"id": "hurt", "type": "u8", "size": 1, "addresses": {"default": "0x4ca"}},
+    {"id": "exit", "type": "u8", "size": 1, "addresses": {"default": "0x4ec"}},
+    {"id": "door", "type": "u8", "size": 1, "addresses": {"default": "0x627"}},
+    {"id": "subspace", "type": "u8", "size": 1, "addresses": {"default": "0x628"}},
+    {"id": "star", "type": "u8", "size": 1, "addresses": {"default": "0x4e0"}},
+    {"id": "clears", "type": "bytes", "size": 4, "addresses": {"default": "0x062D"}}
+  ]
+}

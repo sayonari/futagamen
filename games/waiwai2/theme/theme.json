@@ -1,0 +1,16 @@
+{
+  "id": "Waiwai2DS",
+  "type": "theme",
+  "targetProfileId": "WAIWAI2",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ワイワイワールド2 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "変身できるキャラと残り時間・体力・残機・ワールドの進み具合・記録を2画面目に表示する．変身の絵をタッチで止めておける",
+    "minAppVersion": 1
+  }
+}

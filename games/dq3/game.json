@@ -1,0 +1,13 @@
+{
+ "id": "dq3",
+ "title": "ドラゴンクエストIII",
+ "rom": "dq3.nes",
+ "crc": "869501CA",
+ "profileId": "DQ3",
+ "themeId": "Dq3DS",
+ "steps": [
+  "capture_tiles.py 10",
+  "explore_places.py"
+ ],
+ "frames": 136735
+}

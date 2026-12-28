@@ -1,0 +1,114 @@
+{
+  "id": "BIODAN",
+  "name": "Bio Senshi Dan - Increaser Tono Tatakai (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "EC40E71B"
+  ],
+  "dataPoints": [
+    {
+      "id": "life",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0720"
+      }
+    },
+    {
+      "id": "lives",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0727"
+      }
+    },
+    {
+      "id": "sl",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0722"
+      }
+    },
+    {
+      "id": "sh",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0723"
+      }
+    },
+    {
+      "id": "mvl",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0724"
+      }
+    },
+    {
+      "id": "mvh",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0725"
+      }
+    },
+    {
+      "id": "page",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0005"
+      }
+    },
+    {
+      "id": "sub",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0025"
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "実測（tools/nesrun.py）",
+      "reason": "番地はすべてエミュレータで確かめた"
+    }
+  ],
+  "extPoints": [
+    {
+      "id": "extNT",
+      "type": "bytes",
+      "size": 2048,
+      "addresses": {
+        "default": "0x12000"
+      }
+    },
+    {
+      "id": "extCHR",
+      "type": "bytes",
+      "size": 8192,
+      "addresses": {
+        "default": "0x10000"
+      }
+    },
+    {
+      "id": "extPal",
+      "type": "bytes",
+      "size": 32,
+      "addresses": {
+        "default": "0x13f00"
+      }
+    },
+    {
+      "id": "xCam",
+      "type": "bytes",
+      "size": 2,
+      "addresses": {
+        "default": "0x0004"
+      }
+    }
+  ]
+}

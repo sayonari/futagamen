@@ -1,0 +1,16 @@
+{
+  "id": "SeicrossDS",
+  "type": "theme",
+  "targetProfileId": "SEICROSS",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "セクロス 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "あと何秒走れるか分かる，エアバイクの計器盤．",
+    "minAppVersion": 1
+  }
+}

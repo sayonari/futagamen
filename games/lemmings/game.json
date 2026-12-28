@@ -1,0 +1,8 @@
+{
+ "id": "lemmings",
+ "title": "レミングス",
+ "rom": "lemmings.nes",
+ "crc": "A69F29FA",
+ "profileId": "LEMMINGS",
+ "themeId": "LemmingsDS"
+}

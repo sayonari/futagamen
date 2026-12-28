@@ -1,0 +1,36 @@
+diff --git a/Core/PPU.cpp b/Core/PPU.cpp
+index 3692210..61ced00 100644
+--- a/Core/PPU.cpp
++++ b/Core/PPU.cpp
+@@ -9,6 +9,10 @@
+ #include "ControlManager.h"
+ #include "MemoryManager.h"
+ #include "Console.h"
++#include "ds_bg.h"
++
++//フタガメン：自動地図用．取り込んだ背景の記録先（null なら何もしない．core/ds_bg.h）
++DsBg* ds_bg = nullptr;
+ 
+ PPU::PPU(std::shared_ptr<Console> console)
+ {
+@@ -690,6 +694,20 @@ void PPU::LoadTileInfo()
+ 
+ 			case 7:
+ 				_nextTile.HighByte = ReadVram(_nextTile.TileAddr + 8);
++				if(ds_bg) {
++					int32_t y = _cycle >= 321 ? _scanline + 1 : _scanline, n = _cycle >= 321 ? (int32_t)(_cycle - 321) >> 3 : 2 + (int32_t)(_cycle >> 3);
++					if(y >= 0 && y < 240) {
++						DsBgLine &l = ds_bg->line[y];
++						l.lo[n] = _nextTile.LowByte; l.hi[n] = _nextTile.HighByte; l.at[n] = (uint8_t)(_nextTile.PaletteOffset >> 2);
++						if(n == 0) {
++							l.v = _state.VideoRamAddr;
++						} else if(n == 16) {
++							l.fx = _state.XScroll;
++							l.flags = 1 | (_flags.BackgroundEnabled ? 2 : 0) | (_minimumDrawBgCycle == 8 ? 4 : 0);
++							memcpy(l.pal, _paletteRAM, 16);
++						}
++					}
++				}
+ 				break;
+ 		}
+ 	}

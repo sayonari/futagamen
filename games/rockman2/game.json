@@ -1,0 +1,12 @@
+{
+ "id": "rockman2",
+ "title": "ロックマン2 Dr.ワイリーの謎",
+ "rom": "rockman2.nes",
+ "crc": "6150517C",
+ "profileId": "ROCKMAN2",
+ "themeId": "Rockman2DS",
+ "steps": [
+  "capture.py"
+ ],
+ "frames": 14898
+}

@@ -1,0 +1,20 @@
+{
+ "id": "DOORDOOR",
+ "name": "Door Door (Japan)",
+ "platform": "NES",
+ "gameIds": ["12E6CB79"],
+ "dataPoints": [
+  {"id": "round", "type": "u8", "size": 1, "addresses": {"default": "0x00F3"}},
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x00CC"}},
+  {"id": "left", "type": "u8", "size": 1, "addresses": {"default": "0x00B5"}},
+  {"id": "slo", "type": "u8", "size": 1, "addresses": {"default": "0x00D4"}},
+  {"id": "shi", "type": "u8", "size": 1, "addresses": {"default": "0x00D5"}},
+  {"id": "two", "type": "u8", "size": 1, "addresses": {"default": "0x00C2"}},
+  {"id": "e1", "type": "u8", "size": 1, "addresses": {"default": "0x000D"}},
+  {"id": "e2", "type": "u8", "size": 1, "addresses": {"default": "0x0018"}},
+  {"id": "e3", "type": "u8", "size": 1, "addresses": {"default": "0x0023"}},
+  {"id": "e4", "type": "u8", "size": 1, "addresses": {"default": "0x002E"}},
+  {"id": "e5", "type": "u8", "size": 1, "addresses": {"default": "0x0039"}},
+  {"id": "e6", "type": "u8", "size": 1, "addresses": {"default": "0x0044"}}
+ ]
+}

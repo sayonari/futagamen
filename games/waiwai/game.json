@@ -1,0 +1,13 @@
+{
+ "id": "waiwai",
+ "title": "コナミ ワイワイワールド",
+ "rom": "waiwai.nes",
+ "crc": "8A96E00D",
+ "profileId": "WAIWAI",
+ "themeId": "WaiwaiDS",
+ "steps": [
+  "capture_states.py",
+  "capture_assets.py"
+ ],
+ "frames": 7121
+}

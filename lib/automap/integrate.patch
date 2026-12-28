@@ -1,0 +1,306 @@
+diff -ruN a/android/app/src/main/assets/ui/any.html b/android/app/src/main/assets/ui/any.html
+--- a/android/app/src/main/assets/ui/any.html	2026-12-28 15:25:50
++++ b/android/app/src/main/assets/ui/any.html	2026-12-28 15:25:50
+@@ -25,16 +25,21 @@
+ <section id="s1"><div id="time"><div id="clock">0:00.0</div><div><button class="b" id="go"></button> <button class="b" id="lap"></button> <button class="b" id="zero"></button></div><div id="laps"></div></div></section>
+ <section id="s2"><div id="pad"></div></section>
+ <section id="s3"><div id="find"><p id="how"></p><div class="row"><button class="b" data-d="-10">-10</button><button class="b" data-d="-1">-1</button><span id="num">3</span><button class="b" data-d="1">+1</button><button class="b" data-d="10">+10</button><button class="b" data-f="eq"></button><button class="b" data-f="up"></button><button class="b" data-f="dn"></button><button class="b" data-f="same"></button><button class="b" data-f="new"></button></div><div id="hits"></div></div></section>
++<section id="s4"></section>
+ <div id="tabs"></div>
++<script src="automap.js"></script>
+ <script>
+ "use strict";
+ const JA = (navigator.language || "ja").startsWith("ja"), id = new URLSearchParams(location.search).get("id") || "any", $ = (x) => document.getElementById(x), L = window.emulink || {};
+-const T = JA ? { tabs: ["メモ", "時計", "ボタン", "数値さがし"], undo: "もどす", clr: "消す", sure: "ほんとに？", go: "スタート", stop: "ストップ", lap: "ラップ", zero: "ゼロ", how: "残機やお金など，画面に出ている数を合わせて「この数」→ 数が変わったらまた「この数」．候補がしぼれたら右の − ＋ で変えられます．", eq: "この数", up: "ふえた", dn: "へった", same: "同じまま", nw: "はじめから", left: "候補 " }
+-  : { tabs: ["Notes", "Clock", "Pad", "Finder"], undo: "Undo", clr: "Clear", sure: "Sure?", go: "Start", stop: "Stop", lap: "Lap", zero: "Zero", how: "Match a number you see on screen (lives, coins…) and tap “Equals”. When it changes, tap again. Few enough left? Edit it with − ＋.", eq: "Equals", up: "Went up", dn: "Went down", same: "Same", nw: "Restart", left: "Candidates " };
++const T = JA ? { tabs: ["メモ", "時計", "ボタン", "数値さがし", "地図"], undo: "もどす", clr: "消す", sure: "ほんとに？", go: "スタート", stop: "ストップ", lap: "ラップ", zero: "ゼロ", how: "残機やお金など，画面に出ている数を合わせて「この数」→ 数が変わったらまた「この数」．候補がしぼれたら右の − ＋ で変えられます．", eq: "この数", up: "ふえた", dn: "へった", same: "同じまま", nw: "はじめから", left: "候補 " }
++  : { tabs: ["Notes", "Clock", "Pad", "Finder", "Map"], undo: "Undo", clr: "Clear", sure: "Sure?", go: "Start", stop: "Stop", lap: "Lap", zero: "Zero", how: "Match a number you see on screen (lives, coins…) and tap “Equals”. When it changes, tap again. Few enough left? Edit it with − ＋.", eq: "Equals", up: "Went up", dn: "Went down", same: "Same", nw: "Restart", left: "Candidates " };
+ const load = (k, d) => { try { return JSON.parse(localStorage.getItem("any_" + id + "_" + k)) ?? d; } catch (e) { return d; } }, save = (k, v) => { try { localStorage.setItem("any_" + id + "_" + k, JSON.stringify(v)); } catch (e) {} };
+-let tab = +(new URLSearchParams(location.search).get("tab") ?? load("tab", 0));
+-function show(n) { tab = n; save("tab", n); for (let i = 0; i < 4; i++) { $("s" + i).classList.toggle("on", i === n); $("tabs").children[i].classList.toggle("on", i === n); } if (n === 0) fit(); setPad(0); }
+-T.tabs.forEach((t, i) => { const b = document.createElement("button"); b.textContent = t; b.onclick = () => show(i); $("tabs").append(b); });
++let tab = +(new URLSearchParams(location.search).get("tab") ?? load("tab", 4));
++// ---- 自動地図：歩いた所が背景の絵のまま地図になる（lib/automap）．地図にならないゲームでは，自分でメモに切り替わる ----
++let chosen = false; const am = L.automap && window.AutoMap ? AutoMap.start({ root: $("s4"), id, lang: JA ? "ja" : "en", pull: (full) => { const b = L.automap(full); if (!b) return null; const s = atob(b), o = new Uint8Array(s.length); for (let i = 0; i < o.length; i++) o[i] = s.charCodeAt(i); return o; }, command: (op, n) => L.automapDo && L.automapDo(op, n) }) : null;
++if (am) setInterval(() => { if (!chosen && tab === 4 && am.info().verdict > 1) show(0); }, 1000);
++function show(n) { tab = n; save("tab", n); for (let i = 0; i < 5; i++) { $("s" + i).classList.toggle("on", i === n); $("tabs").children[(i + 1) % 5].classList.toggle("on", i === n); } if (n === 0) fit(); if (am) am.show(n === 4); setPad(0); }
++T.tabs.forEach((t, i) => { const b = document.createElement("button"); b.textContent = t; b.onclick = () => { chosen = true; show(i); }; $("tabs")[i === 4 ? "prepend" : "append"](b); });
+ // ---- 手書きメモ：線の点の並びで覚える（画面の大きさが変わっても描き直せる） ----
+ const cv = $("cv"), g = cv.getContext("2d"), COL = ["#1d2b3a", "#e4572e", "#2f6f9f", "#3d8b4f", "#f4efe2"]; let col = 0, page = load("page", 0), ink = load("ink", {}), cur = null;
+ const lines = () => ink[page] || (ink[page] = []);
+@@ -74,5 +79,6 @@
+ $("how").textContent = T.how; document.querySelectorAll("[data-f]").forEach((b) => { b.textContent = { eq: T.eq, up: T.up, dn: T.dn, same: T.same, new: T.nw }[b.dataset.f]; b.onclick = () => find(b.dataset.f); });
+ document.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { want = Math.max(0, Math.min(255, want + +b.dataset.d)); $("num").textContent = want; });
+ window.updateData = (b64) => { try { const v = JSON.parse(atob(b64)).values; if (v._frame < frame) base += v._frame - frame; frame = v._frame; clock(); live(); } catch (e) {} };
++if (!am) { $("tabs").children[0].style.display = "none"; if (tab === 4) tab = 0; }
+ addEventListener("resize", fit); clock(); hits(); show(tab);
+ </script></body></html>
+diff -ruN a/android/app/src/main/cpp/CMakeLists.txt b/android/app/src/main/cpp/CMakeLists.txt
+--- a/android/app/src/main/cpp/CMakeLists.txt	2026-12-28 15:25:50
++++ b/android/app/src/main/cpp/CMakeLists.txt	2026-12-28 15:25:50
+@@ -1,7 +1,8 @@
+ cmake_minimum_required(VERSION 3.22)
+ project(futagamen CXX)
+ set(CMAKE_CXX_STANDARD 17)
+-add_library(futagamen SHARED frontend.cpp)
++add_library(futagamen SHARED frontend.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../lib/automap/automap.cpp)
++target_include_directories(futagamen PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../lib/automap)
+ target_compile_options(futagamen PRIVATE -O2 -Wall)
+ target_link_options(futagamen PRIVATE -Wl,-z,max-page-size=16384)
+ target_link_libraries(futagamen android aaudio log dl EGL GLESv3)
+diff -ruN a/android/app/src/main/cpp/frontend.cpp b/android/app/src/main/cpp/frontend.cpp
+--- a/android/app/src/main/cpp/frontend.cpp	2026-12-28 15:25:50
++++ b/android/app/src/main/cpp/frontend.cpp	2026-12-28 15:25:50
+@@ -21,6 +21,8 @@
+ #include <thread>
+ #include <vector>
+ 
++#include "automap.h"
++
+ #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, "futagamen", __VA_ARGS__)
+ 
+ struct retro_game_info { const char* path; const void* data; size_t size; const char* meta; };
+@@ -39,6 +41,7 @@
+ FN(void*, get_memory_data, unsigned); FN(size_t, get_memory_size, unsigned);
+ FN(void, ds_peek, uint16_t, uint8_t*, uint32_t); FN(bool, ds_poke, uint16_t, uint8_t);
+ FN(void, ds_battery, bool); FN(bool, ds_save_batteries, );
++FN(void, ds_bg, void*); FN(void, ds_bg_begin, ); FN(void, ds_bg_end, );
+ FN(void, ds_vpeek, uint16_t, uint8_t*, uint32_t); FN(bool, ds_vpoke, uint16_t, uint8_t);
+ template <class T> bool sym(T& f, const char* n) { f = (T)dlsym(so, n); if (!f) LOGI("no symbol %s", n); return f; }
+ bool load() {
+@@ -47,7 +50,7 @@
+     if (!so) { LOGI("dlopen: %s", dlerror()); return false; }
+ #define S(x) sym(x, "retro_" #x)
+     return good = S(init) & S(deinit) & S(run) & S(reset) & S(load_game) & S(unload_game) & S(get_system_av_info) & S(serialize_size) & S(serialize) &
+-           S(unserialize) & S(get_memory_data) & S(get_memory_size) & S(ds_peek) & S(ds_poke) & S(ds_vpeek) & S(ds_vpoke) & S(ds_battery) & S(ds_save_batteries);
++           S(unserialize) & S(get_memory_data) & S(get_memory_size) & S(ds_peek) & S(ds_poke) & S(ds_vpeek) & S(ds_vpoke) & S(ds_bg) & S(ds_bg_begin) & S(ds_bg_end) & S(ds_battery) & S(ds_save_batteries);
+ }
+ }  // namespace core
+ 
+@@ -62,6 +65,8 @@
+ static std::atomic<uint32_t> g_frames{0};
+ static std::atomic<int> g_busyUs{0};      // 1コマの計算にかかる時間（平均，マイクロ秒）
+ static std::string g_dir;
++// 自動地図（lib/automap）．g_core を取っている間だけ触る．使わないゲームでは g_map は空のまま
++static std::unique_ptr<automap::Map> g_map; static DsBg g_bg; static std::string g_mapFile; static uint32_t g_mapSaved = 0; static std::atomic<int> g_mapUs{0};
+ static bool g_inited = false;
+ 
+ // ---- 絵 ----
+@@ -234,7 +239,10 @@
+             std::vector<Write> w;
+             { std::lock_guard<std::mutex> q(g_q); w.swap(g_writes); }
+             for (auto& x : w) x.vram ? core::ds_vpoke(x.addr, x.val) : core::ds_poke(x.addr, x.val);
++            uint32_t pad = g_pad[0] | (g_autoFrames > 0 ? (uint32_t)g_autoMask : 0);
++            if (g_map) core::ds_bg_begin();
+             auto t0 = clk::now(); core::run();
++            if (g_map) { core::ds_bg_end(); auto t1 = clk::now(); g_map->frame(g_bg, pad); g_mapUs = (g_mapUs * 31 + (int)std::chrono::duration_cast<std::chrono::microseconds>(clk::now() - t1).count()) / 32; }
+             g_busyUs = (g_busyUs * 31 + (int)std::chrono::duration_cast<std::chrono::microseconds>(clk::now() - t0).count()) / 32;
+             if (g_autoFrames > 0) g_autoFrames--;
+             rate = g_rate; fps = g_fps; g_frames++;
+@@ -265,7 +273,7 @@
+     std::string nd = str(e, dir), path = str(e, romPath);
+     std::lock_guard<std::mutex> l(g_core);
+     if (!core::load()) return false;
+-    g_loaded = false; g_dir = nd;
++    g_map.reset(); g_loaded = false; g_dir = nd;
+     if (g_inited) { core::unload_game(); core::deinit(); }
+     void (*se)(bool (*)(unsigned, void*)); void (*sv)(void (*)(const void*, unsigned, unsigned, size_t)); void (*sa)(void (*)(int16_t, int16_t));
+     void (*sb)(size_t (*)(const int16_t*, size_t)); void (*sp)(void (*)()); void (*si)(int16_t (*)(unsigned, unsigned, unsigned, unsigned));
+@@ -303,11 +311,27 @@
+ J(void, press)(JNIEnv*, jclass, jint session, jint mask, jint frames) { std::lock_guard<std::mutex> q(g_q); if (session != g_session) return; g_autoMask = mask; g_autoFrames = frames; }
+ J(void, setFast)(JNIEnv*, jclass, jboolean f) { g_fast = f; }
+ J(void, setVolume)(JNIEnv*, jclass, jint v) { g_mute = v <= 0; g_vol = v * v * 256 / 10000; }
+-J(void, reset)(JNIEnv*, jclass) { std::lock_guard<std::mutex> l(g_core); if (g_loaded) core::reset(); }
++J(void, reset)(JNIEnv*, jclass) { std::lock_guard<std::mutex> l(g_core); if (g_loaded) core::reset(); if (g_map) g_map->jumped(); }
++// 自動地図を始める（いまのゲームの間だけ）．前の地図があれば読む．呼び直しても，続いている地図はそのまま
++J(void, automapOn)(JNIEnv* e, jclass, jstring file) {
++    std::string path = str(e, file); std::lock_guard<std::mutex> l(g_core); if (!g_loaded || (g_map && g_mapFile == path)) return;
++    g_map.reset(new automap::Map()); g_mapFile = path; g_mapSaved = 0;
++    if (FILE* f = fopen(path.c_str(), "rb")) { std::vector<uint8_t> b; uint8_t t[4096]; size_t n; while ((n = fread(t, 1, sizeof t, f)) > 0) b.insert(b.end(), t, t + n); fclose(f); if (!g_map->load(b.data(), b.size())) LOGI("automap: cannot read %s", path.c_str()); }
++    core::ds_bg(&g_bg);
++}
++J(jbyteArray, automap)(JNIEnv* e, jclass, jboolean full) { std::vector<uint8_t> v; { std::lock_guard<std::mutex> l(g_core); if (!g_map) return nullptr; v = g_map->poll(full); } return jbytes(e, v.data(), v.size()); }
++J(void, automapDo)(JNIEnv*, jclass, jint op, jint id) { std::lock_guard<std::mutex> l(g_core); if (g_map) g_map->command(op, id); }
++J(jint, automapUs)(JNIEnv*, jclass) { return g_mapUs.load(); }
++// 書くのは裏の係から．途中で切れても壊れないよう，別名で書いてから置き換える
++J(void, automapSave)(JNIEnv*, jclass) {
++    std::vector<uint8_t> v; std::string path; { std::lock_guard<std::mutex> l(g_core); if (!g_map || g_map->st.builds == g_mapSaved || (!g_paused && g_map->memory() > (6u << 20))) return;      // とても大きな地図は，コマ落ちしないよう中断・終了のときだけ書く
++      g_mapSaved = g_map->st.builds; v = g_map->save(); path = g_mapFile; }
++    std::string tmp = path + ".tmp"; FILE* f = fopen(tmp.c_str(), "wb"); if (!f) return; bool ok = fwrite(v.data(), 1, v.size(), f) == v.size(); ok = fclose(f) == 0 && ok; if (ok) rename(tmp.c_str(), path.c_str()); else remove(tmp.c_str());
++}
+ J(void, unload)(JNIEnv*, jclass) {
+     g_paused = true; std::lock_guard<std::mutex> l(g_core); audio_close(); g_loaded = false; g_autoFrames = 0; g_fast = false;
+     { std::lock_guard<std::mutex> q(g_q); g_writes.clear(); g_session = 0; }
+-    if (g_inited) { core::unload_game(); core::deinit(); g_inited = false; }
++    if (g_inited) core::ds_bg(nullptr); g_map.reset(); if (g_inited) { core::unload_game(); core::deinit(); g_inited = false; }
+     memset(g_fb, 0, sizeof g_fb);
+ }
+ J(jint, frames)(JNIEnv*, jclass) { return (jint)g_frames.load(); }
+@@ -338,7 +362,7 @@
+ }
+ J(jboolean, loadState)(JNIEnv* e, jclass, jbyteArray a) {
+     auto b = bytes(e, a); if (b.size() < 64) return false; std::lock_guard<std::mutex> l(g_core); { std::lock_guard<std::mutex> q(g_q); g_writes.clear(); }
+-    return g_loaded && core::unserialize(b.data(), b.size());
++    bool ok = g_loaded && core::unserialize(b.data(), b.size()); if (g_map) g_map->jumped(); return ok;
+ }
+ J(jboolean, saveBatteries)(JNIEnv*, jclass) { std::lock_guard<std::mutex> l(g_core); return !g_loaded || core::ds_save_batteries(); }
+ // 続きを読んだ・リセットした・離れたとき：たまっている書き込みと自動入力を捨てる
+diff -ruN a/android/app/src/main/java/io/github/sayonari/futagamen/Core.java b/android/app/src/main/java/io/github/sayonari/futagamen/Core.java
+--- a/android/app/src/main/java/io/github/sayonari/futagamen/Core.java	2026-12-28 15:25:50
++++ b/android/app/src/main/java/io/github/sayonari/futagamen/Core.java	2026-12-28 15:25:50
+@@ -25,5 +25,10 @@
+     static native boolean saveBatteries();
+     static native void flushInput();
+     static native int[] frame();
++    static native void automapOn(String file);
++    static native byte[] automap(boolean full);
++    static native void automapDo(int op, int id);
++    static native void automapSave();
++    static native int automapUs();
+     private Core() {}
+ }
+diff -ruN a/android/app/src/main/java/io/github/sayonari/futagamen/MainActivity.java b/android/app/src/main/java/io/github/sayonari/futagamen/MainActivity.java
+--- a/android/app/src/main/java/io/github/sayonari/futagamen/MainActivity.java	2026-12-28 15:25:50
++++ b/android/app/src/main/java/io/github/sayonari/futagamen/MainActivity.java	2026-12-28 15:25:50
+@@ -171,6 +171,7 @@
+     private final Runnable shot = new Runnable() { public void run() { Library.Game g = cur; if (g != null) { int[] px = Core.frame(); io.execute(() -> { File f = new File(lib.saveDir(g), "shot.png"); if (!f.exists()) { lib.putShot(f, px); ui.post(MainActivity.this::refreshList); } }); } } };
+     private void openPanel() {
+         int[] r = new int[cur.points.size() * 2]; for (int i = 0; i < cur.points.size(); i++) { r[i * 2] = cur.points.get(i).addr; r[i * 2 + 1] = cur.points.get(i).size; }
++        if (!lib.ready(cur)) { String mf = new File(lib.saveDir(cur), "automap.bin").getPath(); io.execute(() -> Core.automapOn(mf)); }      // 専用の下画面が無いゲームは，歩いた所を地図にする
+         ranges = r; first = true; sentFrame = -1; newPanel(panel.getContext()); panel.go(lib.ready(cur) ? "t/" + cur.id + "/index.html" : "ui/any.html?id=" + cur.id);
+     }
+     /** 状態（続き用）と電池保存．止めてから呼ぶ．読み出しも書き込みも裏の係が順番どおりに行う（直前の「読みこみ」と前後しないように） */
+@@ -178,11 +179,13 @@
+         Library.Game g = cur; if (g == null) return null;
+         long now = SystemClock.elapsedRealtime(); lib.sp.edit().putLong("played." + g.id, lib.sp.getLong("played." + g.id, 0) + (now - playStart) / 1000).apply(); playStart = lastSave = now;
+         return io.submit(() -> {
+-            byte[] s = Core.saveState(); int[] px = Core.frame(); boolean ok = Core.saveBatteries();
++            byte[] s = Core.saveState(); int[] px = Core.frame(); boolean ok = saveAll();
+             if (s != null && lib.putState(g, 0, s)) lib.putShot(new File(lib.saveDir(g), "s0.png"), px); else ok = false;
+             boolean fok = ok; ui.post(() -> { refreshList(); if (!fok && !dead) toast("nosave"); });
+         });
+     }
++    /** 電池保存と自動地図を書く（裏の係から呼ぶ） */
++    private static boolean saveAll() { Core.automapSave(); return Core.saveBatteries(); }
+     private void stop() {
+         Core.setPaused(true); autosave(); ui.removeCallbacks(shot); clearInput(); cur = null; session++; io.execute(Core::unload); newPanel(panel.getContext());
+     }
+@@ -213,7 +216,7 @@
+     private final Runnable tick = new Runnable() { public void run() {
+         ui.postDelayed(this, 8);
+         if (cur == null || mode == MENU) return;
+-        if (SystemClock.elapsedRealtime() - lastSave > 30000) { lastSave = SystemClock.elapsedRealtime(); io.execute(Core::saveBatteries); }
++        if (SystemClock.elapsedRealtime() - lastSave > 30000) { lastSave = SystemClock.elapsedRealtime(); io.execute(MainActivity::saveAll); }
+         if (!panel.ready) return;
+         int f = Core.frames(); if (!first && f - sentFrame < cur.interval) return;
+         sentFrame = f; byte[] b = Core.peek(ranges); StringBuilder s = new StringBuilder(b.length * 4 + 256).append("{\"isConnected\":true,\"values\":{\"_ext\":1,\"_frame\":").append(f); int o = 0;
+@@ -234,6 +237,8 @@
+         @JavascriptInterface public void press(int mask, int frames) { Core.press(ses, mask, Math.max(1, Math.min(600, frames))); }
+         @JavascriptInterface public void pad(int mask) { ui.post(() -> { if (ses != session) return; touchMask = mask; Core.setPad(0, keyMask | axisMask | touchMask); }); }      // 画面上のボタン（押している間）
+         @JavascriptInterface public String peek(int addr, int len) { if (ses != session) return ""; return Base64.encodeToString(Core.peek(new int[]{addr, Math.max(1, Math.min(0x4000, len))}), Base64.NO_WRAP); }
++        @JavascriptInterface public String automap(int full) { if (ses != session) return ""; byte[] b = Core.automap(full != 0); return b == null ? "" : Base64.encodeToString(b, Base64.NO_WRAP); }      // 自動地図の，前回から変わった所（lib/automap/README.md）
++        @JavascriptInterface public void automapDo(int op, int id) { if (ses == session) Core.automapDo(op, id); }
+         @JavascriptInterface public String lang() { String l = set("lang", "auto"); return l.equals("auto") ? Locale.getDefault().getLanguage().equals("ja") ? "ja" : "en" : l; }
+         @JavascriptInterface public void buzz(int ms) { vibrate(ms); }
+         @JavascriptInterface public void log(String s) { Log.i("futagamen.js", s); }
+@@ -324,7 +329,7 @@
+             case "pad": Core.press(session, Integer.parseInt(a[1]), Integer.parseInt(a[2])); break;
+             case "roms": io.execute(() -> { lib.scanDir(getExternalFilesDir("roms")); ui.post(() -> { lib.reload(); refreshList(); toMenu("list", "{}"); builder.enable(mode == MENU && resumed); }); }); break;
+             case "menu": back(); break; case "quit": if (cur != null) quit(); break; case "js": panel.js(c.substring(3)); break;
+-            case "state": Log.i("futagamen", "STATE mode=" + mode + " id=" + (cur == null ? "-" : cur.id) + " frames=" + Core.frames() + " drawn=" + Core.drawn() + " busyUs=" + Core.busyUs() + " t=" + SystemClock.elapsedRealtime() + " underruns=" + Core.underruns() + " displays=" + dm.getDisplays().length + " panel=" + panel.getWidth() + "x" + panel.getHeight() + " game=" + game.getWidth() + "x" + game.getHeight()); break;
++            case "state": Log.i("futagamen", "STATE mode=" + mode + " id=" + (cur == null ? "-" : cur.id) + " frames=" + Core.frames() + " drawn=" + Core.drawn() + " busyUs=" + Core.busyUs() + " mapUs=" + Core.automapUs() + " t=" + SystemClock.elapsedRealtime() + " underruns=" + Core.underruns() + " displays=" + dm.getDisplays().length + " panel=" + panel.getWidth() + "x" + panel.getHeight() + " game=" + game.getWidth() + "x" + game.getHeight()); break;
+         }
+     }
+ }
+diff -ruN a/core/ds_ext.inc b/core/ds_ext.inc
+--- a/core/ds_ext.inc	2026-12-28 15:25:49
++++ b/core/ds_ext.inc	2026-12-28 15:25:50
+@@ -50,3 +50,20 @@
+ 		return true;
+ 	}
+ }
++// ---- 自動地図（lib/automap） ----
++#include "../Core/ds_bg.h"
++extern DsBg* ds_bg;
++extern "C" {
++	// 背景の記録を始める（buf＝DsBg 1つぶんの置き場所．null でやめる）．retro_run の外から呼ぶ
++	RETRO_API void retro_ds_bg(void* buf) { ds_bg = (DsBg*)buf; }
++	// 1コマ回す前に呼ぶ：前のコマの記録の印を消す
++	RETRO_API void retro_ds_bg_begin() { if(ds_bg) for(int i = 0; i < 240; i++) ds_bg->line[i].flags = 0; }
++	// 1コマ回した後に呼ぶ：人物の表を写す
++	RETRO_API void retro_ds_bg_end()
++	{
++		if(!ds_bg) return;
++		PPUDebugState s; _console->GetPpu()->GetState(s);
++		ds_bg->big = s.ControlFlags.LargeSprites ? 1 : 0;
++		memcpy(ds_bg->oam, _console->GetPpu()->GetSpriteRam(), 256);
++	}
++}
+diff -ruN a/core/fetch.sh b/core/fetch.sh
+--- a/core/fetch.sh	2026-12-28 15:25:49
++++ b/core/fetch.sh	2026-12-28 15:25:50
+@@ -11,6 +11,7 @@
+ # パッチが今のものでなければ，元に戻してから当て直す（出力は使う人の環境で同じになるよう，中身で比べる）
+ if ! git -C "$SRC" diff -- Core | cmp -s - "$HERE/mesen.patch"; then git -C "$SRC" checkout -q -- Core; git -C "$SRC" apply --ignore-whitespace "$HERE/mesen.patch"; fi
+ if ! cmp -s "$HERE/ds_ext.inc" "$SRC/Libretro/ds_ext.inc"; then cp "$HERE/ds_ext.inc" "$SRC/Libretro/ds_ext.inc"; fi
++if ! cmp -s "$HERE/../lib/automap/ds_bg.h" "$SRC/Core/ds_bg.h"; then cp "$HERE/../lib/automap/ds_bg.h" "$SRC/Core/ds_bg.h"; rm -f "$SRC/Core/PPU.o"; fi      # 自動地図の記録の形
+ rm -f "$SRC/Libretro/libretro.o"   # make は取り込みファイルの変更に気づかないので毎回作り直す
+ grep -q 'ds_ext.inc' "$SRC/Libretro/libretro.cpp" || printf '\n#include "ds_ext.inc"\n' >> "$SRC/Libretro/libretro.cpp"
+ echo "$SRC"
+diff -ruN a/core/mesen.patch b/core/mesen.patch
+--- a/core/mesen.patch	2026-12-28 15:25:49
++++ b/core/mesen.patch	2026-12-28 15:25:50
+@@ -50,6 +50,42 @@
+  	string match = FindMatchingRom(romName, hashInfo);
+  	if(!match.empty()) {
+  		return Initialize(match);
++diff --git a/Core/PPU.cpp b/Core/PPU.cpp
++index 3692210..61ced00 100644
++--- a/Core/PPU.cpp
+++++ b/Core/PPU.cpp
++@@ -9,6 +9,10 @@
++ #include "ControlManager.h"
++ #include "MemoryManager.h"
++ #include "Console.h"
+++#include "ds_bg.h"
+++
+++//フタガメン：自動地図用．取り込んだ背景の記録先（null なら何もしない．core/ds_bg.h）
+++DsBg* ds_bg = nullptr;
++ 
++ PPU::PPU(std::shared_ptr<Console> console)
++ {
++@@ -690,6 +694,20 @@ void PPU::LoadTileInfo()
++ 
++ 			case 7:
++ 				_nextTile.HighByte = ReadVram(_nextTile.TileAddr + 8);
+++				if(ds_bg) {
+++					int32_t y = _cycle >= 321 ? _scanline + 1 : _scanline, n = _cycle >= 321 ? (int32_t)(_cycle - 321) >> 3 : 2 + (int32_t)(_cycle >> 3);
+++					if(y >= 0 && y < 240) {
+++						DsBgLine &l = ds_bg->line[y];
+++						l.lo[n] = _nextTile.LowByte; l.hi[n] = _nextTile.HighByte; l.at[n] = (uint8_t)(_nextTile.PaletteOffset >> 2);
+++						if(n == 0) {
+++							l.v = _state.VideoRamAddr;
+++						} else if(n == 16) {
+++							l.fx = _state.XScroll;
+++							l.flags = 1 | (_flags.BackgroundEnabled ? 2 : 0) | (_minimumDrawBgCycle == 8 ? 4 : 0);
+++							memcpy(l.pal, _paletteRAM, 16);
+++						}
+++					}
+++				}
++ 				break;
++ 		}
++ 	}
+ diff --git a/Core/iNesLoader.cpp b/Core/iNesLoader.cpp
+ index 3c53644..9a32039 100644
+ --- a/Core/iNesLoader.cpp
+diff -ruN a/tools/pack_app.py b/tools/pack_app.py
+--- a/tools/pack_app.py	2026-12-28 15:25:50
++++ b/tools/pack_app.py	2026-12-28 15:25:50
+@@ -43,6 +43,7 @@
+ 
+ def main(personal):
+     shutil.rmtree(APP, ignore_errors=True); os.makedirs(os.path.join(APP, "packs")); st = {s["id"]: s for s in json.load(open(os.path.join(R, "docs", "status.json")))}
++    os.makedirs(os.path.join(APP, "ui")); shutil.copy(os.path.join(R, "lib", "automap", "automap.js"), os.path.join(APP, "ui"))      # 自動地図の下画面
+     ix = []
+     if personal: shutil.rmtree(PER, ignore_errors=True); [os.makedirs(os.path.join(PER, k)) for k in ("roms", "gen", "shots")]
+     for gid in originals():

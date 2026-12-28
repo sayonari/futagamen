@@ -1,0 +1,8 @@
+{
+ "id": "drmario",
+ "title": "ドクターマリオ",
+ "rom": "drmario.nes",
+ "crc": "198C2F41",
+ "profileId": "DRMARIO",
+ "themeId": "DrMarioDS"
+}

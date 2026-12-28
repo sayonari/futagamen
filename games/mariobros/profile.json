@@ -1,0 +1,272 @@
+{
+ "id": "MARIOBROS",
+ "name": "Mario Bros. (World)",
+ "platform": "NES",
+ "gameIds": [
+  "C4C3949A"
+ ],
+ "dataPoints": [
+  {
+   "id": "sc0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0095"
+   }
+  },
+  {
+   "id": "sc1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0096"
+   }
+  },
+  {
+   "id": "sc2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0097"
+   }
+  },
+  {
+   "id": "attract",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0030"
+   }
+  },
+  {
+   "id": "phase",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0041"
+   }
+  },
+  {
+   "id": "alive",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0043"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0048"
+   }
+  },
+  {
+   "id": "pow",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0070"
+   }
+  },
+  {
+   "id": "bstate",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x04B0"
+   }
+  },
+  {
+   "id": "bsec",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x04B1"
+   }
+  },
+  {
+   "id": "bdeci",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x04B2"
+   }
+  },
+  {
+   "id": "bcoin",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x04B5"
+   }
+  },
+  {
+   "id": "e0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0340"
+   }
+  },
+  {
+   "id": "t0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x034F"
+   }
+  },
+  {
+   "id": "e1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0360"
+   }
+  },
+  {
+   "id": "t1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x036F"
+   }
+  },
+  {
+   "id": "e2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0380"
+   }
+  },
+  {
+   "id": "t2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x038F"
+   }
+  },
+  {
+   "id": "e3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03A0"
+   }
+  },
+  {
+   "id": "t3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03AF"
+   }
+  },
+  {
+   "id": "e4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03C0"
+   }
+  },
+  {
+   "id": "t4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03CF"
+   }
+  },
+  {
+   "id": "e5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03E0"
+   }
+  },
+  {
+   "id": "t5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03EF"
+   }
+  },
+  {
+   "id": "e6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0400"
+   }
+  },
+  {
+   "id": "t6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x040F"
+   }
+  },
+  {
+   "id": "e7",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0420"
+   }
+  },
+  {
+   "id": "t7",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x042F"
+   }
+  },
+  {
+   "id": "e8",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0440"
+   }
+  },
+  {
+   "id": "t8",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x044F"
+   }
+  },
+  {
+   "id": "e9",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0460"
+   }
+  },
+  {
+   "id": "t9",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x046F"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "Data Crystal「Mario Bros. (NES)/RAM map」",
+   "reason": "メモリ番地の手がかり（使う番地は実測で確認）"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "nesertgolfing",
+  "title": "ネザート・ゴルフィング",
+  "titleEn": "NESert Golfing",
+  "rom": "nesertgolfing.nes",
+  "crc": "F3C0D46F",
+  "guest": true,
+  "author": "Brad Smith（rainwarrior）",
+  "year": "2022",
+  "players": "1-4",
+  "kind": "spo",
+  "kana": "ねざーとごるふぃんぐ",
+  "highlight": "砂漠をどこまでも打ち進む，静かで終わりのないゴルフ",
+  "features": [
+    "遊ぶたびに変わるコース",
+    "雨や夕暮れの移ろう景色",
+    "操作は向きと強さだけ",
+    "4人で順番に回れる",
+    "時間を忘れるゆったりした遊び"
+  ],
+  "highlightEn": "A calm, endless round of golf across the desert",
+  "featuresEn": [
+    "A new course every time",
+    "Weather and light keep changing",
+    "Just aim and power",
+    "Up to four players in turns",
+    "Easy to lose yourself in"
+  ],
+  "creditJa": "作：Brad Smith（rainwarrior）　CC BY 4.0",
+  "creditEn": "By Brad Smith (rainwarrior). CC BY 4.0",
+  "creditLong": "作者 Brad Smith（rainwarrior）．CC BY 4.0．変更なしで収録．公式の頁の箱の絵（Penelope Fedorko 作）は条件が別なので使っていない．",
+  "creditLongEn": "By Brad Smith (rainwarrior). CC BY 4.0. Included unchanged. The cover art by Penelope Fedorko on the official page is not used here.",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://github.com/bbbradsmith/NESertGolfing/blob/1.5/readme.md#license",
+  "homeUrl": "https://rainwarrior.itch.io/nesert-golfing",
+  "sourceUrl": "https://github.com/bbbradsmith/NESertGolfing",
+  "version": "1.5",
+  "commit": "1947a966403a9b0d05641a316df7d7bb209429e6",
+  "romOriginalName": "DGOLF.NES",
+  "changed": false,
+  "map": "ok",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE-CC-BY-4.0.txt",
+    "LICENSE.md",
+    "README-original.md"
+  ]
+}

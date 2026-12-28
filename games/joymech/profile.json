@@ -1,0 +1,38 @@
+{
+ "id": "JOYMECH",
+ "name": "Joy Mech Fight (Japan)",
+ "platform": "NES",
+ "gameIds": ["708EA2BE"],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x00A8" } },
+  { "id": "scene", "type": "u8", "size": 1, "addresses": { "default": "0x00CF" } },
+  { "id": "sub", "type": "u8", "size": 1, "addresses": { "default": "0x00D4" } },
+  { "id": "bg", "type": "u8", "size": 1, "addresses": { "default": "0x007B" } },
+  { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0x00A9" } },
+  { "id": "beat", "type": "u8", "size": 1, "addresses": { "default": "0x00B5" } },
+  { "id": "mask", "type": "u8", "size": 1, "addresses": { "default": "0x03D0" } },
+  { "id": "hp1", "type": "u8", "size": 1, "addresses": { "default": "0x0529" } },
+  { "id": "hp2", "type": "u8", "size": 1, "addresses": { "default": "0x0629" } },
+  { "id": "ht1", "type": "u8", "size": 1, "addresses": { "default": "0x0540" } },
+  { "id": "ht2", "type": "u8", "size": 1, "addresses": { "default": "0x0640" } },
+  { "id": "a0", "type": "u8", "size": 1, "addresses": { "default": "0x0588" } },
+  { "id": "a1", "type": "u8", "size": 1, "addresses": { "default": "0x0589" } },
+  { "id": "a2", "type": "u8", "size": 1, "addresses": { "default": "0x058A" } },
+  { "id": "a3", "type": "u8", "size": 1, "addresses": { "default": "0x058B" } },
+  { "id": "a4", "type": "u8", "size": 1, "addresses": { "default": "0x058C" } },
+  { "id": "a5", "type": "u8", "size": 1, "addresses": { "default": "0x058D" } },
+  { "id": "a6", "type": "u8", "size": 1, "addresses": { "default": "0x058E" } },
+  { "id": "a7", "type": "u8", "size": 1, "addresses": { "default": "0x058F" } },
+  { "id": "b0", "type": "u8", "size": 1, "addresses": { "default": "0x0688" } },
+  { "id": "b1", "type": "u8", "size": 1, "addresses": { "default": "0x0689" } },
+  { "id": "b2", "type": "u8", "size": 1, "addresses": { "default": "0x068A" } },
+  { "id": "b3", "type": "u8", "size": 1, "addresses": { "default": "0x068B" } },
+  { "id": "b4", "type": "u8", "size": 1, "addresses": { "default": "0x068C" } },
+  { "id": "b5", "type": "u8", "size": 1, "addresses": { "default": "0x068D" } },
+  { "id": "b6", "type": "u8", "size": 1, "addresses": { "default": "0x068E" } },
+  { "id": "b7", "type": "u8", "size": 1, "addresses": { "default": "0x068F" } }
+ ],
+ "credits": [
+  { "name": "自前の実測（Mesen コア）", "reason": "番地はすべてエミュレータで調べた" }
+ ]
+}

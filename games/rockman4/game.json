@@ -1,0 +1,12 @@
+{
+ "id": "rockman4",
+ "title": "ロックマン4 新たなる野望!!",
+ "rom": "rockman4.nes",
+ "crc": "F161A5D8",
+ "profileId": "ROCKMAN4",
+ "themeId": "Rockman4DS",
+ "steps": [
+  "capture.py"
+ ],
+ "frames": 104882
+}

@@ -1,0 +1,16 @@
+{
+  "id": "Bomberman2DS",
+  "type": "theme",
+  "targetProfileId": "BOMBERMAN2",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ボンバーマンII 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.2.0",
+    "description": "直接読み取りの盤面・出口・敵撃破数・移動速度と記録",
+    "minAppVersion": 1
+  }
+}

@@ -1,0 +1,85 @@
+# 効果音 (speed 1: 16 分音符 = 1 フレーム, 8 = 2, 4 = 4, 2 = 8, 1 = 16 フレーム)
+sfx flap
+@sq: @fx_up v8 o4 a2
+sfx note
+@sq: @fx_blip v12 o6 e8 a8 >e4
+sfx star
+@sq: @bell v13 o6 c8 e8 g8 >c8 e2
+sfx heart
+@sq: @lead v12 o5 c8 e8 g8 >c8 e8 g2
+sfx hurt
+@sq: @fx_down v14 o4 g1
+@noi: @fx_nz n10:2
+sfx hit
+@sq: @fx_down v12 o5 c2
+@noi: @fx_nz n8:2
+sfx dash
+@sq: @fx_rise v13 o4 c1
+@noi: @fx_nzup n13:1
+sfx ng
+@sq: @fx_blip v10 o3 c8 r8 c8
+sfx gate
+@sq: @fx_blip v10 o5 g8 >c8
+sfx perfect
+@sq: @bell v14 o6 c8 e8 g8 >c8 <g8 >c8 e8 g2
+sfx pause
+@sq: @lead v12 o5 e8 c8 e8 c4
+sfx shot
+@sq: @fx_down v10 o6 c4
+@noi: @fx_nz n4:4
+sfx bosshit
+@sq: @fx_fall v14 o4 c1
+@noi: @fx_nz n12:1
+sfx start
+@sq: @lead v13 o5 c8 g8 >c8 e8 g8 >c2
+# おんぷの高さ (n + MIDI の番号)．取った高さと，下画面の五線譜で鳴らす
+sfx n69
+@sq: @bell v13 o4 a2 r8
+sfx n70
+@sq: @bell v13 o4 a+2 r8
+sfx n71
+@sq: @bell v13 o4 b2 r8
+sfx n72
+@sq: @bell v13 o5 c2 r8
+sfx n73
+@sq: @bell v13 o5 c+2 r8
+sfx n74
+@sq: @bell v13 o5 d2 r8
+sfx n75
+@sq: @bell v13 o5 d+2 r8
+sfx n76
+@sq: @bell v13 o5 e2 r8
+sfx n77
+@sq: @bell v13 o5 f2 r8
+sfx n78
+@sq: @bell v13 o5 f+2 r8
+sfx n79
+@sq: @bell v13 o5 g2 r8
+sfx n80
+@sq: @bell v13 o5 g+2 r8
+sfx n81
+@sq: @bell v13 o5 a2 r8
+sfx n82
+@sq: @bell v13 o5 a+2 r8
+sfx n83
+@sq: @bell v13 o5 b2 r8
+sfx n84
+@sq: @bell v13 o6 c2 r8
+sfx n85
+@sq: @bell v13 o6 c+2 r8
+sfx n86
+@sq: @bell v13 o6 d2 r8
+sfx n87
+@sq: @bell v13 o6 d+2 r8
+sfx n88
+@sq: @bell v13 o6 e2 r8
+sfx n89
+@sq: @bell v13 o6 f2 r8
+sfx n90
+@sq: @bell v13 o6 f+2 r8
+sfx n91
+@sq: @bell v13 o6 g2 r8
+sfx n92
+@sq: @bell v13 o6 g+2 r8
+sfx n93
+@sq: @bell v13 o6 a2 r8

@@ -1,0 +1,194 @@
+{
+  "id": "HELLOKITTY",
+  "name": "Hello Kitty World (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "67D5C3F9"
+  ],
+  "dataPoints": [
+    {
+      "id": "scene",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0056"
+      }
+    },
+    {
+      "id": "dying",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00A5"
+      }
+    },
+    {
+      "id": "stage",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00A2"
+      }
+    },
+    {
+      "id": "lraw",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00A7"
+      }
+    },
+    {
+      "id": "l10",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00AF"
+      }
+    },
+    {
+      "id": "l1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00B0"
+      }
+    },
+    {
+      "id": "bal",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x03B1"
+      }
+    },
+    {
+      "id": "bcnt",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00C6"
+      }
+    },
+    {
+      "id": "s0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00C0"
+      }
+    },
+    {
+      "id": "s1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00C1"
+      }
+    },
+    {
+      "id": "s2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00C2"
+      }
+    },
+    {
+      "id": "s3",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00C3"
+      }
+    },
+    {
+      "id": "s4",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00C4"
+      }
+    },
+    {
+      "id": "s5",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00C5"
+      }
+    },
+    {
+      "id": "b0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00CD"
+      }
+    },
+    {
+      "id": "b1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00CE"
+      }
+    },
+    {
+      "id": "b2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x00CF"
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "実測",
+      "reason": "番地はすべてエミュレータで実測（資料なし）"
+    }
+  ],
+  "extPoints": [
+    {
+      "id": "extNT",
+      "type": "bytes",
+      "size": 2048,
+      "addresses": {
+        "default": "0x12000"
+      }
+    },
+    {
+      "id": "extCHR",
+      "type": "bytes",
+      "size": 8192,
+      "addresses": {
+        "default": "0x10000"
+      }
+    },
+    {
+      "id": "extPal",
+      "type": "bytes",
+      "size": 32,
+      "addresses": {
+        "default": "0x13f00"
+      }
+    },
+    {
+      "id": "extPump",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x3b2"
+      }
+    },
+    {
+      "id": "xCam",
+      "type": "bytes",
+      "size": 2,
+      "addresses": {
+        "default": "0x0084"
+      }
+    }
+  ]
+}

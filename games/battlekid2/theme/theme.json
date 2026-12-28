@@ -1,0 +1,16 @@
+{
+  "id": "BattleKid2DS",
+  "type": "theme",
+  "targetProfileId": "BATTLEKID2",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "Battle Kid 2 - Mountain of Torment 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "歩いた部屋の自動地図と現在地・部屋ごとのやられた回数・体力・総やられ回数・パスワードの控えを2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "TETRISFLASH",
+ "name": "Tetris Flash (Japan)",
+ "platform": "NES",
+ "gameIds": ["2746B39E"],
+ "dataPoints": [
+  {"id": "mode", "type": "u8", "size": 1, "addresses": {"default": "0x004B"}},
+  {"id": "round", "type": "u8", "size": 1, "addresses": {"default": "0x0340"}},
+  {"id": "speed", "type": "u8", "size": 1, "addresses": {"default": "0x0343"}},
+  {"id": "blocks", "type": "u8", "size": 1, "addresses": {"default": "0x034E"}},
+  {"id": "pieces", "type": "u8", "size": 1, "addresses": {"default": "0x0350"}},
+  {"id": "sc0", "type": "u8", "size": 1, "addresses": {"default": "0x046E"}},
+  {"id": "sc1", "type": "u8", "size": 1, "addresses": {"default": "0x046F"}},
+  {"id": "sc2", "type": "u8", "size": 1, "addresses": {"default": "0x0470"}},
+  {"id": "top0", "type": "u8", "size": 1, "addresses": {"default": "0x0471"}},
+  {"id": "top1", "type": "u8", "size": 1, "addresses": {"default": "0x0472"}},
+  {"id": "top2", "type": "u8", "size": 1, "addresses": {"default": "0x0473"}},
+  {"id": "ny0", "type": "u8", "size": 1, "addresses": {"default": "0x0445"}},
+  {"id": "nx0", "type": "u8", "size": 1, "addresses": {"default": "0x0448"}},
+  {"id": "nc0", "type": "u8", "size": 1, "addresses": {"default": "0x045B"}},
+  {"id": "ny1", "type": "u8", "size": 1, "addresses": {"default": "0x044A"}},
+  {"id": "nx1", "type": "u8", "size": 1, "addresses": {"default": "0x044D"}},
+  {"id": "nc1", "type": "u8", "size": 1, "addresses": {"default": "0x0460"}},
+  {"id": "ny2", "type": "u8", "size": 1, "addresses": {"default": "0x044F"}},
+  {"id": "nx2", "type": "u8", "size": 1, "addresses": {"default": "0x0452"}},
+  {"id": "nc2", "type": "u8", "size": 1, "addresses": {"default": "0x0465"}},
+  {"id": "ny3", "type": "u8", "size": 1, "addresses": {"default": "0x0454"}},
+  {"id": "nx3", "type": "u8", "size": 1, "addresses": {"default": "0x0457"}},
+  {"id": "nc3", "type": "u8", "size": 1, "addresses": {"default": "0x046A"}}
+ ],
+ "credits": [],
+ "extPoints": [
+  {"id": "board", "type": "bytes", "size": 368, "addresses": {"default": "0x6000"}},
+  {"id": "active", "type": "bytes", "size": 82, "addresses": {"default": "0x240"}},
+  {"id": "detail", "type": "u8", "size": 1, "addresses": {"default": "0x4d"}},
+  {"id": "paused", "type": "u8", "size": 1, "addresses": {"default": "0x442"}},
+  {"id": "players", "type": "u8", "size": 1, "addresses": {"default": "0x480"}},
+  {"id": "flashState", "type": "bytes", "size": 9, "addresses": {"default": "0x0293"}}
+ ]
+}

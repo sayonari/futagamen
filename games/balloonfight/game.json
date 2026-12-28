@@ -1,0 +1,8 @@
+{
+ "id": "balloonfight",
+ "title": "バルーンファイト",
+ "rom": "balloonfight.nes",
+ "crc": "2B462010",
+ "profileId": "BALLOONFIGHT",
+ "themeId": "BalloonfightDS"
+}

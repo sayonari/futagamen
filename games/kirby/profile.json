@@ -1,0 +1,64 @@
+{
+ "id": "KIRBYYUME",
+ "name": "Hoshi no Kirby - Yume no Izumi no Monogatari (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "E4A7D436"
+ ],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x051E" } },
+  { "id": "fb", "type": "u8", "size": 1, "addresses": { "default": "0x05FB" } },
+  { "id": "hub", "type": "u8", "size": 1, "addresses": { "default": "0x059D" } },
+  { "id": "room", "type": "u8", "size": 1, "addresses": { "default": "0x055E" } },
+  { "id": "hp", "type": "u8", "size": 1, "addresses": { "default": "0x0597" } },
+  { "id": "hpmax", "type": "u8", "size": 1, "addresses": { "default": "0x0596" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x0599" } },
+  { "id": "sc0", "type": "u8", "size": 1, "addresses": { "default": "0x0593" } },
+  { "id": "sc1", "type": "u8", "size": 1, "addresses": { "default": "0x0594" } },
+  { "id": "sc2", "type": "u8", "size": 1, "addresses": { "default": "0x0595" } },
+  { "id": "abil", "type": "u8", "size": 1, "addresses": { "default": "0x05E3" } },
+  { "id": "form", "type": "u8", "size": 1, "addresses": { "default": "0x05E0" } },
+  { "id": "sub", "type": "u8", "size": 1, "addresses": { "default": "0x05E1" } },
+  { "id": "cnt", "type": "u8", "size": 1, "addresses": { "default": "0x0598" } },
+  { "id": "mouth", "type": "u8", "size": 1, "addresses": { "default": "0x05E2" } },
+  { "id": "mcnt", "type": "u8", "size": 1, "addresses": { "default": "0x05E8" } },
+  { "id": "pend", "type": "u8", "size": 1, "addresses": { "default": "0x05EA" } },
+  { "id": "inv", "type": "u8", "size": 1, "addresses": { "default": "0x05F9" } },
+  { "id": "prog", "type": "u8", "size": 1, "addresses": { "default": "0x0528" } },
+  { "id": "cl1", "type": "u8", "size": 1, "addresses": { "default": "0x0521" } },
+  { "id": "cl2", "type": "u8", "size": 1, "addresses": { "default": "0x0522" } },
+  { "id": "cl3", "type": "u8", "size": 1, "addresses": { "default": "0x0523" } },
+  { "id": "cl4", "type": "u8", "size": 1, "addresses": { "default": "0x0524" } },
+  { "id": "cl5", "type": "u8", "size": 1, "addresses": { "default": "0x0525" } },
+  { "id": "cl6", "type": "u8", "size": 1, "addresses": { "default": "0x0526" } },
+  { "id": "cl7", "type": "u8", "size": 1, "addresses": { "default": "0x0527" } },
+  { "id": "sw1", "type": "u8", "size": 1, "addresses": { "default": "0x0529" } },
+  { "id": "sw2", "type": "u8", "size": 1, "addresses": { "default": "0x052A" } },
+  { "id": "sw3", "type": "u8", "size": 1, "addresses": { "default": "0x052B" } },
+  { "id": "sw4", "type": "u8", "size": 1, "addresses": { "default": "0x052C" } },
+  { "id": "sw5", "type": "u8", "size": 1, "addresses": { "default": "0x052D" } },
+  { "id": "sw6", "type": "u8", "size": 1, "addresses": { "default": "0x052E" } },
+  { "id": "sw7", "type": "u8", "size": 1, "addresses": { "default": "0x052F" } },
+  { "id": "bs1", "type": "u8", "size": 1, "addresses": { "default": "0x0531" } },
+  { "id": "bs2", "type": "u8", "size": 1, "addresses": { "default": "0x0532" } },
+  { "id": "bs3", "type": "u8", "size": 1, "addresses": { "default": "0x0533" } },
+  { "id": "bs4", "type": "u8", "size": 1, "addresses": { "default": "0x0534" } },
+  { "id": "bs5", "type": "u8", "size": 1, "addresses": { "default": "0x0535" } },
+  { "id": "bs6", "type": "u8", "size": 1, "addresses": { "default": "0x0536" } },
+  { "id": "bs7", "type": "u8", "size": 1, "addresses": { "default": "0x0537" } }
+ ],
+ "extPoints": [
+  { "id": "thr", "type": "u8", "size": 1, "addresses": { "default": "0x614D" } },
+  { "id": "lvl", "type": "u8", "size": 1, "addresses": { "default": "0x0558" } },
+  { "id": "door", "type": "u8", "size": 1, "addresses": { "default": "0x0559" } },
+  { "id": "tlo", "type": "u8", "size": 1, "addresses": { "default": "0x627F" } },
+  { "id": "thi", "type": "u8", "size": 1, "addresses": { "default": "0x6291" } },
+  { "id": "files", "type": "bytes", "size": 190, "addresses": { "default": "0x7915" } }
+ ],
+ "credits": [
+  {
+   "name": "Data Crystal（Kirby's Adventure RAM map）",
+   "reason": "メモリ番地の手がかり（日本版で実測し直した）"
+  }
+ ]
+}

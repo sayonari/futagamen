@@ -1,0 +1,16 @@
+{
+  "id": "Tetris2BomblissDS",
+  "type": "theme",
+  "targetProfileId": "TETRIS2BOMBLISS",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "テトリス2＋ボンブリス 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "テトリス側にホールド・出現数・ライン内訳・盤面分析，ボンブリス側に爆弾の数・残りピース・面の記録を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

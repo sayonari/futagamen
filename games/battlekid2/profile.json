@@ -1,0 +1,128 @@
+{
+ "id": "BATTLEKID2",
+ "name": "Battle Kid 2 - Mountain Of Torment (2012 Sivak Games) v1.00",
+ "platform": "NES",
+ "gameIds": [
+  "74B823A1"
+ ],
+ "dataPoints": [
+  {
+   "id": "rx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0031"
+   }
+  },
+  {
+   "id": "ry",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0030"
+   }
+  },
+  {
+   "id": "hp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0082"
+   }
+  },
+  {
+   "id": "dc",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0072"
+   }
+  },
+  {
+   "id": "p0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03F6"
+   }
+  },
+  {
+   "id": "p1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03F7"
+   }
+  },
+  {
+   "id": "p2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03F8"
+   }
+  },
+  {
+   "id": "p3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03F9"
+   }
+  },
+  {
+   "id": "p4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03FA"
+   }
+  },
+  {
+   "id": "p5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03FB"
+   }
+  },
+  {
+   "id": "p6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03FC"
+   }
+  },
+  {
+   "id": "p7",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03FD"
+   }
+  },
+  {
+   "id": "p8",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03FE"
+   }
+  },
+  {
+   "id": "p9",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03FF"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "実測（tools/nesrun.py）",
+   "reason": "番地はすべてエミュレータで確かめた"
+  }
+ ]
+}

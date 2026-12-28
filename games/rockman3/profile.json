@@ -1,0 +1,48 @@
+{
+ "id": "ROCKMAN3",
+ "name": "Rockman 3 - Dr. Wily no Saigo! (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "D9F1E47C"
+ ],
+ "dataPoints": [
+  { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0x0022" } },
+  { "id": "state", "type": "u8", "size": 1, "addresses": { "default": "0x0030" } },
+  { "id": "scrl", "type": "u8", "size": 1, "addresses": { "default": "0x0050" } },
+  { "id": "bflag", "type": "u8", "size": 1, "addresses": { "default": "0x005A" } },
+  { "id": "phase", "type": "u8", "size": 1, "addresses": { "default": "0x0060" } },
+  { "id": "beat", "type": "u8", "size": 1, "addresses": { "default": "0x0061" } },
+  { "id": "weapon", "type": "u8", "size": 1, "addresses": { "default": "0x00A0" } },
+  { "id": "hp", "type": "u8", "size": 1, "addresses": { "default": "0x00A2" } },
+  { "id": "en1", "type": "u8", "size": 1, "addresses": { "default": "0x00A3" } },
+  { "id": "en2", "type": "u8", "size": 1, "addresses": { "default": "0x00A4" } },
+  { "id": "en3", "type": "u8", "size": 1, "addresses": { "default": "0x00A5" } },
+  { "id": "en4", "type": "u8", "size": 1, "addresses": { "default": "0x00A6" } },
+  { "id": "en5", "type": "u8", "size": 1, "addresses": { "default": "0x00A7" } },
+  { "id": "en6", "type": "u8", "size": 1, "addresses": { "default": "0x00A8" } },
+  { "id": "en7", "type": "u8", "size": 1, "addresses": { "default": "0x00A9" } },
+  { "id": "en8", "type": "u8", "size": 1, "addresses": { "default": "0x00AA" } },
+  { "id": "en9", "type": "u8", "size": 1, "addresses": { "default": "0x00AB" } },
+  { "id": "en10", "type": "u8", "size": 1, "addresses": { "default": "0x00AC" } },
+  { "id": "en11", "type": "u8", "size": 1, "addresses": { "default": "0x00AD" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x00AE" } },
+  { "id": "etank", "type": "u8", "size": 1, "addresses": { "default": "0x00AF" } },
+  { "id": "bgauge", "type": "u8", "size": 1, "addresses": { "default": "0x00B0" } },
+  { "id": "lgauge", "type": "u8", "size": 1, "addresses": { "default": "0x00B2" } },
+  { "id": "sprbank", "type": "u8", "size": 1, "addresses": { "default": "0x00EB" } },
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x00F8" } },
+  { "id": "pflag", "type": "u8", "size": 1, "addresses": { "default": "0x0300" } },
+  { "id": "o1", "type": "u8", "size": 1, "addresses": { "default": "0x0301" } },
+  { "id": "o2", "type": "u8", "size": 1, "addresses": { "default": "0x0302" } },
+  { "id": "o3", "type": "u8", "size": 1, "addresses": { "default": "0x0303" } },
+  { "id": "bossid", "type": "u8", "size": 1, "addresses": { "default": "0x033F" } },
+  { "id": "pal1", "type": "u8", "size": 1, "addresses": { "default": "0x0612" } },
+  { "id": "pal2", "type": "u8", "size": 1, "addresses": { "default": "0x0613" } }
+ ],
+ "credits": [
+  {
+   "name": "Data Crystal（Mega Man 3 RAM map）",
+   "reason": "メモリ番地の手がかり（日本版で実測して確認）"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "MakaimuraDS",
+  "type": "theme",
+  "targetProfileId": "MAKAIMURA",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "魔界村 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "武器のタッチ持ち替え・鎧・残り時間・歩いた画面の自動地図・ステージごとのやられた回数を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

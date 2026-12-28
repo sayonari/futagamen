@@ -1,0 +1,27 @@
+{
+ "id": "SPARTANX",
+ "name": "Spartan X (Japan)",
+ "platform": "NES",
+ "gameIds": ["6058C65D"],
+ "dataPoints": [
+  {"id": "mode", "type": "u8", "size": 1, "addresses": {"default": "0x0051"}},
+  {"id": "demo", "type": "u8", "size": 1, "addresses": {"default": "0x006B"}},
+  {"id": "floor", "type": "u8", "size": 1, "addresses": {"default": "0x0058"}},
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x005C"}},
+  {"id": "hp", "type": "u8", "size": 1, "addresses": {"default": "0x04A6"}},
+  {"id": "boss", "type": "u8", "size": 1, "addresses": {"default": "0x04A5"}},
+  {"id": "sc0", "type": "u8", "size": 1, "addresses": {"default": "0x0531"}},
+  {"id": "sc1", "type": "u8", "size": 1, "addresses": {"default": "0x0532"}},
+  {"id": "sc2", "type": "u8", "size": 1, "addresses": {"default": "0x0533"}},
+  {"id": "sc3", "type": "u8", "size": 1, "addresses": {"default": "0x0534"}},
+  {"id": "sc4", "type": "u8", "size": 1, "addresses": {"default": "0x0535"}},
+  {"id": "sc5", "type": "u8", "size": 1, "addresses": {"default": "0x0536"}},
+  {"id": "t0", "type": "u8", "size": 1, "addresses": {"default": "0x0390"}},
+  {"id": "t1", "type": "u8", "size": 1, "addresses": {"default": "0x0391"}},
+  {"id": "t2", "type": "u8", "size": 1, "addresses": {"default": "0x0392"}},
+  {"id": "t3", "type": "u8", "size": 1, "addresses": {"default": "0x0393"}}
+ ],
+ "credits": [
+  { "name": "Data Crystal「Kung Fu (NES)/RAM map」", "reason": "メモリ番地の手がかり（使う番地は実測で確認）" }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "GaplusDS",
+  "type": "theme",
+  "targetProfileId": "GAPLUS",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "interval": 6,
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ギャプラス 2画面",
+    "version": "0.2.0",
+    "description": "得点・残機・面・敵の残りと記録",
+    "minAppVersion": 1
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "GAPLUS",
+  "name": "Gaplus",
+  "platform": "NES",
+  "gameIds": [
+    "7E549E49"
+  ],
+  "dataPoints": [],
+  "extPoints": [
+    {
+      "id": "mode",
+      "type": "u16_le",
+      "size": 2,
+      "addresses": {
+        "default": "0x00C8"
+      }
+    },
+    {
+      "id": "stage",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x4f6"
+      }
+    },
+    {
+      "id": "lives",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x6a62"
+      }
+    },
+    {
+      "id": "score",
+      "type": "bytes",
+      "size": 8,
+      "addresses": {
+        "default": "0x7ca2"
+      }
+    },
+    {
+      "id": "formation",
+      "type": "bytes",
+      "size": 80,
+      "addresses": {
+        "default": "0x7d00"
+      }
+    }
+  ]
+}

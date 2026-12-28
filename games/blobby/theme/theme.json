@@ -1,0 +1,16 @@
+{
+  "id": "BlobbyDS",
+  "type": "theme",
+  "targetProfileId": "BLOBBY",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ふしぎなブロビー 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "キャンディーの味ごとの残り数と変身の一覧（タッチで味を選べる）・宝の残り・残り人数・歩いた画面の地図・やられた回数を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

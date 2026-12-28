@@ -1,0 +1,16 @@
+{
+  "id": "ChallengerDS",
+  "type": "theme",
+  "targetProfileId": "CHALLENGER",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "チャレンジャー 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "シーン2 の全体マップと現在地・洞窟とキーワードの場所・行った画面の記録を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

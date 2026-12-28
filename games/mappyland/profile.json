@@ -1,0 +1,162 @@
+{
+  "id": "MAPPYLAND",
+  "name": "Mappy-Land (Japan)",
+  "platform": "NES",
+  "gameIds": [
+    "2E563C66"
+  ],
+  "dataPoints": [
+    {
+      "id": "mode",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0040"
+      }
+    },
+    {
+      "id": "lives",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0050"
+      }
+    },
+    {
+      "id": "area",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0055"
+      }
+    },
+    {
+      "id": "story",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0056"
+      }
+    },
+    {
+      "id": "got",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0605"
+      }
+    },
+    {
+      "id": "t0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x05A4"
+      }
+    },
+    {
+      "id": "t1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x05A5"
+      }
+    },
+    {
+      "id": "t2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x05A6"
+      }
+    },
+    {
+      "id": "t3",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x05A7"
+      }
+    },
+    {
+      "id": "s0",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0017"
+      }
+    },
+    {
+      "id": "s1",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0018"
+      }
+    },
+    {
+      "id": "s2",
+      "type": "u8",
+      "size": 1,
+      "addresses": {
+        "default": "0x0019"
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "実測（tools/nesrun.py）",
+      "reason": "番地はすべてエミュレータで確かめた"
+    }
+  ],
+  "extPoints": [
+    {
+      "id": "extNT",
+      "type": "bytes",
+      "size": 2048,
+      "addresses": {
+        "default": "0x12000"
+      }
+    },
+    {
+      "id": "extCHR",
+      "type": "bytes",
+      "size": 8192,
+      "addresses": {
+        "default": "0x10000"
+      }
+    },
+    {
+      "id": "extPal",
+      "type": "bytes",
+      "size": 32,
+      "addresses": {
+        "default": "0x13f00"
+      }
+    },
+    {
+      "id": "xCam",
+      "type": "bytes",
+      "size": 2,
+      "addresses": {
+        "default": "0x0049"
+      }
+    },
+    {
+      "id": "xSpr",
+      "type": "bytes",
+      "size": 256,
+      "addresses": {
+        "default": "0x0200"
+      }
+    },
+    {
+      "id": "xToys",
+      "type": "bytes",
+      "size": 8,
+      "addresses": {
+        "default": "0x05A4"
+      }
+    }
+  ]
+}

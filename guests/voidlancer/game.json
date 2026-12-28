@@ -1,0 +1,46 @@
+{
+  "id": "voidlancer",
+  "title": "ヴォイドランサー",
+  "titleEn": "VOID LANCER",
+  "rom": "voidlancer.nes",
+  "crc": "F0BB7B90",
+  "guest": true,
+  "author": "VOID LANCER contributors（Riyoway）",
+  "year": "2026",
+  "players": "1",
+  "kind": "stg",
+  "kana": "ゔぉいどらんさー",
+  "highlight": "腕前に合わせて敵の圧力が変わる，硬派な縦シューティング",
+  "features": [
+    "戦いぶりで変わる敵の激しさ",
+    "3段階に育つ武器と全体攻撃",
+    "雰囲気の違う3つの宙域",
+    "場面ごとに用意された6曲",
+    "最後に待つ巨大な母艦"
+  ],
+  "highlightEn": "A vertical shooter whose pressure adapts to your play",
+  "featuresEn": [
+    "Threat rises as you play well",
+    "Three weapon levels and Pulse bombs",
+    "Three distinct stage themes",
+    "Six original tunes",
+    "A carrier boss at the end"
+  ],
+  "creditJa": "作：Riyoway（VOID LANCER contributors）　MIT",
+  "creditEn": "By Riyoway (VOID LANCER contributors). MIT",
+  "creditLong": "作者 Riyoway（著作権の表示は VOID LANCER contributors）．絵・曲・コード・面・名前を市販作品から取っていないと作者が明記．MIT．",
+  "creditLongEn": "By Riyoway (copyright notice: VOID LANCER contributors). The author states that nothing is ripped from commercial games. MIT.",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/Riyoway/void-lancer-nes/blob/v1.0.0/LICENSE",
+  "homeUrl": "https://github.com/Riyoway/void-lancer-nes",
+  "sourceUrl": "https://github.com/Riyoway/void-lancer-nes",
+  "version": "v1.0.0",
+  "commit": "3eb87532f11d30dba2b7a8e3832a52213ab6b62b",
+  "romOriginalName": "VOID-LANCER-v1.0.0.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE"
+  ]
+}

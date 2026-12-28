@@ -1,0 +1,16 @@
+{
+  "id": "IceclimberDS",
+  "type": "theme",
+  "targetProfileId": "ICECLIMBER",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "アイスクライマー 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "山の番号と登った高さ，クリアした山の一覧，壊したブロックの数，記録帳を2画面目に表示する．タイトル画面ではタッチで好きな山を選べる",
+    "minAppVersion": 1
+  }
+}

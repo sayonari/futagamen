@@ -1,0 +1,192 @@
+{
+ "id": "TEYANDEE",
+ "name": "Cat Ninden Teyandee (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "45878D7F"
+ ],
+ "dataPoints": [
+  {
+   "id": "rd",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005D"
+   }
+  },
+  {
+   "id": "ar",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005E"
+   }
+  },
+  {
+   "id": "hp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003F"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0044"
+   }
+  },
+  {
+   "id": "ninpo",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0040"
+   }
+  },
+  {
+   "id": "help",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0041"
+   }
+  },
+  {
+   "id": "ntype",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003D"
+   }
+  },
+  {
+   "id": "main",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003A"
+   }
+  },
+  {
+   "id": "cur",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003B"
+   }
+  },
+  {
+   "id": "sel0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003C"
+   }
+  },
+  {
+   "id": "ea",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00EA"
+   }
+  },
+  {
+   "id": "irq",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0020"
+   }
+  },
+  {
+   "id": "ctile",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0209"
+   }
+  },
+  {
+   "id": "c5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00C5"
+   }
+  },
+  {
+   "id": "hb",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0417"
+   }
+  },
+  {
+   "id": "hb2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0418"
+   }
+  },
+  {
+   "id": "s0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0045"
+   }
+  },
+  {
+   "id": "s1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0046"
+   }
+  },
+  {
+   "id": "s2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0047"
+   }
+  },
+  {
+   "id": "s3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0048"
+   }
+  },
+  {
+   "id": "s4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0049"
+   }
+  },
+  {
+   "id": "s5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004A"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "実測と PRG の逆アセンブル（tools/dis.py）",
+   "reason": "番地の資料は見つからなかったため，すべて日本版を動かして調べた"
+  }
+ ]
+}

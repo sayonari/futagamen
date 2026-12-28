@@ -1,0 +1,8 @@
+{
+ "id": "pinball",
+ "title": "ピンボール",
+ "rom": "pinball.nes",
+ "crc": "035DC2E9",
+ "profileId": "PINBALL",
+ "themeId": "PinballDS"
+}

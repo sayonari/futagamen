@@ -1,0 +1,16 @@
+{
+  "id": "GalaxianDS",
+  "type": "theme",
+  "targetProfileId": "GALAXIAN",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ギャラクシアン 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.2.0",
+    "description": "成績と記録を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

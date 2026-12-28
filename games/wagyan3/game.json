@@ -1,0 +1,12 @@
+{
+ "id": "wagyan3",
+ "title": "ワギャンランド3",
+ "rom": "wagyan3.nes",
+ "crc": "D323B806",
+ "profileId": "WAGYAN3",
+ "themeId": "Wagyan3DS",
+ "steps": [
+  "capture_pal.py"
+ ],
+ "frames": 36598
+}

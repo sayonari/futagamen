@@ -1,0 +1,16 @@
+{
+  "id": "DonkeykongjrDS",
+  "type": "theme",
+  "targetProfileId": "DONKEYKONGJR",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ドンキーコングJR. 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "ボーナスタイマーの大きな表示，面と周回，登った高さ，記録帳を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

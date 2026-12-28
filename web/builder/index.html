@@ -1,0 +1,28 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>素材づくりの確認</title>
+<style>
+:root{color-scheme:light}body{margin:0 auto;padding:16px;max-width:1000px;font:16px/1.7 system-ui,sans-serif;background:#faf9f6;color:#222}h1{font-size:22px;margin:.2em 0}p{margin:.4em 0}
+label,button{font:inherit;display:inline-block;padding:8px 18px;border:1px solid #888;border-radius:8px;background:#fff;cursor:pointer}label:focus-within,button:focus-visible{outline:3px solid #2a6fdb}input[type=file]{position:absolute;opacity:0;width:1px;height:1px}button:disabled{opacity:.4;cursor:default}
+progress{width:100%;height:16px}section{margin:18px 0;padding:12px 16px;background:#fff;border:1px solid #ddd;border-radius:10px}section h2{font-size:18px;margin:0}.g{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}figure{margin:0;max-width:100%}
+figure img{display:block;max-width:100%;max-height:320px;image-rendering:pixelated;background:repeating-conic-gradient(#ccc 0 25%,#eee 0 50%) 0 0/16px 16px}figcaption{font-size:13px;color:#555}pre{white-space:pre-wrap;font-size:13px;color:#a00}
+</style>
+<h1>素材づくりの確認</h1><p>手持ちの ROM（.nes）を選ぶと，下画面で使う地図や絵をこのブラウザの中だけで作り，並べて見せます．ROM も出来た絵も外へは送りません．</p>
+<p><label>ROM を選ぶ<input type="file" id="f" accept=".nes" multiple></label> <button id="x" disabled>中断</button></p><p id="s" role="status">対応するゲームを調べています．</p><progress id="p" max="100" value="0"></progress><div id="o"></div>
+<script type="module">
+import { Builder, romCrc } from "./index.js";
+const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), B = new Builder(q.get("core") ? { core: q.get("core") } : {}), L = await B.list(), PH = { start: "準備しています", capture: "絵を集めています", build: "仕上げています", done: "できました" };
+$("s").textContent = Object.keys(L).length + " 本のゲームに対応しています．"; let ac = null;
+$("f").onchange = async e => {
+  const fs = [...e.target.files]; e.target.value = ""; ac = new AbortController(); $("x").disabled = false; $("f").disabled = true;
+  for (const f of fs) {
+    if (ac.signal.aborted) break; const rom = new Uint8Array(await f.arrayBuffer()), crc = romCrc(rom), id = Object.keys(L).find(i => L[i].crc === crc), box = document.createElement("section"), h = document.createElement("h2"), t = document.createElement("p"); box.append(h, t); $("o").prepend(box); h.textContent = id ? L[id].title : f.name;
+    if (!id) { t.textContent = "素材づくりの対象ではない ROM です（" + crc + "）．"; continue; }
+    try {
+      const r = await B.build(id, rom, p => { $("p").value = p.percent; $("s").textContent = L[id].title + "：" + (PH[p.phase] || "") + " " + p.percent + "%"; }, { signal: ac.signal }), n = Object.keys(r.files), g = document.createElement("div"); g.className = "g"; box.append(g);
+      t.textContent = n.length + " 個のファイル，" + (r.stat.ms / 1000).toFixed(1) + " 秒" + (r.stat.resumed ? "（済んでいた手順 " + r.stat.resumed + " つは飛ばしました）" : "") + "，目印 " + r.buildKey;
+      for (const k of n) { const c = document.createElement("figure"), u = URL.createObjectURL(new Blob([r.files[k]], { type: k.endsWith(".png") ? "image/png" : "text/plain" })), a = document.createElement("a"), d = document.createElement("figcaption"); a.href = u; a.target = "_blank"; if (k.endsWith(".png")) { const m = new Image(); m.src = u; m.alt = k; a.append(m); } else a.textContent = "中身を見る"; d.textContent = k + "（" + Math.ceil(r.files[k].length / 1024) + "KB）"; c.append(a, d); g.append(c); }
+    } catch (x) { t.textContent = x.name === "AbortError" ? "中断しました．もう一度選ぶと，済んだ手順の続きから始めます．" : x.message; if (x.log) { const l = document.createElement("pre"); l.textContent = x.log; box.append(l); } $("s").textContent = t.textContent; $("p").value = 0; }
+  }
+  $("x").disabled = true; $("f").disabled = false;
+};
+$("x").onclick = () => ac?.abort();
+</script></html>

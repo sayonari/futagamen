@@ -1,0 +1,16 @@
+{
+  "id": "Taruruuto2DS",
+  "type": "theme",
+  "targetProfileId": "TARURUUTO2",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "まじかる☆タルるートくん2 まほうだいぼうけん 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "残機・たこやき・時計・得点，やられると半分になる たこやきの見張り，面ごとのやられた回数を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ObakeQDS",
+  "type": "theme",
+  "targetProfileId": "OBAKEQ",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "オバケのQ太郎 ワンワンパニック 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "おなかのへり具合（空になるまでの見こみ）・残り人数・面・残り時間・ガウの数・スコア・面ごとのやられた回数（おなか／敵の内訳）を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

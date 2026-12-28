@@ -1,0 +1,16 @@
+{
+  "id": "ElrondDS",
+  "type": "theme",
+  "targetProfileId": "ELROND",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "伝説の騎士エルロンド 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "あの「THE MAP」を広げて，城をめざす．",
+    "minAppVersion": 1
+  }
+}

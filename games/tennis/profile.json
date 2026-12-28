@@ -1,0 +1,23 @@
+{
+ "id": "TENNIS",
+ "name": "Tennis (Japan, USA)",
+ "platform": "NES",
+ "gameIds": ["D4D9E21A"],
+ "dataPoints": [
+  {"id": "lv", "type": "u8", "size": 1, "addresses": {"default": "0x0043"}},
+  {"id": "set", "type": "u8", "size": 1, "addresses": {"default": "0x0050"}},
+  {"id": "y1", "type": "u8", "size": 1, "addresses": {"default": "0x0051"}},
+  {"id": "y2", "type": "u8", "size": 1, "addresses": {"default": "0x0052"}},
+  {"id": "y3", "type": "u8", "size": 1, "addresses": {"default": "0x0053"}},
+  {"id": "c1", "type": "u8", "size": 1, "addresses": {"default": "0x0054"}},
+  {"id": "c2", "type": "u8", "size": 1, "addresses": {"default": "0x0055"}},
+  {"id": "c3", "type": "u8", "size": 1, "addresses": {"default": "0x0056"}},
+  {"id": "yp", "type": "u8", "size": 1, "addresses": {"default": "0x0058"}},
+  {"id": "cp", "type": "u8", "size": 1, "addresses": {"default": "0x0059"}},
+  {"id": "srv", "type": "u8", "size": 1, "addresses": {"default": "0x005A"}},
+  {"id": "left", "type": "u8", "size": 1, "addresses": {"default": "0x005B"}}
+ ],
+ "credits": [
+  { "name": "実測（エミュレータで RAM の差を取って特定）", "reason": "メモリ番地" }
+ ]
+}

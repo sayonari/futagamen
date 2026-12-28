@@ -1,0 +1,12 @@
+{
+ "id": "ninjaryu3",
+ "title": "忍者龍剣伝III 黄泉の方船",
+ "rom": "ninjaryu3.nes",
+ "crc": "2F2E30F7",
+ "profileId": "NINJARYU3",
+ "themeId": "NinjaRyu3DS",
+ "steps": [
+  "capture_items.py"
+ ],
+ "frames": 40500
+}

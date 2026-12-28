@@ -1,0 +1,16 @@
+{
+  "id": "MappyLandDS",
+  "type": "theme",
+  "targetProfileId": "MAPPYLAND",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "マッピーランド 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "チーズの場所が見える，ランドの大きな地図．",
+    "minAppVersion": 1
+  }
+}

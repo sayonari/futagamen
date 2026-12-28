@@ -1,0 +1,8 @@
+{
+ "id": "tetris",
+ "title": "テトリス",
+ "rom": "tetris.nes",
+ "crc": "1394F57E",
+ "profileId": "TETRIS",
+ "themeId": "TetrisDS"
+}

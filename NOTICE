@@ -1,0 +1,79 @@
+Futagamen (フタガメン)
+Copyright (C) 2026 西村良太／さよなりω (Ryota Nishimura / Sayonari)
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. It is distributed WITHOUT ANY WARRANTY. See LICENSE.
+
+------------------------------------------------------------------------------
+Modified version of Mesen
+------------------------------------------------------------------------------
+The emulation core is a MODIFIED version of Mesen (libretro version).
+  Copyright (C) 2014-2019 M. Bibaud, GPL version 3
+  https://github.com/libretro/Mesen
+  commit db07fcfce64cb09e95b4c61bff39d94c457eeddb
+Changes, made in December 2026:
+  core/ds_ext.inc    new functions to read and write the memory of the running
+                     game between frames (added to Libretro/libretro.cpp)
+  core/mesen.patch   battery saves are written by way of a temporary file;
+                     no automatic loading of another ROM when a state file does
+                     not match; ROM images without program data are rejected
+core/fetch.sh gets the original source and applies these changes.
+
+Parts of Mesen that end up in the app:
+  LZMA SDK (SevenZip/)          Igor Pavlov, public domain
+  picoPNG (PNGHelper)           (C) 2005-2010 Lode Vandevenne, zlib-style
+  blip_buf, nes_ntsc            (C) 2003-2009 Shay Green, LGPL 2.1 or later
+  HQX                           (C) 2003 Maxim Stepin, 2010 Cameron Zemek,
+                                2011 Francois Gannaz, LGPL 2.1 or later
+  Scale2x                       (C) 2001-2004 Andrea Mazzoleni, GPL 2 or later
+  xBRZ                          (C) Zenju, GPL 3 with an exception
+  2xSaI family (from RetroArch) (C) 2010-2014 Hans-Kristian Arntzen,
+                                Daniel De Matteis, GPL 3 or later
+  emu2413 (VRC7 sound)          (C) 2004 Mitsutaka Okazaki, zlib-style
+  crc32                         (C) 2011-2016 Stephan Brumme, zlib
+  miniz                         Rich Geldreich, public domain (unlicense)
+  stb_vorbis                    (C) 2017 Sean Barrett, MIT
+  md5                           Alexander Peslyak, public domain
+  sha1                          Steve Reid and others, public domain
+  orfanidis_eq                  github.com/thedrgreenthumb/orfanidis_eq, MIT
+  libretro API headers          (C) 2010-2020 The RetroArch team, MIT
+  Game database (MesenDB)       Its header says it was generated from
+                                NewRisingSun's NES 2.0 header database,
+                                NesCartDB and Nestopia UE's database
+
+------------------------------------------------------------------------------
+Added when the app is built (not stored in this repository)
+------------------------------------------------------------------------------
+  Chaquopy 17.2.0               (C) 2017-2025 Chaquo Ltd and contributors, MIT
+  Python 3.13                   (C) Python Software Foundation, PSF license
+    with expat, libffi, zlib, libmpdec, bzip2, XZ (liblzma)
+  OpenSSL 3.5                   The OpenSSL Project Authors, Apache 2.0
+  SQLite                        public domain
+  Mozilla CA list (certifi)     MPL 2.0
+  NumPy 1.26.2                  (C) 2005-2023 NumPy Developers, BSD 3-Clause
+  OpenBLAS 0.2.20               The OpenBLAS Project, BSD 3-Clause
+  libgfortran 4.9               Free Software Foundation, GPL 3 or later with
+                                the GCC Runtime Library Exception
+  Pillow 11.0.0                 Secret Labs AB, Fredrik Lundh, Jeffrey A. Clark
+                                and contributors, HPND
+  libjpeg-turbo 1.5.3           IJG / BSD 3-Clause / zlib
+  FreeType 2.9.1                (C) The FreeType Project, FreeType License
+  libc++ (LLVM)                 Apache 2.0 with LLVM exception / NCSA / MIT
+
+The full texts are in android/app/src/main/assets/licenses.txt.
+
+------------------------------------------------------------------------------
+In this repository
+------------------------------------------------------------------------------
+  android/gradlew, android/gradle/wrapper/   Gradle, Apache 2.0
+
+------------------------------------------------------------------------------
+No commercial game ROMs, and no pictures, sounds or text files taken from them,
+are included. Game titles and product names are trademarks of their owners.
+
+Games by other authors (guests/)
+  These are separate works, distributed unchanged alongside this program under their own licenses. See guests/CREDITS.md.
+  Some of them are licensed for NON-COMMERCIAL use only ("nc": true in guests/<id>/game.json).
+  If you charge money for this program or any part of it, remove those games first (how to: guests/README.md).

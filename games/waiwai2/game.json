@@ -1,0 +1,13 @@
+{
+ "id": "waiwai2",
+ "title": "ワイワイワールド2 SOS!!パセリ城",
+ "rom": "waiwai2.nes",
+ "crc": "8B03F74D",
+ "profileId": "WAIWAI2",
+ "themeId": "Waiwai2DS",
+ "steps": [
+  "capture_states.py",
+  "capture_assets.py"
+ ],
+ "frames": 6226
+}

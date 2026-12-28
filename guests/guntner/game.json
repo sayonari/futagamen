@@ -1,0 +1,46 @@
+{
+  "id": "guntner",
+  "title": "ガントナー",
+  "titleEn": "GunTneR",
+  "rom": "guntner.nes",
+  "crc": "ABDAC206",
+  "guest": true,
+  "author": "Langel Bookbinder（LoBlast）",
+  "year": "2023",
+  "players": "1",
+  "kind": "stg",
+  "kana": "がんとなー",
+  "highlight": "病気のペットを救いに異次元を突き進む横シューティング",
+  "features": [
+    "全60場面の息つく暇もない攻防",
+    "4体の大きな敵と16種の敵",
+    "8種類の強化でしのぎきる",
+    "4段階の難しさと3つの結末",
+    "どこかおかしな世界と会話"
+  ],
+  "highlightEn": "Race through the 13th dimension to save a sick pet",
+  "featuresEn": [
+    "60 phases of nonstop mayhem",
+    "16 enemies and 4 bosses",
+    "Eight helpful power-ups",
+    "Four difficulties, three endings",
+    "A wonderfully weird world"
+  ],
+  "creditJa": "作：Langel Bookbinder（LoBlast）　CC BY-SA 4.0",
+  "creditEn": "By Langel Bookbinder (LoBlast). CC BY-SA 4.0",
+  "creditLong": "作者 Langel Bookbinder（LoBlast）．作品全体が CC BY-SA 4.0．変更なしで収録．",
+  "creditLongEn": "By Langel Bookbinder (LoBlast). The whole work is under CC BY-SA 4.0. Included unchanged.",
+  "license": "CC-BY-SA-4.0",
+  "licenseUrl": "https://github.com/langel/guntner/blob/v1.3/LICENSE",
+  "homeUrl": "https://loblast.itch.io/guntner",
+  "sourceUrl": "https://github.com/langel/guntner",
+  "version": "v1.3",
+  "commit": "56596038372ae714923c15e42d003eaabc3fbbaa",
+  "romOriginalName": "GunTneR.v1.3.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2026-12-28",
+  "licenseFiles": [
+    "LICENSE"
+  ]
+}

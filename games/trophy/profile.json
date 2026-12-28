@@ -1,0 +1,19 @@
+{
+ "id": "TROPHY",
+ "name": "Trophy (2020, The 6502 Collective)",
+ "platform": "NES",
+ "gameIds": [
+  "F61F3B0A"
+ ],
+ "dataPoints": [
+  { "id": "room", "type": "u8", "size": 1, "addresses": { "default": "0x06A0" } },
+  { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0x06A1" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x06A2" } }
+ ],
+ "credits": [
+  {
+   "name": "自前の解析（実測）",
+   "reason": "メモリ番地"
+  }
+ ]
+}
