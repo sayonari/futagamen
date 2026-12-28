@@ -1,8 +1,8 @@
 /* チャレンジャー（ファミコン） 2画面目
  *  MAP    … シーン2（地上）の全体マップ（ゲーム自身に描かせて撮った絵）と現在地．タッチで ぜんたい ⇔ ちかく．
- *            行った画面は明るく，まだの画面は暗く．洞窟 9 か所・ピラミッド・偽のピラミッドの位置，やられた場所
+ *            はじめから全部を同じ明るさで見せる．洞窟 9 か所・ピラミッド・偽のピラミッドの位置，やられた場所
  *  TREASURE … キーワード 3 つ（鍵・王冠・指輪）を持っているか，洞窟ごとの中身と済みかどうか，次の目的地への方角と距離
- *  RECORD … シーンごとのやられた回数，行った画面の数，洞窟・ラウンドのクリア回数
+ *  RECORD … シーンごとのやられた回数，洞窟・ラウンドのクリア回数
  * 上端の帯：シーン，残り時間，残り人数，難易度レベル，シーン2 の体力ゲージ．
  * メモリへの書き込みはしない（読むだけ）．番地の意味は NOTES.md．
  */
@@ -11,7 +11,8 @@
   var W = 320, H = 240, TOP = 20, VIEW_B = H - DS.TAB_H, VH = VIEW_B - TOP;
   var D = window.CHALLENGER_DATA || { x0: 256, w: 2304, h: 2560, ent: [] };
   var TABS = ["MAP", "TREASURE", "RECORD"], tab = +(DS.q.get("tab") || 0), zoom = +(DS.q.get("zoom") || 0);
-  var save = DS.load("challenger_ds", null) || { hide: false, seen: {}, dead: [], deaths: {}, caves: 0, rounds: 0, top: 0, total: 0 };
+  var save = DS.load("challenger_ds", null) || { hide: false, dead: [], deaths: {}, caves: 0, rounds: 0, top: 0, total: 0 };
+  delete save.seen;      // 前の版の「行った画面」は捨てる
   var where = 0, prev = null, resetArm = 0, dirty = false;
   var COLS = 9, ROWS = 10, CELL = 256;
   var KNAME = ["鍵", "王冠", "指輪"], KCOL = ["y", "c", "p"];
@@ -64,10 +65,6 @@
   function update(V, first) {
     var sc = sceneOf(V, where), now = { sc: sc, lives: V.lives, round: V.round, x: px(V), y: py(V) }, i;
     for (i = 0; i < 9; i++) now["c" + i] = V["c" + i];
-    if (sc === 2 && V.scene === 0x10 && V.fourway === 1) {
-      var cx = Math.floor(now.x / CELL), cy = Math.floor(now.y / CELL);
-      if (cx >= 0 && cx < COLS && cy >= 0 && cy < ROWS) { var id = cy * COLS + cx; if (!save.seen[id]) { save.seen[id] = 1; dirty = true; } }
-    }
     if (prev && !first && prev.sc) {
       if (V.lives === prev.lives - 1) {            // やられた
         save.deaths[prev.sc] = (save.deaths[prev.sc] || 0) + 1; save.total++;
@@ -124,15 +121,10 @@
     g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
     DS.rect(x, y, w, h, "#001058");
     if (im && im.naturalWidth) { g.imageSmoothingEnabled = false; g.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight, x - ox * sc, y - oy * sc, D.w * sc, D.h * sc); }
-    for (i = 0; i < COLS * ROWS; i++) {               // まだ行っていない画面は暗く
-      if (save.seen[i]) continue;
-      var cx = (i % COLS) * CELL, cy = Math.floor(i / COLS) * CELL;
-      g.fillStyle = "rgba(0,0,0,0.5)"; g.fillRect(Math.round(x + (cx - ox) * sc), Math.round(y + (cy - oy) * sc), Math.ceil(CELL * sc), Math.ceil(CELL * sc));
-    }
     g.fillStyle = "rgba(255,255,255,0.18)";            // 画面の区切り
     for (i = 1; i < COLS; i++) g.fillRect(Math.round(x + (i * CELL - ox) * sc), y, 1, h);
     for (i = 1; i < ROWS; i++) g.fillRect(x, Math.round(y + (i * CELL - oy) * sc), w, 1);
-    save.dead.forEach(function (d) {                  // やられた場所
+    save.dead.slice(-8).forEach(function (d) {        // やられた場所（地図が汚れないよう，新しい 8 か所だけ）
       var sx = Math.round(x + (d[0] - ox) * sc), sy = Math.round(y + (d[1] - oy) * sc), r = big ? 3 : 1;
       g.fillStyle = DS.COLORS.r; for (var q = -r; q <= r; q++) { g.fillRect(sx + q, sy + q, 1, 1); g.fillRect(sx + q, sy - q, 1, 1); }
     });
@@ -168,8 +160,6 @@
       DS.sys(where === 2 ? "いま " + cellName(wx, wy) : where === 3 ? "洞窟の中" : where === 1 ? "列車の上" : where === 4 ? "ピラミッド" : "", x, y + 1, 10, "y");
       y += 20;
       if (where === 1) { DS.sysWrap("シーン1（列車）をぬけると，この島に出ます．出発点は右下の町です．", x, y, W - x - 4, 10, "w", 13); y += 44; }
-      var n = 0; for (var k in save.seen) n++;
-      DS.sys("行った画面 " + n + "/" + COLS * ROWS, x, y, 10, "w"); y += 14;
       var t = target(V);
       if (where === 2 && t >= 0 && !hid()) {
         var e = D.ent[t], dx = e[0] - wx, dy = e[1] - wy;
@@ -221,8 +211,7 @@
   // ---- RECORD ----
   function drawRecord(V) {
     DS.rect(0, TOP, W, VH, "#000");
-    var y = TOP + 6, n = 0, k;
-    for (k in save.seen) n++;
+    var y = TOP + 6;
     DS.frame(4, y, 312, 74, "w");
     DS.sys("やられた回数", 12, y + 6, 11, "y"); DS.sys("合計 " + save.total, 308, y + 6, 11, "w", "right");
     var names = ["", "シーン1 列車", "シーン2 島", "シーン3 洞窟", "シーン4 ピラミッド"];
@@ -232,7 +221,7 @@
     }
     y += 80;
     DS.frame(4, y, 312, 58, "w");
-    DS.sys("行った画面 " + n + " / " + COLS * ROWS, 12, y + 6, 10, "w"); DS.sys("洞窟から持ち帰った回数 " + save.caves, 160, y + 6, 10, "w");
+    DS.sys("洞窟から持ち帰った回数 " + save.caves, 12, y + 6, 10, "w");
     DS.sys("ラウンドクリア " + save.rounds + " 回", 12, y + 22, 10, "w"); DS.sys("最高ラウンド " + (save.top || "-"), 160, y + 22, 10, "w");
     if (where) DS.sys("いま ラウンド " + V.round + "　難易度レベル " + V.level + "（1〜16）　点数 " + (V.sc1 * 256 + V.sc0 ? (V.sc1 * 256 + V.sc0) + "00" : "0"), 12, y + 38, 10, "g");
     else DS.sys("タイトルで選んだ難易度レベル " + V.sel + "（1〜16）", 12, y + 38, 10, "g");
@@ -262,7 +251,7 @@
       else if (id === "zoom") zoom = zoom ? 0 : 1;
       else if (id === "hide") { save.hide = !save.hide; persist(); }
       else if (id === "reset") {
-        if (resetArm > 0) { save.seen = {}; save.dead = []; save.deaths = {}; save.caves = 0; save.rounds = 0; save.top = 0; save.total = 0; resetArm = 0; persist(); }
+        if (resetArm > 0) { save.dead = []; save.deaths = {}; save.caves = 0; save.rounds = 0; save.top = 0; save.total = 0; resetArm = 0; persist(); }
         else resetArm = 45;
       }
     }

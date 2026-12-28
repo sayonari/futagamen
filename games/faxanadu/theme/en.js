@@ -2,7 +2,6 @@ window.DS_EN = {
   "ちず": "Map",
   "つよさ": "Stats",
   "もちもの": "Items",
-  "きろく": "Records",
   "あいことば": "Password",
   "エオリス": "Eolis",
   "ちいき #": "Area #",
@@ -19,9 +18,7 @@ window.DS_EN = {
   "いま": "Now",
   "まち": "Town",
   "{}（いまは たてものの なか）": "{} (now indoors)",
-  "いった": "Seen",
   "たてもの": "Building",
-  "はいった": "Entered",
   "きょうかい": "Church",
   "べつの がめんへ": "Next screen",
   "べつの ちいきへ": "Next area",
@@ -43,10 +40,5 @@ window.DS_EN = {
   "そうび": "Gear",
   "なし": "None",
   "エルフの ゆびわ": "Ring of Elf",
-  "カギ": "Keys",
-  "たてもの #/#": "Buildings #/#",
-  "いった がめんの かず": "Screens visited",
-  "ぜんぶで # / #": "Total # / #",
-  "もういちどで けす": "Confirm",
-  "きろくを けす": "Reset"
+  "カギ": "Keys"
 };

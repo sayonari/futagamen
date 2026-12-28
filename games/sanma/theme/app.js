@@ -3,7 +3,7 @@
  *  場所 … 会話が読めない環境での1枚め．今いる所と，入ったことのある場所
  *  人物 … 話した人．さわると判子（あやしい → シロ → もう一度）
  *  証拠 … 持ち物 16 種（手に入れた順）と，どこで手に入れたか
- *  地図 … 歩いた道と入った場所（DS.ext のときは本物の地図の写真の上に）
+ *  地図 … いまいる所と，入った場所のピンと名前．足あとは出さない（DS.ext のときは本物の地図の写真の上に）
  *  記録 … ミニゲームと，手帳を白紙に戻す
  * メモリへの書き込みはしない（読むだけ）．番地の意味と，できていないことは NOTES.md． */
 (function () {
@@ -22,9 +22,10 @@
   var VILLA = { 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 35: 1 };          // この場所番号のとき，地図は別荘の中の升目（gridB）になる
   var SKIP = { "さんま": 1, "テレホン": 1, "マイコン": 1 };      // 人物として数えない話し手
   var MARKS = [["", "g"], ["あやしい", "r"], ["シロ", "n"], ["もう一度", "y"]];
-  var EMPTY = function () { return { v: 2, scenes: {}, ns: 0, people: {}, np: 0, marks: {}, trail: {}, trailB: {}, doors: {}, items: [], mini: { n: 0, best: 0, last: 0 } }; };
+  var EMPTY = function () { return { v: 2, scenes: {}, ns: 0, people: {}, np: 0, marks: {}, doors: {}, items: [], mini: { n: 0, best: 0, last: 0 } }; };
   var save = DS.load("sanma_ds", null);
   if (!save || save.v !== 2) save = EMPTY();          // 旧版（場面番号を別の番地で数えていた）の記録は使えないので作り直す
+  delete save.trail; delete save.trailB;      // 前の版の足あとは捨てる
   var lastInv = -1;
   var prev = null, resetArm = 0, dirty = false, miniStart = 0, lastMap = null, lastSt = 0;
 
@@ -59,8 +60,6 @@
       if (nm && !SKIP[nm] && !save.people[nm]) { save.people[nm] = { n: ++save.np, s: V.scene }; dirty = true; }
     }
     if (st === 1) {
-      var k = (V.sx >> 2) + "," + (V.sy >> 2), tr = villa(V) ? save.trailB : save.trail;
-      if (!tr[k]) { tr[k] = 1; dirty = true; }
       lastMap = [V.sx, V.sy];
     }
     if (st) {                                      // 持ち物：ビットが新しく立ったら，順番と場所を記録する
@@ -162,19 +161,21 @@
     var ev = EXT.s.events[0]; DS.sys(!n ? "まだ なにも 見つけていません" : ev && DS.ext ? "さいごの動き：" + ITEMS[ev.item] + (ev.got ? " を 手に入れた" : " を 手放した") : "見つけた物 " + n + " / 16", 16, 192, 10, "g");
   }
   // ---- 地図 ----
-  var MXo = 13, MYo = 30, SC = 0.75, CELL = 24;
+  var mapPg = 0, mapAt = -1, MXo = 13, MYo = 30, SC = 0.75, CELL = 24;
   function drawMap(V) {
-    desk(); header(V, "地図"); var g = DS.g, st = state(V), k, p, vb = villa(V), grid = vb ? D.gridB : D.gridA, tr = vb ? save.trailB : save.trail, im = EXT.photo(vb ? "mapB" : "mapA"), seen = [];
+    desk(); header(V, "地図"); var g = DS.g, st = state(V), vb = villa(V), grid = vb ? D.gridB : D.gridA, im = EXT.photo(vb ? "mapB" : "mapA"), L = [];
     g.save(); g.shadowColor = "rgba(0,0,0,.4)"; g.shadowBlur = 7; g.shadowOffsetY = 4; g.fillStyle = "#fffef8"; g.fillRect(MXo - 3, MYo - 3, 198, 174); g.restore();
     if (im && im.width) { g.imageSmoothingEnabled = true; g.drawImage(im, MXo, MYo, 192, 168); g.imageSmoothingEnabled = false; } else DK.put("mapbg", MXo, MYo, 192, 168, function (q, w, h) { DK.paint.paper(q, w, h, { c: "#b8d088", c2: "#a0c070", stain: "#6a9040", flat: true }); });
-    g.save(); g.beginPath(); g.rect(MXo, MYo, 192, 168); g.clip(); for (k in tr) { p = k.split(","); g.fillStyle = im ? "rgba(255,240,120,.55)" : "rgba(255,250,220,.8)"; g.beginPath(); g.arc(MXo + p[0] * 3 + 3, MYo + p[1] * 3 + 11, 1.6, 0, 6.3); g.fill(); }
+    g.save(); g.beginPath(); g.rect(MXo, MYo, 192, 168); g.clip(); 
     for (var i = 0; i < 56; i++) {
       var n = grid[i]; if (n === undefined || n >= 0x3F || n === 0) continue;
-      var cx = MXo + (i % 8) * CELL + 9, cy = MYo + (i >> 3) * CELL, vis = !!save.scenes[n], cur = st === 2 && V.place === n, no = vis ? seen.push(n) : 0; if (!vis && im) continue;      // 本物の地図があるときは，まだの場所を明かさない
-      g.fillStyle = "#0005"; g.beginPath(); g.ellipse(cx, cy + 9, 4, 1.6, 0, 0, 6.3); g.fill(); g.fillStyle = cur && blink() ? "#ffd040" : vis ? RED : "#a09078"; g.beginPath(); g.arc(cx, cy, 6.5, 0, 6.3); g.fill(); g.beginPath(); g.moveTo(cx - 5, cy + 3); g.lineTo(cx, cy + 10); g.lineTo(cx + 5, cy + 3); g.fill(); DS.sys(vis ? String(no) : "?", cx, cy - 5, 9, "#fff", "center");
+      var cx = MXo + (i % 8) * CELL + 9, cy = MYo + (i >> 3) * CELL, cur = st === 2 && V.place === n, no; if (!save.scenes[n]) continue; no = L.push(n);      // 建物は話が進むと地図に現れるので，まだの場所にピンを立てると先を明かしてしまう（何も無い所に立って見える）
+      g.fillStyle = "#0005"; g.beginPath(); g.ellipse(cx, cy + 9, 4, 1.6, 0, 0, 6.3); g.fill(); g.fillStyle = cur && blink() ? "#ffd040" : RED; g.beginPath(); g.arc(cx, cy, 6.5, 0, 6.3); g.fill(); g.beginPath(); g.moveTo(cx - 5, cy + 3); g.lineTo(cx, cy + 10); g.lineTo(cx + 5, cy + 3); g.fill(); DS.sys(String(no), cx, cy - 5, 9, "#fff", "center");
     }
     if (st === 1) DK.sticker(blink() ? "walk" : "walk2", MXo + V.sx * SC + 6, MYo + V.sy * SC + 10, 0.67, { edge: 1.2 }); g.restore();
-    DS.sys(vb ? "別荘の中" : "行った所", 214, 30, 10, RED); seen.slice(-10).forEach(function (n, j) { DK.fitx((seen.indexOf(n) + 1) + "  " + sceneName(n), 214, 46 + j * 15, 10, st === 2 && V.place === n ? RED : INK, "left", 94); }); if (!seen.length) DS.sysWrap("入った場所に ピンが 立ちます", 214, 48, 92, 10, "g", 14);
+    var per = 9, np = Math.max(1, Math.ceil(L.length / per)), at = st === 2 ? L.indexOf(V.place) : -1; if (at !== mapAt) { mapAt = at; if (at >= 0) mapPg = at / per | 0; } mapPg %= np;
+    DS.sys(vb ? "別荘の中" : "入った場所", 214, 30, 10, RED); L.slice(mapPg * per, mapPg * per + per).forEach(function (n, j) { DK.fitx((mapPg * per + j + 1) + "  " + sceneName(n), 214, 46 + j * 15, 10, st === 2 && V.place === n ? RED : INK, "left", 94); });
+    if (!L.length) DS.sysWrap("入った場所に ピンが 立ちます", 214, 48, 92, 10, "g", 14); if (np > 1) DK.btn("mappg", 214, 184, 92, 20, "つづき " + (mapPg + 1) + "/" + np, false, { c: "#8a6a44", c2: "#6a4c2c", z: 10 });
   }
   // ---- 記録 ----
   function drawRecord(V) {
@@ -210,6 +211,7 @@
       else if (id === "fusen" && L[view]) { L[view].f = ((L[view].f || 0) + 1) % (FU.length + 1); EXT.keep(); }
       else if (id === "hint") hint = (hint + 1) % 3;
       else if (id === "pg") pg++;
+      else if (id === "mappg") mapPg++;
       else if (id === "reset") {
         if (resetArm > 0) { save = EMPTY(); resetArm = 0; prev = null; lastMap = null; lastInv = -1; persist(); EXT.clear(); view = 0; }
         else resetArm = 45;

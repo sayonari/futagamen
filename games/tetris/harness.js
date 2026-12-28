@@ -1,6 +1,6 @@
 // 下画面のプログラム（dist の ds.js ＋ app.js）を画面なしで動かす試験台．実機と同じ入口（window.updateData と emulink.write）を使う．
 // 標準入力の1行ごとに {"v":{値}} か {"tap":[x,y]} を受け，{"w":[[番地,値]…],"dbg":{…},"err":…} を1行返す．
-//   node games/tetris/harness.js <テーマのフォルダ>
+//   node harness.js <テーマのフォルダ>
 const fs = require("fs"), path = require("path"), readline = require("readline");
 const dir = process.argv[2];
 let out = [], down = null;
@@ -19,7 +19,7 @@ globalThis.Image = class { set src(v) { setImmediate(() => this.onload && this.o
 globalThis.emulink = { write: (a, n, v) => out.push([a, v]), log: () => {} };
 let seed = +(process.argv[4] || 1) >>> 0;        // 試験を再現できるように乱数を固定する
 Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-for (const f of ["ds.js", "app.js"]) (0, eval)(fs.readFileSync(path.join(dir, f), "utf8"));
+for (const m of fs.readFileSync(path.join(dir, "index.html"), "utf8").matchAll(/<script src="([^"]+)"/g)) (0, eval)(fs.readFileSync(path.join(dir, m[1]), "utf8"));      // 本物のページと同じ順に読む
 setTimeout(() => {
   const rl = readline.createInterface({ input: process.stdin });
   rl.on("line", (line) => {

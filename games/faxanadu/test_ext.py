@@ -7,7 +7,7 @@ sys.path.insert(0,'tools');import gamelib
 from nesrun import Nes
 n=Nes(game='faxanadu');n.load_state(pickle.load(open('.cache/faxanadu/ext_play.st','rb')));n.run(1)
 g=gamelib.game('faxanadu');v=gamelib.read_all(n,gamelib.points(g,ext=True))
-h=subprocess.Popen(['node','tools/harness.js',g['theme_dist'],'?tab=4'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True);assert h.stdout.readline().strip()=='ready'
+h=subprocess.Popen(['node','tools/harness.js',g['theme_dist'],'?tab=3'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True);assert h.stdout.readline().strip()=='ready'
 def send(v):
  h.stdin.write(json.dumps({'v':v,'store':True})+'\n');h.stdin.flush();r=json.loads(h.stdout.readline());assert not r['err'] and not r['w'],r;return r
 try:

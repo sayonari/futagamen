@@ -119,9 +119,9 @@
   }
   function kaki(x, by, s, talk) { DK.artb(talk && (DS.tick >> 2) & 1 ? "kaki2" : "kaki", x, by, s); }
   function speak(t, x, y, w, h, z) { DK.say("", x, y, w, h, x - 6, y + h * 0.6, { line: "#7c1408", bg: "#fffef6" }); return DS.sysWrap(t, x + 8, y + 6, w - 14, z || 10, INK, (z || 10) + 3.5); }
-  function vine(g, a, b, on, been) {
-    var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - 7, i; g.lineCap = "round"; g.strokeStyle = on ? "#f0a818" : been ? "#3c8c28" : "#b8a880"; g.lineWidth = on ? 4 : 2.4; if (!been && !on) g.setLineDash([3, 4]); g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(mx, my, b[0], b[1]); g.stroke(); g.setLineDash([]);
-    if (been || on) for (i = 1; i < 4; i++) { var t = i / 4, x = (1 - t) * (1 - t) * a[0] + 2 * t * (1 - t) * mx + t * t * b[0], y = (1 - t) * (1 - t) * a[1] + 2 * t * (1 - t) * my + t * t * b[1]; g.fillStyle = "#6cbc40"; g.beginPath(); g.ellipse(x, y + (i & 1 ? -3 : 3), 3.4, 1.7, i & 1 ? -0.7 : 0.7, 0, 6.3); g.fill(); }
+  function vine(g, a, b, on) {
+    var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - 7, i; g.lineCap = "round"; g.strokeStyle = on ? "#f0a818" : "#3c8c28"; g.lineWidth = on ? 4 : 2.4; g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(mx, my, b[0], b[1]); g.stroke();
+    for (i = 1; i < 4; i++) { var t = i / 4, x = (1 - t) * (1 - t) * a[0] + 2 * t * (1 - t) * mx + t * t * b[0], y = (1 - t) * (1 - t) * a[1] + 2 * t * (1 - t) * my + t * t * b[1]; g.fillStyle = "#6cbc40"; g.beginPath(); g.ellipse(x, y + (i & 1 ? -3 : 3), 3.4, 1.7, i & 1 ? -0.7 : 0.7, 0, 6.3); g.fill(); }
   }
   function drawMap(V) {
     var g = DS.g, k; book();
@@ -131,7 +131,7 @@
     if (path) for (k = 0; k + 1 < path.length; k++) onPath[path[k] + ">" + path[k + 1]] = 1;
     function ctr(p) { return [p[0] + p[2] / 2, p[1] + p[3] / 2]; }
     DK.tag((chap + 1) + "章の旅", 12, 11, { z: 10 }); if (cur >= 0) { DK.star(254, 18, 5, "#e8a818"); DK.bold("キンカ " + (V.coins & 15), 306, 12, 11, INK, "right"); }
-    ls.forEach(function (l) { var p = pos[l[0]], q = pos[l[1]]; if (p && q) vine(g, ctr(p), ctr(q), onPath[l[0] + ">" + l[1]], l[3]); });
+    ls.forEach(function (l) { var p = pos[l[0]], q = pos[l[1]]; if (p && q) vine(g, ctr(p), ctr(q), onPath[l[0] + ">" + l[1]]); });
     for (k in pos) {
       var n = +k, p = pos[n], m = save.marks[n] || 0, vis = !!save.seen[n]; scene(n, p[0], p[1], p[2], p[3], { unseen: !vis, edge: n === cur ? (blink() ? "#ffb818" : "#e08010") : n === sel ? "#2c7820" : "" });
       if (p[2] > 20 && vis) DK.fitx(shortName(n), p[0] + p[2] / 2, p[1] + p[3] + 3, 8.5, n === cur ? RED : INK, "center", Math.max(p[2] + 14, 40));

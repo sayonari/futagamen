@@ -1,5 +1,5 @@
 /* ドラゴンクエストIII 2画面目
- *  ちず     … 世界地図（本物の絵）と現在地・足あと・昼夜．町や洞窟の中は，歩いた所を塗っていく自動地図
+ *  ちず     … 世界地図（本物の絵）と現在地・昼夜（足あとや，行った・まだの区別は出さない）．町や洞窟の中は，本体のメモリから描いた本物の地図（live.js）
  *  つよさ   … 4 人ぶんの 職業・レベル・HP・MP・能力・経験値
  *  もちもの … 4 人ぶんの持ち物（E＝装備中），ゴールド，持っている かぎ・オーブ
  *  じゅもん … 覚えた呪文（タッチで人を切り替え）
@@ -21,10 +21,12 @@
   // 場所の種類の呼び名（世界地図の絵から分けたもの）と，実際に歩いて確かめたマップ番号の呼び名（NOTES.md）
   var KIND = { town: "まち", castle: "しろ", cave: "どうくつ", hokora: "ほこら", tower: "とう", pyramid: "ピラミッド", hole: "あな" };
   var HOME = D.home || "まち", MAPN = { 0: HOME, 65: HOME + " じたく 2かい", 70: HOME + "のしろ 1かい", 71: HOME + "のしろ 2かい" };      // 地名は build.py が ROM の地名の表から読む
-  function placeLabel(p, i) { if (!save.visited[i]) return "？"; return p.map === 0 ? MAPN[0] : KIND[p.kind] || "？"; }
+  function placeLabel(p) { return p.map === 0 ? MAPN[0] : KIND[p.kind] || "？"; }
 
   // ---- 保存するもの ----
-  var save = DS.load("dq3_ds", { seen: {}, kills: {}, maxhp: {}, visited: {}, lastWorld: { x: 169, y: 218 } });
+  var save = DS.load("dq3_ds", { seen: {}, kills: {}, maxhp: {}, lastWorld: { x: 169, y: 218 } });
+  delete save.visited; try { localStorage.removeItem("dq3_trail_w"); } catch (e) {}      // 前の版の「行った所」と世界地図の足あとは捨てる
+  // 町や洞窟の絵が読めない環境（DS.ext でない）だけ：通ったマスを並べて地図の代わりにする
   var trails = {}, trailDirty = false;
   function persist() { DS.save("dq3_ds", save); }
   function trail(key, n) {
@@ -106,22 +108,12 @@
   function update(V, first) {
     if (!DS.ext && tab >= 5) tab = 0;
     var bt = inBattle(V), world = V.area === 0;
-    // 足あと・入った場所
-    if (!bt && world) {
-      var t = trail("w", N * N), i = V.wy * N + V.wx;
-      if (!t[i]) { t[i] = 1; t.dirty = true; trailDirty = true; }
-      save.lastWorld = { x: V.wx, y: V.wy };
-    } else if (!bt && V.mw && V.mh && V.px < V.mw && V.py < V.mh) {
+    if (!bt && world) save.lastWorld = { x: V.wx, y: V.wy };
+    else if (!bt && DS.ext) Live.update(V);
+    else if (!bt && V.mw && V.mh && V.px < V.mw && V.py < V.mh) {
       var t2 = trail("m" + V.map + "_" + V.mw + "x" + V.mh, V.mw * V.mh), i2 = V.py * V.mw + V.px;
       if (!t2[i2]) { t2[i2] = 1; t2.dirty = true; trailDirty = true; }
-      if (wasWorld) {         // 世界地図から中へ入った：すぐそばの場所を「行った」にする
-        var lw = save.lastWorld;
-        D.places.forEach(function (p, k) {
-          if (lw.x >= p.x - 1 && lw.x <= p.x + p.w && lw.y >= p.y - 1 && lw.y <= p.y + p.h && !save.visited[k]) { save.visited[k] = 1; persist(); }
-        });
-      }
     }
-    if (!bt) wasWorld = world;
     // 戦闘：始まったらグループと HP を控え，終わったときに「出会った」「倒した」を数える
     if (bt) {
       var gs = groupsOf(V), any = false, k;
@@ -144,7 +136,6 @@
       persist(); battle = null; peek = false;
     }
   }
-  var wasWorld = true;
 
   // ---- 上の帯：4 人の HP，ゴールド，昼夜 ----
   function header(V) {
@@ -178,19 +169,18 @@
   }
   function wrapD(a, b) { var d = ((a - b) % N + N) % N; return d > N / 2 ? d - N : d; }      // 地図は上下左右がつながっている
   function drawWorld(V, px, py, here) {
-    var g = DS.g, mh = VIEW_H - 17, infoY = H - DS.TAB_H - 17, tr = trail("w", N * N), x, y;
+    var g = DS.g, mh = VIEW_H - 17, infoY = H - DS.TAB_H - 17, x, y;
     if (zoom === 0) {                 // ちかく：16 画素の絵を 1 マスずつ並べる
       var ox = 152 - px * 16, oy = VIEW_Y + 80 - py * 16, im = DS.img.tiles;
       g.save(); g.beginPath(); g.rect(0, VIEW_Y, W, mh); g.clip();
       for (y = py - 6; y <= py + 6; y++) for (x = px - 10; x <= px + 11; x++) {
         var mx = (x % N + N) % N, my = (y % N + N) % N, id = IDS[my * N + mx], dx = ox + x * 16, dy = oy + y * 16;
         if (im && im.naturalWidth) g.drawImage(im, (id & 15) * 16, (id >> 4) * 16, 16, 16, dx, dy, 16, 16);
-        if (tr[my * N + mx]) { g.fillStyle = "rgba(248,216,120,.85)"; g.fillRect(dx + 6, dy + 6, 4, 4); }
       }
-      D.places.forEach(function (p, k) {
+      D.places.forEach(function (p) {
         var qx = ox + (px + wrapD(p.x, px)) * 16, qy = oy + (py + wrapD(p.y, py)) * 16;
         if (qx < -40 || qx > W + 8 || qy < VIEW_Y - 20 || qy + p.h * 16 > infoY - 16) return;
-        label(placeLabel(p, k), qx + p.w * 8, qy + p.h * 16);
+        label(placeLabel(p), qx + p.w * 8, qy + p.h * 16);
       });
       marker(ox + px * 16, oy + py * 16, 16);
       g.restore();
@@ -204,12 +194,9 @@
         g.imageSmoothingEnabled = false;
       }
       var pos = function (tx, ty) { return [ax + (side ? tx : px + wrapD(tx, px) - x0) * cs, ay + (side ? ty : py + wrapD(ty, py) - y0) * cs]; };
-      g.fillStyle = "rgba(248,216,120,.9)";
-      if (side) { for (i = 0; i < N * N; i++) if (tr[i]) g.fillRect(ax + (i & 255) * cs, ay + (i >> 8) * cs, 1, 1); }
-      else for (y = Math.floor(y0); y < y0 + vh; y++) for (x = x0; x < x0 + vw; x++) if (tr[((y % N + N) % N) * N + ((x % N + N) % N)]) g.fillRect(ax + (x - x0) * cs + 1, ay + (y - y0) * cs + 1, 2, 2);
-      D.places.forEach(function (p, k) {
-        var q = pos(p.x, p.y), s = side ? 2 : 4, c = save.visited[k] ? "#f8d878" : "#fcfcfc";
-        g.fillStyle = "#000"; g.fillRect(Math.round(q[0]) - 1, Math.round(q[1]) - 1, s + 2, s + 2); g.fillStyle = c; g.fillRect(Math.round(q[0]), Math.round(q[1]), s, s);
+      D.places.forEach(function (p) {
+        var q = pos(p.x, p.y), s = side ? 2 : 4;
+        g.fillStyle = "#000"; g.fillRect(Math.round(q[0]) - 1, Math.round(q[1]) - 1, s + 2, s + 2); g.fillStyle = "#f8d878"; g.fillRect(Math.round(q[0]), Math.round(q[1]), s, s);
       });
       var q0 = pos(px, py); marker(q0[0], q0[1], Math.round(cs));
       g.restore();
@@ -217,11 +204,7 @@
         x = mh + 4; DS.frame(x, VIEW_Y + 1, W - x - 2, mh - 2, "w");
         T("げんざいち", x + 8, VIEW_Y + 12, "y");
         T("よこ", x + 8, VIEW_Y + 30, "c"); R(px, x + 126, VIEW_Y + 30); T("たて", x + 8, VIEW_Y + 46, "c"); R(py, x + 126, VIEW_Y + 46);
-        var nv = 0; D.places.forEach(function (_, k) { if (save.visited[k]) nv++; });
-        T("いった ばしょ", x + 8, VIEW_Y + 70, "y"); R(nv, x + 94, VIEW_Y + 86); T("の", x + 98, VIEW_Y + 86, "g"); R(D.places.length, x + 126, VIEW_Y + 86, "g");
-        var n = 0; for (i = 0; i < tr.length; i++) n += tr[i];
-        T("あしあと", x + 8, VIEW_Y + 110, "y"); R(n, x + 126, VIEW_Y + 110);
-        T("じかん", x + 8, VIEW_Y + 134, "y"); R(V.time, x + 126, VIEW_Y + 134); T(phase(V.time), x + 8, VIEW_Y + 150);
+        T("じかん", x + 8, VIEW_Y + 70, "y"); R(V.time, x + 126, VIEW_Y + 70); T(phase(V.time), x + 8, VIEW_Y + 86);
       }
     }
     DS.rect(0, infoY, W, 17, "#000");
@@ -233,10 +216,19 @@
     }
     DS.hit("zoom", 0, VIEW_Y, W, VIEW_H - 18);
   }
-  // 町・城・洞窟の中：絵は持っていないので，歩いたマスを塗っていく
+  // 町・城・洞窟の中：本物の地図（屋根は描かないので，建物の中も見える）．タッチで ちかく（1 マス 16 画素）⇔ ぜんたい
+  var inZoom = +(DS.q.get("in") || 0);
   function drawInside(V) {
-    var g = DS.g, mh = VIEW_H - 17, infoY = H - DS.TAB_H - 17, mw = V.mw, hh = V.mh;
-    if (mw && hh) {
+    var g = DS.g, mh = VIEW_H - 17, infoY = H - DS.TAB_H - 17, mw = V.mw, hh = V.mh, L = DS.ext ? Live.get() : null;
+    if (L) {
+      var pw = L.w * 16, ph = L.h * 16, sc = inZoom ? Math.min(1, W / pw, mh / ph) : 1, vw = W / sc, vh = mh / sc;
+      var cx = pw <= vw ? (pw - vw) / 2 : Math.max(0, Math.min(pw - vw, V.px * 16 + 8 - vw / 2)), cy = ph <= vh ? (ph - vh) / 2 : Math.max(0, Math.min(ph - vh, V.py * 16 + 8 - vh / 2));
+      var sx = Math.max(0, cx), sy = Math.max(0, cy), sw = Math.min(pw, vw), sh = Math.min(ph, vh);
+      g.save(); g.beginPath(); g.rect(0, VIEW_Y, W, mh); g.clip();
+      g.imageSmoothingEnabled = sc < 1; g.drawImage(L.cv, sx, sy, sw, sh, (sx - cx) * sc, VIEW_Y + (sy - cy) * sc, sw * sc, sh * sc); g.imageSmoothingEnabled = false;
+      if (V.px < mw && V.py < hh) marker((V.px * 16 - cx) * sc, VIEW_Y + (V.py * 16 - cy) * sc, Math.round(16 * sc)); g.restore();
+      DS.hit("inzoom", 0, VIEW_Y, W, mh);
+    } else if (mw && hh && !DS.ext) {
       var cs = Math.max(2, Math.min(8, Math.floor(Math.min(312 / mw, (mh - 8) / hh)))), ox = Math.round((W - mw * cs) / 2), oy = VIEW_Y + Math.round((mh - hh * cs) / 2);
       g.fillStyle = "#202020"; g.fillRect(ox - 1, oy - 1, mw * cs + 2, hh * cs + 2); g.fillStyle = "#000"; g.fillRect(ox, oy, mw * cs, hh * cs);
       var t = trail("m" + V.map + "_" + mw + "x" + hh, mw * hh);
@@ -247,6 +239,7 @@
     DS.rect(0, infoY, W, 17, "#000");
     var nm = MAPN[V.map], x;
     if (nm) T(nm, 4, infoY + 8); else { x = T("マップ", 4, infoY + 8, "g"); T(String(V.map), x + 4, infoY + 8); }
+    if (L) T(inZoom ? "ぜんたい" : "ちかく", 166, infoY + 8, "g");
     btn("world", W - 92, infoY - 3, 92, "せかいちず", "c");
   }
   function drawMap(V) {
@@ -424,10 +417,8 @@
       for (k = 0; k < 8; k++) { d["eh" + k] = 0; d["es" + k] = 0; }
       for (k in d) if (!(k in V)) V[k] = d[k];
       if (DS.q.get("demo")) {       // 画面確認用の仮の記録（?demo=1）
-        save = { seen: { 0: 5, 1: 3, 2: 2, 4: 1, 9: 1 }, kills: { 0: 14, 1: 5, 2: 1 }, maxhp: { 0: 8, 1: 9, 2: 12 }, visited: {}, lastWorld: { x: 169, y: 218 } };
-        D.places.forEach(function (p, i) { if (p.map === 0 || (p.x > 150 && p.x < 180 && p.y > 190)) save.visited[i] = 1; });
-        persist = function () {}; trails = {}; trailDirty = false;
-        var t = (trails.w = new Uint8Array(N * N)); for (var x = 163; x < 172; x++) t[218 * N + x] = 1; for (var y = 205; y < 219; y++) t[y * N + 169] = 1;
+        save = { seen: { 0: 5, 1: 3, 2: 2, 4: 1, 9: 1 }, kills: { 0: 14, 1: 5, 2: 1 }, maxhp: { 0: 8, 1: 9, 2: 12 }, lastWorld: { x: 169, y: 218 } };
+        persist = function () {};
       }
     },
     update: update,
@@ -442,6 +433,7 @@
       if (id && id.indexOf("tab:") === 0) { var t = +id.slice(4); if (bt && peek && t === tab) peek = false; else { tab = t; if (bt) peek = true; } return; }
       if (bt && !peek) return;
       if (bt && peek && !id) { peek = false; return; }
+      if (id === "inzoom") inZoom ^= 1;
       if (id === "zoom") zoom = (zoom + 1) % 3;
       else if (id === "world") { showWorld = true; zoom = 2; }
       else if (id === "here") { showWorld = false; zoom = 0; }

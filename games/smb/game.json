@@ -6,8 +6,7 @@
  "profileId": "SMB",
  "themeId": "SmbDS",
  "steps": [
-  "capture_levels.py",
-  "capture_items.py"
+  "capture_levels.py"
  ],
- "frames": 71088
+ "frames": 71622
 }

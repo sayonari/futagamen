@@ -1,0 +1,578 @@
+{
+ "id": "MEIKYUU",
+ "name": "Meikyuu Kumikyoku - Milon no Daibouken (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "3E00A373"
+ ],
+ "dataPoints": [
+  {
+   "id": "room",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0087"
+   }
+  },
+  {
+   "id": "out",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x008A"
+   }
+  },
+  {
+   "id": "shop",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00B9"
+   }
+  },
+  {
+   "id": "boss",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00B4"
+   }
+  },
+  {
+   "id": "shopId",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07D4"
+   }
+  },
+  {
+   "id": "px0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004B"
+   }
+  },
+  {
+   "id": "px1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004C"
+   }
+  },
+  {
+   "id": "py0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004D"
+   }
+  },
+  {
+   "id": "py1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004E"
+   }
+  },
+  {
+   "id": "sx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003E"
+   }
+  },
+  {
+   "id": "sy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003F"
+   }
+  },
+  {
+   "id": "life",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00B2"
+   }
+  },
+  {
+   "id": "lmax",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00B3"
+   }
+  },
+  {
+   "id": "m0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A1"
+   }
+  },
+  {
+   "id": "m1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A2"
+   }
+  },
+  {
+   "id": "m2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A3"
+   }
+  },
+  {
+   "id": "cry",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00B6"
+   }
+  },
+  {
+   "id": "cryb",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00B7"
+   }
+  },
+  {
+   "id": "loop",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00B8"
+   }
+  },
+  {
+   "id": "demon",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00BA"
+   }
+  },
+  {
+   "id": "relic",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00BD"
+   }
+  },
+  {
+   "id": "instr",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00C0"
+   }
+  },
+  {
+   "id": "pow",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x009B"
+   }
+  },
+  {
+   "id": "shield",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x009C"
+   }
+  },
+  {
+   "id": "dead",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004F"
+   }
+  },
+  {
+   "id": "brk",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07BC"
+   }
+  },
+  {
+   "id": "got",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07BD"
+   }
+  },
+  {
+   "id": "kill",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07BE"
+   }
+  },
+  {
+   "id": "keyst",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07BF"
+   }
+  },
+  {
+   "id": "beeOut",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07BB"
+   }
+  },
+  {
+   "id": "bee0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07C5"
+   }
+  },
+  {
+   "id": "bee1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07C6"
+   }
+  },
+  {
+   "id": "bee2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07C7"
+   }
+  },
+  {
+   "id": "kd0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07C8"
+   }
+  },
+  {
+   "id": "kd1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07C9"
+   }
+  },
+  {
+   "id": "mu0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07CA"
+   }
+  },
+  {
+   "id": "mu1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07CB"
+   }
+  },
+  {
+   "id": "truth",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07D6"
+   }
+  },
+  {
+   "id": "dr0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x009F"
+   }
+  },
+  {
+   "id": "dr1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A0"
+   }
+  },
+  {
+   "id": "song",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07CF"
+   }
+  },
+  {
+   "id": "pal1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x05E1"
+   }
+  },
+  {
+   "id": "streak",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0078"
+   }
+  },
+  {
+   "id": "face",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0043"
+   }
+  },
+  {
+   "id": "mask",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0001"
+   }
+  },
+  {
+   "id": "i0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x079A"
+   }
+  },
+  {
+   "id": "i1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x079B"
+   }
+  },
+  {
+   "id": "i2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x079C"
+   }
+  },
+  {
+   "id": "i3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x079D"
+   }
+  },
+  {
+   "id": "i4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x079E"
+   }
+  },
+  {
+   "id": "i5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x079F"
+   }
+  },
+  {
+   "id": "i6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07A0"
+   }
+  },
+  {
+   "id": "i7",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07A1"
+   }
+  },
+  {
+   "id": "i8",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07A2"
+   }
+  },
+  {
+   "id": "i9",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07A3"
+   }
+  },
+  {
+   "id": "i10",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07A4"
+   }
+  },
+  {
+   "id": "i11",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07A5"
+   }
+  },
+  {
+   "id": "i12",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07A6"
+   }
+  },
+  {
+   "id": "i13",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07A7"
+   }
+  },
+  {
+   "id": "i14",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07A8"
+   }
+  },
+  {
+   "id": "b1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0079"
+   }
+  },
+  {
+   "id": "b2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007A"
+   }
+  },
+  {
+   "id": "n0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A4"
+   }
+  },
+  {
+   "id": "n1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A5"
+   }
+  },
+  {
+   "id": "n2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A6"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "name": "自前の解析（ROM の逆アセンブルとエミュレータでの実測）",
+   "reason": "メモリ番地"
+  }
+ ],
+ "extPoints": [
+  {
+   "id": "map",
+   "type": "bytes",
+   "size": 480,
+   "addresses": {
+    "default": "0x0400"
+   }
+  },
+  {
+   "id": "bits",
+   "type": "bytes",
+   "size": 120,
+   "addresses": {
+    "default": "0x0120"
+   }
+  },
+  {
+   "id": "taken",
+   "type": "bytes",
+   "size": 120,
+   "addresses": {
+    "default": "0x0722"
+   }
+  },
+  {
+   "id": "obj",
+   "type": "bytes",
+   "size": 192,
+   "addresses": {
+    "default": "0x0600"
+   }
+  },
+  {
+   "id": "typ",
+   "type": "bytes",
+   "size": 16,
+   "addresses": {
+    "default": "0x06C0"
+   }
+  }
+ ]
+}

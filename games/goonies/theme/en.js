@@ -62,7 +62,7 @@ window.DS_EN = {
   "# 回": "# times",
   "助けた": "Saved",
   "まだ": "Not yet",
-  "やられた回数 合計 #　　行ったページ # / #": "Deaths #    Pages visited #/#",
+  "やられた回数 合計 #": "Deaths #",
   "もう1回で消す": "Confirm",
   "記録を消す": "Erase",
   "周回 # 周目　点数 #": "Loop #    Score #",

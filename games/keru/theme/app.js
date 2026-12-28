@@ -1,46 +1,31 @@
-/* ケルナグール 2画面目（決定版）
- *  ちず     … 本物の絵の全体マップ．行った所の名前と中身を自動で書きとめ，行き先の方角と距離，自分の印，うまや（馬車）の道，出る相手と体力の上がりやすさ
- *  てちょう … 目標（ヒントは 3 段）／おつかい（いまの持ち物を どこへ）／きいた話／修行の絵巻
- *  ワザ     … 26 の技．間合いと出し方（ゲームの判定の処理そのまま）と，型の絵
- *  あいて   … 戦った相手の図鑑と勝ち負け
- *  つよさ   … くらい・ちから・すばやさ・ジャンプ・レベル，育ちのグラフ，天下一武士までの残り
- *  ことば   … いつでも「いまの合言葉」を計算して出す．日時つきの控え，入力画面での自動入力
- *  戦闘中は，間合いと「いま出るワザ」，相手の強さとワザ，打撃の記録に切り替わる．ふたりで たいせん・かんせん では 2 人ぶんを出す
- * 表と絵は build.py が ROM から作る（assets/data.js の window.KERU）．guide.js は自分の言葉で書いた手引き．番地と仕組みは NOTES.md
+/* ケルナグール 2画面目：武者修行の道中記（藍のれん・和紙・木札・朱印）
+ *  地図     … ゲームの本物の地図を和紙の色に塗りかえた道中絵図．場所の名前と中身ははじめから全部出す（足あとや，行った・まだの色分けは出さない）．
+ *             めざす所への矢印と，歩いて行ける いちばん短い道（点線と歩数），自分の印，うまや（馬車）の道，出る相手と体力の上がりやすさ
+ *  お使い帳 … お使い（いまの持ち物を だれに とどけるか）／目標（ヒントは 3 段）／聞いた話／修行の絵巻
+ *  技       … 26 の技．間合いと出し方（ゲームの判定の処理そのまま）と，型の絵
+ *  相手     … 戦った相手の図鑑と勝ち負け
+ *  強さ     … くらい・ちから・すばやさ・ジャンプ・レベル，育ちのグラフ，天下一武士までの残り
+ *  合言葉   … いつでも「いまの合言葉」を計算して出す．日時つきの控え，入力画面での自動入力
+ *  戦闘中は，両者の体力，間合いの帯の上に立つ 2 人（本物の絵），いま A・↑A・↓A・ジャンプで出る技，打撃の記録に切り替わる．ふたりで たいせん・かんせん では 2 人ぶんを出す
+ * 表と絵は build.py が ROM から作る（assets/data.js の window.KERU，assets/art.js の window.ART）．飾りの部品は deco.js（ほかのゲームと共通）．guide.js は自分の言葉で書いた手引き．番地と仕組みは NOTES.md
  */
 (function () {
   "use strict";
-  var W = 320, H = 240, HEAD = 20, BOT = H - DS.TAB_H, D = window.KERU, G = window.KG, st = G.st;
-  var TABS = ["ちず", "てちょう", "ワザ", "あいて", "つよさ", "ことば"];
+  var W = 320, H = 240, K = window.DK, D = window.KERU, G = window.KG, st = G.st;
+  var TABS = ["地図", "お使い帳", "技", "相手", "強さ", "合言葉"];
   var q = function (k, d) { var v = DS.q.get(k); return v === null || v === undefined ? d : +v; };
-  var tab = q("tab", 0), zoom = q("zoom", 0), sub = q("sub", 0), page = q("page", 0), peek = false;
+  var tab = q("tab", 0), zoom = q("zoom", 1), sub = q("sub", 0), page = q("page", 0), peek = false;
   var look = null, card = null, detail = DS.q.get("det") || null, note = q("note", -1), sel = DS.q.get("sel") ? +DS.q.get("sel") : null, pinPick = false;
-  var S = DS.load("keru2", { v: 2, f: {}, foes: {}, opt: { mark: 1, foot: 1, line: 0 } }), F = null, fkey = -1, dirty = false, lastSave = 0;
+  var S = DS.load("keru2", { v: 2, f: {}, foes: {}, opt: { mark: 1, line: 0 } }), F = null, fkey = -1, dirty = false, lastSave = 0;
   var msg = "", msgT = 0, battle = null, sceneWas = "", prev = null, cand = "", candN = 0, askNew = false, wait = 0;
 
   // ---- 小物 ----
   function T(s, x, y, c) { return DS.text(s, x, y, c || "w"); }
-  function R(s, rx, y, c) { return DS.rtext(String(s), rx, y, c || "w"); }
-  function C(s, cx, y, c) { return DS.ctext(String(s), cx, y, c || "w"); }
   function say(s) { msg = s; msgT = 60; }
   function bits(v) { var n = 0; while (v) { n += v & 1; v >>= 1; } return n; }
   function rect(x, y, w, h, c) { DS.rect(x, y, w, h, c); }
   function two(n) { return DS.pad(n, 2, "0"); }
   function when(t) { var d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate() + " " + two(d.getHours()) + ":" + two(d.getMinutes()); }
-  function btn(id, x, y, w, label, on, c) { DS.frame(x, y, w, 20, on ? "y" : c || "w", on ? "#3a3420" : "#000"); var z = Math.min(11, (w - 8) / Math.max(1, DS.sysW(label, 11)) * 11); sys(label, x + w / 2, y + 4 + (11 - z) / 2, z, on ? "y" : c || "w", "center"); DS.hit(id, x, y, w, 20); }
-  function sys(s, x, y, z, c, a) { DS.sys(s, x, y, z || 11, c || "w", a); }
-  function chips(ids, x, y, w, cur) { var n = ids.length, cw = Math.floor(w / n); ids.forEach(function (s, i) { btn("sub:" + i, x + i * cw, y, cw - 2, s, i === cur, "c"); }); }
-  function clear() { rect(0, HEAD, W, BOT - HEAD, "#000"); }
-  function person(n, x, y, s) { var im = DS.img.people; if (im && im.width) DS.g.drawImage(im, n % 10 * 48, (n / 10 | 0) * 64, 48, 64, x, y, 48 * (s || 1), 64 * (s || 1)); }
-  function poseImg(n, x, y, s, flip) {      // n は技の番号 1〜26
-    var im = DS.img.poses, g = DS.g; if (!im || !im.width || n < 1) return; n--; s = s || 1;
-    if (flip) { g.save(); g.translate(x + 64 * s, y); g.scale(-1, 1); g.drawImage(im, n % 9 * 64, (n / 9 | 0) * 64, 64, 64, 0, 0, 64 * s, 64 * s); g.restore(); }
-    else g.drawImage(im, n % 9 * 64, (n / 9 | 0) * 64, 64, 64, x, y, 64 * s, 64 * s);
-  }
-  function foeImg(col, x, y, s, flip) {
-    var im = DS.img.foes, g = DS.g; if (!im || !im.width) return; col = col < 17 ? col : 0; s = s || 1;
-    g.save(); if (flip) { g.translate(x + 64 * s, y); g.scale(-1, 1); } else g.translate(x, y); g.drawImage(im, col % 9 * 64, (col / 9 | 0) * 64, 64, 64, 0, 0, 64 * s, 64 * s); g.restore();
-  }
   function item(i) { return D.items[i] || "なし"; }
   var KANA = (function () { var m = []; "0123456789あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんゃゅょっ\0\0ェ/ \0\0\0アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフィホマミムメモヤユヨラリルレロワォンャュョッー".split("").forEach(function (c, i) { m[i] = c; }); m[0x77] = "B";
     "がぎぐげござじずぜぞだぢづでどぱぴぷぺぽばびぶべぼ".split("").forEach(function (c, i) { m[0x80 + i] = c; }); "ガギグゲゴザジズゼゾダヂヅデドパピプペポバビブベボ".split("").forEach(function (c, i) { m[0xBA + i] = c; }); return m; })();
@@ -60,15 +45,14 @@
   addP("m", "m", 42, 42, "わがや"); AT[42 * 256 + 43] = PK.m;
   D.sign.forEach(function (p, i) { addP("g" + i, "g", p[0], p[1], "たてふだ"); });
   for (var si = 0; si < 69; si++) addP("s" + si, "s", D.spot[si][0], D.spot[si][1], G.SPOT[si] ? G.SPOT[si][0] : "ここ");
-  var ICON = { v: "#f8f8f8", V: "#f8d878", h: "#fca044", t: "#f83800", k: "#bcbcbc", c: "#f878f8", m: "#58d854", g: "#a0c8ff", s: "#3cbcfc" };
-  var KIND = { v: "むら", V: "まち", h: "いえ", t: "てら", k: "どうくつ", c: "しろ", m: "わがや", g: "たてふだ", s: "何かある所" };
+  var KIND = { v: "村", V: "町", h: "家", t: "寺", k: "洞窟", c: "城", m: "わがや", g: "立て札", s: "何かある所" };
   function been(k) { return F && F.pl[k]; }
-  function pname(k) { var p = PK[k]; return !p ? "？" : been(k) || S.opt.mark === 2 ? p.n : KIND[p.t] + "？"; }
-  function gist(k) {        // 訪ねたあとの覚え書き
+  function pname(k) { var p = PK[k]; return !p ? "？" : p.t !== "s" || been(k) || S.opt.mark === 2 ? p.n : KIND[p.t] + "？"; }
+  function gist(k) {        // その場所にある物
     var t = k[0], i = +k.slice(1);
     if (t === "h") return G.HOUSE[i][1]; if (t === "k") return G.CAVE[i][1]; if (t === "t") return G.TINFO[i] + "を 教わる"; if (t === "s") return (G.SPOT[i] || ["", ""])[1];
     if (t === "c") return been(k) && F.foe[castleFoe(i)] ? "相手は " + castleFoe(i) : "殿様に 会うには 門番を"; if (t === "m") return "合言葉を 聞ける";
-    if (t === "v") { var p = been(k), s = []; if (p && p.s) { if (p.s[8]) s.push(G.SHOP[i]); if (p.s[6] || p.s[11]) s.push("ケンシ " + dojo(i)); if (p.s[10]) s.push("合言葉の 長老"); if (p.s[17]) s.push("おちゃや"); } return join(s) || (i < 26 ? "店・ケンシ・長者・うまや" : "店・道場・おちゃや・合言葉の長老"); }
+    if (t === "v") return i < 26 ? join([G.SHOP[i], "ケンシ " + dojo(i)]) : join([G.SHOP[i], "おちゃや", "道場"]);
     return "";
   }
   function foeBy(cat, i) { for (var k = 0; k < D.foes.length; k++) if (D.foes[k][1] === cat && D.foes[k][2] === i) return D.foes[k]; }
@@ -77,16 +61,13 @@
   function foePlace(f) { return f[1] === "t" ? "t" + (f[2] / 3 | 0) : f[1] === "v" ? "v" + f[2] : f[1] === "c" ? "c" + f[2] : f[1] === "g" ? "m" : null; }
 
   // ---- 記録（主人公の名前ごと） ----
-  function blank() { return { pl: {}, foe: {}, ev: [], log: [], grow: [], pins: [], pw: [], hint: {}, tgt: null, trail: "", born: Date.now() }; }
-  var trail = new Uint8Array(16384), trailC = null;
+  function blank() { return { pl: {}, foe: {}, ev: [], log: [], grow: [], pins: [], pw: [], hint: {}, tgt: null, born: Date.now() }; }
   function anyFile() { if (F) return; if (S.last !== undefined && S.f[S.last]) openFile(S.last); else { F = blank(); fkey = -1; } }      // 修行の外で見るとき：最後に遊んだ主人公の記録
   function openFile(h) {
-    fkey = h; F = S.f[h] || (S.f[h] = blank()); S.last = h; trail = new Uint8Array(16384); trailC = null;
-    try { if (!F.trail && !S.old) { S.old = 1; var o = atob(localStorage.getItem("keru_trail") || ""); for (var j = 0; j < o.length && j < 16384; j++) trail[j] = o.charCodeAt(j) ? 1 : 0; } } catch (e) {}      // 前の版の足あとを引き継ぐ
-    try { var b = F.trail ? atob(F.trail) : ""; for (var i = 0; i < b.length * 8 && i < 16384; i++) trail[i] = b.charCodeAt(i >> 3) >> (i & 7) & 1; } catch (e) {}
+    fkey = h; F = S.f[h] || (S.f[h] = blank()); S.last = h; delete F.trail; delete S.old; delete S.opt.foot;      // 前の版の足あとは捨てる
   }
   function persist(now) {
-    if (!dirty && !now) return; if (F) { var s = ""; for (var i = 0; i < 16384; i += 8) { var b = 0; for (var k = 0; k < 8; k++) if (trail[i + k]) b |= 1 << k; s += String.fromCharCode(b); } F.trail = btoa(s); }
+    if (!dirty && !now) return; 
     DS.save("keru2", S); dirty = false;
   }
   setInterval(function () { persist(); }, 5000);
@@ -144,7 +125,7 @@
   function keepPw(V, kind) {
     var s = pwText(password(V)), l = F.pw[0], e = { s: s, t: Date.now(), k: kind, hp: V.hp_max, lv: level(V), i: V.item };
     for (var i = 0; i < F.pw.length; i++) if (F.pw[i].s === s) { if (kind) { F.pw[i].k = 1; dirty = true; } return; }
-    if (l && !l.k && !kind && Date.now() - l.t < 90000) F.pw[0] = e; else F.pw.unshift(e);
+    if (l && !l.k && !kind && Date.now() - l.t < 90000) F.pw[0] = e; else F.pw.unshift(e); pwT = DS.tick;
     if (F.pw.length > 40) F.pw.length = 40; dirty = true;
   }
 
@@ -208,8 +189,8 @@
     fight(V, sc); sceneWas = sc;
   }
   function quest(V, sc) {
+    if (V.pos_x < 128 && V.pos_y < 256) last = { x: V.pos_x, y: V.pos_y };
     var here = AT[V.pos_y * 256 + V.pos_x], i;
-    if (sc === "field" && V.pos_x < 128 && V.pos_y < 128) { i = V.pos_y * 128 + V.pos_x; if (!trail[i]) { trail[i] = 1; dirty = true; if (trailC) { var g = trailC.getContext("2d"); g.fillStyle = "#f8d878"; g.fillRect(V.pos_x, V.pos_y, 1, 1); } } }
     if ((sc === "talk" || sc === "town") && here && here.t !== "g" && here.t !== "s" && V.scene !== 0x0D) {
       var p = F.pl[here.k] || visit(here.k); if (here.t === "v" || here.t === "V") { p.s = p.s || {}; if (sc === "talk" && G.SCENE[V.scene] && !p.s[V.scene]) { p.s[V.scene] = 1; dirty = true; } }
     }
@@ -257,15 +238,15 @@
     if (sc === "battle") {
       if (!battle || (battle.over && !V.res)) {
         if (V.res || !V.foe_hp_max || !V.foe_hp) return; inQuestNow = V.mode === 2 || V.mode === 3;
-        battle = { a: name(V, "n"), b: name(V, "e") || "あいて", ah: V.hp, bh: V.foe_hp, g: 0, r: 0, gn: 0, rn: 0, gm: 0, rm: 0, by: {}, t: Date.now(), hist: [[V.hp, V.foe_hp]], over: false, act: 0, last: "" }; peek = false;
+        battle = { a: name(V, "n"), b: name(V, "e") || "あいて", ah: V.hp, bh: V.foe_hp, g: 0, r: 0, gn: 0, rn: 0, gm: 0, rm: 0, by: {}, t: Date.now(), hist: [[V.hp, V.foe_hp]], over: false, act: 0, fx: null }; peek = false;
       }
       var B = battle; if (B.over) return; B.b = name(V, "e") || B.b;
       if (V.aact && V.aact < 27) B.act = V.aact === 1 && V.ajmp ? 0 : V.aact; if (V.bact && V.bact < 27) B.bct = V.bact;
-      if (V.foe_hp < B.bh) { var d = B.bh - V.foe_hp; B.g += d; B.gn++; B.gm = Math.max(B.gm, d); B.last = "あたえた " + d; if (B.act) { var m = B.by[B.act] || (B.by[B.act] = [0, 0]); m[0]++; m[1] += d; } B.hist.push([V.hp, V.foe_hp]); }
-      if (V.hp < B.ah) { var e = B.ah - V.hp; B.r += e; B.rn++; B.rm = Math.max(B.rm, e); B.last = "うけた " + e; B.hist.push([V.hp, V.foe_hp]); }
+      if (V.foe_hp < B.bh) { var d = B.bh - V.foe_hp; B.g += d; B.gn++; B.gm = Math.max(B.gm, d); B.fx = { k: "g", d: d, t: DS.tick }; DS.buzz(20); if (B.act) { var m = B.by[B.act] || (B.by[B.act] = [0, 0]); m[0]++; m[1] += d; } B.hist.push([V.hp, V.foe_hp]); }
+      if (V.hp < B.ah) { var e = B.ah - V.hp; B.r += e; B.rn++; B.rm = Math.max(B.rm, e); B.fx = { k: "r", d: e, t: DS.tick }; B.hist.push([V.hp, V.foe_hp]); }
       B.ah = V.hp; B.bh = V.foe_hp;
       if (V.res && !B.over) {
-        B.over = true; B.win = V.res < 128; B.end = Date.now();
+        DS.buzz(V.res < 128 ? 150 : 60); B.over = true; B.win = V.res < 128; B.end = Date.now();
         if (V.mode === 4 || V.demo) return; var r = rec(B.b); if (B.win) r.w++; else r.l++;
         r.g += B.g; r.r += B.r; r.gm = Math.max(r.gm, B.gm); r.rm = Math.max(r.rm, B.rm); r.t = Date.now(); r.c = V.colb; r.st = foeSt(V); var sec = Math.round((B.end - B.t) / 1000); if (B.win && (!r.q || sec < r.q)) r.q = sec;
         if (F && inQuestNow && B.win && FOE[B.b] && r.w === 1 && "vtc".indexOf(FOE[B.b][1]) >= 0) event("f", B.b + "に はじめて 勝った", foePlace(FOE[B.b]), 0);
@@ -274,290 +255,471 @@
     } else if (battle && (battle.over || sc !== "menu")) { if (++wait > 3) { battle = null; wait = 0; peek = false; persist(); } } else wait = 0;
   }
 
-  // ---- 上の帯 ----
-  function header(V) {
-    rect(0, 0, W, HEAD, "#000"); rect(0, HEAD - 1, W, 1, "#fff");
-    if (msgT > 0) { msgT--; rect(0, 0, W, HEAD - 1, "#30280c"); var z = Math.min(12, 300 / Math.max(1, DS.sysW(msg, 12)) * 12); sys(msg, W / 2, 4, z, "y", "center"); return; }
-    if (!inQuest(V)) { T("ケルナグール", 6, 9, "y"); R(["ふたりで たいせん", "ひとりで れんしゅう", "", "", "しあいを かんせん"][V.mode] || "", 314, 9, "c"); return; }
-    T(name(V, "n"), 4, 9, "y"); T("HP", 50, 9, "c"); R(V.hp_max, 94, 9); T("もちもの", 104, 9, "c"); var nm = item(V.item); if (DS.textW(nm) > 176) sys(nm, 142, 5, 11, "w"); else T(nm, 142, 9, V.item ? "w" : "g");
+  // ---- 色と字 ----
+  var C = { ink: "#2a1a10", sub: "#80613c", pale: "#b89c70", shu: "#c2341c", ai: "#1f4270", navy: "#12233f", green: "#3a6a2c", gold: "#a86c08", cream: "#fff3d2", paper: "#f3e6c6", line: "#a88650", wood: "#8c5a2c" };
+  var MIN = "px 'Hiragino Mincho ProN','Noto Serif CJK JP','Noto Serif JP','Hiragino Kaku Gothic ProN','Noto Sans CJK JP',serif";
+  // 明朝の太い字．幅 mx に入らなければ，まず小さく，それでも入らなければ横に縮める
+  function serif(s, x, y, z, c, al, mx, edge, ew) {
+    var g = DS.g, t = DS.tr(s), w, q = z; mx = mx || 300; g.font = "900 " + z + MIN; w = g.measureText(t).width; if (w > mx) { q = Math.max(z * 0.74, z * mx / w); g.font = "900 " + q + MIN; y += (z - q) / 2; }
+    g.textBaseline = "top"; g.textAlign = al || "left"; if (edge) { g.lineJoin = "round"; g.lineWidth = ew || q / 3.6; g.strokeStyle = edge; g.strokeText(t, x, y, mx); } g.fillStyle = c || C.ink; g.fillText(t, x, y, mx); g.textAlign = "left";
+  }
+  function serifW(s, z) { var g = DS.g; g.font = "900 " + z + MIN; return g.measureText(DS.tr(s)).width; }
+  function tx(s, x, y, z, c, al, mx, b) { K.fitx(s, x, y, z, c || C.ink, al, mx || 300, b); }
+  function rule(x, y, w, c) { rect(x, y, w, 0.67, c || "rgba(120,80,30,.45)"); }
+  // ---- 地：藍染めの布に青海波．その上に和紙 ----
+  function cover() {
+    K.put("keru:cover", 0, 0, W, H, function (g, w, h) {
+      g.fillStyle = K.grad(g, 0, 0, 0, h, ["#1c3a66", "#10213d"]); g.fillRect(0, 0, w, h); g.strokeStyle = "#8fb4dc"; g.lineWidth = 0.6; g.globalAlpha = 0.2;
+      for (var y = 0, r = 0; y < h + 16; y += 7, r++) for (var x = r & 1 ? 0 : 14; x < w + 28; x += 28) for (var k = 4; k <= 13; k += 4.5) { g.beginPath(); g.arc(x - 14, y, k, Math.PI, 0); g.stroke(); } g.globalAlpha = 1;
+    });
+  }
+  function sheet(x, y, w, h, key, o) { K.card(x, y, w, h, Object.assign({ kind: "paper", key: key || "s", r: 2, c: "#f6ead0", c2: "#ead8ae", line: "#8a6434", stain: "#c09858" }, o)); }
+  // 木札のボタン（押せる所はすべてこの形）．kind 1＝朱塗り（いちばんの おすすめ）
+  function fuda(id, x, y, w, h, s, kind, z) {
+    if (kind) K.btn(id, x, y, w, h, s, false, { c: "#e0502c", c2: "#a8240e", line: "#5c1206", ink: "#fff6dc", z: z || 11.5 });
+    else K.btn(id, x, y, w, h, s, false, { c: "#f0d49a", c2: "#cfa25c", line: "#6a4216", ink: "#3a200c", z: z || 11 });
+  }
+  function page_(title, subs, cur) {       // とじ本の 1 ページ
+    cover(); sheet(4, 4, 312, 206, "page"); var g = DS.g, i; serif(title, 14, 9, 16, C.shu, "left", subs ? 78 : title === "技" ? 40 : 200); rule(12, 29.3, 296, "#8a6434"); rule(12, 31, 296);
+    if (subs) { var w = subs.length > 4 ? 42 : 52, x0 = 308 - subs.length * (w + 2) + 2; subs.forEach(function (s, i) { var x = x0 + i * (w + 2); if (i === cur) { K.rr(g, x, 9, w, 18, 3); g.fillStyle = C.shu; g.fill(); tx(s, x + w / 2, 12.3, 10.5, C.cream, "center", w - 4, true); DS.hit("sub:" + i, x, 5, w, 25); } else { fuda("sub:" + i, x, 9, w, 18, s, 0, 10.5); } }); }
+  }
+  function back(title, c) { cover(); sheet(4, 4, 312, 206, "page"); fuda("back", 10, 8, 50, 20, "もどる"); serif(title, 68, 9, 16, c || C.shu, "left", 190); rule(12, 31, 296, "#8a6434"); }
+  function pager(n, per, y) { var m = Math.max(1, Math.ceil(n / per)); page = Math.max(0, Math.min(page, m - 1)); if (m > 1) { fuda("pg:-1", 204, y, 32, 18, "◀"); K.num(page + 1 + "/" + m, 256, y + 5, 1, C.ink, { al: "center" }); fuda("pg:1", 276, y, 32, 18, "▶"); } }
+  // 上から紙の札が下りて知らせる
+  function notice() {
+    if (msgT <= 0) return; msgT--; var a = Math.min(1, (60 - msgT) / 5, msgT / 5), w = Math.min(296, Math.max(130, K.fitw(msg, 14) * 1.12 + 40)), g = DS.g; g.save(); g.globalAlpha = Math.max(0, a); g.translate(0, -14 * (1 - a));
+    sheet((W - w) / 2, 24, w, 28, "nt", { line: C.shu, lw: 1.4 }); serif(msg, W / 2, 30, 14, C.shu, "center", w - 24); g.restore();
   }
 
-  // ---- ちず ----
-  var mapC = null;
-  function dirText(dx, dy) { var s = ""; if (DS.lang !== "ja") return ((dy ? (dy < 0 ? "N" : "S") + Math.abs(dy) : "") + (dx ? (dy ? " " : "") + (dx < 0 ? "W" : "E") + Math.abs(dx) : "")) || "Here"; if (dy) s += (dy < 0 ? "きた" : "みなみ") + Math.abs(dy); if (dx) s += (s ? " " : "") + (dx < 0 ? "にし" : "ひがし") + Math.abs(dx); return s || "ここ"; }
-  function arrow(cx, cy, dx, dy, r, c) { var a = Math.atan2(dy, dx), g = DS.g; g.save(); g.translate(cx, cy); g.rotate(a); g.fillStyle = "#000"; g.beginPath(); g.moveTo(r + 2, 0); g.lineTo(-r, -r); g.lineTo(-r, r); g.fill(); g.fillStyle = DS.COLORS[c] || c; g.beginPath(); g.moveTo(r, 0); g.lineTo(-r + 2, -r + 2); g.lineTo(-r + 2, r - 2); g.fill(); g.restore(); }
-  function trailCanvas() { if (trailC) return trailC; trailC = document.createElement("canvas"); trailC.width = trailC.height = 128; var g = trailC.getContext("2d"); g.fillStyle = "#f8d878"; for (var i = 0; i < 16384; i++) if (trail[i]) g.fillRect(i & 127, i >> 7, 1, 1); return trailC; }
-  function mark(p, x, y, big) {       // 場所の印
-    var g = DS.g, b = been(p.k), c = ICON[p.t], r = big ? 4 : p.t === "g" || p.t === "s" ? 1.5 : 2.5; x = Math.round(x); y = Math.round(y);
-    g.fillStyle = "#000"; g.fillRect(x - r - 1, y - r - 1, r * 2 + 2, r * 2 + 2); g.fillStyle = b ? c : "#5c5c5c"; g.fillRect(x - r, y - r, r * 2, r * 2); if (b && !big) return; if (b) { g.fillStyle = "#000"; g.fillRect(x - 1, y - 1, 2, 2); }
+  // ---- 本物の絵 ----
+  function person(n, x, y, s) { var a = window.ART && ART["p" + n]; if (a) K.art("p" + n, x + a[4] * s, y + a[5] * s, s); }                    // 48×64 の枠の左上に合わせる
+  // 人物の絵を，額に入れて置く（足もとをそろえる）
+  function portrait(n, x, y, w, h, s) { sheet(x, y, w, h, "pt", { c: "#cfdccb", c2: "#a9bfa4", line: "#5a3a18", lw: 1.4, flat: true, stain: "#e8e0b8" }); if (n < 0) return; DS.g.save(); DS.g.beginPath(); DS.g.rect(x + 2, y + 2, w - 4, h - 4); DS.g.clip(); K.sticker("p" + n, x + w / 2, y + h - 4 - K.size("p" + n)[1] * s / 2, s, { edge: 1.4, flat: true }); DS.g.restore(); }
+  function cloth(col) { var c = window.DS_PAL && D.cloth ? DS_PAL[D.cloth[col < 17 ? col : 0] & 63] : null; return c ? "rgb(" + c.join() + ")" : "#888"; }
+  var FIG = {};
+  function figure(n, col, sil) {       // 対戦の絵（94 枚）に服の色を塗り，紙の色のふちを付ける
+    var a = window.ART && ART["f" + n], im = DS.img.art; if (!a || !im || !im.width) return null; var k = n + ":" + (sil || col), c = FIG[k]; if (c) return c; var m = ART["c" + n], g, q, i;
+    c = K.mk(a[2] + 2, a[3] + 2); g = c.getContext("2d"); if (sil) { q = K.sil("f" + n, sil); g.drawImage(q, 1, 1); return (FIG[k] = c); }
+    q = K.sil("f" + n, "#fff6dc"); for (i = 0; i < 9; i++) if (i !== 4) g.drawImage(q, i % 3, i / 3 | 0); g.drawImage(im, a[0], a[1], a[2], a[3], 1, 1, a[2], a[3]); if (m) g.drawImage(K.sil("c" + n, cloth(col)), 1 + m[4] - a[4], 1 + m[5] - a[5]); return (FIG[k] = c);
   }
-  function shown(p) { if (been(p.k) || F && F.tgt === p.k) return true; if (S.opt.mark === 0) return false; if (S.opt.mark === 1) return p.t !== "s" && p.t !== "g"; return p.t !== "s" || (G.SPOT[+p.k.slice(1)] || ["", ""])[1] !== ""; }
-  function label(s, cx, y, c, used) {
-    var w = Math.ceil(DS.sysW(s, 9)) + 4, x = Math.max(0, Math.min(W - w, Math.round(cx - w / 2)));
-    if (used) { for (var i = 0; i < used.length; i++) { var u = used[i]; if (x < u[0] + u[2] && x + w > u[0] && y < u[1] + 12 && y + 12 > u[1]) return; } used.push([x, y, w]); }
-    DS.g.fillStyle = "rgba(0,0,0,.75)"; DS.g.fillRect(x, y, w, 12); sys(s, x + 2, y + 1, 9, c || "w");
-  }
-  var last = { x: 42, y: 42 };
-  function drawMap(V) {
-    var g = DS.g, im = DS.img.map, sm = DS.img.map_s, blink = DS.tick >> 3 & 1, y0 = HEAD, vh = BOT - HEAD, used = [];
-    if (inQuest(V) && V.pos_x < 128 && V.pos_y < 256) last = { x: V.pos_x, y: V.pos_y }; var px = last.x, py = last.y; clear(); anyFile();
-    if (zoom === 2) {
-      var k = vh / 128; g.imageSmoothingEnabled = true; if (sm && sm.width) g.drawImage(sm, 0, y0, vh, vh); g.imageSmoothingEnabled = false;
-      if (S.opt.foot) { g.globalAlpha = .8; g.drawImage(trailCanvas(), 0, y0, vh, vh); g.globalAlpha = 1; }
-      if (S.opt.line) coach(V, function (x, y) { return [(x + .5) * k, y0 + (y + .5) * k]; });
-      PL.forEach(function (p) { if (shown(p) && p.y < 128) mark(p, (p.x + .5) * k, y0 + (p.y + .5) * k); });
-      F.pins.forEach(function (p) { pin(p, (p.x + .5) * k, y0 + (p.y + .5) * k); });
-      if (F.tgt && blink) { var t = PK[F.tgt]; g.strokeStyle = "#fff"; g.lineWidth = 1; g.strokeRect((t.x + .5) * k - 5.5, y0 + (t.y + .5) * k - 5.5, 11, 11); }
-      you((px + .5) * k, y0 + (py + .5) * k, blink); DS.hit("map", 0, y0, vh, vh); side(V, vh + 2); if (card) cardBox(V);
-    } else {
-      var s = zoom ? 8 : 16, vw = W / s, vr = vh / s, cx = look ? look.x : px, cy = look ? look.y : py, sx = Math.max(0, Math.min(128 - vw, cx + .5 - vw / 2)), sy = Math.max(0, Math.min(128 - vr, cy + .5 - vr / 2)); sx = Math.round(sx * s) / s; sy = Math.round(sy * s) / s;
-      g.imageSmoothingEnabled = !!zoom; if (im && im.width) g.drawImage(im, sx * 16, sy * 16, vw * 16, vr * 16, 0, y0, W, vh); g.imageSmoothingEnabled = false;
-      if (S.opt.foot) { var fx = Math.floor(sx), fy = Math.floor(sy); g.fillStyle = "rgba(248,216,120,.85)"; for (var ty = fy; ty <= sy + vr && ty < 128; ty++) for (var tx = fx; tx <= sx + vw && tx < 128; tx++) if (trail[ty * 128 + tx]) g.fillRect((tx + .5 - sx) * s - 1, y0 + (ty + .5 - sy) * s - 1, zoom ? 2 : 3, zoom ? 2 : 3); }
-      g.save(); g.beginPath(); g.rect(0, y0, W, vh); g.clip(); var pos = function (x, y) { return [(x + .5 - sx) * s, y0 + (y + .5 - sy) * s]; };
-      if (S.opt.line) coach(V, pos);
-      PL.forEach(function (p) {
-        if (!shown(p)) return; var c = pos(p.x, p.y); if (c[0] < -8 || c[1] < y0 - 8 || c[0] > W + 8 || c[1] > BOT + 8) return; var b = been(p.k);
-        if (zoom || p.t === "s") mark(p, c[0], c[1], p.t === "s" ? 0 : 0);
-        if (b && p.t !== "g" || S.opt.mark === 2 && p.t !== "g") label(p.n, c[0], c[1] + (zoom ? 4 : 9), b ? "w" : "#b0b0b0", used); else if (!b && p.t !== "g") label("？", c[0], c[1] + (zoom ? 3 : 8), "#b0b0b0", used);
+  // (x, by) は体の中心と足もと．右向きが元の絵
+  function fig(n, col, x, by, s, left, sil) { var c = figure(n, col, sil), g = DS.g; if (!c) return; var a = ART["f" + n]; g.save(); g.translate(Math.round(x * 3) / 3, Math.round(by * 3) / 3); if (left) g.scale(-1, 1); g.imageSmoothingEnabled = false; g.drawImage(c, (a[4] - 33) * s, (a[5] - 61) * s, c.width * s, c.height * s); g.restore(); }
+  function poseImg(c, x, by, s, sil) { if (c > 0 && D.pose[c - 1] !== undefined) fig(D.pose[c - 1], DS.V.cola || 0, x, by, s, false, sil); }
+  var STAND = 0;
+  function sun(x, y, r) { var g = DS.g; g.fillStyle = "#d8442a"; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  function hpc(v, m) { var r = m ? v / m : 0; return r > .5 ? ["#8ccc4c", "#3c8a24"] : r > .25 ? ["#ffd860", "#d08a10"] : ["#ff8a60", "#c42a12"]; }
+  function gauge(x, y, w, h, v, m, cs) { var g = DS.g, r = Math.max(0, Math.min(1, m ? v / m : 0)); K.well(x, y, w, h, "#4a3420", 2); if (r > 0) { g.fillStyle = K.grad(g, 0, y, 0, y + h, cs); g.fillRect(x + 1, y + 1, Math.max(1, (w - 2) * r), h - 2); g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(x + 1, y + 1.4, Math.max(1, (w - 2) * r), 0.9); } }
+  function pips(n, m, x, y, c, r) { var g = DS.g; r = r || 3.6; for (var i = 0; i < m; i++) { g.beginPath(); g.arc(x + r + i * (r * 2 + 2), y + r, r, 0, 7); g.fillStyle = i < n ? c : "rgba(120,80,30,.18)"; g.fill(); g.strokeStyle = i < n ? "rgba(40,20,0,.55)" : "rgba(120,80,30,.45)"; g.lineWidth = 0.6; g.stroke(); } }
+  // 縦書き（長い音の棒は寝かせる）
+  function tate(s, x, y, z, c, lh) { var g = DS.g, a = Array.from(s); lh = lh || z * 1.06; g.font = "900 " + z + MIN; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = c; a.forEach(function (ch, j) { var Y = y + z / 2 + j * lh; if (ch === "ー" || ch === "〜") { g.save(); g.translate(x, Y); g.rotate(Math.PI / 2); g.scale(1, -1); g.fillText(ch, 0, 0); g.restore(); } else g.fillText(ch, x + (/[ゃゅょっャュョッァィゥェォ]/.test(ch) ? z * .1 : 0), Y - (/[ゃゅょっャュョッァィゥェォ]/.test(ch) ? z * .1 : 0)); }); g.textAlign = "left"; g.textBaseline = "top"; }
+
+  // ---- 下の見出し：藍のれん ----
+  function noren(cur) {
+    var n = TABS.length, w = W / n, g = DS.g; K.put("keru:rod", 0, 211, W, 29, function (g, w, h) { g.fillStyle = "#0c1626"; g.fillRect(0, 0, w, h); });
+    TABS.forEach(function (s, i) {
+      var on = i === cur, x = i * w; K.put("keru:noren" + (on ? 1 : 0), x, 211, w, 29, function (g, w, h) {
+        var b = on ? 28.5 : 26; g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = 5; g.shadowOffsetY = 2; g.beginPath(); g.moveTo(0.8, 2); g.lineTo(w - 0.8, 2); g.lineTo(w - 1, b - 1); g.quadraticCurveTo(w / 2, b + 1.6, 1, b - 1); g.closePath(); g.fillStyle = K.grad(g, 0, 0, 0, h, on ? ["#fff8e2", "#ecd9ac"] : ["#2f5c96", "#1c3c6c"]); g.fill(); g.shadowColor = "transparent"; g.save(); g.clip();
+        g.globalAlpha = 0.1; g.fillStyle = on ? "#7a5020" : "#fff"; for (var k = 0; k < w; k += 1.4) g.fillRect(k, 0, 0.4, h); g.globalAlpha = on ? 0.16 : 0.3; g.fillStyle = "#000"; g.fillRect(0, 3, w, 1.6); g.globalAlpha = 1; if (on) { g.fillStyle = C.shu; g.fillRect(0, b - 4.4, w, 1.4); } g.restore();
       });
-      F.pins.forEach(function (p) { var c = pos(p.x, p.y); pin(p, c[0], c[1]); });
-      if (F.tgt) { var tp = PK[F.tgt], tc = pos(tp.x, tp.y); if (blink) { g.strokeStyle = "#fff"; g.lineWidth = 2; g.strokeRect(tc[0] - s / 2 - 2, tc[1] - s / 2 - 2, s + 4, s + 4); } }
-      if (card && !PK[card]) { var pc = card.split(","), cc = pos(+pc[0], +pc[1]); g.strokeStyle = "#3cbcfc"; g.lineWidth = 1; g.strokeRect(cc[0] - s / 2 - .5, cc[1] - s / 2 - .5, s + 1, s + 1); }
-      var m = pos(px, py); g.strokeStyle = blink ? "#fff" : DS.COLORS.r; g.lineWidth = 2; g.strokeRect(m[0] - s / 2 - 1, m[1] - s / 2 - 1, s + 2, s + 2); g.restore();
-      drawMap.v = { sx: sx, sy: sy, s: s }; DS.hit("map", 0, y0, W, vh);
-      // 画面の端の矢印：見る場所を動かす
-      [["pan:-1,0", 0, 98, 14, 40, -1, 0], ["pan:1,0", W - 14, 98, 14, 40, 1, 0], ["pan:0,-1", 140, y0, 40, 14, 0, -1]].concat(card ? [] : [["pan:0,1", 140, BOT - 30, 40, 13, 0, 1]]).forEach(function (a) { g.fillStyle = "rgba(0,0,0,.45)"; g.fillRect(a[1], a[2], a[3], a[4]); arrow(a[1] + a[3] / 2, a[2] + a[4] / 2, a[5], a[6], 4, "w"); DS.hit(a[0], a[1], a[2], a[3], a[4]); });
-      if (F.tgt && !card) { var z = PK[F.tgt], dx = z.x - px, dy = z.y - py; g.fillStyle = "rgba(0,0,0,.8)"; g.fillRect(0, y0, 134, 27); arrow(13, y0 + 14, dx, dy, 8, "y"); sys(pname(F.tgt), 27, y0 + 2, 10, "y"); sys(dirText(dx, dy), 27, y0 + 14, 10, "w"); DS.hit("p:" + F.tgt, 0, y0, 118, 27); sys("×", 121, y0 + 6, 13, "g"); DS.hit("untgt", 116, y0, 20, 27); }
-      btn("zoom", W - 58, y0 + 2, 56, zoom ? "ひろく" : "ちかく", false, "c"); if (look) btn("me", W - 58, y0 + 24, 56, "ここへ", false, "y");
-      if (card) cardBox(V); else land(V, px, py);
-    }
-    if (askNew) newBox();
+      serif(s, x + w / 2, 218, 13, on ? C.shu : "#fdf6e0", "center", w - 7); DS.hit("tab:" + i, x, 211, w, 29);
+    });
+    K.put("keru:bar", 0, 209, W, 5, function (g, w, h) { g.fillStyle = K.grad(g, 0, 0, 0, h, ["#c89050", "#7a4a1c", "#3c200a"]); g.fillRect(0, 0, w, h); });
   }
-  function you(x, y, b) { x = Math.round(x); y = Math.round(y); rect(x - 4, y - 4, 8, 8, "#000"); rect(x - 3, y - 3, 6, 6, b ? "#fff" : "#f83800"); rect(x - 1, y - 1, 2, 2, b ? "#f83800" : "#fff"); }
-  var PINS = ["#f83800", "#58d854", "#3cbcfc", "#f8d878"], PINN = ["！ きけん", "◎ また来る", "？ しらべる", "★ だいじ"];
-  function pin(p, x, y) { var g = DS.g; x = Math.round(x); y = Math.round(y); g.fillStyle = "#000"; g.fillRect(x - 1, y - 11, 9, 7); g.fillRect(x - 2, y - 11, 3, 12); g.fillStyle = "#fff"; g.fillRect(x - 1, y - 10, 1, 10); g.fillStyle = PINS[p.c]; g.fillRect(x, y - 10, 7, 5); }
+
+  // ---- 地図 ----
+  var ICON = { v: "#7a4420", V: "#1f4a86", h: "#d07c14", t: "#c2341c", k: "#443a34", c: "#7a2c6c", m: "#2c7038", g: "#8a7440", s: "#1f86a4" };
+  function icon(t, x, y, r) {        // 場所の種類を，色と形で
+    var g = DS.g, c = ICON[t]; g.beginPath(); g.arc(x, y, r + 1, 0, 7); g.fillStyle = "#fff8e4"; g.fill(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = c; g.fill(); g.save(); g.translate(x, y); g.scale(r / 6, r / 6); g.fillStyle = "#fff8e4"; g.beginPath();
+    if (t === "h" || t === "m") { g.moveTo(-4, 0); g.lineTo(0, -4); g.lineTo(4, 0); g.lineTo(2.8, 0); g.lineTo(2.8, 3.4); g.lineTo(-2.8, 3.4); g.lineTo(-2.8, 0); g.fill(); if (t === "m") { g.fillStyle = c; g.fillRect(-0.9, 0.8, 1.8, 2.6); } }
+    else if (t === "v") { [[-2, -0.4, 0.8], [2, 0.6, 0.8]].forEach(function (q) { g.moveTo(q[0] - 2.6, q[1]); g.lineTo(q[0], q[1] - 2.8); g.lineTo(q[0] + 2.6, q[1]); g.lineTo(q[0] + 1.8, q[1]); g.lineTo(q[0] + 1.8, q[1] + 2.8); g.lineTo(q[0] - 1.8, q[1] + 2.8); g.lineTo(q[0] - 1.8, q[1]); }); g.fill(); }
+    else if (t === "V") { g.fillRect(-4, -1, 3, 4.4); g.fillRect(-0.6, -4, 2.6, 7.4); g.fillRect(2.4, -0.4, 1.8, 3.8); }
+    else if (t === "t") { g.moveTo(-4.4, -0.6); g.quadraticCurveTo(-1, -1.4, 0, -4.2); g.quadraticCurveTo(1, -1.4, 4.4, -0.6); g.closePath(); g.fill(); g.fillRect(-2.8, 0, 1.4, 3.4); g.fillRect(1.4, 0, 1.4, 3.4); g.fillRect(-1, 0, 2, 1.2); }
+    else if (t === "c") { g.fillRect(-3.8, -1.6, 7.6, 5); g.fillRect(-3.8, -3.6, 1.6, 2.4); g.fillRect(-0.8, -3.6, 1.6, 2.4); g.fillRect(2.2, -3.6, 1.6, 2.4); g.fillStyle = c; g.fillRect(-1, 0.8, 2, 2.6); }
+    else if (t === "k") { g.arc(0, 1, 3.6, Math.PI, 0); g.lineTo(3.6, 3.2); g.lineTo(-3.6, 3.2); g.fill(); g.fillStyle = c; g.beginPath(); g.arc(0, 1.8, 1.8, Math.PI, 0); g.lineTo(1.8, 3.2); g.lineTo(-1.8, 3.2); g.fill(); }
+    else { g.arc(0, 0, 2.2, 0, 7); g.fill(); }
+    g.restore();
+  }
+  function dirText(dx, dy) { var s = ""; if (DS.lang !== "ja") return ((dy ? (dy < 0 ? "N" : "S") + Math.abs(dy) : "") + (dx ? (dy ? " " : "") + (dx < 0 ? "W" : "E") + Math.abs(dx) : "")) || "Here"; if (dy) s += (dy < 0 ? "北" : "南") + Math.abs(dy); if (dx) s += (s ? "・" : "") + (dx < 0 ? "西" : "東") + Math.abs(dx); return s || "ここ"; }
+  function arrow(cx, cy, dx, dy, r, c, e) { var a = Math.atan2(dy, dx), g = DS.g; g.save(); g.translate(cx, cy); g.rotate(a); g.beginPath(); g.moveTo(r, 0); g.lineTo(0, -r * .8); g.lineTo(0, -r * .32); g.lineTo(-r * .9, -r * .32); g.lineTo(-r * .9, r * .32); g.lineTo(0, r * .32); g.lineTo(0, r * .8); g.closePath(); if (e) { g.strokeStyle = e; g.lineWidth = Math.max(2, r / 3.4); g.lineJoin = "round"; g.stroke(); } g.fillStyle = c; g.fill(); g.restore(); }
+  // 立て札は絵で見えるので印を付けない（ふれれば読める）．ヒミツの地点は，見つけた物だけ（「ヒミツ みせる」で，中身のある物を全部）
+  function shown(p) { if (p.t !== "s" || F && F.tgt === p.k || been(p.k)) return true; return S.opt.mark === 2 && (G.SPOT[+p.k.slice(1)] || ["", ""])[1] !== ""; }
+  // ---- 道のり：地形の番号だけから，歩いて行けるいちばん短い道を探す（通れる地形は verify_route.py で確かめた）．村や家の戸口は，めざす所だけを通す ----
+  var WALK = [1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1], DOOR = null, RT = { k: "" };
+  function field_(k) {                // めざす所 k からの歩数の表
+    if (RT.k === k) return RT.d; if (!DOOR) { DOOR = {}; PL.forEach(function (p) { if (p.t !== "g" && p.t !== "s") DOOR[p.y * 128 + p.x] = p.k; }); PL.forEach(function (p) { if (p.t === "V" || p.t === "m") DOOR[p.y * 128 + p.x + 1] = p.k; }); D.gate.forEach(function (p, i) { if (i < 8) DOOR[p[1] * 128 + p[0]] = i ? "c" + (i - 1) : "x"; }); }      // 門の前（通ると門番が出る）と，わがやの南の腕だめしの所も，よけて通る
+    var p = PK[k], d = new Int16Array(16384).fill(-1), q = [], h = 0, i, n; if (p.y > 127 || p.x > 127) { RT = { k: k, d: null }; return null; }
+    for (i in DOOR) if (DOOR[i] === k) { d[i] = 0; q.push(+i); } if (!q.length) { n = p.y * 128 + p.x; if (WALK[terr(p.x, p.y)]) { d[n] = 0; q.push(n); } else [[0, 1], [1, 0], [-1, 0], [0, -1]].forEach(function (v) { var x = p.x + v[0], y = p.y + v[1]; if (x >= 0 && y >= 0 && x < 128 && y < 128 && WALK[terr(x, y)] && !DOOR[y * 128 + x]) { d[y * 128 + x] = 0; q.push(y * 128 + x); } }); }
+    while (h < q.length) { i = q[h++]; if (d[i] > 0 && DOOR[i]) continue; var x = i & 127, y = i >> 7; for (n = 0; n < 4; n++) { var X = x + (n === 0) - (n === 1), Y = y + (n === 2) - (n === 3), j = Y * 128 + X; if (X < 0 || Y < 0 || X > 127 || Y > 127 || d[j] >= 0 || !WALK[terr(X, Y)]) continue; d[j] = d[i] + 1; q.push(j); } }
+    RT = { k: k, d: d }; return d;
+  }
+  function path(k, px, py) {          // [[x, y]…]．道が無ければ null
+    var d = field_(k), i = py * 128 + px, L = [[px, py]], n; if (!d || px > 127 || py > 127) return null; if (d[i] < 0) return null;
+    while (d[i] > 0) { var b = -1; for (n = 0; n < 4; n++) { var X = (i & 127) + (n === 0) - (n === 1), Y = (i >> 7) + (n === 2) - (n === 3), j = Y * 128 + X; if (X >= 0 && Y >= 0 && X < 128 && Y < 128 && d[j] === d[i] - 1 && (!DOOR[j] || d[j] === 0)) { if (b < 0) b = j; if (L.length > 1 && j - i === i - (L[L.length - 2][1] * 128 + L[L.length - 2][0])) b = j; } } if (b < 0) return null; i = b; L.push([i & 127, i >> 7]); } return L;
+  }
+  function wayText(k) { var p = PK[k], w = path(k, last.x, last.y); return (DS.V.kinto ? "" : w ? (w.length < 2 ? "" : "歩いて " + (w.length - 1) + "歩") : "") || dirText(p.x - last.x, p.y - last.y); }
+  function route(L, pos, s) { if (!L || L.length < 2) return; var g = DS.g, i, c; g.lineCap = "round"; g.lineJoin = "round"; [["rgba(255,248,226,.9)", 5], [C.shu, 2.6]].forEach(function (q, k) { g.strokeStyle = q[0]; g.lineWidth = q[1]; if (k) { g.setLineDash([0.1, 5.2]); g.lineDashOffset = -(DS.tick * .4 % 5.3); } g.beginPath(); for (i = 0; i < L.length; i++) { c = pos(L[i][0], L[i][1]); if (i) g.lineTo(c[0], c[1]); else g.moveTo(c[0], c[1]); } g.stroke(); }); g.setLineDash([]); g.lineCap = "butt"; }
+  function terr(x, y) { return y < 128 && x < 128 ? parseInt(D.terr[y * 128 + x], 16) : 3; }
+  function landInfo(x, y) { var t = terr(x, y), L = G.LAND[t] || (t >= 4 && t <= 8 ? [-1, "やま"] : [-1, ""]), i = L[0]; if (t === 0 && D.obj[x + "," + y]) return { n: "入口", i: -1 }; if (x >= 41 && x < 45 && y >= 39 && y < 46) i = -1; return { n: L[1], i: i }; }
+  var last = { x: 42, y: 42 }, cam = null, PRI = { m: 0, c: 1, V: 2, t: 3, k: 4, v: 5, h: 6, s: 7 }, ROW = { h19: 1, h20: 1, h22: 1, h24: 1 };
+  function hit2(r, L) { for (var i = 0; i < L.length; i++) { var u = L[i]; if (r[0] < u[0] + u[2] && r[0] + r[2] > u[0] && r[1] < u[1] + u[3] && r[1] + r[3] > u[1]) return true; } return false; }
+  // 名前の札を，ほかの札・印・主人公と重ならない所に置く．near のときは中身も 2 行目に書く
+  function signs(L, used, near) {
+    var g = DS.g, miss = [], put = [], marks = L.map(function (q) { return [q.x - 5, q.y - 5, 10, 10]; });
+    L.forEach(function (q, n) {
+      if (q.p.k in ROW) return; var nm = q.p.k === "h21" ? "やしきまち" : pname(q.p.k).replace(/（.*/, ""), z = near ? 10.5 : 9.5, sub2 = near && q.p.t !== "s" ? gist(q.p.k) : "", big = q.p.t === "c" || q.p.t === "V" || q.p.t === "m" || q.tg, w = Math.min(112, serifW(nm, z)) + 7, w2 = sub2 ? Math.min(150, K.fitw(sub2, 8.5)) + 8 : 0; if (w2 > w) w = w2;
+      var h = sub2 ? 24 : 13, o = 6.5, best = null, two_ = null, c = [[-w / 2, o], [-w / 2, -h - o], [o + .5, -h / 2], [-w - o - .5, -h / 2], [-8, o], [-w + 8, o], [-8, -h - o], [-w + 8, -h - o], [o, 2], [o, -h - 2], [-w - o, 2], [-w - o, -h - 2], [-w / 2, 17], [-w / 2, -h - 17], [12, 8], [12, -h - 8], [-w - 12, 8], [-w - 12, -h - 8], [20, 14], [20, -h - 14], [-w - 20, 14], [-w - 20, -h - 14], [-w / 2, 28], [-w / 2, -h - 28], [24, -h / 2], [-w - 24, -h / 2]], others = marks.filter(function (_, i) { return i !== n; });
+      for (var i = 0; i < c.length && !best; i++) { var x = Math.max(2, Math.min(W - 2 - w, q.x + c[i][0])), r = [x, q.y + c[i][1], w, h]; if (r[1] < 2 || r[1] + h > BOTM || Math.abs(x - q.x - c[i][0]) > w * .6) continue; if (!hit2(r, used) && !hit2(r, others)) best = r; }
+      if (!best && sub2) { sub2 = ""; h = 13; w = Math.min(112, serifW(nm, z)) + 7; c = [[-w / 2, o], [-w / 2, -h - o], [o + .5, -h / 2], [-w - o - .5, -h / 2]]; for (i = 0; i < 4 && !best; i++) { r = [Math.max(2, Math.min(W - 2 - w, q.x + c[i][0])), q.y + c[i][1], w, h]; if (r[1] >= 2 && r[1] + h <= BOTM && !hit2(r, used) && !hit2(r, others)) best = r; } }
+      function rings() { for (var R1 = 22; !best && R1 <= 46; R1 += 8) for (i = 0; i < 16 && !best; i++) { var an = (i & 1 ? -1 : 1) * (i + 1 >> 1) * .3927, rx = q.x + (q.x < 160 ? 1 : -1) * Math.cos(an) * (R1 + w / 3) - w / 2, ry = q.y + Math.sin(an) * R1 - h / 2; r = [Math.max(2, Math.min(W - 2 - w, rx)), ry, w, h]; if (r[1] >= 2 && r[1] + h <= BOTM && !hit2(r, used) && !hit2(r, marks)) best = r; } }
+      rings(); if (!best && DS.tr(nm).length > 6) {          // それでも置けない長い名前は，2 行に折る
+        var N = DS.tr(nm), cu = Math.ceil(N.length / 2); if (N.indexOf(" ") > 0) cu = N.split(" ").reduce(function (m, _, k, A) { var l = A.slice(0, k + 1).join(" ").length; return l < N.length && Math.abs(l - N.length / 2) < Math.abs(m - N.length / 2) ? l : m; }, 0) || cu; two_ = [N.slice(0, cu), N.slice(cu).trim()]; z = 9; h = 22; w = Math.max(serifW(two_[0], z), serifW(two_[1], z)) + 7; [[-w / 2, o], [-w / 2, -h - o], [o + .5, -h / 2], [-w - o - .5, -h / 2]].forEach(function (c) { var r = [Math.max(2, Math.min(W - 2 - w, q.x + c[0])), q.y + c[1], w, h]; if (!best && r[1] >= 2 && r[1] + h <= BOTM && !hit2(r, used) && !hit2(r, others)) best = r; }); rings();
+      }
+      if (!best) { miss.push(q.p.k); return; } used.push(best); r = best; put.push([q, r, nm, z, sub2, big, two_]);
+    });
+    put.forEach(function (u) { var q = u[0], r = u[1], ex = Math.max(r[0], Math.min(r[0] + r[2], q.x)), ey = Math.max(r[1], Math.min(r[1] + r[3], q.y)); if (Math.hypot(ex - q.x, ey - q.y) > 8) { g.strokeStyle = "#fff6dc"; g.lineWidth = 2.6; g.beginPath(); g.moveTo(q.x, q.y); g.lineTo(ex, ey); g.stroke(); g.strokeStyle = ICON[q.p.t]; g.lineWidth = 1.2; g.stroke(); } });
+    L.slice().reverse().forEach(function (q) { icon(q.p.t, q.x, q.y, 4.6); });
+    put.forEach(function (u) {
+      var q = u[0], r = u[1], big = u[5]; K.rr(g, r[0], r[1] + 1, r[2], r[3], 2); g.fillStyle = "rgba(20,10,0,.4)"; g.fill(); K.rr(g, r[0], r[1], r[2], r[3], 2); g.fillStyle = q.tg ? C.shu : big ? ICON[q.p.t] : "#fff6dc"; g.fill(); if (!big) { g.strokeStyle = ICON[q.p.t]; g.lineWidth = 0.7; g.stroke(); }
+      if (u[6]) u[6].forEach(function (l, k) { serif(l, r[0] + r[2] / 2, r[1] + 1 + k * 10, 9, big ? "#fff8e4" : C.ink, "center", r[2] - 5); }); else serif(u[2], r[0] + r[2] / 2, r[1] + 1.2, u[3], big ? "#fff8e4" : C.ink, "center", r[2] - 5); if (u[4]) tx(u[4], r[0] + r[2] / 2, r[1] + 13.4, 8.5, big ? "#ffeec4" : "#6a4a24", "center", r[2] - 5); DS.hit("p:" + q.p.k, r[0], r[1], r[2], r[3]);
+    }); return miss;
+  }
+  var BOTM = 194, SC = [32 / 3, 16 / 3, 640 / 384];
+  function drawMap(V) {
+    var g = DS.g, im = DS.img.ezu; if (inQuest(V) && V.pos_x < 128 && V.pos_y < 256) last = { x: V.pos_x, y: V.pos_y }; var px = last.x, py = last.y; anyFile(); if (F.tgt && !PK[F.tgt]) F.tgt = null;
+    if (zoom === 2) return whole(V, px, py);
+    var s = SC[zoom], vh = 210, vw = W / s, vr = vh / s, cx = look ? look.x : px, cy = look ? look.y : py; if (!cam || cam.s !== s || Math.abs(cam.x - cx) + Math.abs(cam.y - cy) > 30) cam = { x: cx, y: cy, s: s, px: px, py: py };
+    cam.x += (cx - cam.x) * .35; cam.y += (cy - cam.y) * .35; if (Math.abs(cam.px - px) + Math.abs(cam.py - py) > 4) { cam.px = px; cam.py = py; } cam.px += (px - cam.px) * .45; cam.py += (py - cam.py) * .45;
+    var sx = Math.max(0, Math.min(128 - vw, cam.x + .5 - vw / 2)), sy = Math.max(0, Math.min(128 - vr, cam.y + .5 - vr / 2 + .4)); sx = Math.round(sx * s * 3) / s / 3; sy = Math.round(sy * s * 3) / s / 3;
+    g.imageSmoothingEnabled = false; if (im && im.width) g.drawImage(im, sx * 16, sy * 16, vw * 16, vr * 16, 0, 0, W, vh); var pos = function (x, y) { return [(x + .5 - sx) * s, (y + .5 - sy) * s]; }; drawMap.v = { sx: sx, sy: sy, s: s }; DS.hit("map", 0, 0, W, 194);
+    K.put("keru:vig", 0, 0, W, vh, function (g, w, h) { g.fillStyle = K.rad(g, w / 2, h / 2, 110, 205, ["rgba(90,50,10,0)", "rgba(70,36,6,.42)"]); g.fillRect(0, 0, w, h); });
+    var way = F.tgt && !V.kinto ? path(F.tgt, px, py) : null, tp = F.tgt && PK[F.tgt], me = pos(cam.px, cam.py), used = [[me[0] - 10, me[1] - 13, 20, 21]], L = []; if (S.opt.line) coach(V, pos); if (way) route(way, pos, s);
+    used.push([232, 0, 88, 25]); if (!card) used.push([0, 88, 12, 30], [308, 88, 12, 30], [185, 0, 30, 11], [185, 183, 30, 11]); if (look) used.push([262, 22, 58, 22]); if (tp && !card) used.push([0, 0, 182, 40]); if (tag(V, true)) used.push([0, 176, 172, 20]); if (msgT > 0) used.push([0, 22, W, 32]); if (card) used.push([0, 138, W, 72]);
+    var ar = null; if (tp) { var tc = pos(tp.x, tp.y), out = tc[0] < 8 || tc[0] > W - 8 || tc[1] < 8 || tc[1] > 188; if (out && !look) { var a = Math.atan2(tc[1] - me[1], tc[0] - me[0]), kk = 34 + K.pulse(14) * 5; ar = [me[0] + Math.cos(a) * kk, me[1] + Math.sin(a) * kk, Math.cos(a), Math.sin(a)]; used.push([me[0] + ar[2] * 36 - 14, me[1] + ar[3] * 36 - 14, 28, 28]); } }
+    PL.forEach(function (p) { if (!shown(p) || p.t === "g") return; var c = pos(p.x + (p.t === "V" || p.t === "m" ? .5 : 0), p.y); if (c[0] < 3 || c[1] < 3 || c[0] > W - 3 || c[1] > (card ? 134 : 190)) return; L.push({ p: p, x: c[0], y: c[1], tg: F.tgt === p.k, d: Math.abs(p.x - px) + Math.abs(p.y - py) }); });
+    L.sort(function (a, b) { return (b.tg - a.tg) || (PRI[a.p.t] - PRI[b.p.t]) || a.d - b.d; }); drawMap.miss = signs(L, used, zoom === 0); drawMap.n = L.length;
+    F.pins.forEach(function (p) { var c = pos(p.x, p.y); pin(p, c[0], c[1]); });
+    if (card && !PK[card]) { var pc = card.split(","), cc = pos(+pc[0], +pc[1]); g.strokeStyle = "#fff8e4"; g.lineWidth = 3; g.strokeRect(cc[0] - s / 2 - 1, cc[1] - s / 2 - 1, s + 2, s + 2); g.strokeStyle = C.shu; g.lineWidth = 1.4; g.strokeRect(cc[0] - s / 2 - 1, cc[1] - s / 2 - 1, s + 2, s + 2); } else if (card) { cc = pos(PK[card].x, PK[card].y); ring(cc[0], cc[1], 10); }
+    if (tp && !out) ring(tc[0], tc[1], 9 + K.pulse(18) * 4); if (ar) arrow(ar[0], ar[1], ar[2], ar[3], 13, C.shu, "#fff8e4");
+    hero(me[0], me[1], V, 1.3333);
+    if (!card) [["pan:-1,0", 0, 88, 12, 30, -1, 0], ["pan:1,0", 308, 88, 12, 30, 1, 0], ["pan:0,-1", 185, 0, 30, 11, 0, -1], ["pan:0,1", 185, 183, 30, 11, 0, 1]].forEach(function (a) { K.rr(g, a[1], a[2], a[3], a[4], 4); g.fillStyle = "rgba(255,246,220,.82)"; g.fill(); arrow(a[1] + a[3] / 2 - a[5], a[2] + a[4] / 2 - a[6], a[5], a[6], 4.6, C.wood); DS.hit(a[0], a[1] - 6, a[2] - 6, a[3] + 12, a[4] + 12); });
+    seg(); if (look) fuda("me", 264, 24, 53, 18, "ここへ", 1, 10.5); if (tp && !card) goalBox(V, tp, way, px, py); if (card) cardBox(V); else { tag(V); land(V, px, py); }
+  }
+  function ring(x, y, r) { var g = DS.g; g.strokeStyle = "#fff8e4"; g.lineWidth = 4; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.strokeStyle = C.shu; g.lineWidth = 2; g.stroke(); }
+  function hero(x, y, V, s) { var g = DS.g, n = "walk" + (V.face >> 3 & 3), p = K.pulse(24); g.strokeStyle = "rgba(255,248,226," + (.9 - p * .6) + ")"; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y + 1, 10 + p * 7, 0, 7); g.stroke(); g.fillStyle = "rgba(20,10,0,.35)"; g.beginPath(); g.ellipse(x, y + 7, 8, 3, 0, 0, 7); g.fill(); K.sticker(n, x, y - 3, s, { edge: 1.4, flat: true }); }
+  function seg() { ["ちかく", "ひろく", "全体"].forEach(function (s, i) { var x = 234 + i * 28, g = DS.g, on = i === zoom; K.card(x, 3, 27, 18, { c: on ? "#e0502c" : "#f0d49a", c2: on ? "#a8240e" : "#cfa25c", line: on ? "#5c1206" : "#6a4216", r: 3, key: "seg" }); tx(s, x + 13.5, 7.4, 9, on ? "#fff6dc" : "#3a200c", "center", 24, true); DS.hit("zm:" + i, x, 0, 28, 24); }); }
+  // めざす所の札：矢印，名前，道のり
+  function goalBox(V, p, way, px, py) {
+    var g = DS.g, dx = p.x - px, dy = p.y - py; sheet(3, 3, 176, 35, "goal", { line: C.shu, lw: 1.4 }); g.fillStyle = C.shu; g.beginPath(); g.arc(20, 20.5, 13, 0, 7); g.fill(); var nx = dx, ny = dy; if (way && way.length > 1) { var q = way[Math.min(way.length - 1, 5)]; nx = q[0] - px; ny = q[1] - py; } if (nx || ny) arrow(20, 20.5, nx, ny, 9, "#fff8e4"); else serif("着", 20, 13, 13, "#fff8e4", "center", 22);
+    serif(pname(p.k), 38, 6, 13, C.ink, "left", 118); if (way && way.length > 1) { tx("あと", 38, 23.5, 9.5, C.sub, "left", 22); K.num(way.length - 1, 62, 23, 1.333, C.shu); var w = String(way.length - 1).length * 10.7; tx("歩", 64 + w, 23, 10, C.ink, "left", 24, true); tx(dirText(dx, dy), 157, 24, 9, C.sub, "right", 78 - w); } else tx(dirText(dx, dy) + (dx || dy ? "　の 方角" : ""), 38, 23, 11, C.shu, "left", 108, true);
+    DS.hit("p:" + p.k, 3, 3, 152, 35); K.btn("untgt", 160, 10, 16, 20, "×", false, { c: "#f0d49a", c2: "#cfa25c", line: "#6a4216", ink: "#3a200c", z: 12 }); DS.hit("untgt", 156, 3, 26, 35);
+  }
+  // 持ち物の札：届け先が分かる物なら，ふれるだけで そこを めざす
+  function carry(it) { var U = it > 1 ? uses(it) : [], b = null, bd = 1e9; U.forEach(function (u) { var p = PK[u.at], d = Math.abs(p.x - last.x) + Math.abs(p.y - last.y) - (u.g < 0 ? 500 : 0); if (d < bd) { bd = d; b = u; } }); return b; }
+  function tag(V, ask) {
+    if (!inQuest(V) || !V.item || card) return false; var u = carry(V.item); if (ask) return true; var on = u && F.tgt !== u.at, w = on ? 168 : 100, g = DS.g; sheet(3, 178, w, 16, "tag", { line: "#6a4216" }); tx("持ち物", 8, 181, 9, C.sub, "left", 30); serif(item(V.item), 40, 180, 10.5, C.ink, "left", on ? 62 : 58); if (!on) { DS.hit("errand", 3, 175, w, 20); return true; }
+    K.btn("goal:" + u.at, 105, 179.5, 63, 13, "届け先へ", false, { c: "#e0502c", c2: "#a8240e", line: "#5c1206", ink: "#fff6dc", z: 9.5 }); DS.hit("goal:" + u.at, 104, 174, 68, 22); DS.hit("errand", 3, 174, 100, 22); return true;
+  }
+  var PINS = ["#c2341c", "#3a8a34", "#1f86a4", "#d08a10"], PINN = ["！ きけん", "◎ また来る", "？ しらべる", "★ だいじ"];
+  function pin(p, x, y) { var g = DS.g; x = Math.round(x); y = Math.round(y); g.fillStyle = "#fff8e4"; g.fillRect(x - 2, y - 15, 14, 11); g.fillRect(x - 2, y - 15, 4, 17); g.fillStyle = "#3a200c"; g.fillRect(x - 1, y - 14, 2, 15); g.fillStyle = PINS[p.c]; g.beginPath(); g.moveTo(x + 1, y - 14); g.lineTo(x + 11, y - 14); g.lineTo(x + 8, y - 10); g.lineTo(x + 11, y - 6); g.lineTo(x + 1, y - 6); g.fill(); }
   // うまや（馬車）の道：どこの村・町のうまやからでも，行ったことのある町と わがやへ 行ける．$75 のビット
   function coach(V, pos) {
     var g = DS.g, L = [PK.m]; for (var i = 0; i < 7; i++) if (V.towns >> i & 1) L.push(PK["v" + (26 + i)]);
-    g.strokeStyle = "#fff"; g.lineWidth = 1; g.setLineDash([3, 3]); L.forEach(function (p) { var o = pos(last.x, last.y), r = pos(p.x, p.y); g.beginPath(); g.moveTo(o[0], o[1]); g.lineTo(r[0], r[1]); g.stroke(); }); g.setLineDash([]);
-    L.forEach(function (p) { var c = pos(p.x, p.y); g.fillStyle = "#f8d878"; g.beginPath(); g.arc(c[0], c[1], 5, 0, 7); g.fill(); });
+    L.forEach(function (p) { var o = pos(last.x, last.y), r = pos(p.x, p.y); [["rgba(255,248,226,.85)", 3], [C.ai, 1.4]].forEach(function (q, k) { g.strokeStyle = q[0]; g.lineWidth = q[1]; if (k) g.setLineDash([5, 3]); g.beginPath(); g.moveTo(o[0], o[1]); g.quadraticCurveTo((o[0] + r[0]) / 2, (o[1] + r[1]) / 2 - 16, r[0], r[1]); g.stroke(); }); g.setLineDash([]); });
   }
-  function terr(x, y) { return y < 128 && x < 128 ? parseInt(D.terr[y * 128 + x], 16) : 3; }
-  function landInfo(x, y) { var t = terr(x, y), L = G.LAND[t] || (t >= 4 && t <= 8 ? [-1, "やま"] : [-1, ""]), i = L[0]; if (t === 0 && D.obj[x + "," + y]) return { n: "入口", i: -1 }; if (x >= 41 && x < 45 && y >= 39 && y < 46) i = -1; return { n: L[1], i: i }; }
-  function land(V, x, y) {
-    var g = DS.g, L = landInfo(x, y); g.fillStyle = "rgba(0,0,0,.82)"; g.fillRect(0, BOT - 17, W, 17); sys(L.n, 6, BOT - 14, 11, "w");
-    if (L.i < 0) { sys("相手は 出ない", 96, BOT - 14, 11, "g"); return; }
-    var up = 256 - D.enc[1][L.i], c = up > 200 ? "n" : up > 90 ? "y" : "g"; sys(foeBy("f", L.i)[0].replace(/ /g, "") + "  " + (D.enc[0][L.i] + 1) + "歩に 1回", 84, BOT - 14, 11, "w");
-    sys(V.hp_max >= 999 ? "体力は いっぱい" : "勝つと体力 " + (up > 200 ? "◎" : up > 90 ? "○" : "×"), 314, BOT - 14, 11, V.hp_max >= 999 ? "g" : c, "right");
+  function land(V, x, y) {          // 下の帯：いまの地形，出る相手，体力の上がりやすさ
+    var g = DS.g, L = landInfo(x, y); K.put("keru:land", 0, 193, W, 17, function (g, w, h) { K.paint.paper(g, w, h, { c: "#f6ead0", c2: "#ead8ae", flat: true, stain: "#c09858" }); g.fillStyle = "#6a4216"; g.fillRect(0, 0, w, 1); });
+    if (inQuest(V)) { tx("体力", 6, 196.5, 10, C.sub, "left", 24); K.num(V.hp_max, 31, 197, 1.333, C.shu); } if (inQuest(V)) rect(68, 196, 0.7, 12, C.line); serif(L.n, inQuest(V) ? 74 : 8, 195.6, 11, C.ink, "left", 66);
+    if (L.i < 0) { tx("ここでは 相手は 出ない", 312, 197, 10, C.sub, "right", 160); return; }
+    var up = 256 - D.enc[1][L.i], mx = V.hp_max >= 999, w = up > 200 ? "◎" : up > 90 ? "○" : "△"; tx(foeBy("f", L.i)[0].replace(/ /g, "") + "　" + (D.enc[0][L.i] + 1) + "歩に 1回", 144, 197, 10, C.ink, "left", 92, true); tx(mx ? "体力は いっぱい" : "勝つと体力 " + w, 314, 197, 10, mx ? C.sub : up > 200 ? C.shu : C.ink, "right", 74, up > 200);
   }
-  function side(V, x) {
-    var w = W - x, n = 0, m = 0, sn = 0; PL.forEach(function (p) { if (p.t === "g") return; if (p.t === "s") { if (been(p.k)) sn++; return; } m++; if (been(p.k)) n++; });
-    btn("zoom", x, HEAD + 2, w - 2, "ぜんたい", false, "c");
-    T("いった所", x + 4, 54, "y"); R(n + "/" + m, W - 4, 54); T("ヒミツの地点", x + 4, 72, "y"); R(sn, W - 4, 72);
-    var f = 0; for (var i = 0; i < 16384; i++) f += trail[i]; T("あしあと", x + 4, 90, "y"); R(f, W - 4, 90);
-    btn("mark", x, 104, w - 2, ["まだの所 かくす", "まだの所 ？", "まだの所 みせる"][S.opt.mark], S.opt.mark > 0); btn("foot", x, 126, w - 2, "あしあと " + (S.opt.foot ? "あり" : "なし"), !!S.opt.foot); btn("line", x, 148, w - 2, "うまやの道 " + (S.opt.line ? "あり" : "なし"), !!S.opt.line);
-    sys("ふれた所を 拡大．", x + 4, 172, 10, "g"); sys("印は 近くにふれると 名前", x + 4, 184, 10, "g");
-    if (F.tgt) { var t = PK[F.tgt]; sys("めざす " + pname(F.tgt), x + 4, 197, 10, "y"); }
+  function whole(V, px, py) {
+    var g = DS.g, sm = DS.img.ezu_s, k = SC[2], x0 = 3, y0 = -1.7; cover(); if (sm && sm.width) { g.save(); g.beginPath(); g.rect(3, 0, 211, 210); g.clip(); g.imageSmoothingEnabled = false; g.drawImage(sm, x0, y0, 213.334, 213.334); g.restore(); } K.put("keru:frame", 0, 0, 218, 210, function (g, w, h) { g.fillStyle = K.grad(g, 0, 0, w, 0, ["#7a4a1c", "#c89050"]); g.fillRect(0, 0, 3, h); g.fillRect(214, 0, 3, h); });
+    var pos = function (x, y) { return [x0 + (x + .5) * k, y0 + (y + .5) * k]; }, way = F.tgt && !V.kinto ? path(F.tgt, px, py) : null, me = pos(px, py), used = [[me[0] - 9, me[1] - 10, 18, 18], [214, 0, 200, 240]], L = []; DS.hit("map", 0, 0, 214, 210); if (S.opt.line) coach(V, pos); if (way) route(way, pos, k); if (card) used.push([0, 138, W, 72]);
+    PL.forEach(function (p) { if (!shown(p) || p.t === "g" || p.y > 127) return; var c = pos(p.x, p.y); L.push({ p: p, x: c[0], y: c[1], tg: F.tgt === p.k, d: 0 }); }); L.sort(function (a, b) { return (b.tg - a.tg) || PRI[a.p.t] - PRI[b.p.t]; });
+    L.slice().reverse().forEach(function (q) { icon(q.p.t, q.x, q.y, "cVtm".indexOf(q.p.t) >= 0 ? 4.4 : 2.9); });
+    var BIG = L.filter(function (q) { return q.tg || "cVtm".indexOf(q.p.t) >= 0; }), marks = BIG.map(function (q) { return [q.x - 4, q.y - 4, 8, 8]; });
+    BIG.forEach(function (q, n) { var nm = pname(q.p.k), z = 9, w = Math.min(70, serifW(nm, z)) + 4, c = [[-w / 2, 4], [-w / 2, -14], [5, -5], [-w - 5, -5]], o = marks.filter(function (_, i) { return i !== n; }); for (var i = 0; i < 4; i++) { var r = [Math.max(4, Math.min(212 - w, q.x + c[i][0])), q.y + c[i][1], w, 10.5]; if (r[1] < 1 || r[1] > 198 || hit2(r, used) || hit2(r, o)) continue; used.push(r); serif(nm, r[0] + w / 2, r[1], z, q.tg ? C.shu : ICON[q.p.t], "center", w - 2, "#fff8e4", 2.8); break; } });
+    F.pins.forEach(function (p) { var c = pos(p.x, p.y); pin(p, c[0], c[1]); }); if (F.tgt) { var t = pos(PK[F.tgt].x, PK[F.tgt].y); ring(t[0], t[1], 6 + K.pulse(18) * 4); } hero(me[0], me[1], V, 1);
+    sheet(219, 24, 98, 184, "side"); seg(); serif("道中絵図", 268, 28, 14, C.shu, "center", 90); rule(225, 45, 86);
+    ["v", "V", "h", "t", "k", "c", "m", "s"].forEach(function (c, i) { var lx = 230 + (i & 1) * 45, ly = 55 + (i >> 1) * 15; icon(c, lx, ly, 5); tx(c === "s" ? "ヒミツ" : KIND[c], lx + 8, ly - (DS.lang === "ja" ? 5.4 : 4.6), DS.lang === "ja" ? 10 : 8.6, C.ink, "left", 31); });
+    rule(225, 112, 86); fuda("mark", 224, 117, 88, 19, S.opt.mark === 2 ? "ヒミツ みせる" : "ヒミツ かくす", 0, 10.5); fuda("line", 224, 139, 88, 19, "うまやの道 " + (S.opt.line ? "あり" : "なし"), 0, 10.5); rule(225, 163, 86);
+    if (F.tgt) { tx("めざす", 225, 166, 9, C.sub, "left", 40); serif(pname(F.tgt), 268, 177, 12, C.ink, "center", 86); tx(wayText(F.tgt), 268, 192, 10.5, C.shu, "center", 86, true); } else DS.sysWrap("ふれた所を 大きく見る", 225, 168, 88, 10, C.sub, 13);
+    if (card) cardBox(V);
   }
+  function faceOf(k) { var t = k[0], i = +k.slice(1); return t === "h" ? D.face.h[i] : t === "k" ? D.face.k[i] : t === "v" ? D.face.p[i] : t === "t" ? 4 : t === "c" ? 18 : t === "m" ? 2 : -1; }
   function cardBox(V) {
-    var y = BOT - 62, p = PK[card]; DS.frame(0, y, W, 62, "w"); var x, yy;
+    var y = 140, p = PK[card], x, yy, g = DS.g; sheet(3, y, 314, 68, "card", { line: "#6a4216", lw: 1.2 });
     if (p) {
-      x = p.x; yy = p.y; var b = been(p.k); rect(8, y + 9, 7, 7, b ? ICON[p.t] : "#5c5c5c"); sys(pname(p.k), 20, y + 6, 13, b ? "y" : "w"); sys(b ? gist(p.k) : KIND[p.t] + "．まだ 行っていない", 8, y + 24, 11, b ? "w" : "g");
-      btn("goal:" + p.k, 150, y + 38, 54, F.tgt === p.k ? "やめる" : "めざす", F.tgt === p.k); if (b && b.m.length) btn("read:" + p.k, 206, y + 38, 54, "くわしく", false, "c");
-    } else { var c = card.split(","); x = +c[0]; yy = +c[1]; var L = landInfo(x, yy); sys("しるしを おく（ふれて えらぶ）", 8, y + 6, 12, "y"); PINN.forEach(function (n, i) { rect(8 + i * 78, y + 24, 74, 13, "#202020"); rect(10 + i * 78, y + 27, 6, 6, PINS[i]); sys(n, 19 + i * 78, y + 25, 10); DS.hit("pin:" + i, 8 + i * 78, y + 20, 76, 20); }); if (pinAt(x, yy) >= 0) btn("pin:-1", 206, y + 38, 54, "けす", false, "r"); }
-    sys(dirText(x - last.x, yy - last.y), 8, y + 43, 11, "c"); btn("close", 262, y + 38, 54, "とじる");
+      x = p.x; yy = p.y; var b = been(p.k), fc = faceOf(p.k); if (fc >= 0) portrait(fc, 8, y + 4, 44, 60, .8333); else { g.save(); K.rr(g, 8, y + 4, 44, 60, 2); g.clip(); g.imageSmoothingEnabled = false; if (DS.img.ezu && DS.img.ezu.width) g.drawImage(DS.img.ezu, x * 16 - 25, yy * 16 - 37, 66, 90, 8, y + 4, 44, 60); g.restore(); }
+      icon(p.t, 63, y + 13, 6); serif(pname(p.k), 73, y + 5, 15, C.ink, "left", 150); tx(p.t === "s" && !b && S.opt.mark !== 2 ? KIND.s : gist(p.k), 58, y + 25, 11, C.ink, "left", 252); tx(wayText(p.k), 310, y + 8, 11, C.shu, "right", 84, true);
+      fuda("goal:" + p.k, 58, y + 42, 96, 21, F.tgt === p.k ? "めざすのを やめる" : "ここを めざす", F.tgt === p.k ? 0 : 1); if (b && b.m.length) fuda("read:" + p.k, 158, y + 42, 80, 21, "聞いた話"); fuda("close", 256, y + 42, 54, 21, "とじる");
+    } else { var c = card.split(","); x = +c[0]; yy = +c[1]; serif("印を おく", 12, y + 6, 14, C.shu, "left", 110); tx(landInfo(x, yy).n, 236, y + 9, 10, C.sub, "right", 80); tx(dirText(x - last.x, yy - last.y), 306, y + 9, 10, C.shu, "right", 66, true); PINN.forEach(function (n, i) { fuda("pin:" + i, 10 + i * 75, y + 25, 72, 17, "", 0); pin({ c: i }, 17 + i * 75, y + 40); tx(n.slice(2), 32 + i * 75, y + 28.5, 10, C.ink, "left", 46, true); }); if (pinAt(x, yy) >= 0) fuda("pin:-1", 196, y + 46, 56, 18, "けす"); fuda("close", 256, y + 46, 54, 18, "とじる"); }
   }
   function pinAt(x, y) { for (var i = 0; i < F.pins.length; i++) if (F.pins[i].x === x && F.pins[i].y === y) return i; return -1; }
-  function newBox() { DS.frame(30, 70, 260, 76, "y"); sys("あたらしい 旅の はじまりですね", W / 2, 80, 13, "y", "center"); sys("前の旅の 記録（地図・手帳・図鑑）を どうしますか", W / 2, 98, 10, "w", "center"); btn("new:1", 44, 118, 110, "はじめから つける"); btn("new:0", 166, 118, 110, "つづけて つける"); }
+  function newBox() { DS.g.fillStyle = "rgba(10,16,30,.6)"; DS.g.fillRect(0, 0, W, 210); sheet(20, 56, 280, 96, "new", { line: C.shu, lw: 1.6 }); serif("あたらしい 旅の はじまりですね", W / 2, 66, 16, C.shu, "center", 260); tx("前の旅の 記録（地図・手帳・図鑑）を どうしますか", W / 2, 90, 11, C.ink, "center", 260); fuda("new:1", 34, 114, 120, 26, "はじめから つける", 1); fuda("new:0", 166, 114, 120, 26, "つづけて つける"); }
 
-  // ---- てちょう ----
-  var SUB = [["もくひょう", "おつかい", "きいた話", "えまき"], ["いま", "そだち", "みちのり"]];
-  var CATS = ["てら", "ワザ", "しろ", "ちから", "からだ"];
+  // ---- お使い帳 ----
+  var SUB = [["お使い", "目標", "聞いた話", "絵巻"], ["いま", "育ち", "道のり"]], eU = 0;
   function ready(x, V) { return x.need.every(function (n) { return n[0](V); }); }
   function qlist(V) {
     var L = G.QUEST.slice(), sc = function (x) { return x.done(V) ? 2 : ready(x, V) ? 0 : 1; }; L.forEach(function (x, i) { x._i = i; }); return L.sort(function (a, b) { return sc(a) - sc(b) || a._i - b._i; });
   }
-  function pager(n, per, y) { var m = Math.max(1, Math.ceil(n / per)); page = Math.max(0, Math.min(page, m - 1)); if (m > 1) { btn("pg:-1", 196, y, 30, "<", false, "c"); C(page + 1 + "/" + m, 253, y + 9, "c"); btn("pg:1", 280, y, 30, ">", false, "c"); } }
   function drawNote(V) {
-    clear(); anyFile(); if (detail && detail[0] === "q") return questPage(V, quest_(detail.slice(1))); if (detail && detail[0] === "r") return readPage(detail.slice(1));
-    chips(SUB[0], 4, HEAD + 3, 312, sub); [goals, errands, talks, scroll][sub](V);
+    anyFile(); if (detail && detail[0] === "q") return questPage(V, quest_(detail.slice(1))); if (detail && detail[0] === "r") return readPage(detail.slice(1));
+    if (sub === 3) return scroll(V); page_("お使い帳", SUB[0], sub); [errands, goals, talks][sub](V);
   }
+  function row(i, y, h) { if (i & 1) rect(10, y, 300, h, "rgba(160,110,40,.12)"); rule(10, y + h - .5, 300); }
   function goals(V) {
-    var L = qlist(V), per = 8; L.slice(page * per, page * per + per).forEach(function (x, i) {
-      var y = 46 + i * 18, d = x.done(V), r = ready(x, V); rect(4, y, 312, 17, i & 1 ? "#101010" : "#181818"); rect(8, y + 5, 7, 7, d ? "#58d854" : r ? "#f8d878" : "#484848");
-      sys(x.cat, 20, y + 3, 10, "c"); sys(known(x) ? x.name : "？？？（" + x.cat + "）", 58, y + 2, 12, d ? "g" : r ? "w" : "#909090"); sys(d ? "できた" : r ? "いま できる" : "まだ はやい", 312, y + 3, 10, d ? "n" : r ? "y" : "g", "right"); DS.hit("q:" + x.id, 4, y, 312, 17);
+    var L = qlist(V), per = 7, dn = L.filter(function (x) { return x.done(V); }).length, g = DS.g; page = Math.max(0, Math.min(page, Math.ceil(L.length / per) - 1)); L.slice(page * per, page * per + per).forEach(function (x, i) {
+      var y = 33 + i * 21.5, d = x.done(V), r = ready(x, V); row(i, y, 21.5); K.rr(g, 13, y + 4, 34, 14, 2); g.fillStyle = { "てら": "#c2341c", "ワザ": "#1f4270", "しろ": "#7a2c6c", "ちから": "#a86c08", "からだ": "#3a6a2c" }[x.cat]; g.fill(); tx(x.cat, 30, y + 6, 9.5, C.cream, "center", 30, true);
+      serif(known(x) ? x.name : "？？？", 54, y + 3.4, 13, d ? C.sub : r ? C.ink : C.pale, "left", 170); if (d) K.stamp("済", 270, y + 11, 9, C.shu, -.15, 9); else tx(r ? "いま できる" : "まだ はやい", 288, y + 5.4, 10.5, r ? C.shu : C.pale, "right", 70, r); tx("›", 302, y + 1, 16, C.wood, "center", 12, true); DS.hit("q:" + x.id, 10, y, 300, 21.5);
     });
-    page = Math.min(page, Math.ceil(L.length / per) - 1); var dn = L.filter(function (x) { return x.done(V); }).length; T("できた", 8, 200, "y"); R(dn + "/" + L.length, 100, 200); pager(L.length, per, 191);
+    tx("できた", 14, 191, 11, C.sub, "left", 40); K.num(dn + "/" + L.length, 54, 189, 1.667, C.shu); pager(L.length, per, 187);
   }
-  // 名前を出してよいか：できた・ヒントを見た・そこへ行った・まだの所を見せる設定，寺と城は町の人も話すので はじめから
+  // 名前を出してよいか：できた・ヒントを見た・そこへ行った・ヒミツを見せる設定，寺と城は町の人も話すので はじめから
   function known(x) { return x.cat === "てら" || x.cat === "しろ" || x.cat === "からだ" && x.id !== "kin" || F.hint[x.id] || been(x.at) || S.opt.mark === 2 || x.done(DS.V); }
   function questPage(V, x) {
-    var h = F.hint[x.id] || 0, d = x.done(V), r = ready(x, V), y = 48; btn("back", 4, HEAD + 3, 50, "もどる", false, "c"); sys(known(x) ? x.name : "？？？（" + x.cat + "）", 62, HEAD + 6, 14, d ? "n" : "y"); sys(d ? "できた" : r ? "いま できる" : "まだ はやい", 314, HEAD + 8, 11, d ? "n" : r ? "y" : "g", "right");
-    if (h > 1 || been(x.at) || d) person(x.face, 264, 44, 1); else { DS.frame(270, 48, 40, 56, "g"); C("？", 290, 74, "g"); }
-    if (x.need.length) { sys("いるもの", 8, y, 10, "c"); x.need.forEach(function (n, i) { var ok = n[0](V); sys((ok ? "○ " : "× ") + n[1], 60 + i % 2 * 100, y + (i >> 1) * 13, 10, ok ? "n" : "r"); }); y += 6 + 13 * Math.ceil(x.need.length / 2); }
-    for (var i = 0; i < 3; i++) { if (i < h || d) { sys("ヒント " + (i + 1), 8, y, 10, "y"); y += 13; y += DS.sysWrap(x.h[i], 8, y, i === 0 || y < 100 ? 250 : 304, 11, "w", 14) * 14 + 5; } else { btn("hint:" + x.id, 8, y + 2, 150, i ? "ヒント " + (i + 1) + "を みる" : "ヒントを みる", false, "y"); break; } }
-    if (x.at) btn("goal:" + x.at, 214, BOT - 24, 100, F.tgt === x.at ? "めざすのを やめる" : h > 1 || been(x.at) || d ? "ちずで めざす" : "方角だけ きく", F.tgt === x.at);
+    var h = F.hint[x.id] || 0, d = x.done(V), r = ready(x, V), y = 38, open = h > 1 || been(x.at) || d; back(known(x) ? x.name : "？？？（" + x.cat + "）", d ? C.green : C.shu); if (d) K.stamp("済", 294, 20, 11, C.shu, -.15, 11); else tx(r ? "いま できる" : "まだ はやい", 306, 13, 11, r ? C.shu : C.sub, "right", 70, true);
+    if (open) portrait(x.face, 244, 38, 64, 82, 1.1667); else { sheet(244, 38, 64, 82, "pt?", { c: "#d8c79c", c2: "#c4ae7c", flat: true }); serif("？", 276, 58, 34, C.pale, "center", 60); }
+    if (x.need.length) { tx("いるもの", 14, y + 1, 10, C.sub, "left", 40); x.need.forEach(function (n, i) { var ok = n[0](V); tx((ok ? "○ " : "× ") + n[1], 58 + i % 2 * 92, y + (i >> 1) * 14, 10.5, ok ? C.green : C.shu, "left", 90, true); }); y += 5 + 14 * Math.ceil(x.need.length / 2); }
+    for (var i = 0; i < 3; i++) { if (i < h || d) { K.tag("ヒント " + (i + 1), 14, y, { z: 9, w: 44, bg: C.ai }); y += 17; y += DS.sysWrap(x.h[i], 14, y, y < 118 ? 222 : 292, 11, C.ink, 14) * 14 + 4; } else { fuda("hint:" + x.id, 14, y + 1, 136, 21, i ? "ヒント " + (i + 1) + "を みる" : "ヒントを みる"); break; } }
+    if (x.at) fuda("goal:" + x.at, 196, 184, 112, 21, F.tgt === x.at ? "めざすのを やめる" : open ? "地図で めざす" : "方角だけ きく", F.tgt === x.at ? 0 : 1);
   }
   function uses(it) { return G.TRADE.filter(function (t) { return t.n.indexOf(it) >= 0; }); }
-  function errands(V) {
-    var it = V.item, y = 48; DS.frame(4, 44, 312, 84, "y"); T(it ? item(it) : "なにも もっていない", 14, 60, it ? "w" : "g"); var hk = "i" + it, U = uses(it), h = F.hint[hk] || 0;
-    if (it === 1) { sys("店で 買い物が 1 回 できる．うまやで 馬車にも 乗れる．", 14, 76, 11); sys("訪ねた店は，ちずの印に ふれると 何屋か わかる．", 14, 90, 11, "g"); }
-    else if (!it) { sys("おかねは，まちの おちゃやの 頼みごとに 勝つと もらえる．", 14, 76, 11); sys("いらない物は，どこの村でも 長者が 買いとってくれる．", 14, 90, 11, "g"); }
-    else if (!U.length) { DS.sysWrap("ほしがる人は いないらしい．どこの村でも，長者の家で おかねに かえてもらえる．", 14, 76, 292, 11, "w", 14); }
-    else {
-      var u = U[0], p = PK[u.at], dx = p.x - last.x, dy = p.y - last.y; sys("使い道が " + U.length + "つ ある", 14, 76, 11, "n"); sys("うらない：" + dirWord(dx, dy) + "の ほうがく", 120, 76, 11, "c"); arrow(296, 82, dx, dy, 7, "c");
-      if (h) sys("渡す場所：" + (been(u.at) || h > 1 ? p.n : KIND[p.t]) + "　" + dirText(dx, dy), 14, 92, 11, "y"); if (h > 1) sys(u.g > 0 ? "もらえる物：" + item(u.g) + (u.c ? "（" + u.c + "）" : "") : u.g < 0 ? "これで「" + quest_(u.q).name + "」" : u.c || "", 14, 106, 11, "w");
-      if (h < 2) btn("ihint:" + hk, 14, 108 - (h ? 0 : 6), 130, h ? "くわしい ヒント" : "ヒントを みる", false, "y"); if (h) btn("goal:" + u.at, 214, 108, 96, F.tgt === u.at ? "やめる" : "ちずで めざす", F.tgt === u.at);
-    }
-    sys("おつかいの 記録", 8, 131, 11, "y"); var L = F.log.slice().reverse(), per = 4; if (!L.length) sys("持ち物が かわると ここに のこる．", 8, 148, 11, "g");
-    L.slice(page * per, page * per + per).forEach(function (e, i) { y = 145 + i * 12; sys(when(e.t), 8, y + 1, 9, "g"); sys((e.a ? item(e.a) : "―") + " → " + (e.b ? item(e.b) : "渡した"), 70, y, 10, "w"); sys(e.at ? pname(e.at) : "", 312, y, 10, "c", "right"); }); if (L.length > per) pager(L.length, per, 193);
+  // 荷札
+  function nifuda(x, y, w, h, s, head) {
+    var g = DS.g; g.save(); g.shadowColor = "rgba(0,0,0,.4)"; g.shadowBlur = 6; g.shadowOffsetY = 3; g.beginPath(); g.moveTo(x + 10, y); g.lineTo(x + w - 10, y); g.lineTo(x + w, y + 12); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.lineTo(x, y + 12); g.closePath(); g.fillStyle = K.grad(g, x, y, x, y + h, ["#e8bf7a", "#d09a4c"]); g.fill(); g.restore(); g.strokeStyle = "#6a4216"; g.lineWidth = 1; g.stroke();
+    g.fillStyle = "#c2341c"; g.beginPath(); g.arc(x + w / 2, y + 10, 6.4, 0, 7); g.fill(); g.fillStyle = "#3a200c"; g.beginPath(); g.arc(x + w / 2, y + 10, 3, 0, 7); g.fill(); g.strokeStyle = "#f8efd8"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x + w / 2, y + 10); g.quadraticCurveTo(x + w / 2 - 14, y - 6, x + w / 2 + 6, y - 8); g.stroke();
+    tx(head, x + w / 2, y + 21, 10, "#5a3410", "center", w - 10); var long = DS.lang === "ja" && s.length > 7; if (long) { var c = Math.ceil(s.length / 2); [5, 6, 7, 8].forEach(function (k) { if ("とのオや".indexOf(s[k - 1]) >= 0 && Math.abs(k - s.length / 2) <= 2) c = k; }); serif(s.slice(0, c), x + w / 2, y + 36, 15, C.ink, "center", w - 10); serif(s.slice(c), x + w / 2, y + 53, 15, C.ink, "center", w - 10); } else serif(s, x + w / 2, y + 42, 20, C.ink, "center", w - 10);
   }
-  function dirWord(dx, dy) { var a = Math.round(Math.atan2(dy, dx) / Math.PI * 4 + 8) % 8; return ["ヒガシ", "ナントウ", "ミナミ", "ナンセイ", "ニシ", "ホクセイ", "キタ", "ホクトウ"][a]; }
+  function errands(V) {
+    var it = V.item, g = DS.g, U = uses(it), hk = "i" + it, h = F.hint[hk] || 0, i, y; nifuda(14, 44, 100, 80, it ? item(it) : "からっぽ", "いまの 持ち物");
+    if (U.length && it !== 1) {
+      eU = eU % U.length; var u = U[eU], p = PK[u.at], fc = faceOf(p.k), by = u.by === "みせ" ? 1 : u.by === "もんばん" ? 15 : fc; arrow(127, 86, 1, 0, 11, C.shu); if (by >= 0) portrait(by, 142, 38, 62, 88, 1.1667); else { g.save(); sheet(142, 38, 62, 88, "ptm"); g.beginPath(); g.rect(144, 40, 58, 84); g.clip(); g.imageSmoothingEnabled = false; if (DS.img.ezu && DS.img.ezu.width) g.drawImage(DS.img.ezu, p.x * 16 - 21, p.y * 16 - 34, 58, 84, 144, 40, 58, 84); g.restore(); }
+      tx("とどけ先", 212, 38, 9.5, C.sub, "left", 60); serif(p.n.replace(/（.*/, ""), 212, 49, 14, C.ink, "left", 96); tx(u.by === "みせ" && p.k[0] === "v" ? G.SHOP[+p.k.slice(1)] : DS.lang === "ja" ? gist(p.k).split("．")[0] : gist(p.k), 212, 66, 10, C.ink, "left", 96); tx(wayText(p.k), 212, 80, 11.5, C.shu, "left", 96, true); if (u.c) tx(u.c, 212, 94, 9, C.sub, "left", 96);
+      fuda("goal:" + u.at, 212, 104, 96, 22, F.tgt === u.at ? "やめる" : "地図で めざす", F.tgt === u.at ? 0 : 1);
+      tx("お礼", 14, 131, 10, C.sub, "left", 24); if (h > 1) serif(u.g > 0 ? item(u.g) : u.g < 0 && u.q ? quest_(u.q).name : "―", 40, 129, 13, C.shu, "left", U.length > 1 ? 160 : 260); else fuda("ihint:" + hk, 40, 128, 84, 17, "お礼を 見る", 0, 10); if (U.length > 1) fuda("use", 212, 129, 96, 17, "ほかの 使い道 " + (eU + 1) + "/" + U.length, 0, 9.5);
+    } else {
+      var a = it === 1 ? [1, "店で 買い物が 1回 できる．うまやで 馬車にも 乗れる．どの村が 何の店かは，地図の 名前に ふれると 分かる．"] : !it ? [9, "お金は，町の おちゃやの 頼みごとに 勝つと もらえる．いらない物は，どこの村でも 長者が 買いとってくれる．"] : [12, "ほしがる人は いないらしい．どこの村でも，長者の家で お金に かえてもらえる．"]; portrait(a[0], 128, 38, 62, 88, 1.1667); DS.sysWrap(a[1], 200, 42, 106, 11, C.ink, 15);
+    }
+    rule(12, 149, 296, "#8a6434"); serif("お使いの 記録", 14, 153, 12, C.shu, "left", 110); var L = F.log.slice().reverse(), per = 3; if (!L.length) tx("持ち物が かわると ここに のこる．", 14, 173, 11, C.sub, "left", 280); page = Math.max(0, Math.min(page, Math.ceil(L.length / per) - 1));
+    L.slice(page * per, page * per + per).forEach(function (e, i) { y = 168 + i * 13; rule(12, y + 13, 296); tx(when(e.t), 14, y + 2, 9, C.sub, "left", 50); serif((e.a ? item(e.a) : "―"), 66, y + .4, 11, C.ink, "left", 76); arrow(150, y + 7, 1, 0, 5, C.shu); serif(e.b ? item(e.b) : "渡した", 160, y + .4, 11, e.b ? C.ink : C.shu, "left", 76); tx(e.at ? pname(e.at) : "", 308, y + 1.6, 10, C.ai, "right", 66); }); if (L.length > per) pager(L.length, per, 150);
+  }
   function talks() {
-    var L = Object.keys(F.pl).filter(function (k) { return PK[k] && F.pl[k].m.length; }).sort(function (a, b) { return (F.pl[b].u || 0) - (F.pl[a].u || 0); }), per = 8;
-    if (!L.length) { DS.sysWrap("人と 話したり，立て札を 読んだりすると，その言葉が 場所ごとに ここへ 書きとめられる．", 10, 56, 300, 12, "g", 16); return; }
-    L.slice(page * per, page * per + per).forEach(function (k, i) { var p = PK[k], y = 46 + i * 18; rect(4, y, 312, 17, i & 1 ? "#101010" : "#181818"); rect(8, y + 5, 7, 7, ICON[p.t]); sys(p.t === "g" ? "たてふだ " + dirText(p.x - 42, p.y - 42) : p.n, 20, y + 2, 12); var m = F.pl[k].m, l = lines(m[m.length - 1].split("|")[1]); sys((l[0] || "").slice(0, 11) + "…", 172, y + 3, 10, "g"); sys(F.pl[k].m.length, 312, y + 3, 10, "c", "right"); DS.hit("read:" + k, 4, y, 312, 17); });
-    pager(L.length, per, 191);
+    var L = Object.keys(F.pl).filter(function (k) { return PK[k] && F.pl[k].m.length; }).sort(function (a, b) { return (F.pl[b].u || 0) - (F.pl[a].u || 0); }), per = 7;
+    if (!L.length) { portrait(8, 20, 46, 80, 112, 1.6667); DS.sysWrap("人と 話したり，立て札を 読んだりすると，その言葉が 場所ごとに ここへ 書きとめられる．", 116, 62, 180, 13, C.ink, 19); return; }
+    page = Math.max(0, Math.min(page, Math.ceil(L.length / per) - 1)); L.slice(page * per, page * per + per).forEach(function (k, i) { var p = PK[k], y = 33 + i * 21.5; row(i, y, 21.5); icon(p.t, 20, y + 10.6, 6); serif(p.t === "g" ? "たてふだ " + dirText(p.x - 42, p.y - 42) : p.n.replace(/（.*/, ""), 32, y + 3.6, 12.5, C.ink, "left", 124); var m = F.pl[k].m, l = lines(m[m.length - 1].split("|")[1]); tx("「" + (l[0] || "").slice(0, 10) + "…", 162, y + 5.6, 10, C.sub, "left", 116); tx(F.pl[k].m.length, 292, y + 5, 11, C.shu, "right", 20, true); tx("›", 302, y + 1, 16, C.wood, "center", 12, true); DS.hit("read:" + k, 10, y, 300, 21.5); });
+    pager(L.length, per, 187);
   }
   function lines(mk) { return (D.msg[mk] || []).map(function (s) { return s.replace(/◎/g, name(DS.V, "n") || "きみ").replace(/◇/g, "あいて").replace(/◆/g, "持ち物").replace(/★/g, "？"); }); }
   function readPage(k) {
-    var p = PK[k], r = been(k); btn("back", 4, HEAD + 3, 50, "もどる", false, "c"); if (!p || !r) return; sys(p.n, 62, HEAD + 6, 14, "y"); btn("goal:" + k, 262, HEAD + 3, 54, F.tgt === k ? "やめる" : "めざす", F.tgt === k);
-    sys(gist(k), 62, HEAD + 24, 10, "c"); var L = r.m.slice().reverse(), per = 2, i = +k.slice(1), fc = { h: D.face.h[i], k: D.face.k[i], g: -1, s: -1, t: 4, c: 18, m: 2 }[k[0]];
-    L.slice(page * per, page * per + per).forEach(function (id, j) { var a = id.split("|"), sc = +a[0], y = 60 + j * 64, l = lines(a[1]); DS.frame(4, y, 312, 60, "w"); var f = k[0] === "v" ? { 0: 17, 1: 8, 2: D.face.p[i], 6: 0, 7: 12, 8: 1, 10: 13, 11: 5, 17: 9, 5: 28 }[sc] : k[0] === "c" && a[1][0] === "4" && parseInt(a[1].slice(2), 16) > 0x9920 ? 15 : fc; if (f >= 0) { DS.g.save(); DS.g.beginPath(); DS.g.rect(6, y + 2, 48, 56); DS.g.clip(); person(f, 6, y - 2, 1); DS.g.restore(); } if (k[0] === "v") sys(G.SCENE[sc] || "", 312, y + 4, 9, "c", "right"); l.forEach(function (s, n) { T(s, 60, y + 14 + n * 16); }); });
-    pager(L.length, per, 192); sys(when(r.t) + " に はじめて きた", 8, 196, 10, "g");
+    var p = PK[k], r = been(k); back(p ? p.n : ""); if (!p || !r) return; fuda("goal:" + k, 252, 8, 56, 20, F.tgt === k ? "やめる" : "めざす", F.tgt === k ? 0 : 1); tx(gist(k), 14, 34, 10.5, C.sub, "left", 290);
+    var L = r.m.slice().reverse(), per = 2, i = +k.slice(1), fc = { h: D.face.h[i], k: D.face.k[i], g: -1, s: -1, t: 4, c: 18, m: 2 }[k[0]], g = DS.g; page = Math.max(0, Math.min(page, Math.ceil(L.length / per) - 1));
+    L.slice(page * per, page * per + per).forEach(function (id, j) { var a = id.split("|"), sc = +a[0], y = 49 + j * 68, l = lines(a[1]); var f = k[0] === "v" ? { 0: 17, 1: 8, 2: D.face.p[i], 6: 0, 7: 12, 8: 1, 10: 13, 11: 5, 17: 9, 5: 28 }[sc] : k[0] === "c" && a[1][0] === "4" && parseInt(a[1].slice(2), 16) > 0x9920 ? 15 : fc; if (f >= 0) portrait(f, 12, y, 48, 64, .8333); else icon(p.t, 36, y + 32, 14); balloon(68, y + 1, 240, 62, y + 26); if (k[0] === "v") tx(G.SCENE[sc] || "", 302, y + 5, 9, C.ai, "right", 90); l.forEach(function (s, n) { var w = DS.textW(s), z = Math.min(1.2, 222 / Math.max(1, w)); g.save(); g.translate(78, y + 15 + n * 16.5); g.scale(z, z); T(s, 0, 0, C.ink); g.restore(); }); });
+    pager(L.length, per, 187); tx(when(r.t) + " に はじめて きた", 14, 191, 10, C.sub, "left", 180);
   }
+  function balloon(x, y, w, h, ty) { var g = DS.g; K.rr(g, x, y, w, h, 5); g.fillStyle = "#fffaec"; g.fill(); g.strokeStyle = "#6a4a24"; g.lineWidth = 1.2; g.stroke(); g.beginPath(); g.moveTo(x + 1, ty); g.lineTo(x - 6, ty + 5); g.lineTo(x + 1, ty + 10); g.fill(); g.beginPath(); g.moveTo(x, ty); g.lineTo(x - 6, ty + 5); g.lineTo(x, ty + 10); g.stroke(); }
   // 修行の絵巻：出来事を，巻物に 4 場面ずつ
   function scroll(V) {
-    var L = F.ev, per = 4, m = Math.max(1, Math.ceil(L.length / per)), g = DS.g; if (page > m - 1) page = m - 1; g.fillStyle = "#4a2c10"; g.fillRect(0, 48, W, 6); g.fillRect(0, 180, W, 6); g.fillStyle = "#e8d8a8"; g.fillRect(0, 54, W, 126); g.fillStyle = "#d8c48c"; for (var i = 0; i < 40; i++) g.fillRect(i * 53 % 320, 56 + i * 37 % 120, 9, 1);
-    if (!L.length) { DS.sysWrap("ワザを おぼえたり，城で 勝ったりすると，その場面が 絵巻に えがかれていく．", 60, 100, 200, 12, "#503010", 17); person(V.hp_max ? 28 : 28, 6, 110, 1); return; }
-    if (page === 0 && !scroll.init) { page = m - 1; scroll.init = 1; }
-    L.slice(page * per, page * per + per).forEach(function (e, i) {
-      var x = W - 78 - i * 78, j; g.fillStyle = "#b09050"; g.fillRect(x - 2, 58, 1, 118); g.fillStyle = "#c8dca0"; g.fillRect(x + 4, 166, 66, 3); if (e.k === "w" || e.k === "t") { var c = moveOf(e.s); if (c) poseImg(c, x - 2, 106, 1); else person(4, x + 8, 106, 1); } else if (e.f >= 0) person(e.f, x + 8, 106, 1);
-      // 縦書き 2 行
-      if (DS.lang !== "ja") { DS.sysWrap(e.s, x + 2, 68, 72, 9, "#30180c", 11); } var s = DS.lang === "ja" ? e.s.replace(/ /g, "") : "", a = Array.from(s); var per2 = a.length > 10 ? Math.ceil(a.length / 2) : 8; for (j = 0; j < a.length && j < 20; j++) { var ch = a[j], X = x + 63 - (j / per2 | 0) * 13, Y = 57 + (j % per2) * 11; g.save(); if (ch === "ー") { g.translate(X + 5, Y + 5); g.rotate(Math.PI / 2); sys(ch, -5, -5, 11, "#30180c"); } else sys(ch, X, Y, 11, "#30180c"); g.restore(); }
-      sys(when(e.t).split(" ")[0], x + 2, 57, 9, "#906030"); if (e.at) sys(PK[e.at].n.replace(/（.*/, "").slice(0, 9), x + 37, 169, 9, "#704018", "center");
+    var L = F.ev, per = 4, m = Math.max(1, Math.ceil(L.length / per)), g = DS.g; if (page === 0 && !scroll.init && L.length) { page = m - 1; scroll.init = 1; } page = Math.max(0, Math.min(page, m - 1)); cover();
+    K.put("keru:maki", 0, 28, W, 154, function (g, w, h) {
+      g.fillStyle = "rgba(0,0,0,.45)"; g.fillRect(8, 6, w - 16, h - 4); g.fillStyle = K.grad(g, 0, 0, 0, h, ["#7a2c2c", "#a8483c", "#6a2222"]); g.fillRect(10, 2, w - 20, h - 8); g.globalAlpha = .35; g.fillStyle = "#f8d878"; for (var i = 0; i < 40; i++) { g.fillRect(12 + i * 8, 5, 3, 1.4); g.fillRect(12 + i * 8, h - 11, 3, 1.4); } g.globalAlpha = 1; g.save(); g.translate(10, 10); g.beginPath(); g.rect(0, 0, w - 20, h - 24); g.clip(); K.paint.paper(g, w - 20, h - 24, { c: "#f6e8c4", c2: "#ecd8a4", flat: true, stain: "#c89a50" });
+      g.fillStyle = "#e6b850"; g.globalAlpha = .5; [[0, 8, 120], [90, 16, 150], [210, 6, 100], [30, 104, 90], [180, 110, 120]].forEach(function (c) { K.rr(g, c[0], c[1], c[2], 7, 3.5); g.fill(); K.rr(g, c[0] + 16, c[1] + 5, c[2] - 24, 6, 3); g.fill(); }); g.globalAlpha = 1; g.fillStyle = "#a8bc7c"; g.beginPath(); g.moveTo(0, h - 40); for (i = 0; i <= 10; i++) g.quadraticCurveTo(i * 32 - 16, h - 46 - i % 2 * 4, i * 32, h - 40); g.lineTo(w, h); g.lineTo(0, h); g.fill(); g.restore();
+      [4, w - 14].forEach(function (x) { g.fillStyle = K.grad(g, x, 0, x + 10, 0, ["#8a5a2c", "#e8c080", "#5a3010"]); g.fillRect(x, 0, 10, h - 3); g.fillStyle = "#2a1408"; g.fillRect(x + 1, -2, 8, 5); g.fillRect(x + 1, h - 6, 8, 5); });
     });
-    btn("pg:1", 4, 190, 60, "< つぎへ", false, "c"); C(page + 1 + "/" + m, W / 2, 199, "c"); btn("pg:-1", 256, 190, 60, "まえへ >", false, "c");
+    serif("修行の 絵巻", 12, 7, 16, "#fff3d2", "left", 120, "#10213d"); SUB[0].forEach(function (s, i) { var x = 148 + i * 42; if (i === 3) { K.rr(g, x, 7, 40, 17, 3); g.fillStyle = C.shu; g.fill(); tx(s, x + 20, 10, 10, C.cream, "center", 36, true); } else fuda("sub:" + i, x, 7, 40, 17, s, 0, 10); });
+    if (!L.length) { person(28, 20, 96, 1); DS.sysWrap("ワザを おぼえたり，城で 勝ったりすると，その場面が 絵巻に えがかれていく．", 90, 86, 190, 13, C.ink, 19); return; }
+    L.slice(page * per, page * per + per).forEach(function (e, i) {
+      var x = W - 90 - i * 73, j, by = 156; if (i) { g.fillStyle = "rgba(138,100,52,.35)"; g.fillRect(x + 73, 44, 0.8, 112); } g.fillStyle = "rgba(40,50,10,.28)"; g.beginPath(); g.ellipse(x + 34, by, 24, 4, 0, 0, 7); g.fill(); if (e.k === "w" || e.k === "t") { var c = moveOf(e.s); if (c) poseImg(c, x + 34, by, 1.3333); else K.artb("p4", x + 34, by, 1); } else if (e.f >= 0) K.artb("p" + e.f, x + 34, by, 1);
+      // 縦書き 2 行
+      if (DS.lang !== "ja") DS.sysWrap(e.s, x + 1, 54, 68, 9, C.ink, 11); else { var a = Array.from(e.s.replace(/ /g, "").replace(/\d/g, function (n) { return "〇一二三四五六七八九"[n]; })), nc = Math.max(1, Math.ceil(a.length / 7)), pc = Math.ceil(a.length / nc); for (j = 0; j < nc; j++) tate(a.slice(j * pc, j * pc + pc).join(""), x + 63 - j * 12, 42, 10.5, C.ink, Math.min(10.4, 68 / pc)); }
+      tx(when(e.t).split(" ")[0], x + 2, 42, 8.5, C.shu, "left", 30, true); if (e.at && PK[e.at]) tx(PK[e.at].n.replace(/（.*/, "").slice(0, 9), x + 35, 159, 9, "#4a5a20", "center", 66, true);
+    });
+    fuda("pg:1", 6, 185, 70, 20, "◀ つぎへ"); K.num(page + 1 + "/" + m, W / 2, 190, 1.333, "#fff3d2", { al: "center" }); fuda("pg:-1", 244, 185, 70, 20, "まえへ ▶");
   }
   function moveOf(s) { for (var i = 1; i < 27; i++) if (s.indexOf(G.MOVE[i][1]) === 0) return i; for (i = 0; i < 14; i++) if (s.indexOf(G.WAZA[i][0]) === 0) return G.WAZA[i][3]; return 0; }
 
-  // ---- ワザ ----
-  var HOW = ["そのまま A", "↑と A", "↓と A", "とびながら A"];
-  function drawWaza(V) {
-    clear(); anyFile(); var o = mine(V), have = {}; moves(o).forEach(function (c) { have[c] = 1; }); if (sel) return movePage(V, sel, have);
-    HOW.forEach(function (s, i) { DS.frame(4 + i * 78, HEAD + 3, 76, 20, i === sub ? "y" : "c", i === sub ? "#3a3420" : "#000"); sys(s, 42 + i * 78, HEAD + 7, 11, i === sub ? "y" : "c", "center"); DS.hit("sub:" + i, 4 + i * 78, HEAD + 3, 76, 20); });
-    bar(o, sub, 4, 48, 312, null); var L = []; for (var c = 1; c < 27; c++) if (G.MOVE[c][2] === sub && c !== 22) L.push(c); var cw = 312 / Math.ceil(L.length / 2 > 3 ? L.length / 2 : Math.max(3, L.length / 2)); if (L.length <= 5) cw = 312 / 5; var per = Math.floor(312 / cw + .01);
-    L.forEach(function (c, i) { var x = 4 + i % per * cw, y = 88 + (i / per | 0) * 62, on = have[c], m = G.MOVE[c]; DS.frame(x, y, cw - 2, 60, on ? "w" : "#383838", on ? "#101828" : "#000"); DS.g.save(); DS.g.beginPath(); DS.g.rect(x + 3, y + 3, cw - 8, 54); DS.g.clip(); if (!on) DS.g.globalAlpha = .28; poseImg(c, x + cw / 2 - 33, y - 14, 1); DS.g.restore(); DS.g.fillStyle = "rgba(0,0,0,.7)"; DS.g.fillRect(x + 3, y + 44, cw - 8, 13); var nm = seenMove(c, on) ? m[0] : "？"; sys(nm, x + cw / 2 - 1, y + 45, Math.min(10, (cw - 8) / Math.max(1, nm.length)), on ? "w" : "g", "center"); if (on) { rect(x + 3, y + 3, D.pow[c] > 9 ? 18 : 10, 10, "#000"); T(D.pow[c], x + 4, y + 4, "y"); } DS.hit("mv:" + c, x, y, cw - 2, 60); });
-    if (L.length <= 5) { sys("絵に ふれると くわしく．左上の 数字は 威力", 8, 160, 11, "g"); if (sub === 3) DS.sysWrap("B で ジャンプ．長く おすほど 高い．ナンリンじで ならう．左右を おしながら とぶと 前へ とぶ．", 8, 174, 304, 11, "g", 14); if (sub === 2) DS.sysWrap("トウリンじで しゃがみを ならうまでは，下に 入れても ふつうの ワザに なる．", 8, 174, 304, 11, "g", 14); if (sub === 1) DS.sysWrap("上段は 顔に 当たると 威力が 上がる．大技は サイリンじを 終えたあとの 仙人から．", 8, 174, 304, 11, "g", 14); }
-  }
+  // ---- 技 ----
+  var HOW = ["Ａ", "↑＋Ａ", "↓＋Ａ", "とんで Ａ"], MC = ["", "#5a7a9c", "#b0482c", "#7c5a9c", "#3e7a5a", "#b07a1c", "#a0405c", "#2f6a94", "#7a6a2c", "#8a5030", "#4a5a8c", "#5c8038", "#c2341c", "#a84a78", "#2f7a7a", "#7a5a3c", "#8c3c3c", "#4c6a3c", "#a8641c", "#48689c", "#8a3c6c", "#b83c28", "#7a4ca0", "#a03c80", "#2c7a50", "#94702c", "#2c5ca0"];
   function seenMove(c, on) { var w = G.MOVE[c][3]; return on || !w || w[0] === "t" || S.opt.mark === 2 || F && F.hint[w]; }
-  // 間合いの帯：横は相手までの距離（左端が背中がわ）
-  function bar(o, how, x, y, w, d) {
-    var a = -36, b = 76, k = w / (b - a), i, s = a, c = pick(o, how, a), cols = ["#28486c", "#2c5a3c", "#6a3c28", "#5a3a6a", "#66602a", "#305868"], n = 0, g = DS.g; rect(x, y, w, 26, "#181818");
-    var out = []; for (i = a + 1; i <= b; i++) { var e = i === b ? -1 : pick(o, how, i); if (e !== c) { out.push([s, i, c]); s = i; c = e; } }
-    out.forEach(function (r) { var X = x + (r[0] - a) * k, ww = (r[1] - r[0]) * k; if (r[2]) rect(X, y + 1, ww - 1, 24, cols[n++ % 6]); if (!r[2]) return; var nm = G.MOVE[r[2]][0]; g.save(); g.beginPath(); g.rect(X, y, ww - 1, 26); g.clip(); if (ww >= DS.sysW(nm, 9)) sys(nm, X + ww / 2, y + 8, 9, "w", "center"); else if (DS.lang !== "ja") { if (ww > 14) sys(nm, X + 1, y + 8, 7, "w"); } else { var ch = Array.from(nm.replace("後ろ", "後")), hz = Math.max(1, Math.floor(ww / 9)), z = 8; for (var j = 0; j < ch.length && j < hz * 3; j++) sys(ch[j], X + 1 + j % hz * 9, y + 1 + (j / hz | 0) * 8, z, "w"); } g.restore(); });
-    var zx = x + (0 - a) * k; rect(zx, y - 3, 1, 32, "#fff"); sys("背中がわ", x + 2, y + 27, 8, "g"); sys("自分", zx, y + 27, 8, "w", "center"); sys("遠い", x + w - 2, y + 27, 8, "g", "right"); if (d !== null && d !== undefined) { var dx = x + (Math.max(a, Math.min(b, d)) - a) * k; rect(dx - 1, y - 4, 3, 34, "#f83800"); }
+  // 間合いの帯：x0＝自分の立つ所，s＝1 歩（ゲームの 1 画素）の幅，dir＝向いている方（1 右，-1 左）．相手の足もと d の所だけ明るくする
+  function bandOf(o, how, a, b) { var out = [], s = a, c = pick(o, how, a), i, e; for (i = a + 1; i <= b; i++) { e = i === b ? -1 : pick(o, how, i); if (e !== c) { out.push([s, i, c]); s = i; c = e; } } return out; }
+  function band(o, how, x0, y, h, s, dir, L, Rr, d) {
+    var g = DS.g, a = -Math.ceil(dir > 0 ? (x0 - L) / s : (Rr - x0) / s) - 1, b = Math.ceil(dir > 0 ? (Rr - x0) / s : (x0 - L) / s) + 1, now = null; g.save(); g.beginPath(); g.rect(L, y - 3, Rr - L, h + 6); g.clip(); g.fillStyle = "#4a3018"; g.fillRect(L, y, Rr - L, h);
+    bandOf(o, how, a, b).forEach(function (r) {
+      var X = dir > 0 ? x0 + r[0] * s : x0 - r[1] * s, w = (r[1] - r[0]) * s, on = d !== null && d >= r[0] && d < r[1], c = r[2]; if (on) now = [X, w, c]; if (!c) { return; } g.globalAlpha = d === null || on ? 1 : .62; g.fillStyle = MC[c]; g.fillRect(X, y, w - .8, h); g.globalAlpha = 1; g.fillStyle = "rgba(255,255,255,.22)"; g.fillRect(X, y, w - .8, 1);
+      var nm = G.MOVE[c][0].replace("（1発目）", ""), A = Math.max(L, X), B = Math.min(Rr, X + w), ww = B - A - 3; if (on && ww < 70) return; if (on) { var f0 = x0 + dir * d * s; if (f0 - 30 - A > B - f0 - 30) B = f0 - 31; else A = f0 + 31; ww = B - A - 3; if (ww < 30) return; } var z = Math.min(11, h - 4); if (ww >= serifW(nm, z) * .8) serif(nm, (A + B) / 2, y + (h - z) / 2 - 1, z, "#fff6dc", "center", ww); else if (DS.lang === "ja" && ww >= 7 && nm.length * 7.4 <= h - 1) tate(nm, (A + B) / 2, y + .6, 7.2, "#fff6dc", 7.4); else if (DS.lang === "ja" && ww >= 15 && nm.length <= 6) { var hf = Math.ceil(nm.length / 2); serif(nm.slice(0, hf), (A + B) / 2, y + .4, 8, "#fff6dc", "center", ww + 2); serif(nm.slice(hf), (A + B) / 2, y + h / 2 - .4, 8, "#fff6dc", "center", ww + 2); }
+    });
+    g.fillStyle = "rgba(0,0,0,.4)"; g.fillRect(L, y + h - 1.4, Rr - L, 1.4); g.fillStyle = "#2a1608"; g.fillRect(L, y - 1, Rr - L, 1);
+    if (now) { var f = x0 + dir * d * s, A = Math.max(L + 1, now[0], f - 30), B = Math.min(Rr - 1, now[0] + now[1] - .8, f + 30), w = B - A, nm = now[2] ? G.MOVE[now[2]][0].replace("（1発目）", "") : "", z = Math.min(12, h - 4); if (w > 2) { g.fillStyle = now[2] ? "#ffb818" : "#8a7454"; g.fillRect(A - 1, y - 1.6, w + 2, h + 2); g.fillStyle = now[2] ? K.grad(g, 0, y, 0, y + h, ["#fff6c8", "#ffd85c"]) : "#5a4428"; g.fillRect(A, y, w, h - 1); if (nm && w >= serifW(nm, z) * .8) serif(nm, (A + B) / 2, y + (h - z) / 2 - 1, z, C.shu, "center", w - 2); else if (nm && DS.lang === "ja" && w >= 7 && nm.length * 5.4 <= h) tate(nm, (A + B) / 2, y + .6, Math.min(7.2, (h - 1) / nm.length), C.shu, (h - 1) / nm.length); } }
+    g.restore(); return now;
+  }
+  function drawWaza(V) {
+    anyFile(); var o = mine(V), have = {}; moves(o).forEach(function (c) { have[c] = 1; }); if (sel) return movePage(V, sel, have); page_("技", null); var g = DS.g, i;
+    HOW.forEach(function (s, i) { var x = 58 + i * 63; if (i === sub) { K.rr(g, x, 8, 60, 19, 3); g.fillStyle = C.shu; g.fill(); tx(s, x + 30, 11.5, 11.5, C.cream, "center", 54, true); } else fuda("sub:" + i, x, 8, 60, 19, s, 0, 11.5); });
+    if (sub > 3) sub = 0; poseImg(1, 98, 74, .8333); band(o, sub, 98, 74, 21, 2.7, 1, 10, 310, null); tx("◀ 背中がわ", 14, 60, 9, C.sub, "left", 60); tx("自分", 98, 96, 9, C.shu, "center", 30, true); tx("相手までの 間合い → 遠い", 308, 60, 9, C.sub, "right", 130); rect(97.4, 74, 1.2, 22, C.shu);
+    var L = []; for (var c = 1; c < 27; c++) if (G.MOVE[c][2] === sub && c !== 22) L.push(c); var per = L.length > 6 ? 6 : L.length < 5 ? 5 : L.length, two_ = L.length > 6, cw = 300 / per, h = two_ ? 50 : 72;
+    L.forEach(function (c, i) {
+      var x = 10 + i % per * cw, y = 107 + (i / per | 0) * 51, on = have[c], m = G.MOVE[c], w = cw - 3, nm = seenMove(c, on) ? m[0].replace("（1発目）", "") : "？"; if (on) K.card(x, y, w, h - 2, { c: "#fbeccb", c2: "#e2bc78", line: "#6a4216", r: 3, key: "mv" }); else { K.card(x, y, w, h - 2, { c: "#8a7452", c2: "#6e5a3c", line: "#4a3418", r: 3, key: "mvo", dull: true }); }
+      g.save(); g.beginPath(); g.rect(x + 1, y + 1, w - 2, h - 16); g.clip(); poseImg(c, x + w / 2 + (c === 14 || c === 17 ? -2 : 0), y + h - 15.4, two_ ? .6667 : 1, on ? null : "#4a3a22"); g.restore(); g.fillStyle = on ? MC[c] : "#4a3a22"; g.fillRect(x + .8, y + h - 16, w - 1.6, 13); serif(nm, x + w / 2, y + h - 15.4, 10.5, on ? "#fff6dc" : "#d8c49a", "center", w - 4); if (on) K.num(D.pow[c], x + 4, y + 4, 1, C.shu); DS.hit("mv:" + c, x, y, w, h);
+    });
+    if (!two_) DS.sysWrap(["", "上段は 顔に 当たると 威力が 上がる．大技は サイリンじを 終えたあとの 仙人から．", "トウリンじで しゃがみを ならうまでは，下に 入れても ふつうの ワザに なる．", "B で ジャンプ．長く おすほど 高い．ナンリンじで ならう．左右を おしながら とぶと 前へ とぶ．"][sub], 14, 183, 292, 10.5, C.sub, 13);
   }
   function movePage(V, c, have) {
-    var m = G.MOVE[c], on = have[c], o = mine(V), src = m[3], sn = seenMove(c, on); btn("mv:0", 4, HEAD + 3, 50, "もどる", false, "c"); sys(sn ? m[0] : "？？？", 62, HEAD + 5, 15, on ? "y" : "w"); sys(sn ? m[1] : "", 314, HEAD + 8, 10, "c", "right"); rect(8, 48, 104, 104, "#101828"); DS.g.save(); if (!on) DS.g.globalAlpha = .4; poseImg(c, -2, 34, 1.85); DS.g.restore();
-    var y = 50, L = [["出し方", ["A", "↑ ＋ A", "↓ ＋ A", c === 26 ? "B＋→ で とんで A" : "B で とんで A"][m[2]]], ["威力", D.pow[c] + (c === 23 ? "（1発目 " + D.pow[22] + "）" : "") + "　いまの力で " + power(c, o, 1) + "〜" + power(c, o, 4)], ["間合い", range(c, o, on)], ["おぼえた", on ? "はい" : "まだ"]]; L.forEach(function (r) { sys(r[0], 120, y, 10, "c"); sys(r[1], 168, y, 11, "w"); y += 17; }); DS.sysWrap(sn ? m[4] : "まだ 知らない ワザ", 120, y + 2, 194, 11, "w", 14);
-    if (src) { var x = quest_(src); sys("教えてくれる所", 8, 160, 10, "c"); sys(known(x) ? pname(x.at) : "？", 90, 159, 11, "y"); btn("q:" + src, 214, 156, 100, on ? "ふりかえる" : "ヒントへ", false, "y"); }
-    var r = F && F.foe, n = 0, t = 0; for (var k in r) if (r[k].by && r[k].by[c]) { n += r[k].by[c][0]; t += r[k].by[c][1]; } if (n) sys("当てた回数 " + n + "　へらした体力 " + t, 8, 182, 11, "w");
+    var m = G.MOVE[c], on = have[c], o = mine(V), src = m[3], sn = seenMove(c, on), g = DS.g; cover(); sheet(4, 4, 312, 206, "page"); fuda("mv:0", 10, 8, 50, 20, "もどる"); serif(sn ? m[0] : "？？？", 68, 8, 17, on ? C.shu : C.sub, "left", 150); tx(sn ? m[1] : "", 306, 13, 10.5, C.sub, "right", 80); rule(12, 31, 296, "#8a6434");
+    sheet(12, 38, 104, 112, "mvp", { c: "#fbe6b8", c2: "#eec888", line: "#5a3a18", flat: true }); g.save(); g.beginPath(); g.rect(14, 40, 100, 108); g.clip(); sun(74, 78, 30); g.fillStyle = "#8a5a2c"; g.fillRect(14, 138, 100, 10); poseImg(c, 62, 140, 2, on ? null : "#4a3a22"); g.restore(); if (on) K.stamp("得", 100, 54, 10, C.shu, -.2, 10);
+    var y = 38, L = [["出し方", ["Ａ", "↑ ＋ Ａ", "↓ ＋ Ａ", c === 26 ? "B＋→ で とんで Ａ" : "B で とんで Ａ"][m[2]]], ["威力", D.pow[c] + (c === 23 ? "（1発目 " + D.pow[22] + "）" : "") + "　いまの力で " + power(c, o, 1) + "〜" + power(c, o, 4)], ["間合い", range(c, o, on)], ["おぼえた", on ? "はい" : "まだ"]]; L.forEach(function (r) { K.tag(r[0], 124, y, { w: 40, z: 9, bg: "#7a4a1c" }); tx(r[1], 170, y + 1.4, 11.5, C.ink, "left", 136, true); y += 19; }); DS.sysWrap(sn ? m[4] : "まだ 知らない ワザ", 124, y + 4, 182, 12, C.ink, 15);
+    if (src) { var x = quest_(src); tx("教えてくれる所", 14, 161, 10, C.sub, "left", 70); serif(known(x) ? pname(x.at) : "？", 88, 158, 13, C.ink, "left", 110); fuda("q:" + src, 208, 156, 100, 21, on ? "ふりかえる" : "ヒントへ", on ? 0 : 1); }
+    var r = F && F.foe, n = 0, t = 0; for (var k in r) if (r[k].by && r[k].by[c]) { n += r[k].by[c][0]; t += r[k].by[c][1]; } if (n) tx("当てた回数 " + n + "　へらした体力 " + t, 14, 186, 11, C.ink, "left", 290);
   }
   function range(c, o, on) { var f = { d: 255, e: 63, f: 255, s: 0 }, p = on ? o : f, a = null, b = null; for (var d = -36; d < 80; d++) if (pick(p, G.MOVE[c][2] === 3 && c === 26 ? 4 : G.MOVE[c][2], d) === (c === 22 ? 23 : c)) { if (a === null) a = d; b = d; } return a === null ? (on ? "いまは 別のワザが 先に出る" : "―") : a < 0 && b < 0 ? "背中がわ " + -b + "〜" + (a <= -36 ? "" : -a) : (a < 0 ? "すぐそば" : a) + "〜" + (b >= 79 ? "遠く" : b); }
 
-  // ---- あいて ----
-  var FC = [["t", "てら"], ["v", "むら"], ["c", "しろ"], ["e", "まち"], ["f", "その他"]];
+  // ---- 相手 ----
+  var FC = [["t", "寺"], ["v", "村"], ["c", "城"], ["e", "町"], ["f", "その他"]];
   function drawFoes(V) {
-    clear(); anyFile(); if (sel !== null && D.foes[sel]) return foePage(V, D.foes[sel]);
-    FC.forEach(function (c, i) { btn("sub:" + i, 4 + i * 62, HEAD + 3, 60, c[1], i === sub, "c"); });
-    var cat = FC[Math.min(4, sub)][0], L = []; D.foes.forEach(function (f, i) { if (f[1] === cat || cat === "f" && "ugf".indexOf(f[1]) >= 0) L.push(i); }); var per = 12; page = Math.min(page, Math.ceil(L.length / per) - 1);
-    L.slice(page * per, page * per + per).forEach(function (fi, i) { var f = D.foes[fi], r = F.foe[f[0]], x = 4 + i % 6 * 52, y = 46 + (i / 6 | 0) * 72; DS.frame(x, y, 50, 70, r ? "w" : "#383838", r ? "#182030" : "#000"); DS.g.save(); DS.g.beginPath(); DS.g.rect(x + 3, y + 3, 44, 64); DS.g.clip(); if (!r) DS.g.globalAlpha = .18; foeImg(r ? r.c : 0, x - 7, y - 12, 1, true); DS.g.restore(); DS.g.fillStyle = "rgba(0,0,0,.72)"; DS.g.fillRect(x + 3, y + 52, 44, 15); sys(r || S.opt.mark === 2 ? f[0].replace(/ /g, "") : "？？？", x + 25, y + 52, 8.5, r ? "w" : "g", "center"); if (r) { sys(r.w + "勝" + r.l + "敗", x + 25, y + 60, 7, r.w > r.l ? "n" : r.l ? "r" : "g", "center"); } DS.hit("foe:" + fi, x, y, 50, 70); });
-    var n = 0, w = 0, l = 0; for (var k in F.foe) { n++; w += F.foe[k].w; l += F.foe[k].l; } T("であった", 8, 204, "y"); R(n, 84, 204); T(w + "しょう", 96, 204, "n"); T(l + "はい", 144, 204, "r"); if (L.length > per) pager(L.length, per, 192);
+    anyFile(); if (sel !== null && D.foes[sel]) return foePage(V, D.foes[sel]); page_("相手", FC.map(function (c) { return c[1]; }), sub); var g = DS.g;
+    var cat = FC[Math.min(4, sub)][0], L = []; D.foes.forEach(function (f, i) { if (f[1] === cat || cat === "f" && "ugf".indexOf(f[1]) >= 0) L.push(i); }); var per = 12; page = Math.max(0, Math.min(page, Math.ceil(L.length / per) - 1));
+    L.slice(page * per, page * per + per).forEach(function (fi, i) {
+      var f = D.foes[fi], r = F.foe[f[0]], x = 11 + i % 6 * 50, y = 36 + (i / 6 | 0) * 75; K.card(x, y, 47, 71, r ? { c: "#fdf0d2", c2: "#e8cf9a", line: "#6a4216", r: 2, key: "fo" } : { c: "#b8a27a", c2: "#9c8660", line: "#6a5430", r: 2, key: "fx", dull: true }); g.save(); g.beginPath(); g.rect(x + 1, y + 1, 45, 55); g.clip(); fig(STAND, r ? r.c : 0, x + 27, y + 48, 1, true, r ? null : "#7a6444"); g.restore();
+      g.fillStyle = r ? "#3a2210" : "#6a5636"; g.fillRect(x + 1, y + 47, 45, 13.4); serif(r || S.opt.mark === 2 ? f[0].replace(/ /g, "") : "？？？", x + 23.5, y + 47.6, 10.5, r ? "#fff3d2" : "#cbb88c", "center", 42); if (r) { if (r.w) K.stamp("勝", x + 9.5, y + 10, 7.4, C.shu, -.2, 8.5); tx(r.w + "勝 " + r.l + "敗", x + 23.5, y + 61, 9, r.w >= r.l ? C.shu : C.ai, "center", 42, true); } DS.hit("foe:" + fi, x, y, 47, 71);
+    });
+    var n = 0, w = 0, l = 0; for (var k in F.foe) { n++; w += F.foe[k].w; l += F.foe[k].l; } tx("出会った", 14, 191, 10.5, C.sub, "left", 46); K.num(n, 88, 189, 1.667, C.ink, { al: "right" }); K.num(w, 126, 189, 1.667, C.shu, { al: "right" }); tx("勝", 128, 191, 11, C.shu, "left", 20, true); K.num(l, 170, 189, 1.667, C.ai, { al: "right" }); tx("敗", 172, 191, 11, C.ai, "left", 20, true); if (L.length > per) pager(L.length, per, 187);
   }
   function foePage(V, f) {
-    var r = F.foe[f[0]], see = r || S.opt.mark === 2, o = r && r.st ? r.st : f.length > 3 ? rowSt(f) : null, pl = foePlace(f); btn("foe:-1", 4, HEAD + 3, 50, "もどる", false, "c"); sys(see ? f[0] : "？？？", 62, HEAD + 5, 15, "y"); if (r) sys(r.w + "勝 " + r.l + "敗", 314, HEAD + 8, 12, "w", "right");
-    rect(6, 48, 74, 92, "#182030"); DS.g.save(); if (!r) DS.g.globalAlpha = .2; foeImg(r ? r.c : 0, 2, 46, 1.3, true); DS.g.restore(); if (!see) { DS.sysWrap("まだ 戦っていない相手．" + (pl ? "いる所：" + pname(pl) : ""), 90, 56, 220, 12, "g", 16); if (pl) btn("goal:" + pl, 214, BOT - 24, 100, F.tgt === pl ? "やめる" : "ちずで めざす"); return; }
-    if (o) { stats(o, 88, 48, V); var L = moves(o).filter(function (c) { return c !== 1 && c !== 22; }); sys("つかうワザ", 88, 104, 10, "c"); DS.sysWrap(L.length ? join(L.map(mname)) : "突きだけ", 88, 117, 226, 10, "w", 12); } else sys("強さは こちらに 合わせて かわる", 88, 60, 11, "w");
-    var y = 150; if (r) { [["あたえた打撃", r.g + "（いちばん " + r.gm + "）"], ["うけた打撃", r.r + "（いちばん " + r.rm + "）"], ["いちばん早い勝ち", r.q ? r.q + "びょう" : "―"]].forEach(function (a) { sys(a[0], 8, y, 10, "c"); sys(a[1], 100, y, 11, "w"); y += 14; }); }
-    if (pl) sys("いる所 " + pname(pl), 8, 194, 11, "y"); if (f[1] === "f" && f[2] < 6) sys(G.FOENOTE[f[2]], 8, 194, 11, "y"); var sm = summon(f); if (sm !== null) btn("call:" + sm, 206, 166, 108, "れんしゅうで よぶ", false, "n"); if (pl) btn("goal:" + pl, 206, BOT - 24, 108, F.tgt === pl ? "やめる" : "ちずで めざす", F.tgt === pl);
-    if (note === 1) { DS.frame(20, 62, 280, 112, "y"); DS.sysWrap("「ひとりで れんしゅう」か「ふたりで たいせん」で，選手に パスワードを えらぶと 入力画面に なる．そこで この ボタンを おすと，この相手を よびだせる．\n（最後の 1 文字だけを 入れる，ゲームに ある しかけ）", 30, 72, 262, 12, "w", 16); DS.hit("foe:-2", 0, 0, W, BOT); }
+    var r = F.foe[f[0]], see = r || S.opt.mark === 2, o = r && r.st ? r.st : f.length > 3 ? rowSt(f) : null, pl = foePlace(f), g = DS.g; cover(); sheet(4, 4, 312, 206, "page"); fuda("foe:-1", 10, 8, 50, 20, "もどる"); serif(see ? f[0] : "？？？", 68, 8, 17, C.shu, "left", 130); if (r) tx(r.w + "勝 " + r.l + "敗", 306, 12, 13, C.ink, "right", 90, true); rule(12, 31, 296, "#8a6434");
+    sheet(12, 38, 76, 104, "fop", { c: "#fbe6b8", c2: "#eec888", line: "#5a3a18", flat: true }); g.save(); g.beginPath(); g.rect(14, 40, 72, 100); g.clip(); sun(50, 78, 26); g.fillStyle = "#8a5a2c"; g.fillRect(14, 131, 72, 10); fig(STAND, r ? r.c : 0, 52, 134, 2, true, r ? null : "#6a5434"); g.restore(); if (r && r.w) K.stamp("勝", 76, 54, 10, C.shu, -.2, 11);
+    if (!see) { DS.sysWrap("まだ 戦っていない相手．" + (pl ? "いる所：" + pname(pl) : ""), 98, 46, 206, 13, C.ink, 18); if (pl) fuda("goal:" + pl, 200, 184, 108, 21, F.tgt === pl ? "やめる" : "地図で めざす", F.tgt === pl ? 0 : 1); return; }
+    if (o) { stats(o, 98, 39, V); var L = moves(o).filter(function (c) { return c !== 1 && c !== 22; }); tx("使う技", 98, 98, 10, C.sub, "left", 50); DS.sysWrap(L.length ? join(L.map(mname)) : "突きだけ", 98, 110, 210, 10, C.ink, 12.5); } else DS.sysWrap("強さは こちらに 合わせて かわる", 98, 50, 206, 13, C.ink, 18);
+    var y = 148; if (r) { [["あたえた打撃", r.g + "（いちばん " + r.gm + "）"], ["うけた打撃", r.r + "（いちばん " + r.rm + "）"], ["いちばん早い勝ち", r.q ? r.q + "びょう" : "―"]].forEach(function (a) { tx(a[0], 14, y, 10, C.sub, "left", 78); tx(a[1], 96, y - .5, 11, C.ink, "left", 100, true); y += 14; }); }
+    if (pl) tx("いる所　" + pname(pl), 14, 192, 11, C.ink, "left", 180, true); if (f[1] === "f" && f[2] < 6) tx(G.FOENOTE[f[2]], 14, 192, 10.5, C.ink, "left", 290); var sm = summon(f); if (sm !== null) fuda("call:" + sm, 200, 158, 108, 21, "れんしゅうで よぶ"); if (pl) fuda("goal:" + pl, 200, 184, 108, 21, F.tgt === pl ? "やめる" : "地図で めざす", F.tgt === pl ? 0 : 1);
+    if (note === 1) { g.fillStyle = "rgba(10,16,30,.6)"; g.fillRect(0, 0, W, 210); sheet(16, 44, 288, 124, "call", { line: C.shu, lw: 1.6 }); DS.sysWrap("「ひとりで れんしゅう」か「ふたりで たいせん」で，選手に パスワードを えらぶと 入力画面に なる．そこで この ボタンを おすと，この相手を よびだせる．\n（最後の 1 文字だけを 入れる，ゲームに ある しかけ）", 28, 56, 264, 12, C.ink, 17); DS.hit("foe:-2", 0, 0, W, 210); }
   }
   // 相手を呼び出す番号：最後の 1 文字だけの合言葉（$AAEF）．表の並び＝寺 12・村 33・城 7・町 8・うまや・タオろうし
   function summon(f) { var b = { t: 0, v: 12, c: 45, e: 52, u: 60 }[f[1]]; return f[1] === "f" ? (f[2] === 6 ? (DS.V.kinto ? 61 : null) : null) : b === undefined ? null : b + f[2]; }
-  function pips(n, m, x, y, c) { for (var i = 0; i < m; i++) { rect(x + i * 9, y, 7, 7, i < n ? DS.COLORS[c] : "#303030"); } }
+  var STC = ["#c2341c", "#3a7a34", "#1f6aa4", "#8a3c8c"];
   function stats(o, x, y, V) {
-    sys("体力", x, y, 10, "c"); sys(o.hp, x + 56, y - 1, 13, "w", "right"); sys("ワザ " + (wazaN(o) + basic(o.f)) + "/26", x + 76, y, 10, "c"); [["ちから", o.s >> 5, 7, "r"], ["まもり", o.s >> 2 & 7, 7, "n"], ["すばやさ", o.s & 3, 3, "c"], ["ジャンプ", o.j, 3, "p"]].forEach(function (a, i) { var X = x + (i & 1) * 118, Y = y + 18 + (i >> 1) * 17; sys(a[0], X, Y, 10, "c"); pips(a[1], a[2], X + 46, Y + 2, a[3]); });
+    tx("体力", x, y + 3, 10.5, C.sub, "left", 24); K.num(o.hp, x + 28, y + 1, 1.667, C.shu); tx("ワザ " + (wazaN(o) + basic(o.f)) + "/26", x + 208, y + 3, 11, C.ink, "right", 80, true); [["ちから", o.s >> 5, 7], ["まもり", o.s >> 2 & 7, 7], ["すばやさ", o.s & 3, 3], ["ジャンプ", o.j, 3]].forEach(function (a, i) { var X = x + (i & 1) * 110, Y = y + 21 + (i >> 1) * 17; tx(a[0], X, Y, 10, C.ink, "left", 38); pips(a[1], a[2], X + 40, Y + 2, STC[i], 3.2); });
   }
 
-  // ---- つよさ ----
+  // ---- 強さ ----
   function drawPower(V) {
-    clear(); anyFile(); if (!inQuest(V)) { DS.sysWrap("「しゅぎょう」を はじめると，ここに 強さが 出る．", 20, 100, 280, 12, "g"); return; }
-    chips(SUB[1], 4, HEAD + 3, 234, Math.min(2, sub)); [now, chart, road][Math.min(2, sub)](V);
+    anyFile(); if (!inQuest(V)) { page_("強さ", null); person(28, 40, 60, 1.6667); DS.sysWrap("「しゅぎょう」を はじめると，ここに 強さが 出る．", 140, 90, 160, 13, C.ink, 19); return; }
+    sub = Math.min(2, sub); page_("強さ", SUB[1], sub); [now, chart, road][sub](V);
+  }
+  function gaku(x, y, w) { K.put("keru:gaku" + w, x, y, w, 20, function (g, w, h) { g.fillStyle = "#6c0600"; g.fillRect(0, 0, w, h); g.fillStyle = "#ea9e22"; g.fillRect(1, 1, w - 2, h - 2); g.fillStyle = "#6c0600"; g.fillRect(1.7, 1.7, w - 3.4, h - 3.4); g.fillStyle = "#fffef4"; g.fillRect(2.6, 2.6, w - 5.2, h - 5.2); }); K.art("logo", x + (w - 80) / 2, y + 4.6667, 1, { sil: "#120a06" }); }      // ゲームの「わがや」に掛かっている額
+  // 掛け軸：朝日を背にした主人公．上に看板の字（ゲームの「わがや」の額）
+  function kakejiku(V) {
+    var g = DS.g; K.put("keru:jiku", 10, 34, 92, 172, function (g, w, h) { g.fillStyle = K.grad(g, 0, 0, w, 0, ["#5a3010", "#c89050", "#5a3010"]); g.fillRect(0, 0, w, 5); g.fillRect(0, h - 6, w, 6); g.fillStyle = "#24507e"; g.fillRect(5, 4, w - 10, h - 9); g.globalAlpha = .25; g.fillStyle = "#e8d090"; for (var i = 0; i < 9; i++) for (var j = 0; j < 17; j++) if ((i + j) & 1) g.fillRect(7 + i * 9, 7 + j * 10, 3, 3); g.globalAlpha = 1; g.save(); g.translate(11, 13); g.beginPath(); g.rect(0, 0, w - 22, h - 28); g.clip(); K.paint.paper(g, w - 22, h - 28, { c: "#fbeccb", c2: "#f0d49c", flat: true, stain: "#d09a50" }); g.fillStyle = "#d8442a"; g.beginPath(); g.arc(40, 66, 27, 0, 7); g.fill(); g.fillStyle = "#6a8ca4"; g.globalAlpha = .55; g.beginPath(); g.moveTo(0, 116); g.lineTo(18, 88); g.lineTo(30, 102); g.lineTo(52, 80); g.lineTo(72, 112); g.lineTo(72, 124); g.lineTo(0, 124); g.fill(); g.globalAlpha = 1; g.fillStyle = "#8a9a5a"; g.fillRect(0, 118, 80, 40); g.restore(); });
+    gaku(13, 33, 86); fig(STAND, V.cola || 0, 55, 164, 2); serif(name(V, "n"), 56, 172, 14, C.ink, "center", 66);
   }
   function now(V) {
-    var o = mine(V); foeImg(0, 244, 22, 1.2, false); sys("レベル", 8, 50, 12, "y"); sys(level(V), 100, 45, 19, "w", "right"); sys("体力", 122, 50, 12, "y"); sys(V.hp_max, 204, 45, 19, "w", "right"); sys("/999", 206, 52, 10, "g"); DS.bar(8, 69, 232, 9, V.hp_max, 999, V.hp_max >= 999 ? "y" : "n");
-    var L = [["ちから", o.s >> 5, 7, "r", "タオのミを 食べると 上がる"], ["まもり", o.s >> 2 & 7, 7, "n", "くらい「" + G.RANK[o.s >> 2 & 7] + "」　城で 勝つと 上がる"], ["すばやさ", o.s & 3, 3, "c", "カメ・サカナ・トリの タネ"], ["ジャンプ", V.jump, 3, "p", "ナシ・仙人・クモ"]]; L.forEach(function (a, i) { var y = 85 + i * 17; sys(a[0], 8, y, 11, "w"); pips(a[1], a[2], 62, y + 2, a[3]); sys(a[4], 134, y, 10, "g"); });
-    rect(4, 155, 312, 1, "#303030"); sys("基本ワザ", 8, 162, 11, "w"); G.TEMPLE.forEach(function (t, i) { var x = 70 + i * 62; sys(t, x, 159, 9, "c"); pips(st.tmp(V, i), 3, x, 171, "y"); }); sys("大ワザ", 8, 183, 11, "w"); sys(wazaN(o) + "/14", 48, 183, 11, "y"); G.WAZA.forEach(function (w, i) { var on = V.w3d & w[1] || V.w3e & w[2]; rect(86 + i * 16, 182, 14, 14, on ? "#f8d878" : "#262626"); if (on) sys(DS.lang === "ja" ? G.MOVE[w[3]][0].replace("後ろ", "")[0] : DS.tr(w[0])[0], 86 + i * 16 + 7, 183, 11, "k", "center"); });
-    sys(V.kinto ? "◎ キントウン" : "・ キントウン なし", 8, 200, 10, V.kinto ? "y" : "g"); sys(V.ticket ? "◎ うまやの フリーチケット" : "・ うまやの フリーチケット なし", 120, 200, 10, V.ticket ? "y" : "g");
+    var o = mine(V), g = DS.g; kakejiku(V); tx("レベル", 110, 40, 10, C.sub, "left", 30); K.num(level(V), 190, 38, 2, C.shu, { al: "right" }); tx("体力", 204, 40, 11, C.sub, "left", 24); K.num(V.hp_max, 284, 38, 2, C.shu, { al: "right" }); tx("/999", 308, 45, 8.5, C.sub, "right", 20); gauge(110, 59, 198, 8, V.hp_max, 999, ["#e8b83c", "#b07a10"]);
+    [["ちから", o.s >> 5, 7], ["まもり", o.s >> 2 & 7, 7], ["すばやさ", o.s & 3, 3], ["ジャンプ", V.jump, 3]].forEach(function (a, i) { var y = 72 + i * 16; serif(a[0], 110, y, 11.5, C.ink, "left", 50); pips(a[1], a[2], 164, y + 2.4, STC[i], 4.4); tx(["タオのミで 上がる", "くらい「" + G.RANK[o.s >> 2 & 7] + "」", "カメ・サカナ・トリの タネ", "ナシ・仙人・クモ"][i], 308, y + 1.4, 9.5, C.sub, "right", i < 2 ? 66 : 106); }); rule(110, 137, 198);
+    G.TEMPLE.forEach(function (t, i) { var x = 110 + i * 50; tx(t, x, 140, 9, C.ink, "left", 47); pips(st.tmp(V, i), 3, x, 151, C.gold, 3.6); }); rule(110, 162, 198); serif("大技", 110, 165, 11, C.ink, "left", 26); tx(wazaN(o) + "/14", 110, 178.6, 10, C.shu, "left", 27, true);
+    G.WAZA.forEach(function (w, i) { var on = V.w3d & w[1] || V.w3e & w[2], x = 140 + i % 7 * 24.2, y = 164 + (i / 7 | 0) * 13.6; K.rr(g, x, y, 22.6, 12.4, 2); g.fillStyle = on ? MC[w[3]] : "rgba(120,80,30,.16)"; g.fill(); if (on) { var nm = G.MOVE[w[3]][0].replace("後ろ", "").replace(/（.*/, ""); DS.lang === "ja" ? serif(nm.slice(0, 2), x + 11.3, y + .6, 9.5, "#fff6dc", "center", 21) : tx(w[0], x + 11.3, y + 2.4, 7.4, "#fff6dc", "center", 21); } });
+    tx((V.kinto ? "◎ キントウン" : "・ キントウン なし"), 110, 194, 9.5, V.kinto ? C.shu : C.sub, "left", 72, !!V.kinto); tx((V.ticket ? "◎ うまやの フリーチケット" : "・ うまやの フリーチケット なし"), 308, 194, 9.5, V.ticket ? C.shu : C.sub, "right", 122, !!V.ticket);
   }
   function chart(V) {
-    var L = F.grow, x = 30, y = 52, w = 262, h = 124, g = DS.g; if (L.length < 2) { DS.sysWrap("強くなるたびに 記録が ふえて，グラフに なる．", 20, 100, 280, 12, "g"); if (!L.length) return; }
-    var M = Math.max(50, Math.ceil(L[L.length - 1].hp / 50) * 50), N = Math.max(50, Math.ceil(L[L.length - 1].lv / 50) * 50); rect(x, y, w, h, "#0c1420"); for (var i = 0; i <= 4; i++) { rect(x, y + h * i / 4, w, 1, "#26364c"); sys(Math.round(M * (4 - i) / 4), x - 3, y + h * i / 4 - 5, 9, "n", "right"); sys(Math.round(N * (4 - i) / 4), x + w + 3, y + h * i / 4 - 5, 9, "y"); }
-    [["hp", M, "#58d854"], ["lv", N, "#f8d878"], ["w", 26, "#3cbcfc"]].forEach(function (s) { g.strokeStyle = s[2]; g.lineWidth = 2; g.beginPath(); L.forEach(function (p, i) { var X = x + (L.length > 1 ? i / (L.length - 1) : 0) * w, Y = y + h - p[s[0]] / s[1] * h; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); }); g.stroke(); });
-    sys(when(L[0].t), x, y + h + 3, 9, "g"); sys(when(L[L.length - 1].t), x + w, y + h + 3, 9, "g", "right"); var e = L[L.length - 1], b = L[0]; sys("― 体力 " + b.hp + " → " + e.hp, 8, 196, 11, "n"); sys("― レベル " + b.lv + " → " + e.lv, 116, 196, 11, "y"); sys("― ワザ " + b.w + " → " + e.w, 230, 196, 11, "c");
+    var L = F.grow, x = 34, y = 42, w = 252, h = 126, g = DS.g; if (L.length < 2) { DS.sysWrap("強くなるたびに 記録が ふえて，グラフに なる．", 20, 184, 280, 12, C.sub); if (!L.length) return; }
+    var top = function (k) { return Math.max(50, Math.ceil(Math.max.apply(null, L.map(function (p) { return p[k]; })) / 50) * 50); }, M = top("hp"), N = top("lv"); g.fillStyle = "rgba(255,252,238,.7)"; g.fillRect(x, y, w, h); for (var i = 0; i <= 4; i++) { rule(x, y + h * i / 4, w); DS.sys(Math.round(M * (4 - i) / 4), x - 3, y + h * i / 4 - 5, 9, C.shu, "right"); DS.sys(Math.round(N * (4 - i) / 4), x + w + 3, y + h * i / 4 - 5, 9, C.ai); }
+    [["hp", M, C.shu], ["lv", N, C.ai], ["w", 26, C.gold]].forEach(function (s) { g.strokeStyle = s[2]; g.lineWidth = 2.2; g.lineJoin = "round"; g.beginPath(); L.forEach(function (p, i) { var X = x + (L.length > 1 ? i / (L.length - 1) : 0) * w, Y = y + h - p[s[0]] / s[1] * h; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); }); g.stroke(); });
+    DS.sys(when(L[0].t), x, y + h + 3, 9, C.sub); DS.sys(when(L[L.length - 1].t), x + w, y + h + 3, 9, C.sub, "right"); var e = L[L.length - 1], b = L[0]; tx("― 体力 " + b.hp + " → " + e.hp, 14, 189, 11, C.shu, "left", 96, true); tx("― レベル " + b.lv + " → " + e.lv, 118, 189, 11, C.ai, "left", 100, true); tx("― ワザ " + b.w + " → " + e.w, 226, 189, 11, C.gold, "left", 84, true);
   }
   function road(V) {
-    var o = mine(V), L = [["てらの ワザ", basic(V.w3f), 12], ["おおワザ", wazaN(o), 14], ["くらい（城）", st.rank(V), 7], ["ちから（タオのミ）", st.pow(V), 7], ["すばやさ", st.spd(V), 3], ["ジャンプりょく", V.jump, 3], ["たいりょく", Math.min(999, V.hp_max), 999]], t = 0; L.forEach(function (a, i) { var y = 47 + i * 17; t += a[1] / a[2]; sys(a[0], 8, y, 11, a[1] >= a[2] ? "n" : "w"); DS.bar(118, y + 1, 130, 11, a[1], a[2], a[1] >= a[2] ? "n" : "c"); sys(a[1] + "/" + a[2], 312, y, 11, "w", "right"); });
-    var p = Math.floor(t / 7 * 100); sys("天下一武士まで", 8, 170, 12, "y"); sys(p + "%", 312, 164, 22, p >= 100 ? "y" : "w", "right"); DS.bar(118, 170, 140, 12, p, 100, "y"); words(V, 8, 188);
+    var o = mine(V), L = [["寺の 技", basic(V.w3f), 12], ["大技", wazaN(o), 14], ["くらい（城）", st.rank(V), 7], ["ちから（タオのミ）", st.pow(V), 7], ["すばやさ", st.spd(V), 3], ["ジャンプ力", V.jump, 3], ["体力", Math.min(999, V.hp_max), 999]], t = 0; L.forEach(function (a, i) { var y = 35 + i * 16.4, f = a[1] >= a[2]; t += a[1] / a[2]; serif(a[0], 14, y, 11.5, C.ink, "left", 96); gauge(114, y + 1.6, 140, 10, a[1], a[2], f ? ["#f0c848", "#b07a10"] : ["#7aa4cc", "#2c5c94"]); if (f) K.stamp("済", 304, y + 6.6, 7, C.shu, -.15, 8); tx(a[1] + "/" + a[2], 292, y + .6, 11, C.ink, "right", 36, true); });
+    rule(12, 151, 296, "#8a6434"); var p = Math.floor(t / 7 * 100); gaku(13, 154, 86); tx("まで", 102, 161, 11, C.ink, "left", 24); gauge(128, 159, 118, 11, p, 100, ["#e0603c", "#a8240e"]); K.num(p + "%", 308, 154, 2.333, C.shu, { al: "right" });
+    var n = st.rank(V); DS.sysWrap("城で 聞いた\n7つの字", 14, 181, 74, 10.5, C.sub, 13); for (var i = 0; i < 7; i++) { K.card(94 + i * 30.6, 179, 27, 27, { c: i < n ? "#fff6dc" : "#c4ae80", c2: i < n ? "#f0d49c" : "#ae9668", line: "#6a4216", r: 2, key: "wd" + (i < n) }); if (i < n) serif(G.WORD[i], 107.5 + i * 30.6, 182, 19, C.shu, "center", 26); else serif("？", 107.5 + i * 30.6, 184, 15, "#8a7046", "center", 26); }
   }
-  function words(V, x, y) { var n = st.rank(V); sys("城で 聞いた 7つの字", x, y + 4, 11, "c"); for (var i = 0; i < 7; i++) { rect(x + 118 + i * 20, y, 18, 20, i < n ? "#3a3420" : "#181818"); C(i < n ? G.WORD[i] : "？", x + 127 + i * 20, y + 9, i < n ? "y" : "g"); } }
 
-  // ---- ことば ----
+  // ---- 合言葉 ----
+  var pwT = -999;
+  function pwBig(s, cx, y, k, c, sh) { K.num(pwSpace(s), cx, y, k, c || C.ink, { al: "center", sh: sh }); }
   function drawPw(V) {
-    clear(); var ent = sceneOf(V) === "entry"; anyFile();
-    if (ent) { DS.frame(4, HEAD + 3, 312, 24, "y", "#3a3420"); sys("入力画面です．ふれた 合言葉を ゲームに 入れます", W / 2, HEAD + 9, 11, "y", "center"); var A = []; for (var k in S.f) S.f[k].pw.forEach(function (e) { A.push(e); }); A.sort(function (a, b) { return b.t - a.t; }); if (!A.length) DS.sysWrap("まだ 控えが ありません．", 20, 80, 280, 12, "g"); list(A, 52, 5); pager(A.length, 5, 191); return; }
-    if (inQuest(V)) { var s = pwText(password(V)); DS.frame(4, HEAD + 2, 312, 54, "y"); sys("いまの 合言葉", 12, HEAD + 6, 11, "y"); sys("つづきの 場所：" + (V.last < 7 ? G.TOWN[26 + V.last] : "わがや"), 308, HEAD + 7, 10, "c", "right"); big(pwSpace(s), 26, HEAD + 36, 2); } else sys("控えた 合言葉", 8, HEAD + 10, 12, "y");
-    var L = F.pw, y0 = inQuest(V) ? 78 : 46, per = inQuest(V) ? 4 : 5; list(L, y0, per); pager(L.length, per, 191); sys("◆＝ゲームで 聞いた　・＝自動", 8, 196, 10, "g");
+    var ent = sceneOf(V) === "entry", g = DS.g, i; anyFile();
+    if (ent) {
+      cover(); sheet(4, 4, 312, 206, "page", { line: C.shu, lw: 1.6 }); serif("合言葉を 選ぶと，ゲームに 入ります", W / 2, 10, 16, C.shu, "center", 296); rule(12, 31, 296, "#8a6434"); var A = []; for (var k in S.f) S.f[k].pw.forEach(function (e) { A.push(e); }); A.sort(function (a, b) { return b.t - a.t; });
+      if (!A.length) { person(14, 30, 70, 1.6667); DS.sysWrap("まだ 控えが ありません．修行を はじめると，合言葉が 自動で ここに 残ります．", 130, 84, 170, 13, C.ink, 19); } list(A, 36, 3, true); pager(A.length, 3, 188); return;
+    }
+    page_("合言葉", null); var q_ = inQuest(V), y0 = 34;
+    if (q_) {
+      var s = pwText(password(V)); K.put("keru:pwb", 10, 33, 300, 72, function (g, w, h) { g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 7; g.shadowOffsetY = 3; K.rr(g, 2, 2, w - 4, h - 7, 4); g.fillStyle = "#6a3c14"; g.fill(); g.shadowColor = "transparent"; g.save(); g.clip(); g.translate(2, 2); K.paint.wood(g, w - 4, h - 7, { n: 2, c: ["#a86a30", "#9c6028"], line: "#5a2c0c" }); g.restore(); K.rr(g, 7, 7, w - 14, h - 17, 2); g.fillStyle = "#fdf3d8"; g.fill(); g.strokeStyle = "#c8932a"; g.lineWidth = 1.2; g.stroke(); });
+      serif("いまの 合言葉", 24, 43, 12.5, C.shu, "left", 100); tx("つづきの 場所　" + (V.last < 7 ? G.TOWN[26 + V.last] : "わがや"), 296, 45, 10.5, C.sub, "right", 150); pwBig(s, 160, 69, 2.3333, C.ink); y0 = 109;
+      var t = DS.tick - pwT; if (t >= 0 && t < 70) { var z = 1 + Math.max(0, 1 - t / 5) * 1.8; g.save(); g.globalAlpha = Math.min(1, t / 3, (70 - t) / 8); g.translate(284, 88); g.scale(z, z); K.stamp("控えた", 0, 0, 17, C.shu, -.22, 10); g.restore(); if (t < 14) for (i = 0; i < 6; i++) K.glint(284 + Math.cos(i * 1.05) * (18 + t), 88 + Math.sin(i * 1.05) * (14 + t * .7), 4 * (1 - t / 14), "#ffb818"); }
+    } else { serif("控えた 合言葉", 104, 11, 13, C.ink, "left", 120); if (!F.pw.length) DS.sysWrap("修行を はじめると，強くなるたびに 合言葉が 自動で ここに 残る．", 20, 60, 280, 13, C.sub, 19); }
+    var L = F.pw, per = q_ ? 3 : 6; list(L, y0, per, false); pager(L.length, per, 188); tx("聞＝ゲームで 聞いた　・＝自動の 控え", 14, 192, 10, C.sub, "left", 186);
   }
-  function big(s, x, y, k) { var g = DS.g; g.save(); g.translate(x, y); g.scale(k, k); T(s, 0, -2, "w"); g.restore(); }
-  function list(L, y0, per) { L.slice(page * per, page * per + per).forEach(function (e, i) { var y = y0 + i * 27; rect(4, y, 312, 25, i & 1 ? "#101010" : "#181818"); T(pwSpace(e.s), 12, y + 13); sys((e.k ? "◆ " : "・ ") + when(e.t), 314, y + 2, 10, e.k ? "y" : "g", "right"); sys("レベル " + e.lv + "  体力 " + e.hp, 314, y + 13, 10, "c", "right"); DS.hit("fill:" + e.s, 4, y, 312, 25); }); }
+  function list(L, y0, per, ent) {
+    var h = ent ? 50 : 25.4, g = DS.g; page = Math.max(0, Math.min(page, Math.ceil(L.length / per) - 1)); L.slice(page * per, page * per + per).forEach(function (e, i) {
+      var y = y0 + i * h; if (ent) { var pl = i === 0 && page === 0; sheet(10, y, 300, h - 3, "pwe", { c: "#fffaea", c2: "#f4e4bc", line: pl ? C.shu : "#8a6434" }); if (e.k) K.stamp("聞", 23, y + 10, 7, C.shu, -.15, 8); tx(when(e.t), e.k ? 34 : 16, y + 5, 9.5, C.sub, "left", 60); tx("レベル " + e.lv + "　体力 " + e.hp, 238, y + 5, 10, C.ai, "right", 120, true); pwBig(e.s, 127, y + 28, 2, C.ink); K.btn("fill:" + e.s, 247, y + 8, 57, h - 20, "入れる", false, { c: pl && K.pulse(16) > .5 ? "#f06a40" : "#e0502c", c2: "#a8240e", line: "#5c1206", ink: "#fff6dc", z: 14 }); DS.hit("fill:" + e.s, 10, y, 300, h - 2); return; }
+      row(i, y, h); if (e.k) K.stamp("聞", 23, y + 12.4, 8, C.shu, -.15, 9); else tx("・", 23, y + 6, 12, C.sub, "center", 12); K.num(pwSpace(e.s), 38, y + 9.5, 1.333, C.ink); tx(when(e.t), 306, y + 2.6, 9, C.sub, "right", 70); tx("レベル " + e.lv + "　体力 " + e.hp, 306, y + 13, 9.5, C.ai, "right", 110); DS.hit("fill:" + e.s, 10, y, 300, h);
+    });
+  }
 
-  // ---- 戦闘 ----
-  function hpCol(v, m) { var r = m ? v / m : 0; return r > .5 ? "n" : r > .25 ? "y" : "r"; }
-  function drawBattle(V) {
-    var B = battle, me = mine(V), fo = foeSt(V), solo = V.mode === 2 || V.mode === 3, two2 = V.mode === 0 || V.mode === 4; rect(0, 0, W, BOT, "#000");
-    [[0, B.a, V.hp, V.hp_max, me, V.cola], [161, B.b, V.foe_hp, V.foe_hp_max, fo, V.colb]].forEach(function (p, i) {
-      DS.frame(p[0], 0, 159, 62, i ? "#fca044" : "#3cbcfc"); T(p[1], p[0] + 8, 13, i ? "o" : "c"); sys(p[2] + "/" + p[3], p[0] + 151, 7, 12, "w", "right"); DS.bar(p[0] + 8, 23, 143, 9, p[2], p[3], hpCol(p[2], p[3]));
-      [["力", p[4].s >> 5, "r"], ["守", p[4].s >> 2 & 7, "n"], ["速", p[4].s & 3, "c"], ["跳", p[4].j, "p"]].forEach(function (a, j) { sys(a[0], p[0] + 8 + j * 36, 35, 10, a[2]); sys(a[1], p[0] + 21 + j * 36, 35, 11, "w"); });
-      if (V.mode === 0 || V.mode === 1) sys((i ? V.winb : V.wina) + " 勝", p[0] + 152, 48, 10, "y", "right"); var r = solo && i ? (F ? F.foe[B.b] : null) : null; if (solo && i) sys(r ? "これまで " + r.w + "勝 " + r.l + "敗" : "はじめての 相手", p[0] + 8, 48, 10, "g"); if (solo && !i) sys("持ち物 " + item(V.item), p[0] + 8, 48, 10, "g"); if (two2) sys("ワザ " + (wazaN(p[4]) + basic(p[4].f)) + "/26", p[0] + 8, 48, 10, "g");
+  // ---- 戦い ----
+  var bv = null, bh = 0, bl = false, FL = 129;
+  function stage(ox) {
+    K.put("keru:stage", 0, 40, W, 112, function (g, w, h) {
+      g.fillStyle = K.grad(g, 0, 0, 0, h, ["#f9e9c0", "#f4cf90", "#eaa868"]); g.fillRect(0, 0, w, h); var R_ = K.rnd(4), i, x; g.fillStyle = K.rad(g, 160, 44, 20, 120, ["rgba(255,240,190,.95)", "rgba(255,220,140,0)"]); g.fillRect(0, 0, w, h); g.fillStyle = K.grad(g, 0, 2, 0, 90, ["#e8502c", "#c42a18"]); g.beginPath(); g.arc(160, 45, 43, 0, 7); g.fill();
+      [["#8aa2b0", 62, 22, .75], ["#4f7088", 74, 16, .9]].forEach(function (m, k) { g.globalAlpha = m[3]; g.fillStyle = m[0]; g.beginPath(); g.moveTo(0, h); for (x = 0; x <= w; x += 20) { var d = Math.abs(x - 160) / 160; g.lineTo(x, m[1] - d * m[2] + (R_() - .5) * 12); } g.lineTo(w, h); g.fill(); }); g.globalAlpha = .9; g.fillStyle = "#fbeed0"; [[0, 14, 84], [40, 21, 70], [236, 10, 90], [214, 18, 70], [-10, 62, 70], [262, 58, 70], [96, 66, 60], [170, 71, 70]].forEach(function (c) { K.rr(g, c[0], c[1], c[2], 6, 3); g.fill(); }); g.globalAlpha = 1;
+      g.fillStyle = K.grad(g, 0, 78, 0, h, ["#6a3c18", "#b87840"]); g.fillRect(0, 78, w, h - 78); g.strokeStyle = "rgba(40,18,4,.55)"; g.lineWidth = .8; for (x = -8; x <= 8; x++) { g.beginPath(); g.moveTo(160 + x * 22, 78); g.lineTo(160 + x * 44, h); g.stroke(); } g.fillStyle = "rgba(255,230,170,.35)"; g.fillRect(0, 78, w, 1);
     });
-    var d = V.aface ? V.bx - V.ax : V.ax - V.bx, e = V.bface ? V.ax - V.bx : V.bx - V.ax;
-    if (B.over) return result(V, B);
-    if (two2 || V.mode === 1 && false) { sys("間合い " + Math.abs(V.bx - V.ax), W / 2, 64, 11, "w", "center"); list2(V, me, d, 4, "c", 0); list2(V, fo, e, 164, "o", 1); return; }
-    sys("いま 出るワザ", 6, 65, 10, "y"); sys("間合い " + Math.abs(d) + (d < 0 ? "（背中がわ）" : ""), 200, 65, 10, "w", "right");
-    [[0, "A"], [1, "↑A"], [2, "↓A"], [3, "B→A"]].forEach(function (h, i) {
-      var c = pick(me, h[0], d), y = 78 + i * 22, b = h[0] === 3 ? (c ? 2 : 0) : reach(c, V.ax, V.ay, V.aface, V.bx, V.by, V.bface, V.bfrm), idle = !V.bact && !V.bjmp && V.bfrm !== 9, dm = c ? Math.max(0, power(c, me, b || 2) - (idle ? fo.s & 28 : 0)) : 0, far = c === 13 || c === 2 || c === 3; rect(4, y, 198, 20, c && (b || far) ? "#1c3a24" : "#161616"); DS.frame(6, y + 1, 36, 18, c ? "w" : "g"); sys(h[1], 24, y + 4, 11, c ? "w" : "g", "center");
-      if (!c) { sys("出ない", 50, y + 4, 11, "g"); return; } sys(mname(c), 48, y + 3, 12, b || far ? "w" : "#a0a0a0"); sys(h[0] === 3 ? "とぶ" : b ? "とどく" : far ? "つっこむ" : "とおい", 146, y + 4, 10, b || far ? "n" : "g", "right"); sys(dm, 176, y + 3, 13, b || far ? "y" : "g", "right"); sys("点", 180, y + 5, 9, "g");
-    });
-    DS.frame(206, 66, 114, 100, "#fca044"); sys("相手の ワザ", 212, 70, 10, "o"); var L = moves(fo).filter(function (c) { return c !== 1 && c !== 22; }), nn = Math.min(12, L.length); if (!L.length) sys("突きだけ", 212, 84, 11); L.slice(0, 12).forEach(function (c, i) { var cur = V.bact === c; var nm = mname(c).replace("ジャンプ", "跳び"); sys(nm, 211 + (i % 2) * 53, 84 + (i >> 1) * 13, Math.min(10, 520 / Math.max(1, DS.sysW(nm, 10))), cur ? "r" : D.pow[c] >= 7 ? "y" : "w"); });
-    bar(me, 0, 4, 167, 312, d); sys(B.last ? B.last : "", 314, 65, 10, B.last[0] === "う" ? "r" : "n", "right"); sys("あたえた " + B.g + "（" + B.gn + "）　うけた " + B.r + "（" + B.rn + "）", W / 2, 204, 10, "w", "center");
   }
-  function list2(V, o, d, x, c, second) {
-    [["A", 0], ["↑A", 1], ["↓A", 2], ["とぶ", 3]].forEach(function (h, i) { var m = pick(o, h[1], d), y = 80 + i * 22, b = !m || h[1] === 3 ? 0 : second ? reach(m, V.bx, V.by, V.bface, V.ax, V.ay, V.aface, V.afrm) : reach(m, V.ax, V.ay, V.aface, V.bx, V.by, V.bface, V.bfrm); rect(x, y, 152, 20, b ? "#1c3a24" : "#161616"); sys(h[0], x + 16, y + 4, 11, c, "center"); sys(m ? mname(m) : "―", x + 36, y + 3, 12, m ? "w" : "g"); if (m) sys(power(m, o, b || 2), x + 148, y + 3, 12, b ? "y" : "g", "right"); });
-    var L = moves(o).filter(function (k) { return k > 1 && k !== 22; }), t = join(L.map(mname)); sys("使えるワザ", x, 170, 9, c); DS.sysWrap(t || "突きだけ", x, 180, 152, 8, "g", 9);
+  function burst(x, y, r, c, c2, a) { var g = DS.g, i; [[r, c], [r * .62, c2]].forEach(function (q, k) { g.fillStyle = q[1]; g.beginPath(); for (i = 0; i < 20; i++) { var t = i / 20 * 6.2832 + a, z = i & 1 ? q[0] * .5 : q[0] * (1 + (i % 3) * .14); g.lineTo(x + Math.cos(t) * z, y + Math.sin(t) * z); } g.closePath(); g.fill(); }); }
+  function lifebar(V, B, i, st_) {       // 上の漆塗りの帯．左が自分，右が相手
+    var g = DS.g, x = i ? 180 : 6, w = 134, v = i ? V.foe_hp : V.hp, m = i ? V.foe_hp_max : V.hp_max, tr_ = i ? "tb" : "ta", r = m ? Math.max(0, Math.min(1, v / m)) : 0; if (bv[tr_] === undefined || bv[tr_] < v) bv[tr_] = v; else bv[tr_] += (v - bv[tr_]) * .12;
+    g.fillStyle = "#fff6dc"; g.fillRect(i ? 308 : 4.6, 3.6, 7.4, 11.4); g.fillStyle = cloth(i ? V.colb : V.cola); g.fillRect(i ? 309 : 5.6, 4.6, 5.4, 9.4); serif(i ? B.b : B.a, i ? 304 : 16, 2.5, 13, "#fff6dc", i ? "right" : "left", 58); var c = hpc(v, m); K.num(v, i ? 180 : 140, 1.5, 1.8, r > .25 ? "#fff6dc" : "#ff9070", { al: i ? "left" : "right" }); tx("／" + m, x + w - 1, 32.8, 9.5, "#b89c70", "right", 30);
+    K.rr(g, x - 1.4, 17.6, w + 2.8, 13.8, 3); g.fillStyle = "#e8b850"; g.fill(); g.fillStyle = "#200c06"; g.fillRect(x, 19, w, 11); var W1 = w * r, W2 = w * Math.min(1, m ? bv[tr_] / m : 0); g.fillStyle = "#fff0c0"; g.fillRect(i ? x : x + w - W2, 19, W2, 11); if (W1 > 0) { g.fillStyle = K.grad(g, 0, 19, 0, 30, [c[0], c[1]]); g.fillRect(i ? x : x + w - W1, 19, W1, 11); g.fillStyle = "rgba(255,255,255,.4)"; g.fillRect(i ? x : x + w - W1, 20, W1, 1.6); }
+    ["力", "守", "速", "跳"].forEach(function (s, j) { var X = x + j * 27, val = [st_.s >> 5, st_.s >> 2 & 7, st_.s & 3, st_.j][j]; tx(s, X, 33, 8.5, "#d8b880", "left", 10); tx(val, X + 11, 32.4, 9.5, "#fff6dc", "left", 12, true); });
+  }
+  function drawBattle(V) {
+    var B = battle, g = DS.g, me = mine(V), fo = foeSt(V), solo = V.mode === 2 || V.mode === 3, two2 = V.mode === 0 || V.mode === 4, i; if (!bv || bv.t !== B.t) { bv = { t: B.t, ax: V.ax, bx: V.bx, s: 1.6667 }; bl = false; } if (B.over) return result(V, B);
+    bv.ax += (V.ax - bv.ax) * .6; bv.bx += (V.bx - bv.bx) * .6; var gap = Math.abs(bv.bx - bv.ax), air = V.ay < 140 || V.by < 140, ws = air ? Math.min(1.3333, 226 / Math.max(1, gap)) : gap * 1.6667 < 216 ? 1.6667 : gap * 1.3333 < 230 ? 1.3333 : 1.1; bv.s += (ws - bv.s) * .3; if (Math.abs(ws - bv.s) < .05) bv.s = ws; var s = bv.s, mid = (bv.ax + bv.bx) / 2, X = function (x) { return 160 + (x - mid) * s; };
+    var d = V.aface ? V.bx - V.ax : V.ax - V.bx, e = V.bface ? V.ax - V.bx : V.bx - V.ax, fx = B.fx, t = fx ? DS.tick - fx.t : 99, sh = t < 5 ? (t & 1 ? 2.4 : -2.4) * (1 - t / 6) : 0; g.save(); g.beginPath(); g.rect(0, 40, W, 112); g.clip(); g.translate(sh, sh * .5); stage();
+    var ax = X(bv.ax), bx = X(bv.bx), dir = V.aface ? 1 : -1, ps = Math.max(1, Math.round(s * 3) / 3), ya = FL - Math.max(0, 150 - V.ay) * .5, yb = FL - Math.max(0, 150 - V.by) * .5;
+    band(me, bh, ax, FL + 1, 21, s, dir, 0, W, d); g.fillStyle = "rgba(20,8,0,.45)"; [ax, bx].forEach(function (x) { g.beginPath(); g.ellipse(x, FL, 20, 3.4, 0, 0, 7); g.fill(); });
+    fig(V.bfrm < 94 ? V.bfrm : 0, V.colb, bx, yb, ps, !V.bface); fig(V.afrm < 94 ? V.afrm : 0, V.cola, ax, ya, ps, !V.aface);
+    // 自分と相手のあいだの間合い
+    if (Math.abs(bx - ax) > 44) { var L = Math.min(ax, bx) + 18, Q = Math.max(ax, bx) - 18, yy = 118; g.strokeStyle = "#fff6dc"; g.lineWidth = 1.2; g.setLineDash([3, 2.4]); g.beginPath(); g.moveTo(L, yy); g.lineTo(Q, yy); g.stroke(); g.setLineDash([]); }
+    if (V.bact && V.bact < 27) serif(mname(V.bact) + "！", 314, 64, 15, "#ffe070", "right", 96, "#5c1206", 4); if (V.aact && V.aact < 27 && !(V.aact === 1 && V.ajmp)) serif(mname(V.aact) + "！", 6, 80, 15, "#fff6dc", "left", 96, "#10213d", 4);
+    if (t < 16) { var own = fx.k === "g", hx = own ? bx : ax, hy = (own ? yb : ya) - 40 * ps * .8; if (t < 6) burst(hx, hy, 15 + t * 4, own ? "#ffd84a" : "#c8402a", own ? "#ffffff" : "#ffd0a0", t * .3); K.num(fx.d, Math.max(24, Math.min(296, hx)), hy - 14 - Math.min(10, t * 2), t < 3 ? 3.3333 : 2.6667, own ? "#ffe45c" : "#ffffff", { al: "center", edge: own ? "#a8240e" : "#5c1206" }); }
+    g.restore(); K.put("keru:urushi", 0, 0, W, 45, function (g, w, h) { g.fillStyle = K.grad(g, 0, 0, 0, h, ["#3a1410", "#1a0806"]); g.fillRect(0, 0, w, h); g.fillStyle = "#c8932a"; g.fillRect(0, h - 1.4, w, 1.4); }); lifebar(V, B, 0, me); lifebar(V, B, 1, fo);
+    g.fillStyle = "#c8932a"; g.beginPath(); g.arc(160, 22, 18, 0, 7); g.fill(); g.fillStyle = "#fdf0d0"; g.beginPath(); g.arc(160, 22, 16.4, 0, 7); g.fill(); tx("間合い", 160, 10, 8, C.sub, "center", 28, true); K.num(Math.abs(d), 160, 20, 1.6667, d < 0 ? C.ai : C.shu, { al: "center" });
+    var r = solo ? (F ? F.foe[B.b] : null) : null; if (solo) wtag(r ? "これまで " + r.w + "勝 " + r.l + "敗" : "はじめての 相手", 317, 47, 1); else if (V.mode !== 4) { wtag(V.wina + " 勝", 3, 47, 0); wtag(V.winb + " 勝", 317, 47, 1); } if (B.g) wtag("あたえた " + B.g + "（" + B.gn + "）", 3, solo ? 47 : 62, 0); if (B.r) wtag("うけた " + B.r + "（" + B.rn + "）", 3, solo ? 62 : 77, 0); if (d < 0) wtag("背中がわ！", 160, 47, 2);
+    g.fillStyle = "#1a0c06"; g.fillRect(0, 151, W, 60); if (two2) { half(V, me, d, 3, 0); half(V, fo, e, 162, 1); return; } if (bl) return foeMoves(V, fo, B);
+    [[0, "Ａ"], [1, "↑Ａ"], [2, "↓Ａ"], [3, "とぶ"]].forEach(function (h, i) {
+      var c = pick(me, h[0], d), b = h[0] === 3 ? (c ? 2 : 0) : reach(c, V.ax, V.ay, V.aface, V.bx, V.by, V.bface, V.bfrm), idle = !V.bact && !V.bjmp && V.bfrm !== 9, dm = c ? Math.max(0, power(c, me, b || 2) - (idle ? fo.s & 28 : 0)) : 0, far = c === 13 || c === 2 || c === 3, on = c && (b || far), x = 2 + i * 68, w = 66;
+      if (on) { K.rr(g, x - 1, 152, w + 2, 57, 4); g.fillStyle = K.pulse(10) > .5 ? "#ffe070" : "#e8a828"; g.fill(); } K.card(x + 1, 153.4, w - 2, 54, on ? { c: "#fff8e0", c2: "#f2d490", line: C.shu, lw: 1.4, r: 3, key: "bon", flat: true } : c ? { c: "#cdb68a", c2: "#a88c5c", line: "#5a3a18", r: 3, key: "boff", flat: true } : { c: "#4a3420", c2: "#382616", line: "#5a4228", r: 3, key: "bno", flat: true, dull: true });
+      if (c) { g.save(); g.beginPath(); g.rect(x + 2, 155, w - 4, 36); g.clip(); fig(D.pose[c - 1], V.cola, x + (i === 3 ? 34 : 30), 192, .8333, false); g.restore(); g.fillStyle = on ? C.shu : "#5a4024"; g.fillRect(x + 1.6, 192, w - 3.2, 14.6); serif(mname(c).replace("ジャンプ", "跳び"), x + w / 2, 192.8, 12.5, "#fff6dc", "center", w - 6); K.num(dm, x + w - 3.5, 157, dm > 99 ? 1 : 1.3333, on ? C.shu : "#6a5434", { al: "right", edge: on ? "#fff8e0" : null }); serif(h[0] === 3 ? "とぶ" : b ? "とどく" : far ? "つっこむ" : "とおい", x + w - 3, 180.4, 9, on ? C.shu : "#4a3418", "right", 34, on ? "#fff8e0" : "#cdb68a", 2.4); } else tx("出ない", x + w / 2, 182, 11, "#a08a64", "center", w - 8);
+      var kw = i ? 23 : 15; K.rr(g, x + 3, 155, kw, 12.4, 6); g.fillStyle = h[0] === bh ? "#1f4a86" : c ? "#3a2210" : "#6a5434"; g.fill(); tx(h[1], x + 3 + kw / 2, 156.8, 9.5, "#fff6dc", "center", kw - 3, true); DS.hit("bh:" + h[0], x, 151, w + 2, 58);
+    });
+    K.btn("bl", 275, 153, 43, 55, "", false, { c: "#f0d49a", c2: "#cfa25c", line: "#6a4216" }); tx("相手の", 296.5, 160, 10.5, "#3a200c", "center", 38, true); tx("技", 296.5, 173, 14, C.shu, "center", 38, true); var LL = moves(fo).filter(function (c) { return c !== 1 && c !== 22; }); K.num(LL.length, 296.5, 191, 1.3333, "#3a200c", { al: "center" }); DS.hit("bl", 273, 151, 47, 58);
+  }
+  function wtag(s, x, y, al) { var w = K.fitw(s, 9.5) + 10; w = Math.min(120, w); if (al === 1) x -= w; if (al === 2) x -= w / 2; var g = DS.g; K.rr(g, x, y, w, 13, 2); g.fillStyle = "rgba(42,20,8,.82)"; g.fill(); tx(s, x + w / 2, y + 1.6, 9.5, "#fff3d2", "center", w - 6, true); }
+  // 相手の技の一覧（いま出した技は朱）
+  function foeMoves(V, fo, B) {
+    var g = DS.g, L = moves(fo).filter(function (c) { return c !== 1 && c !== 22; }); sheet(3, 152, 268, 57, "bfl", { flat: true }); serif("相手の 技", 10, 155, 12, C.shu, "left", 60); tx("ワザ " + (wazaN(fo) + basic(fo.f)) + "/26", 264, 157, 9.5, C.sub, "right", 60); if (!L.length) tx("突きだけ", 10, 176, 12, C.ink, "left", 100, true);
+    L.slice(0, 18).forEach(function (c, i) { var cur = V.bact === c, x = 8 + i % 6 * 43.4, y = 169.5 + (i / 6 | 0) * 13; if (cur) { g.fillStyle = C.shu; g.fillRect(x - 1, y - .6, 42.4, 12.4); } tx(mname(c).replace("ジャンプ", "跳び"), x + 20, y, 10, cur ? "#fff6dc" : D.pow[c] >= 7 ? C.shu : C.ink, "center", 40, D.pow[c] >= 7 || cur); });
+    fuda("bl", 275, 153, 43, 55, "もどる", 0, 11);
+  }
+  function half(V, o, d, x, second) {
+    var g = DS.g; sheet(x, 153, 155, 56, "hf" + second, { flat: true }); [["Ａ", 0], ["↑Ａ", 1], ["↓Ａ", 2], ["とぶ", 3]].forEach(function (h, i) { var m = pick(o, h[1], d), y = 155 + i * 13.2, b = !m || h[1] === 3 ? 0 : second ? reach(m, V.bx, V.by, V.bface, V.ax, V.ay, V.aface, V.afrm) : reach(m, V.ax, V.ay, V.aface, V.bx, V.by, V.bface, V.bfrm); if (b) { g.fillStyle = "#ffd85c"; g.fillRect(x + 2, y - .6, 151, 13); } K.rr(g, x + 4, y, 26, 11.4, 5); g.fillStyle = second ? "#a8501c" : C.ai; g.fill(); tx(h[0], x + 17, y + 1.2, 9, "#fff6dc", "center", 24, true); serif(m ? mname(m) : "―", x + 36, y - .4, 11, b ? C.shu : C.ink, "left", 84); if (m) K.num(power(m, o, b || 2), x + 150, y + 1.4, 1.2, b ? C.shu : C.sub, { al: "right" }); });
   }
   function result(V, B) {
-    var s = Math.round((B.end - B.t) / 1000), y = 66; DS.frame(4, y, 312, 146, B.win ? "y" : "g"); var ttl = V.mode === 2 || V.mode === 3 || V.mode === 1 ? (B.win ? "かち！" : "まけ…") : (B.win ? B.a : B.b) + "の かち"; big(ttl, 14, y + 19, 2); sys(s + " 秒", 306, y + 10, 14, "w", "right"); [["あたえた打撃", B.g, B.gn, B.gm, "n"], ["うけた打撃", B.r, B.rn, B.rm, "r"]].forEach(function (r, i) { sys(r[0], 14, y + 36 + i * 16, 11, r[4]); sys(r[1] + "（" + r[2] + " 回，いちばん " + r[3] + "）", 92, y + 36 + i * 16, 11, "w"); });
+    var g = DS.g, s = Math.round((B.end - B.t) / 1000), solo = V.mode === 1 || V.mode === 2 || V.mode === 3, good = B.win || !solo; if (B.tk === undefined) B.tk = DS.tick; var t = DS.tick - B.tk, i;
+    K.put("keru:res" + (good ? 1 : 0), 0, 0, W, 211, function (g, w, h) { g.fillStyle = K.grad(g, 0, 0, 0, h, good ? ["#fbe9bc", "#f0b870"] : ["#c8ccc8", "#7c8a94"]); g.fillRect(0, 0, w, h); if (good) { g.save(); g.translate(76, 84); g.fillStyle = "rgba(216,68,42,.2)"; for (var i = 0; i < 16; i++) { g.rotate(Math.PI / 8); g.beginPath(); g.moveTo(0, 0); g.lineTo(-26, -360); g.lineTo(26, -360); g.fill(); } g.restore(); g.fillStyle = "#d8442a"; g.beginPath(); g.arc(76, 84, 56, 0, 7); g.fill(); } g.fillStyle = K.grad(g, 0, 150, 0, h, ["#6a3c18", "#a86a38"]); g.fillRect(0, 152, w, h - 152); });
+    var M = Object.keys(B.by).sort(function (a, b) { return B.by[b][1] - B.by[a][1]; }).slice(0, 4), wa = B.win, c = wa ? V.cola : V.colb; fig(wa && M.length ? D.pose[M[0] - 1] : STAND, wa ? V.cola : V.colb, 70, 168, 2.6667, !wa); serif(wa ? B.a : B.b, 70, 176, 15, "#fff3d2", "center", 120, "#2a1206", 4);
+    var z = 1 + Math.max(0, 1 - t / 6) * 2.4, mark = solo ? (B.win ? "勝" : "負") : "勝"; if (t >= 0) { g.save(); g.globalAlpha = Math.min(1, t / 3 + .2); g.translate(118, 42); g.scale(z, z); g.rotate(-.14); K.rr(g, -27, -27, 54, 54, 6); g.fillStyle = good ? "#c22a14" : "#3c4c60"; g.fill(); g.strokeStyle = "#fff3d2"; g.lineWidth = 2; K.rr(g, -23, -23, 46, 46, 4); g.stroke(); serif(mark, 0, -21, 40, "#fff3d2", "center", 41); g.restore(); if (good && t > 4 && t < 26) for (i = 0; i < 8; i++) { var a = i * .785 + .3, q = 36 + (t - 4) * 1.6; K.glint(118 + Math.cos(a) * q, 42 + Math.sin(a) * q * .8, 7 * (1 - (t - 4) / 22), "#fff"); } }
+    sheet(156, 6, 158, 198, "rs"); serif(solo ? (B.win ? "かち！" : "まけ…") : (B.win ? B.a : B.b) + "の かち", 164, 11, 19, good ? C.shu : C.ai, "left", 100); K.num(s, 292, 15, 1.6667, C.ink, { al: "right" }); tx("秒", 307, 17, 11, C.ink, "right", 13, true); rule(162, 35, 146, "#8a6434");
+    [["あたえた打撃", B.g, B.gn, B.gm, C.shu], ["うけた打撃", B.r, B.rn, B.rm, C.ai]].forEach(function (r, i) { var y = 39 + i * 24; tx(r[0], 164, y, 10, C.sub, "left", 64); tx(r[2] + " 回，いちばん " + r[3], 164, y + 11, 9, C.sub, "left", 90); K.num(r[1], 307, y + 1, 2, r[4], { al: "right" }); rule(162, y + 22, 146); });
     // 体力の移り変わり
-    var g = DS.g, x = 14, w = 180, h = 50, yy = y + 78, L = B.hist.concat([[B.ah, B.bh]]); rect(x, yy, w, h, "#0c1420"); [[0, V.hp_max, "#3cbcfc"], [1, V.foe_hp_max, "#fca044"]].forEach(function (a) { g.strokeStyle = a[2]; g.lineWidth = 2; g.beginPath(); L.forEach(function (p, i) { var X = x + i / Math.max(1, L.length - 1) * w, Y = yy + h - p[a[0]] / a[1] * h; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); }); g.stroke(); }); sys("体力の うつりかわり", x, yy + h + 2, 9, "g");
-    var M = Object.keys(B.by).sort(function (a, b) { return B.by[b][1] - B.by[a][1]; }).slice(0, 4); if (M.length) sys("きいた ワザ", 204, yy - 2, 10, "y"); M.forEach(function (c, i) { sys(mname(c), 204, yy + 12 + i * 13, 10); sys(B.by[c][1], 308, yy + 12 + i * 13, 10, "n", "right"); });
+    var x = 164, w = 143, h = 38, yy = 99, L = B.hist.concat([[B.ah, B.bh]]); tx("体力の うつりかわり", x, 88, 9, C.sub, "left", 140); g.fillStyle = "rgba(255,252,238,.8)"; g.fillRect(x, yy, w, h); [[0, V.hp_max, C.ai], [1, V.foe_hp_max, "#d07c14"]].forEach(function (a) { g.strokeStyle = a[2]; g.lineWidth = 2; g.lineJoin = "round"; g.beginPath(); L.forEach(function (p, i) { var X = x + i / Math.max(1, L.length - 1) * w, Y = yy + h - 1 - Math.max(0, p[a[0]]) / a[1] * (h - 2); if (i) g.lineTo(X, Y); else g.moveTo(X, Y); }); g.stroke(); });
+    if (M.length) serif("きいた 技", 164, 141, 11, C.shu, "left", 80); M.forEach(function (c, i) { serif(mname(c), 168, 155 + i * 11.8, 10.5, C.ink, "left", 100); K.num(B.by[c][1], 307, 156 + i * 11.8, 1.2, C.shu, { al: "right" }); });
   }
 
   // ---- 描画とタッチ ----
   function draw(g, V) {
-    if (V.mode === undefined || !D) { rect(0, 0, W, H, "#000"); return; }
-    var b = battle && !peek; if (b) drawBattle(V); else { [drawMap, drawNote, drawWaza, drawFoes, drawPower, drawPw][tab](V); header(V); } DS.tabs(TABS, b ? -1 : tab);
+    if (V.mode === undefined || !D) { cover(); sheet(60, 60, 200, 84, "wait"); K.art("logo", 100, 78, 1.5, { sil: C.ink }); tx("ゲームを 待っています", W / 2, 118, 11, C.sub, "center", 180); noren(-1); return; }
+    var b = battle && !peek; if (b) drawBattle(V); else { [drawMap, drawNote, drawWaza, drawFoes, drawPower, drawPw][tab](V); notice(); if (askNew && tab === 0) newBox(); } noren(b ? -1 : tab);
   }
   function goTab(n) { if (n !== tab) { page = 0; sub = 0; detail = null; sel = null; card = null; note = -1; scroll.init = 0; } tab = n; }
   function tap(id, x, y) {
@@ -566,13 +728,13 @@
     switch (c) {
       case "tab": if (battle && !peek) { peek = true; goTab(+a); } else if (battle && +a === tab) peek = false; else if (+a === tab && (detail || sel || card)) { detail = null; sel = null; card = null; } else goTab(+a); return;
       case "sub": sub = +a; page = 0; sel = null; scroll.init = 0; return; case "pg": page = Math.max(0, page + +a); return; case "back": detail = null; page = 0; return;
-      case "zoom": zoom = (zoom + 1) % 3; card = null; return; case "me": look = null; card = null; return; case "close": card = null; return;
-      case "pan": p = a.split(","); look = look || { x: last.x, y: last.y }; var st2 = zoom ? 16 : 8; look = { x: Math.max(W / drawMap.v.s / 2, Math.min(128 - W / drawMap.v.s / 2, look.x + p[0] * st2)), y: Math.max(6, Math.min(122, look.y + p[1] * st2)) }; return;
-      case "mark": S.opt.mark = (S.opt.mark + 1) % 3; dirty = true; return; case "foot": S.opt.foot ^= 1; dirty = true; return; case "line": S.opt.line ^= 1; dirty = true; return;
+      case "zoom": zoom = (zoom + 1) % 3; card = null; return; case "zm": zoom = +a; card = null; return; case "errand": goTab(1); return; case "use": eU++; return; case "bh": bh = +a; return; case "bl": bl = !bl; return; case "me": look = null; card = null; return; case "close": card = null; return;
+      case "pan": p = a.split(","); look = look || { x: last.x, y: last.y }; var st2 = zoom ? 20 : 10; look = { x: Math.max(W / drawMap.v.s / 2, Math.min(128 - W / drawMap.v.s / 2, look.x + p[0] * st2)), y: Math.max(210 / drawMap.v.s / 2, Math.min(128 - 210 / drawMap.v.s / 2, look.y + p[1] * st2)) }; return;
+      case "mark": S.opt.mark = S.opt.mark === 2 ? 1 : 2; dirty = true; return; case "line": S.opt.line ^= 1; dirty = true; return;
       case "map": mapTap(x, y); return; case "p": card = a; look = { x: PK[a].x, y: PK[a].y }; return; case "untgt": F.tgt = null; dirty = true; return;
-      case "goal": F.tgt = F.tgt === a ? null : a; dirty = true; if (F.tgt && tab !== 0) { goTab(0); zoom = 1; look = null; say("ちずに やじるしを 出しました"); } card = null; return;
+      case "goal": F.tgt = F.tgt === a ? null : a; dirty = true; if (F.tgt && tab !== 0) { goTab(0); zoom = 1; look = null; say("地図に 道のりを 出しました"); } card = null; return;
       case "pin": p = card.split(",").map(Number); var k = pinAt(p[0], p[1]); if (k >= 0) F.pins.splice(k, 1); if (+a >= 0) F.pins.push({ x: p[0], y: p[1], c: +a }); dirty = true; card = null; return;
-      case "read": goTab(1); detail = "r" + a; page = 0; return; case "q": if (tab !== 1) goTab(1); detail = "q" + a; return; case "hint": F.hint[a] = (F.hint[a] || 0) + 1; dirty = true; return; case "ihint": F.hint[a] = (F.hint[a] || 0) + 1; dirty = true; return;
+      case "read": goTab(1); detail = "r" + a; page = 0; return; case "q": if (tab !== 1) goTab(1); detail = "q" + a; return; case "hint": F.hint[a] = (F.hint[a] || 0) + 1; dirty = true; return; case "ihint": F.hint[a] = 2; dirty = true; return;
       case "mv": sel = +a || null; return; case "foe": if (a === "-2") note = -1; else sel = +a < 0 ? null : +a; return;
       case "call": if (sceneOf(DS.V) === "entry") { var n = []; for (k = 0; k < 11; k++) n.push(0x40); n.push(+a); fillPw(n); } else note = 1; return;
       case "fill": if (sceneOf(DS.V) === "entry") fillPw(pwIdx(a)); else say("つづける時の 入力画面で ふれると 入ります"); return;
@@ -580,16 +742,16 @@
     }
   }
   function mapTap(x, y) {
-    var cx, cy, r, best = null, bd = 1e9; if (zoom === 2) { var k = (BOT - HEAD) / 128; cx = x / k; cy = (y - HEAD) / k; r = 3; } else { var v = drawMap.v; cx = x / v.s + v.sx; cy = (y - HEAD) / v.s + v.sy; r = zoom ? 2 : 1.2; }
+    var cx, cy, r, best = null, bd = 1e9; if (zoom === 2) { var k = SC[2]; cx = (x - 3) / k; cy = (y + 1.7) / k; r = 3; } else { var v = drawMap.v; cx = x / v.s + v.sx; cy = y / v.s + v.sy; r = zoom ? 1.8 : 1.1; }
     PL.forEach(function (p) { if (!shown(p)) return; var d = Math.hypot(p.x + .5 - cx, p.y + .5 - cy); if (d < bd) { bd = d; best = p; } });
-    if (best && bd <= r) { card = card === best.k ? null : best.k; return; } if (zoom === 2) { look = { x: Math.max(20, Math.min(108, cx)), y: Math.max(12, Math.min(115, cy)) }; zoom = 1; card = null; return; }
+    if (best && bd <= r) { card = card === best.k ? null : best.k; return; } if (zoom === 2) { look = { x: Math.max(30, Math.min(98, cx)), y: Math.max(20, Math.min(108, cy)) }; zoom = 1; card = null; return; }
     card = card ? null : Math.floor(cx) + "," + Math.floor(cy);
   }
-  DS.dbg = function () { return { scene: DS.V.mode === undefined ? "" : sceneOf(DS.V), file: F, foes: S.foes, battle: battle, tab: tab, pw: DS.V.hero !== undefined ? pwText(password(DS.V)) : "", lv: DS.V.hero !== undefined ? level(DS.V) : 0, pick: battle ? [0, 1, 2, 3].map(function (h) { return pick(mine(DS.V), h, DS.V.aface ? DS.V.bx - DS.V.ax : DS.V.ax - DS.V.bx); }) : null, msg: msgT > 0 ? msg : "", hit: battle ? [0, 1, 2].map(function (h) { var V = DS.V, m = mine(V), c = pick(m, h, V.aface ? V.bx - V.ax : V.ax - V.bx), b = reach(c, V.ax, V.ay, V.aface, V.bx, V.by, V.bface, V.bfrm); return [c, b, b ? Math.max(0, power(c, m, b) - (V.f39 & 28)) : 0]; }) : null }; };
-  DS.test = { pick: pick, reach: reach, password: password, moves: moves };
+  DS.dbg = function () { return { scene: DS.V.mode === undefined ? "" : sceneOf(DS.V), file: F, foes: S.foes, battle: battle, tab: tab, pw: DS.V.hero !== undefined ? pwText(password(DS.V)) : "", lv: DS.V.hero !== undefined ? level(DS.V) : 0, pick: battle ? [0, 1, 2, 3].map(function (h) { return pick(mine(DS.V), h, DS.V.aface ? DS.V.bx - DS.V.ax : DS.V.ax - DS.V.bx); }) : null, msg: msgT > 0 ? msg : "", miss: drawMap.miss, signs: drawMap.n, way: F && F.tgt ? path(F.tgt, last.x, last.y) : null, hit: battle ? [0, 1, 2].map(function (h) { var V = DS.V, m = mine(V), c = pick(m, h, V.aface ? V.bx - V.ax : V.ax - V.bx), b = reach(c, V.ax, V.ay, V.aface, V.bx, V.by, V.bface, V.bfrm); return [c, b, b ? Math.max(0, power(c, m, b) - (V.f39 & 28)) : 0]; }) : null }; };
+  DS.test = { pick: pick, reach: reach, password: password, moves: moves, path: path, places: PL };
 
   DS.start({
-    assets: { font: "assets/font.png", map: "assets/map.png", map_s: "assets/map_s.png", people: "assets/people.png", poses: "assets/poses.png", foes: "assets/foes.png" },
+    assets: { font: "assets/font.png", ezu: "assets/ezu.png", ezu_s: "assets/ezu_s.png", art: "assets/art.png" },
     font: { rows: ["0123456789あいうえおか", "きくけこさしすせそたちつてとなに", "ぬねのはひふへほまみむめもやゆよ", "らりるれろわをんゃゅょっ\0\0ェ/", " \0\0\0アイウエオカキクケコサシ", "スセソタチツテトナニヌネノハヒフ", "ィホマミムメモヤユヨラリルレロワ", "ォンャュョッー", "ABCDEFGHIJKLMNOP", "QRSTUVWXYZ"], daku: "above", dakuIdx: 0x3C, handakuIdx: 0x3D, alias: { "ヘ": "へ", "ァ": "ア", "ゥ": "ウ", "ヲ": "ォ", "ぁ": "あ", "ぃ": "い", "ぅ": "う", "ぇ": "え", "ぉ": "お", "　": " " } },
     update: update, draw: draw, tap: tap, closed: function () { persist(true); }
   });

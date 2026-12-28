@@ -166,8 +166,37 @@ def t7():
         g = (ride[0] or w == 11) and gone and mv and jump; ok &= g; print("アイテム%d号に乗ったまま P へ: 乗っていた=%s 足場が消えた=%s 着地 y=%d（元 %d） 歩ける=%s 跳べる=%s" % (w - 8, ride, gone, y1, y0, mv, jump)); rig.close()
     return ok
 
+
+ETANK = (225, 16)
+def t8(trials=60):
+    """E缶をタッチで使う：ライフ 28 と E缶 1つ減が同じコマに入り，そのあとも普通に戦える・やられる・再開できる"""
+    rnd = random.Random(8); bad = used = died = 0
+    for i in range(trials):
+        nes = nes_at(["air_boss_plain", "air", "boss3", "boss6"][i % 4]); owned(nes); nes.poke(0xA7, 3); hp = rnd.choice([1, 2, 4, 9, 20]); nes.poke(0x6C0, hp); rig = Rig(nes, "rockman2")
+        rig.run(rnd.randrange(1, 90), *rnd.choice([(), ("a",), ("right",), ("right", "b")]))                 # 食らった瞬間・やられた瞬間にも重なる
+        n = len(rig.log); rig.tap(*ETANK); one = len(rig.log) == n; rig.run(rnd.randrange(3, 20)); rig.tap(*ETANK); wrote = len(rig.log) > n; h0 = int(nes.ram[0x6C0]); alive = bool(nes.ram[0x420] & 0x80)
+        rig.run(1); r = nes.ram; used += wrote
+        ok = one and (not wrote or (r[0xA7] == 2 and r[0x6C0] > 14)) and (wrote or r[0xA7] == 3)
+        dead = False
+        for _ in range(60):                         # そのあと 10 秒：止まらずに，生きているか，やられて再開する
+            rig.run(10, *rnd.choice([(), ("b",), ("right",), ("a",)])); dead |= nes.ram[0x6C0] == 0 or not nes.ram[0x420] & 0x80
+        died += dead
+        if dead: rig.run(500)
+        banks, xs = set(), set()                    # 処理落ちのコマは別のバンクが見えるので 240 コマで見る．左右に動ける（メタルマンの床は右へ流れ，壁ぎわでは動きが小さいので長めに）
+        for k in range(240): nes.poke(0x6C0, 28); rig.run(1, "left" if k < 120 else "right"); banks.add(int(nes.ram[0x29])); xs.add(int(nes.ram[0x460]))
+        ok &= 0x0E in banks and len(xs) > 5
+        if not ok: bad += 1; print("  !!", i, "一度め書かない", one, "書いた", wrote, "E缶", r[0xA7], "直前", h0, alive, "HP", r[0x6C0], "バンク", banks, "横", len(xs))
+        rig.close()
+    # やられる瞬間（HP が 0 になるコマの前後）に，書き込みだけを直接重ねる：ふつうにやられて再開するか，助かるかのどちらか
+    stuck = 0
+    for d in range(0, 40, 2):
+        nes = nes_at("air"); owned(nes); nes.poke(0xA7, 2); nes.poke(0x4A0, 0xF0); t = 0
+        while nes.ram[0x420] & 0x80 and t < 300: nes.run(1); t += 1
+        nes.run(d); gamelib.write_all(nes, [[0x6C0, 28], [0xA7, 1]]); nes.run(900); r = nes.ram; stuck += not (r[0x420] & 0x80 and r[0x6C0] == 28 and r[0x29] == 0x0E)
+    print("E缶: %d 回（使えた %d，そのあとやられた %d） 想定外 %d ／ やられた直後に重ねた 20 通り 再開しない %d" % (trials, used, died, bad, stuck)); return not bad and not stuck
+
 if __name__ == "__main__":
-    ts = [t1, t2, t3, t4, t5, t6, t7]; pick = [int(a) for a in sys.argv[1:]] or range(1, 8); ok = True
+    ts = [t1, t2, t3, t4, t5, t6, t7, t8]; pick = [int(a) for a in sys.argv[1:]] or range(1, 9); ok = True
     if 2 in pick: ok &= t2(60, 'air_boss_plain', 2) and t2(40, 'boss3', 3)
     for i in pick: ok &= bool(ts[i - 1]())
     print("すべて想定どおり" if ok else "!! 想定と違う結果があります")

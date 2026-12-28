@@ -50,6 +50,11 @@
   { "id": "shield", "type": "u8", "size": 1, "addresses": { "default": "0x0676" } },
   { "id": "maxbombs", "type": "u8", "size": 1, "addresses": { "default": "0x067C" } }
  ],
+ "extPoints": [
+  { "id": "nt", "type": "bytes", "size": 1024, "addresses": { "default": "0x12000" } },
+  { "id": "pal", "type": "bytes", "size": 16, "addresses": { "default": "0x13F00" } },
+  { "id": "hudmk", "type": "bytes", "size": 8, "addresses": { "default": "0x0254" } }
+ ],
  "credits": [
   {
    "name": "The Legend of Zelda の公開されている RAM マップ・逆アセンブル資料",

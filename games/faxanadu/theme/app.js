@@ -1,8 +1,7 @@
 /* ファザナドゥ（ファミコン） 2画面目
- *  ちず     … 区域ごとの「画面のつながり」の図（ROM の表から作った本物のつながり）．現在地，行った画面，扉（建物・別の画面・別の区域）
+ *  ちず     … 区域ごとの「画面のつながり」の図（ROM の表から作った本物のつながり）．現在地と，扉（建物・教会・別の画面・別の区域）．行った・まだの区別は出さない
  *  つよさ   … 体力・マジック・ゴールド・経験値・称号，装備（武器・よろい・たて・魔法・道具）
  *  もちもの … 武器・よろい・たて・魔法・道具の一覧と，鍵の数
- *  きろく   … 区域ごとの行った画面の数，入った建物の数
  * 体力・マジック・ゴールド・経験値は上端の帯にいつも出す．
  * 教会で表示された合言葉を端末内に自動で控える（拡張環境のみ）．
  */
@@ -10,10 +9,11 @@
   "use strict";
   var D = window.FAX_DATA || { areas: [], names: { w: [], a: [], s: [], m: [], i: [] }, ranks: [], exp: [] };
   var W = 320, H = 240, TOP = 13, BOT = H - DS.TAB_H, VH = BOT - TOP;
-  var TABS = ["ちず", "つよさ", "もちもの", "きろく", "あいことば"], tab = +(DS.q.get("tab") || 0);
+  var TABS = ["ちず", "つよさ", "もちもの", "あいことば"], tab = +(DS.q.get("tab") || 0);
   var viewArea = DS.q.get("area") !== null ? +DS.q.get("area") : -1;      // -1＝いまいる区域を追う
-  var store = DS.load("faxanadu_ds", null) || { v: 1, seen: {}, bld: {}, out: null };
-  var dirty = false, confirmReset = 0, cand = "", candN = 0, prevKey = null;
+  var store = DS.load("faxanadu_ds", null) || { v: 1, bld: {}, out: null };      // bld … 入って中身の分かった扉（教会の印に使う）
+  delete store.seen;      // 前の版の「行った画面」は捨てる
+  var dirty = false, cand = "", candN = 0, prevKey = null;
   // 区域の呼び名（自分で書いた）．エオリスだけは町の人のせりふで確かめた．ほかは番号のまま
   var AN = ["エオリス", "ちいき 1", "ちいき 2", "まちの とおり", "たてものの なか", "ちいき 5", "ちいき 6", "ちいき 7"];
   var BUILDING = 4;
@@ -63,7 +63,7 @@
   }
 
   function update(V, first) {
-    if (!DS.ext && tab >= 4) tab = 0;
+    if (!DS.ext && tab >= 3) tab = 0;
     capturePassword(V);
     if (!playing(V)) return;
     var key = V.area + ":" + V.scr;
@@ -78,7 +78,6 @@
     } else {
       var ar2 = D.areas[V.area];
       if (ar2 && V.scr < ar2.n) {
-        if (!store.seen[key]) { store.seen[key] = 1; dirty = true; }
         store.out = { a: V.area, s: V.scr, x: V.px, y: V.py };
       }
     }
@@ -149,16 +148,16 @@
     });
     // 画面
     for (k in ar.pos) {
-      var s2 = +k, x2 = cx(s2), y2 = cy(s2), seen = store.seen[a + ":" + s2], cur = ok && a === ca && s2 === cs;
-      g.fillStyle = cur ? ((DS.tick >> 2) & 1 ? "#f8d878" : "#fca044") : seen ? "#0058f8" : "#202020"; g.fillRect(x2 + 1, y2 + 1, cwid - 3, chei - 3);
-      g.strokeStyle = seen || cur ? "#fff" : "#606060"; g.strokeRect(x2 + 1.5, y2 + 1.5, cwid - 3, chei - 3);
+      var s2 = +k, x2 = cx(s2), y2 = cy(s2), cur = ok && a === ca && s2 === cs;
+      g.fillStyle = cur ? ((DS.tick >> 2) & 1 ? "#f8d878" : "#fca044") : "#0058f8"; g.fillRect(x2 + 1, y2 + 1, cwid - 3, chei - 3);
+      g.strokeStyle = "#fff"; g.strokeRect(x2 + 1.5, y2 + 1.5, cwid - 3, chei - 3);
     }
     // 扉の印
     ar.doors.forEach(function (dr) {
       if (!ar.pos[dr[0]]) return;
       var px = cx(dr[0]) + 2 + Math.round((dr[1] & 15) / 15 * (cwid - 7)), py = cy(dr[0]) + chei - 5;
       if (dr[2] >= 0xFE) { g.fillStyle = "#f83800"; g.fillRect(px, py - 2, 3, 5); }
-      else if (dr[2] >= 0x20) { var e = store.bld[a + ":" + dr[0] + ":" + dr[1]]; g.fillStyle = e === undefined ? "#fca044" : e === 2 ? "#fff" : "#58d854"; g.fillRect(px, py, 3, 3); }
+      else if (dr[2] >= 0x20) { var e = store.bld[a + ":" + dr[0] + ":" + dr[1]]; g.fillStyle = e === 2 ? "#fff" : "#fca044"; g.fillRect(px, py, 3, 3); }
       else { g.fillStyle = "#f878f8"; g.fillRect(px, py, 3, 3); }
     });
     if (ok && a === ca && ar.pos[cs] && V.area !== BUILDING) {      // 画面の中の立ち位置
@@ -166,9 +165,8 @@
     }
     g.restore();
     var ly = BOT - 12;
-    DS.rect(4, ly + 3, 5, 5, "#0058f8"); DS.sys("いった", 11, ly, 8, "w"); DS.rect(42, ly + 4, 3, 3, "#fca044"); DS.sys("たてもの", 47, ly, 8, "w");
-    DS.rect(84, ly + 4, 3, 3, "#58d854"); DS.sys("はいった", 89, ly, 8, "w"); DS.rect(126, ly + 4, 3, 3, "#fff"); DS.sys("きょうかい", 131, ly, 8, "w");
-    DS.rect(176, ly + 4, 3, 3, "#f878f8"); DS.sys("べつの がめんへ", 181, ly, 8, "w"); DS.rect(246, ly + 2, 3, 5, "#f83800"); DS.sys("べつの ちいきへ", 251, ly, 8, "w");
+    DS.rect(6, ly + 4, 3, 3, "#fca044"); DS.sys("たてもの", 12, ly, 8, "w"); DS.rect(62, ly + 4, 3, 3, "#fff"); DS.sys("きょうかい", 68, ly, 8, "w");
+    DS.rect(130, ly + 4, 3, 3, "#f878f8"); DS.sys("べつの がめんへ", 136, ly, 8, "w"); DS.rect(220, ly + 2, 3, 5, "#f83800"); DS.sys("べつの ちいきへ", 226, ly, 8, "w");
     if (!ok) DS.sys("ゲームを はじめると げんざいちが でます", W / 2, areaY + areaH - 12, 10, "g", "center");
   }
 
@@ -216,29 +214,10 @@
     for (j = 0; j < 5; j++) { DS.sys(KN[j], kx + 34 + j * 38, y2, 10, keys[j] ? "w" : "g"); DS.sys("×" + keys[j], kx + 34 + j * 38 + (j === 4 ? 16 : 9), y2, 10, keys[j] ? "y" : "g"); }
   }
 
-  // ---- きろく ----
-  function drawLog(g, V) {
-    DS.rect(0, TOP, W, VH, "#000");
-    DS.sys("いった がめんの かず", 6, TOP + 4, 11, "y");
-    var row = 0, tot = 0, all = 0;
-    for (var a = 0; a < D.areas.length; a++) {
-      if (a === BUILDING) continue;
-      var ar = D.areas[a], n = 0, m = 0, k, nb = 0, mb = 0;
-      for (k in ar.pos) { m++; if (store.seen[a + ":" + k]) n++; }
-      ar.doors.forEach(function (d) { if (d[2] >= 0x20 && d[2] < 0xFE) { mb++; if (store.bld[a + ":" + d[0] + ":" + d[1]] !== undefined) nb++; } });
-      var y = TOP + 22 + row * 17; row++; tot += n; all += m;
-      DS.sys(AN[a], 8, y, 10, "w"); DS.bar(96, y + 1, 110, 9, n, m, "b"); DS.sys(n + " / " + m, 250, y, 10, "w", "right");
-      if (mb) DS.sys("たてもの " + nb + "/" + mb, 314, y + 1, 8, "n", "right");
-    }
-    DS.sys("ぜんぶで " + tot + " / " + all, 8, TOP + 22 + row * 17 + 2, 10, "y");
-    DS.button("reset", W - 100, BOT - 19, 96, 16, "", confirmReset > 0, "g"); DS.sys(confirmReset > 0 ? "もういちどで けす" : "きろくを けす", W - 52, BOT - 16, 9, confirmReset > 0 ? "r" : "g", "center");
-  }
-
   function draw(g, V) {
     g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
-    [drawMap, drawStatus, drawItems, drawLog, drawPassword][tab](g, V);
-    header(V); DS.tabs(DS.ext ? TABS : TABS.slice(0, 4), tab);
-    if (confirmReset > 0) confirmReset--;
+    [drawMap, drawStatus, drawItems, drawPassword][tab](g, V);
+    header(V); DS.tabs(DS.ext ? TABS : TABS.slice(0, 3), tab);
     if (dirty && (DS.tick % 30) === 0) persist();
   }
   function tap(id) {
@@ -247,9 +226,6 @@
     if (id === "pwnext") { pwSel = Math.max(0, pwSel - 1); return; }
     if (id.indexOf("tab:") === 0) { tab = +id.substr(4); return; }
     if (id.indexOf("area:") === 0) { viewArea = +id.substr(5); return; }
-    if (id === "reset") {
-      if (confirmReset > 0) { store = { v: 1, seen: {}, bld: {}, out: null }; persist(); confirmReset = 0; } else confirmReset = 45;
-    }
   }
   DS.start({ update: update, draw: draw, tap: tap });
 })();

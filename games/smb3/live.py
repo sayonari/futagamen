@@ -23,7 +23,7 @@ class Live:
 
     def feed(self): v = gamelib.read_all(self.nes, PTSX) if self.ext else gamelib.decode(gamelib.points(G), lambda a, n: self.nes.peek(a, n).tobytes()); self._io({"v": v})
     def tap(self, x, y): self._io({"tap": [x, y]})
-    def tap_cell(self, i): self.tap(8 + 24 * (i % 7) + 12, 28 + 24 * (i // 7) + 12)
+    def tap_cell(self, i): self.tap(*self.dbg["cells"][i])          # ますの場所は，下画面のプログラムに聞く
 
     def run(self, n, *buttons):
         """n コマ進める．書き込みは delay コマ遅れて，1 回ぶんを必ず同じコマの頭に入れる"""

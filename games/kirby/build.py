@@ -1,7 +1,8 @@
 """星のカービィ 夢の泉の物語の素材：フォント（数字・英字・かな．CHR-ROM から）と能力カードの絵．
 先に python3 games/kirby/capture_states.py と games/kirby/capture_cards.py で .cache/kirby/cards.png を作っておく．"""
-import os, shutil
+import os
 import numpy as np
+from PIL import Image
 import gamelib
 
 AL = 4060 - 12        # 英数字の段（…:× と 0123 が並ぶ行）の先頭．0＝AL+12，A＝AL+22
@@ -19,6 +20,21 @@ ROWS = [
     [KA + 96 + i for i in range(13)] + [KA + 111, KA + 112, KA + 113],                               # ム〜ロ ぅぇぉ
 ]
 
+# 能力ごとのカードの色：(濃い，中間，明るい)．ゲームのカードは 1 色なので，下画面では能力らしい色に染める
+HUE = [((110, 12, 8), (255, 96, 40), (255, 232, 150)), ((70, 70, 0), (232, 208, 24), (255, 255, 196)), ((20, 70, 40), (88, 200, 120), (230, 255, 220)), ((16, 40, 110), (90, 150, 255), (226, 244, 255)), ((120, 16, 0), (255, 128, 16), (255, 240, 120)),
+       ((90, 0, 70), (255, 80, 170), (255, 224, 244)), ((90, 24, 90), (216, 120, 232), (255, 232, 255)), ((60, 40, 40), (190, 150, 130), (255, 240, 220)), ((90, 40, 8), (224, 144, 64), (255, 236, 190)), ((130, 20, 60), (255, 120, 150), (255, 236, 240)),
+       ((30, 30, 100), (120, 130, 232), (224, 226, 255)), ((20, 80, 30), (110, 208, 80), (240, 255, 200)), ((0, 70, 120), (96, 208, 248), (232, 252, 255)), ((10, 50, 120), (110, 180, 255), (236, 248, 255)), ((0, 80, 80), (70, 216, 190), (226, 255, 244)),
+       ((120, 70, 0), (255, 192, 40), (255, 250, 200)), ((60, 56, 64), (168, 160, 172), (240, 238, 240)), ((120, 30, 50), (255, 130, 110), (255, 238, 220)), ((40, 60, 90), (140, 180, 210), (236, 248, 255)), ((110, 0, 20), (240, 56, 56), (255, 224, 150)),
+       ((90, 80, 0), (248, 224, 80), (255, 255, 230)), ((80, 50, 0), (208, 168, 80), (255, 244, 206)), ((20, 80, 60), (90, 190, 150), (228, 255, 236)), ((60, 20, 110), (170, 110, 248), (240, 228, 255)), ((40, 30, 110), (255, 200, 60), (255, 250, 210)),
+       ((150, 30, 90), (255, 150, 190), (255, 238, 246))]
+
+
+def paint_cards(src, dst):
+    a = np.array(Image.open(src).convert("RGB")); lum = a.astype(int).sum(-1); lv = np.unique(lum); assert len(lv) <= 4, "カードの色の数が想定と違う"
+    k = np.searchsorted(lv, lum) * 2 // max(1, len(lv) - 1); out = np.zeros_like(a)            # 暗い順に 0，1，2
+    for i, h in enumerate(HUE): out[:, i * 32:i * 32 + 32] = np.array(h, np.uint8)[k[:, i * 32:i * 32 + 32]]
+    Image.fromarray(out).save(dst, optimize=True)
+
 
 def build(g, theme, rom):
     tiles = gamelib.chr_tiles(rom)
@@ -27,4 +43,4 @@ def build(g, theme, rom):
     gamelib.font_png(glyphs, os.path.join(theme, "assets", "font.png"))
     src = os.path.join(g["cache"], "cards.png")
     if not os.path.exists(src): raise SystemExit("先に games/kirby/capture_states.py と capture_cards.py を実行してください")
-    shutil.copy(src, os.path.join(theme, "assets", "cards.png"))
+    paint_cards(src, os.path.join(theme, "assets", "cards.png"))

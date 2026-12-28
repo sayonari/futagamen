@@ -32,7 +32,7 @@ class Rec:
         self.last = v; self.steps.append({"v": d, "wait": 1})      # 変化が無くても届く（実機も約 0.1 秒ごとに届く前提）
 
     def tap(self, x, y): self.steps.append({"tap": [x, y], "wait": 1})
-    def tap_cell(self, i): self.tap(8 + 24 * (i % 7) + 12, 28 + 24 * (i // 7) + 12)
+    def tap_cell(self, i): self.tap(17 + 192 / 7 * (i % 7 + 0.5), 42 + 22 * (i // 7 + 0.5))      # 従来の環境ではいつも 7×4（app.js の layout）
 
 
 def page(rec, name, pouch, tab=0, extra=None):

@@ -12,7 +12,7 @@
 
 ## What it does
 
-- **Dedicated lower screens for 124 games.** What each one offers differs a lot: some have full maps and touch controls, some only show a few numbers. Each game's page in the app lists its features and what is known to be missing.
+- **Dedicated lower screens for 125 games.** What each one offers differs a lot: some have full maps and touch controls, some only show a few numbers. Each game's page in the app lists its features and what is known to be missing.
 - **Six original games** made for two screens, ready to play without any ROM of your own: *Kazemachi Keep* (tower defense and shooting), *Naraku no Urakata* (stage action), *Horidashi* (digging and exploring), *Zanzo Drive* (side-scrolling shooter), *Family Bird 3* (flap and fly) and *Nanaboshi Session* (rhythm, with a keyboard you can touch).
 - **19 homebrew games by other authors**, included unchanged with clear permission. Three of them have a lower screen of their own. Each one shows its author and license. See [guests/CREDITS.md](guests/CREDITS.md).
 - **Any other `.nes` game** runs too. The general lower screen **draws a map from the places you have walked**, and has notes, a clock, buttons and a value finder. The map suits scrolling and room-by-room games; it is not useful for puzzle games, and some scenes with moving backgrounds do not come out well.

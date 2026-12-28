@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   var tab = +(DS.q.get("tab") || 0), prev = null, arm = 0, ox = null, oy = 0, look = -1, OR = "#f0a020", CRM = "#ffe8c0", RED = "#e83820", GRN = "#88d848";
-  var FRESH = function () { return { links: {}, been: {}, maxLife: 100, deaths: [0, 0, 0, 0, 0, 0, 0, 0, 0], reached: 0, open: {}, seen: {} }; }, save = DS.load("kingkong2_ds", null) || FRESH(), f0 = FRESH(); for (var kk in f0) if (!(kk in save)) save[kk] = f0[kk];
+  var FRESH = function () { return { links: {}, maxLife: 100, deaths: [0, 0, 0, 0, 0, 0, 0, 0, 0], reached: 0, open: {}, seen: {} }; }, save = DS.load("kingkong2_ds", null) || FRESH(), f0 = FRESH(); for (var kk in f0) if (!(kk in save)) save[kk] = f0[kk]; delete save.been;      // 前の版の「行ったワールド」は捨てる
   function keep() { DS.save("kingkong2_ds", save); }
   function bcd(v) { return (v >> 4) * 10 + (v & 15); }
   function life(V) { return V.lh * 100 + bcd(V.ll); }
@@ -19,7 +19,6 @@
     var w = V.world, dirty = false;
     if (prev && !first && (V.lives === prev.lives - 1 || (prev.lives === 0 && V.lives > 0 && prev.off))) { save.deaths[prev.w]++; dirty = true; DK.kick("dead"); }
     if (w > save.reached) { save.reached = w; dirty = true; }
-    if (!save.been[w]) { save.been[w] = 1; dirty = true; }
     if (prev && !prev.off && prev.w !== w && prev.lives === V.lives) { var k = prev.w + ">" + w; save.links[k] = (save.links[k] || 0) + 1; dirty = true; }     // 残り人数が変わらずにワールドだけ変わった＝扉をくぐった
     if (life(V) > save.maxLife && life(V) < 1000) { save.maxLife = life(V); dirty = true; }
     prev = { w: w, lives: V.lives }; if (dirty) keep();
@@ -60,9 +59,9 @@
     var g = DS.g, i, on = playing(V), n = Object.keys(save.links).length; jungle(); head(V); DK.put("sea", 4, 33, 312, 178, function (q, w, h) { DK.rr(q, 0, 0, w, h, 6); q.clip(); q.fillStyle = DK.grad(q, 0, 0, 0, h, ["#2c7ca8", "#184c78"]); q.fillRect(0, 0, w, h); q.strokeStyle = "#ffffff30"; q.lineWidth = 0.8; var R = DK.rnd(3); for (var k = 0; k < 60; k++) { var x = R() * w, y = R() * h; q.beginPath(); q.moveTo(x, y); q.quadraticCurveTo(x + 4, y - 3, x + 8, y); q.quadraticCurveTo(x + 12, y + 3, x + 16, y); q.stroke(); } });
     Object.keys(save.links).forEach(function (k) { var p = k.split(">"), a = POS[+p[0]], b = POS[+p[1]]; if (!a || !b) return; var mx = (a[0] + b[0]) / 2 + (b[1] - a[1]) * 0.18, my = (a[1] + b[1]) / 2 - (b[0] - a[0]) * 0.18; g.strokeStyle = "#fff4d0"; g.lineWidth = 2.4; g.setLineDash([5, 4]); g.lineDashOffset = -DS.tick / 2; g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(mx, my, b[0], b[1]); g.stroke(); g.setLineDash([]); });
     for (i = 0; i < 9; i++) {
-      var p = POS[i], been = save.been[i], here = on && V.world === i, d = save.deaths[i] || 0; DK.put("isle" + i + !!been, p[0] - 34, p[1] - 22, 68, 46, function (q) { var R = DK.rnd(20 + i), P = [], a; for (a = 0; a < 14; a++) { var r = 0.82 + R() * 0.3; P.push([34 + Math.cos(a / 14 * 6.283) * 29 * r, 24 + Math.sin(a / 14 * 6.283) * 17 * r]); } function shape(k, dy) { q.beginPath(); P.forEach(function (v, j) { var w = P[(j + 1) % 14], mx = (v[0] + w[0]) / 2, my = (v[1] + w[1]) / 2; var X = 34 + (mx - 34) * k, Y = 24 + (my - 24) * k + dy, VX = 34 + (v[0] - 34) * k, VY = 24 + (v[1] - 24) * k + dy; if (!j) q.moveTo(X, Y); else q.quadraticCurveTo(VX, VY, X, Y); }); q.closePath(); q.fill(); } q.fillStyle = "#0c2c4880"; shape(1.05, 3); q.fillStyle = been ? "#f0d898" : "#8898a0"; shape(1.05, 0); q.fillStyle = been ? ["#58a838", "#c87838", "#48a868", "#98a838", "#58a898", "#a8783c", "#78a848", "#5888a8", "#a05848"][i] : "#687880"; shape(0.88, -1); });
+      var p = POS[i], here = on && V.world === i, d = save.deaths[i] || 0; DK.put("isle" + i, p[0] - 34, p[1] - 22, 68, 46, function (q) { var R = DK.rnd(20 + i), P = [], a; for (a = 0; a < 14; a++) { var r = 0.82 + R() * 0.3; P.push([34 + Math.cos(a / 14 * 6.283) * 29 * r, 24 + Math.sin(a / 14 * 6.283) * 17 * r]); } function shape(k, dy) { q.beginPath(); P.forEach(function (v, j) { var w = P[(j + 1) % 14], mx = (v[0] + w[0]) / 2, my = (v[1] + w[1]) / 2; var X = 34 + (mx - 34) * k, Y = 24 + (my - 24) * k + dy, VX = 34 + (v[0] - 34) * k, VY = 24 + (v[1] - 24) * k + dy; if (!j) q.moveTo(X, Y); else q.quadraticCurveTo(VX, VY, X, Y); }); q.closePath(); q.fill(); } q.fillStyle = "#0c2c4880"; shape(1.05, 3); q.fillStyle = "#f0d898"; shape(1.05, 0); q.fillStyle = ["#58a838", "#c87838", "#48a868", "#98a838", "#58a898", "#a8783c", "#78a848", "#5888a8", "#a05848"][i]; shape(0.88, -1); });
       if (here) { g.strokeStyle = "#ffe060"; g.lineWidth = 2; g.globalAlpha = 0.5 + DK.pulse(18) / 2; g.beginPath(); g.ellipse(p[0], p[1] + 2, 36, 23, 0, 0, 6.3); g.stroke(); g.globalAlpha = 1; DK.sticker(DS.tick & 8 ? "kong" : "kong2", p[0] + 14, p[1] - 8, 1, { edge: 1.4 }); }
-      DK.txt(i + 1, p[0] - (here ? 12 : 0), p[1] - 10, 17, been ? "#fff" : "#c0ccd0", "center", "#2c1406", 3); if (d) { heart(g, p[0] - 20, p[1] + 13, 0.7, RED); DK.txt("-" + d, p[0] - 14, p[1] + 8, 9, "#fff", "left", "#2c1406"); }
+      DK.txt(i + 1, p[0] - (here ? 12 : 0), p[1] - 10, 17, "#fff", "center", "#2c1406", 3); if (d) { heart(g, p[0] - 20, p[1] + 13, 0.7, RED); DK.txt("-" + d, p[0] - 14, p[1] + 8, 9, "#fff", "left", "#2c1406"); }
       if (EXT.s.boss[i]) DK.stamp("KO", p[0] + (here ? -4 : 20), p[1] + 9, 11, "#ff3018", -0.25, 11); DS.hit("boss:" + i, p[0] - 34, p[1] - 22, 68, 46);
     }
     DS.sys("ボスを たおしたら 島を さわって 判子", 12, 184, 9.5, CRM); DS.sys("見つけた 行き方 " + n + "　やられた " + save.deaths.reduce(function (a, b) { return a + b; }, 0), 12, 197, 9.5, "#a8d8f0"); DK.btn("reset", 236, 186, 74, 20, arm ? "本当に 消す？" : "地図を 白紙に", arm > 0, { z: 10, on: "#ff8a70", on2: "#e05040" });

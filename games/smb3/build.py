@@ -11,6 +11,28 @@ DIGITS = list(range(112, 122)) + [122, 123, 105, 106, 107, 101]   # 0〜9 / × .
 LAYOUT_PAGES = [11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 23]
 
 
+def art(g, a):
+    """持ち物（地の色を抜く）とマリオの姿を1枚にまとめる → art.png，位置の表 art.js（i1〜i13，m0〜m6）"""
+    import numpy as np
+    it = np.array(Image.open(os.path.join(g["cache"], "items.png")).convert("RGB")); su = np.array(Image.open(os.path.join(g["cache"], "suits.png"))); pics = {}
+    for n in range(1, 14):
+        q = it[:, n * 16:n * 16 + 16]; bg = it[0, 0]; m = (np.abs(q.astype(int) - bg).sum(-1) > 12); out = np.zeros((16, 16), bool); st = [(y, x) for y in range(16) for x in range(16) if (y in (0, 15) or x in (0, 15)) and not m[y, x]]
+        while st:                                          # ふちからつながった地の色だけを抜く（中の同じ色は残す）
+            y, x = st.pop()
+            if out[y, x]: continue
+            out[y, x] = True; st += [(b, c) for b, c in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)) if 0 <= b < 16 and 0 <= c < 16 and not m[b, c] and not out[b, c]]
+        pics["i%d" % n] = np.dstack([q, (~out * 255).astype(np.uint8)])
+    for n in range(7): pics["m%d" % n] = su[:, n * 32:n * 32 + 32]
+    for n in range(7):                                     # ルイージ：赤を緑に替えたもの
+        q = pics["m%d" % n].copy(); red = (np.abs(q[..., :3].astype(int) - (181, 49, 32)).sum(-1) < 30); q[red, :3] = (12, 147, 0); pics["l%d" % n] = q
+    sheet = np.zeros((101, 7 * 33, 4), np.uint8); pos = {}; k = 0
+    for n, q in pics.items():
+        ys, xs = np.nonzero(q[..., 3]); q = q[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; h, w = q.shape[:2]
+        y, x = (0, k * 17) if n[0] == "i" else (18 + (k - 13) // 7 * 41, (k - 13) % 7 * 33); k += 1; sheet[y:y + h, x:x + w] = q; pos[n] = [x, y, w, h]
+    Image.fromarray(sheet).save(os.path.join(a, "art.png"), optimize=True)
+    with open(os.path.join(a, "art.js"), "w") as f: f.write("window.ART=" + json.dumps(pos, separators=(",", ":")) + ";")
+
+
 def build(g, theme, rom):
     tiles = gamelib.chr_tiles(rom)
     import numpy as np
@@ -24,10 +46,11 @@ def build(g, theme, rom):
     prg = gamelib.prg(rom); chr_ = rom[16 + len(prg):]
     with open(os.path.join(theme, "assets", "tiles.js"), "w") as f:
         f.write('window.SMB3_CHR="%s";\nwindow.SMB3_LAY={%s};' % (b64(chr_), ",".join('%d:"%s"' % (p, b64(prg[p * 0x2000:p * 0x2000 + 0x400])) for p in LAYOUT_PAGES)))
-    for need in ("items.png", os.path.join("maps", "maps.json")):
+    for need in ("items.png", "suits.png", os.path.join("maps", "maps.json")):
         if not os.path.exists(os.path.join(g["cache"], need)):
             raise SystemExit("先に games/smb3/capture_items.py と capture_maps.py を実行してください（%s が無い）" % need)
     shutil.copy(os.path.join(g["cache"], "items.png"), os.path.join(theme, "assets", "items.png"))
+    art(g, os.path.join(theme, "assets"))
     src = os.path.join(g["cache"], "maps"); dst = os.path.join(theme, "assets", "maps"); os.makedirs(dst)
     info = json.load(open(os.path.join(src, "maps.json")))
     for w in info:

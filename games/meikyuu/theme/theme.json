@@ -1,0 +1,17 @@
+{
+  "id": "MeikyuuDS",
+  "type": "theme",
+  "targetProfileId": "MEIKYUU",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "interval": 4,
+  "hideOverlay": true,
+  "meta": {
+    "name": "迷宮組曲 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "隠し扉も楽器も鍵も，本物の絵の全体図で見つかる城の絵本．",
+    "minAppVersion": 1
+  }
+}

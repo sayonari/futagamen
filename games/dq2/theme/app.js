@@ -1,5 +1,5 @@
 /* ドラゴンクエストII 悪霊の神々 2画面目
- *  ちず     … 世界地図（256×256 マス）と現在地・足あと・船の位置・行ったことのある町や洞窟の名前．町や洞窟の中ではその場所の全体図
+ *  ちず     … 世界地図（256×256 マス）と現在地・船の位置・町や洞窟の名前（足あとや，行った・まだの区別は出さない）．町や洞窟の中ではその場所の全体図
  *  つよさ   … 3 人ぶんのレベル・HP・MP・経験値・次のレベルまで・能力，ゴールド・紋章・船・カギ．「てびき」で紋章の集まり具合
  *  どうぐ   … 3 人ぶんの持ち物（E＝装備中）
  *  じゅもん … サマルトリアの王子とムーンブルクの王女が覚えた呪文（戦闘用／移動中用）
@@ -31,41 +31,11 @@
   });
 
   // ---- 保存するもの ----
-  var save = DS.load("dq2_ds", { seen: {}, kills: {}, pw: [], visited: {}, lastWorld: { x: HOME.x, y: HOME.y } });
-  var trails = {}, trailDirty = false, worldTrail = null;
+  var save = DS.load("dq2_ds", { seen: {}, kills: {}, pw: [], lastWorld: { x: HOME.x, y: HOME.y } });
+  delete save.visited;      // 前の版の「行った所」と足あとは捨てる
+  try { Object.keys(localStorage).forEach(function (k) { if (/^dq2_trail_/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
   function persist() { DS.save("dq2_ds", save); }
   function mapSize(m) { return m === 1 ? D.world : D.maps[m]; }
-  // 足あと（保存は 1 マス 1 ビット）
-  function trail(m) {
-    if (trails[m]) return trails[m];
-    var sz = mapSize(m); if (!sz) return null;
-    var t = new Uint8Array(sz[0] * sz[1]), s = DS.load("dq2_trail_" + m, null);
-    if (s) { try { var bin = atob(s); for (var i = 0; i < t.length; i++) t[i] = (bin.charCodeAt(i >> 3) >> (i & 7)) & 1; } catch (e) {} }
-    return (trails[m] = t);
-  }
-  function saveTrails() {
-    if (!trailDirty) return; trailDirty = false;
-    for (var m in trails) if (trails[m].dirty) {
-      var t = trails[m], s = "";
-      for (var i = 0; i < t.length; i += 8) { var b = 0; for (var k = 0; k < 8 && i + k < t.length; k++) if (t[i + k]) b |= 1 << k; s += String.fromCharCode(b); }
-      DS.save("dq2_trail_" + m, btoa(s)); t.dirty = false;
-    }
-  }
-  setInterval(saveTrails, 5000);
-  // 世界地図の足あとは 1 マス 1 画素の絵にしておく（ひろく・ぜんたい表示で 65536 マスを毎回なぞらないため）
-  function worldTrailCanvas() {
-    if (worldTrail) return worldTrail;
-    var t = trail(1), c = document.createElement("canvas"); c.width = D.world[0]; c.height = D.world[1];
-    var x = c.getContext("2d"); x.fillStyle = "#f8d878";
-    for (var i = 0; i < t.length; i++) if (t[i]) x.fillRect(i % D.world[0], (i / D.world[0]) | 0, 1, 1);
-    return (worldTrail = c);
-  }
-  function step(m, x, y) {
-    var sz = mapSize(m), t = trail(m); if (!t || x >= sz[0] || y >= sz[1]) return;
-    var i = y * sz[0] + x; if (t[i]) return;
-    t[i] = 1; t.dirty = true; trailDirty = true;
-    if (m === 1) { var c = worldTrailCanvas().getContext("2d"); c.fillStyle = "#f8d878"; c.fillRect(x, y, 1, 1); }
-  }
 
   // ---- 小物 ----
   var msg = "", msgT = 0;
@@ -218,12 +188,8 @@
         battle.slot[e.s] = e.id; battle.alive[e.s] = !e.dead && e.hp > 0;
       });
     } else if (battle && ++quiet >= 3) { battle = null; peek = false; }
-    // 足あと・行った場所
-    if (sz && !bt && !battle && V.px < sz[0] && V.py < sz[1]) {
-      step(m, V.px, V.py);
-      if (m === 1) { if (save.lastWorld.x !== V.px || save.lastWorld.y !== V.py) save.lastWorld = { x: V.px, y: V.py }; }
-      else if (!save.visited[m]) { save.visited[m] = 1; persist(); }
-    }
+    // 町から世界地図を見たときの現在地
+    if (m === 1 && !bt && !battle && V.px < sz[0] && V.py < sz[1]) save.lastWorld = { x: V.px, y: V.py };
     // ふっかつのじゅもん：つなぎ合わせた読みが 4 回（約 0.4 秒）変わらなかったら控える（表示の途中を拾わないため）
     mergePw(visiblePw(V));
     var pw = pwString();
@@ -265,10 +231,10 @@
     g.fillStyle = b ? "#fff" : "#f83800"; g.fillRect(cx, cy, d, d);
     g.fillStyle = b ? "#f83800" : "#fff"; g.fillRect(cx + 1, cy + 1, d - 2, d - 2);
   }
-  // 町・洞窟の印（ひろく・ぜんたい用）：行ったことがあれば黄，まだなら灰
-  function dot(x, y, s, vis) {
+  // 町・洞窟の印（ひろく・ぜんたい用）
+  function dot(x, y, s) {
     var g = DS.g, cx = Math.round(x + s / 2) - 1, cy = Math.round(y + s / 2) - 1;
-    g.fillStyle = "#000"; g.fillRect(cx - 1, cy - 1, 5, 5); g.fillStyle = vis ? "#f8d878" : "#bcbcbc"; g.fillRect(cx, cy, 3, 3);
+    g.fillStyle = "#000"; g.fillRect(cx - 1, cy - 1, 5, 5); g.fillStyle = "#f8d878"; g.fillRect(cx, cy, 3, 3);
   }
   function shipMark(x, y, s) {      // 船の位置（水色のひし形）
     var g = DS.g, cx = Math.round(x + s / 2), cy = Math.round(y + s / 2);
@@ -281,7 +247,6 @@
     var w = DS.textW(s) + 4, x = Math.max(0, Math.min(W - w, Math.round(cx - w / 2)));
     DS.g.fillStyle = "rgba(0,0,0,.72)"; DS.g.fillRect(x, y, w, 17); T(s, x + 2, y + 8, "w");
   }
-  function visitedPlace(p) { for (var i = 0; i < p.ms.length; i++) if (save.visited[p.ms[i]]) return p.ms[i]; return -1; }
   function nearest(px, py) {
     var best = null, bd = 1e9;
     PLACES.forEach(function (p) { var d = Math.abs(p.x - px) + Math.abs(p.y - py); if (d < bd) { bd = d; best = p; } });
@@ -332,20 +297,6 @@
     }
     var f = function (tx, ty) { return [ox + (tx * 16 - sx) * scale, oy + (ty * 16 - sy) * scale]; };
     f.scale = scale; f.x0 = Math.floor(sx / 16); f.y0 = Math.floor(sy / 16); f.x1 = Math.min(sz[0] - 1, Math.ceil((sx + vw) / 16)); f.y1 = Math.min(sz[1] - 1, Math.ceil((sy + vh) / 16));
-    // 足あと
-    var cs = 16 * scale;
-    if (m === 1 && scale < 1) {
-      g.globalAlpha = 0.9; g.drawImage(worldTrailCanvas(), sx / 16, sy / 16, vw / 16, vh / 16, ox, oy, vw * scale, vh * scale); g.globalAlpha = 1;
-    } else {
-      var t = trail(m), d = Math.max(1.5, 4 * scale);
-      if (t) {
-        g.fillStyle = "rgba(248,216,120,.85)";
-        for (var ty = f.y0; ty <= f.y1; ty++) for (var tx = f.x0; tx <= f.x1; tx++) if (t[ty * sz[0] + tx]) {
-          var p = f(tx, ty), qx = p[0] + (cs - d) / 2, qy = p[1] + (cs - d) / 2;
-          if (qx >= ox && qy >= oy && qx < ox + vw * scale && qy < oy + vh * scale) g.fillRect(qx, qy, d, d);
-        }
-      }
-    }
     return f;
   }
   function drawMap(V) {
@@ -357,9 +308,9 @@
       var side = zoom === 2, f = drawMapImage(1, px, py, side ? 178 : W), cs = 16 * f.scale;
       PLACES.forEach(function (p) {
         if (p.x < f.x0 || p.x > f.x1 || p.y < f.y0 || p.y > f.y1) return;
-        var q = f(p.x, p.y), vm = visitedPlace(p);
-        if (zoom === 0) { if (q[1] + 16 < infoY - 16) label(vm >= 0 ? placeName(vm) : "？", q[0] + 8, q[1] + 16); }
-        else dot(q[0], q[1], cs, vm >= 0);
+        var q = f(p.x, p.y);
+        if (zoom === 0) { if (q[1] + 16 < infoY - 16) label(placeName(p.ms[0]), q[0] + 8, q[1] + 16); }
+        else dot(q[0], q[1], cs);
       });
       if ((V.flags & 2) && !(V.flags & 4) && V.shipx >= f.x0 && V.shipx <= f.x1 && V.shipy >= f.y0 && V.shipy <= f.y1) { var qs = f(V.shipx, V.shipy); shipMark(qs[0], qs[1], cs); }
       var q0 = f(px, py); marker(q0[0], q0[1], Math.round(cs));
@@ -372,14 +323,12 @@
         T(dx < 0 ? "にし" : "ひがし", x + 8, VIEW_Y + 62); R(Math.abs(dx), x + 124, VIEW_Y + 62);
         var nr = nearest(px, py);
         T("ちかく", x + 8, VIEW_Y + 86, "y");
-        if (nr) { var vm2 = visitedPlace(nr), nm = vm2 >= 0 ? placeName(vm2) : "？？？"; T(nm.slice(0, 15), x + 8, VIEW_Y + 102); }
+        if (nr) T(placeName(nr.ms[0]).slice(0, 15), x + 8, VIEW_Y + 102);
         if (V.flags & 2) {
           T("ふね", x + 8, VIEW_Y + 126, "c");
           if (V.flags & 4) T("のっている", x + 32, VIEW_Y + 126);
           else { var sdx = V.shipx - px, sdy = V.shipy - py; T((sdy < 0 ? "きた" : "みなみ") + Math.abs(sdy), x + 8, VIEW_Y + 142); T((sdx < 0 ? "にし" : "ひがし") + Math.abs(sdx), x + 68, VIEW_Y + 142); }
         }
-        var t = trail(1), n = 0; if (t) for (var i = 0; i < t.length; i++) n += t[i];
-        T("あしあと", x + 8, VIEW_Y + 160, "y"); R(n, x + 124, VIEW_Y + 160);
       }
       DS.rect(0, infoY, W, 17, "#000");
       if (known) { T("せかいちず", 4, infoY + 8, "y"); btn("here", W - 64, infoY - 3, 64, "もどる", "c"); }
@@ -577,11 +526,10 @@
       for (c = 0; c < 3; c++) ["st", "mhp", "mmp", "exl", "exh", "str", "agi", "atk", "def", "hp", "mp", "lv"].forEach(function (n) { d[n + c] = 0; });
       for (k in d) if (!(k in V)) V[k] = d[k];
       if (DS.q.get("demo")) {       // 画面確認用の仮の記録（?demo=1）
-        save = { seen: { 1: 5, 2: 3, 4: 2, 14: 1, 17: 1 }, kills: { 1: 9, 2: 3, 17: 2 }, visited: { 3: 1, 5: 1, 6: 1 }, lastWorld: { x: 200, y: 56 },
+        save = { seen: { 1: 5, 2: 3, 4: 2, 14: 1, 17: 1 }, kills: { 1: 9, 2: 3, 17: 2 }, lastWorld: { x: 200, y: 56 },
                  pw: [{ s: "あいうえおかきくけこさしすせそたちつ", t: 1798300800000, lv: 1, g: 0, m: 6 },
                       { s: "なにぬねのはひふへほまみむめもやゆよらりるれろわあいうえおかきくけこさしすせそたちつてとなにぬねのはひふ", t: 1798214400000, lv: 12, g: 1234, m: 12 }] };
-        persist = function () {}; trails = {}; trailDirty = false; worldTrail = null;
-        var t = (trails[1] = new Uint8Array(65536)); for (var x = 168; x < 215; x++) t[59 * 256 + x] = 1; for (var y = 50; y < 60; y++) t[y * 256 + 168] = 1;
+        persist = function () {};
       }
     },
     update: update,
@@ -605,7 +553,6 @@
       else if (id === "pwprev") pwSel = Math.max(0, pwSel - 1);
       else if (id === "pwnext") pwSel = Math.min(save.pw.length - 1, pwSel + 1);
       else if (id && id.indexOf("mon:") === 0) sel = +id.slice(4);
-    },
-    closed: saveTrails
+    }
   });
 })();

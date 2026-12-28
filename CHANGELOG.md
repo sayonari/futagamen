@@ -1,5 +1,13 @@
 # Changelog / 変更履歴
 
+## 0.2.0 (2026-12-28)
+
+- New lower screen: *Milon's Secret Castle*. Hidden doors, music boxes, keys and shops on a full map, with three levels of hints. 125 games are now supported. / 新しい下画面：『迷宮組曲』．隠し扉，音符の箱，鍵，店が全体図で見える（ヒントは3段階）．対応は 125 本に．
+- Redrawn lower screens: *Super Mario Bros.* (a shelf for four items, what is ahead), *Mega Man 2* (the whole screen takes the weapon's color, E-Tank by touch), *The Legend of Zelda*, *Dragon Quest* (writes your password down and types it back in) and *Tetris*. / 作り直し：『スーパーマリオ』（アイテムの棚が4つに，この先の図），『ロックマン2』（武器の色に染まる，E缶もタッチで），『ゼルダの伝説』，『ドラゴンクエスト』（じゅもんを書き留め，入力まで代わりにする），『テトリス』．
+- Redrawn: *Tenkaichi Bushi Keru Naguru* as a travel scroll, with a dotted route to where you are heading and the moves that will come out at your range. / 作り直し：『天下一武士 ケルナグール』を，武者修行の道中記に．めざす所までの道のりと，いまの間合いで出る技が見える．
+- Redrawn: *Super Mario Bros. 3* (a stage with your item box), *Kirby's Adventure* (swap three stored abilities), *The Tower of Druaga* (a tower and a scroll that tell how to make each treasure appear, with a countdown) and *Xevious* (a radar that finds hidden Sols). / 作り直し：『スーパーマリオ3』（芝居の舞台と持ち物の箱），『星のカービィ』（3つの能力をさわって入れ替え），『ドルアーガの塔』（宝箱の出し方と「あと1匹」），『ゼビウス』（隠れソルを見つけるレーダー）．
+- Maps no longer mark where you have been. Role-playing games show the whole map and place names from the start. / 地図から足跡をなくし，RPG などは，はじめから全体と地名が見えるように．
+
 ## 0.1.1 (2026-12-28)
 
 - Fixed: the dedicated lower screens of Rockman 3, 4, 5 and 6 could not be prepared on Android. / 修正：Android で，ロックマン3〜6の専用の下画面が作れなかった．

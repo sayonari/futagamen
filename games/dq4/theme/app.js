@@ -1,11 +1,11 @@
 /* ドラゴンクエストIV 2画面目
  *  全メモリが読める環境（DS.ext．自前アプリと Mac の試し遊び）：
- *   ちず     … 世界地図（本物の絵）と現在地・足あと・町の名前．町や洞窟の中は，本体のメモリから描いた本物の地図（屋根の中も見える）
+ *   ちず     … 世界地図（本物の絵）と現在地・町の名前（足あとや，行った・まだの区別は出さない）．町や洞窟の中は，本体のメモリから描いた本物の地図（屋根の中も見える）
  *   つよさ   … 全員（馬車の中も）のレベル・HP・MP・能力・経験値
  *   もちもの … 全員の持ち物（E＝装備中）とゴールド
  *   じゅもん … 覚えた呪文（タッチで人を切り替え）
  *   ずかん   … 出会った敵・倒した数・見た最大 HP
- *   きろく／しるし … 章・歩数・足あと／自分で付ける目印
+ *   きろく／しるし … 章・歩数／自分で付ける目印
  *   戦闘中は自動で「たたかい」画面（敵の名前と 1 体ごとの HP，味方の HP・MP）に切り替わる
  *  従来の環境（$0000〜$07FF だけ）：つよさ等は $6000〜 にあって読めないので，ちず・きろく・しるし・せつめい だけ
  * 名前の表・世界地図の絵・入口の一覧は build.py が ROM から作る assets/（world.png，data.js＝window.DQ4）を使う．
@@ -25,18 +25,11 @@
   function mapLabel(m, s) { return (MAPN[m] ? MAPN[m] + " " : "") + "マップ" + m + "‥" + s; }
 
   // ---- 保存するもの ----
-  var save = DS.load("dq4_ds", { visited: {}, pins: [], stepsW: 0, stepsS: 0, nights: 0 });
+  var save = DS.load("dq4_ds", { pins: [], stepsW: 0, stepsS: 0, nights: 0 });
+  delete save.visited; try { localStorage.removeItem("dq4_trail_w"); } catch (e) {}      // 前の版の「行った所」と世界地図の足あとは捨てる
   ["seen", "kills", "maxhp"].forEach(function (k) { if (!save[k]) save[k] = {}; });
   function persist() { DS.save("dq4_ds", save); }
-  var wtrail = null, wdirty = false, wcount = 0;
-  function worldTrail() {
-    if (wtrail) return wtrail;
-    wtrail = new Uint8Array(D.world[0] * D.world[1]);
-    var s = DS.load("dq4_trail_w", null);
-    if (s) { try { var bin = atob(s); for (var i = 0; i < bin.length && i < wtrail.length; i++) { wtrail[i] = bin.charCodeAt(i); wcount += wtrail[i] ? 1 : 0; } } catch (e) {} }
-    return wtrail;
-  }
-  // 町・洞窟の中：歩いたマスの一覧（y*256+x）をマップごとに持つ
+  // 町・洞窟の絵が読めない環境（DS.ext でない）だけ：歩いたマスの一覧（y*256+x）をマップごとに持ち，地図の代わりにする
   var strails = {}, sdirty = {};
   function subTrail(key) {
     if (strails[key]) return strails[key];
@@ -45,7 +38,6 @@
     return (strails[key] = t);
   }
   function saveTrails() {
-    if (wdirty) { wdirty = false; var s = "", t = wtrail; for (var i = 0; i < t.length; i++) s += String.fromCharCode(t[i]); DS.save("dq4_trail_w", btoa(s)); }
     for (var k in sdirty) { DS.save("dq4_trail_" + k, strails[k].list); }
     sdirty = {};
   }
@@ -171,17 +163,13 @@
     if (!loc || !settled) return;
     if (DS.ext && loc !== "world") Live.update(V);
     if (loc === "world") {
-      var t = worldTrail(), i = V.wy * D.world[0] + V.wx;
-      if (!t[i]) { t[i] = 1; wdirty = true; wcount++; }
       if (last && last.loc === "world" && Math.abs(sgnd(V.wx - last.x)) + Math.abs(sgnd(V.wy - last.y)) === 1) save.stepsW++;
       last = { loc: "world", x: V.wx, y: V.wy };
       var p = l === "world" && !DS.ext ? readPhase(V) : "";
       if (p && p === phCand) phCount++; else { phCand = p; phCount = p ? 1 : 0; }
       if (p && phCount === 3) setPhase(p);
     } else {
-      var st = subTrail(key), v = (V.py << 8) | V.px;
-      if (!st.set[v]) { st.set[v] = 1; st.list.push(v); sdirty[key] = 1; }
-      if (!save.visited[key]) { save.visited[key] = 1; persist(); }
+      if (!DS.ext) { var st = subTrail(key), v = (V.py << 8) | V.px; if (!st.set[v]) { st.set[v] = 1; st.list.push(v); sdirty[key] = 1; } }
       if (last && last.loc === key && Math.abs(sgnd(V.px - last.x)) + Math.abs(sgnd(V.py - last.y)) === 1) save.stepsS++;
       last = { loc: key, x: V.px, y: V.py };
       phCand = ""; phCount = 0;
@@ -240,10 +228,10 @@
     g.fillStyle = "#fff"; g.fillRect(x - 1, y - 8, 1, 9);
     g.fillStyle = on ? "#f83800" : "#3cbcfc"; g.fillRect(x, y - 8, 6, 4);
   }
-  function dot(x, y, s, vis) {
+  function dot(x, y, s) {
     var g = DS.g; x = Math.round(x); y = Math.round(y);
-    if (s >= 7) { g.fillStyle = vis ? "#f8d878" : "#fff"; g.fillRect(x - 1, y - 1, s + 2, 1); g.fillRect(x - 1, y + s, s + 2, 1); g.fillRect(x - 1, y - 1, 1, s + 2); g.fillRect(x + s, y - 1, 1, s + 2); return; }
-    g.fillStyle = "#000"; g.fillRect(x - 1, y - 1, 5, 5); g.fillStyle = vis ? "#f8d878" : "#fff"; g.fillRect(x, y, 3, 3);
+    if (s >= 7) { g.fillStyle = "#f8d878"; g.fillRect(x - 1, y - 1, s + 2, 1); g.fillRect(x - 1, y + s, s + 2, 1); g.fillRect(x - 1, y - 1, 1, s + 2); g.fillRect(x + s, y - 1, 1, s + 2); return; }
+    g.fillStyle = "#000"; g.fillRect(x - 1, y - 1, 5, 5); g.fillStyle = "#f8d878"; g.fillRect(x, y, 3, 3);
   }
   function btn(id, x, y, w, label, c) {
     DS.frame(x, y, w, 20, c || "w", "#000"); DS.ctext(label, x + w / 2, y + 9, c || "w"); DS.hit(id, x, y, w, 20);
@@ -263,12 +251,6 @@
     var f = function (tx, ty) { return [ox + (tx - sx) * cs, oy + (ty - sy) * cs]; };
     f.cs = cs; f.x0 = Math.floor(sx); f.y0 = Math.floor(sy); f.x1 = Math.min(n - 1, Math.ceil(sx + vw)); f.y1 = Math.min(n - 1, Math.ceil(sy + vh));
     f.inside = function (q) { return q[0] >= ox && q[1] >= oy && q[0] < ox + vw * cs && q[1] < oy + vh * cs; };
-    var t = worldTrail(), d = Math.max(1, cs / 4);
-    g.fillStyle = "rgba(248,56,0,.9)";
-    for (var ty = f.y0; ty <= f.y1; ty++) for (var tx = f.x0; tx <= f.x1; tx++) if (t[ty * n + tx]) {
-      var p = f(tx, ty), qx = p[0] + (cs - d) / 2, qy = p[1] + (cs - d) / 2;
-      if (f.inside([qx, qy])) g.fillRect(qx, qy, d, d);
-    }
     return f;
   }
   function bearing(fx, fy, tx, ty) {
@@ -278,17 +260,16 @@
     if (dx) s += (s ? " " : "") + (dx < 0 ? "にし" : "ひがし") + Math.abs(dx);
     return s;
   }
-  function been(m) { for (var k in save.visited) if (+k.split("_")[0] === m) return true; return false; }
   function drawWorld(V) {
     var px = V.wx, py = V.wy, infoY = H - DS.TAB_H - 17;
     var side = zoom === 2, f = drawWorldImage(px, py, side ? 180 : W), cs = f.cs;
     D.places.forEach(function (p) {
       if (p.x < f.x0 || p.x > f.x1 || p.y < f.y0 || p.y > f.y1) return;
-      var q = f(p.x, p.y), vis = been(p.m);
+      var q = f(p.x, p.y);
       if (!f.inside(q)) return;
-      if (zoom === 0) { if (q[1] + 16 < infoY - 16) label(vis ? (MAPN[p.m] || p.k || "マップ" + p.m) : "？", q[0] + 8, q[1] + 16); }
-      else if (zoom === 1) dot(q[0], q[1], Math.round(cs), vis);
-      else if (vis) dot(q[0] - 1, q[1] - 1, 3, vis);
+      if (zoom === 0) { if (q[1] + 16 < infoY - 16) label(MAPN[p.m] || p.k || "？", q[0] + 8, q[1] + 16); }
+      else if (zoom === 1) dot(q[0], q[1], Math.round(cs));
+      else dot(q[0] - 1, q[1] - 1, 3);
     });
     save.pins.forEach(function (p, i) { var q = f(p.x, p.y); if (f.inside(q)) flag(q[0], q[1], cs, i === pinSel); });
     var q0 = f(px, py); marker(q0[0], q0[1], Math.round(cs));
@@ -296,11 +277,10 @@
       var x = 184; DS.frame(x, VIEW_Y + 1, W - x - 2, VIEW_H - 19, "w");
       T("げんざいち", x + 8, VIEW_Y + 12, "y");
       T("よこ", x + 8, VIEW_Y + 30, "c"); R(px, x + 96, VIEW_Y + 30); T("たて", x + 8, VIEW_Y + 46, "c"); R(py, x + 96, VIEW_Y + 46);
-      T("あしあと", x + 8, VIEW_Y + 70, "y"); R(wcount, x + 96, VIEW_Y + 86);
-      T("しるし", x + 8, VIEW_Y + 110, "y");
+      T("しるし", x + 8, VIEW_Y + 70, "y");
       var pn = save.pins[pinSel];
-      if (pn) { DS.sys((pinSel + 1) + " 番まで", x + 60, VIEW_Y + 104, 10, "g"); var b = bearing(px, py, pn.x, pn.y).split(" "); T(b[0], x + 8, VIEW_Y + 128); if (b[1]) T(b[1], x + 8, VIEW_Y + 144); }
-      else T("なし", x + 8, VIEW_Y + 128, "g");
+      if (pn) { DS.sys((pinSel + 1) + " 番まで", x + 60, VIEW_Y + 64, 10, "g"); var b = bearing(px, py, pn.x, pn.y).split(" "); T(b[0], x + 8, VIEW_Y + 88); if (b[1]) T(b[1], x + 8, VIEW_Y + 104); }
+      else T("なし", x + 8, VIEW_Y + 88, "g");
     }
     DS.rect(0, infoY, W, 17, "#000");
     if (loc !== "world") { T("せかいちず", 4, infoY + 8, "y"); btn("here", W - 64, infoY - 3, 64, "もどる", "c"); }
@@ -460,17 +440,14 @@
   // ---- きろく ----
   function drawRecord(V) {
     DS.rect(0, VIEW_Y, W, VIEW_H, "#000");
-    var y0 = VIEW_Y + 2, n = 0; for (var k in save.visited) n++;
+    var y0 = VIEW_Y + 2;
     DS.frame(4, y0, 312, 74, "w"); T("あるいた ほすう", 14, y0 + 12, "y");
     T("せかいちず", 14, y0 + 30, "c"); R(save.stepsW, 150, y0 + 30); T("まち・どうくつ", 166, y0 + 30, "c"); R(save.stepsS, 306, y0 + 30);
     T("あわせて", 14, y0 + 50, "c"); R(save.stepsW + save.stepsS, 150, y0 + 50);
     T("よるに なった かず", 166, y0 + 50, "c"); R(save.nights, 306, y0 + 50);
-    var y1 = y0 + 78; DS.frame(4, y1, 312, 58, "w"); T("あしあと", 14, y1 + 12, "y");
-    var all = D.world[0] * D.world[1];
-    T("せかいちずの マス", 14, y1 + 30, "c"); R(wcount, 200, y1 + 30); DS.bar(208, y1 + 29, 98, 10, wcount, all / 8, "o");
-    T("はいった ばしょ", 14, y1 + 46, "c"); R(n, 200, y1 + 46); T("しるし", 228, y1 + 46, "c"); R(save.pins.length, 306, y1 + 46);
-    var y2 = y1 + 62; DS.frame(4, y2, 312, 52, "w"); T("いま", 14, y2 + 12, "y");
-    if (DS.ext && V.misc) DS.sys(CHAPTER[misc(V, 0x615A)] || "", 306, y1 + 9, 10, "o", "right");
+    var y1 = y0 + 78; DS.frame(4, y1, 312, 30, "w");
+    DS.sys(DS.ext && V.misc ? CHAPTER[misc(V, 0x615A)] || "" : "", 14, y1 + 9, 11, "o"); T("しるし", 228, y1 + 14, "c"); R(save.pins.length, 306, y1 + 14);
+    var y2 = y1 + 34; DS.frame(4, y2, 312, 52, "w"); T("いま", 14, y2 + 12, "y");
     if (!loc) T("‥‥", 60, y2 + 12, "g");
     else {
       T(loc === "world" ? "せかいちず" : mapLabel(V.map, V.sub), 60, y2 + 12);
@@ -512,7 +489,7 @@
     var y0 = VIEW_Y + 2;
     DS.frame(4, y0, 312, 190, "w");
     DS.sys("この画面で出せるもの", 14, y0 + 8, 11, "y");
-    var n = DS.sysWrap("世界地図と現在地，足あと，昼夜（世界地図にいるとき），町や洞窟の中で歩いた所の見取り図，歩数，自分で付ける「しるし」．", 14, y0 + 24, 292, 10, "w", 14);
+    var n = DS.sysWrap("世界地図と現在地，昼夜（世界地図にいるとき），町や洞窟の中で歩いた所の見取り図，歩数，自分で付ける「しるし」．", 14, y0 + 24, 292, 10, "w", 14);
     var y = y0 + 30 + n * 14;
     DS.sys("出せないもの", 14, y, 11, "y");
     DS.sysWrap("つよさ（レベル・HP・MP・装備・持ち物・呪文），ゴールド，章，戦闘中の敵の名前や HP．\nこのゲームはこれらを電池バックアップ用のメモリに置いていて，2画面目から読める範囲（本体のメモリ 2KB）には入っていません．読めない値を推測で表示することはしていません．\n町や洞窟の絵も読めないため，中の地図は「歩いた所」だけを並べた見取り図です．", 14, y + 16, 292, 10, "w", 14);
@@ -535,13 +512,10 @@
     init: function (V) {
       var d = { map: 0, sub: 0, wx: 0, wy: 0, px: 0, py: 0, cx: 0, cy: 0, dir: 2, pal0: 0, pal1: 0, pal4: 0, pal5: 0, pal6: 0 };
       for (var k in d) if (!(k in V)) V[k] = d[k];
-      worldTrail();
       if (DS.q.get("demo")) {       // 画面確認用の仮の記録（?demo=1）
-        save = { visited: { "2_0": 1, "2_1": 1 }, stepsW: 312, stepsS: 148, nights: 2,
+        save = { stepsW: 312, stepsS: 148, nights: 2,
                  pins: [{ x: 164, y: 46, m: 2, s: 0, t: 1798300800000 }, { x: 150, y: 60, m: -1, s: 0, t: 1798304400000 }, { x: 100, y: 100, m: -1, s: 0, t: 1798308000000 }] };
-        persist = function () {}; wdirty = false; wcount = 0;
-        wtrail = new Uint8Array(D.world[0] * D.world[1]);
-        for (var x = 150; x <= 164; x++) { wtrail[46 * 256 + x] = 1; wcount++; } for (var y = 47; y <= 60; y++) { wtrail[y * 256 + 150] = 1; wcount++; }
+        persist = function () {};
         var st = (strails["2_0"] = { set: {}, list: [] });
         for (var yy = 10; yy <= 29; yy++) st.list.push((yy << 8) | 19); for (var xx = 14; xx <= 18; xx++) st.list.push((29 << 8) | xx); for (yy = 30; yy <= 41; yy++) st.list.push((yy << 8) | 14);
         saveTrails = function () {};

@@ -1,4 +1,11 @@
 window.DS_EN = {
+  "武器": "Weapons", "パスワード": "Password", "ロックマン": "Mega Man", "この面のボス　{}": "Boss: {}", "ワイリーステージ": "Wily stage",
+  "◎ 効く！": "◎ WEAK!", "○ 効く": "○ Good", "効く！": "Weak!", "{} は回復": "{} heals", "E缶 なし": "None",
+  "さわった しゅんかんに 持ちかえ！": "Tap a weapon. Switch instantly!", "ステージが はじまると，ポーズせずに 武器をえらべます": "Pick weapons in a stage without pausing.",
+  "E缶は ポーズ画面で つかいます": "Use E-tanks from the pause menu", "E缶を 持っていません": "No E-tanks", "体力は 満タンです": "Health is already full",
+  "もう一度 さわると E缶を つかう": "Tap again to use an E-tank", "体力が 満タンに なった！": "Health restored!",
+  "のこり # 体": "# left", "全部 撃破！": "All beaten!", "効く武器": "Weak to", "持ってる": "Owned", "まだ": "Not yet", "たおすと もらえる": "You win",
+  "ここでのミス": "Misses here", "ミスの合計": "All misses", "持ちかえた回数": "Switches", "ボスを倒すか E缶を取ると 自動で変わります": "Updates when you beat a boss or get an E-tank.",
   "ミス": "Miss",
   "ボス": "Boss",
   "残機": "Lives",

@@ -64,7 +64,6 @@ window.DS_EN = {
   "ぜんたい": "Whole",
   "ふね": "Ship",
   "のっている": "Aboard",
-  "あしあと": "Trail",
   "もどる": "Back",
   "たいよう": "Sun",
   "ほし": "Star",

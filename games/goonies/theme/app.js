@@ -1,6 +1,6 @@
 /* グーニーズ（ファミコン版） 2画面目
  *  MAP    … 今いるエリアの全体図（ゲーム自身に描かせて撮った絵）と現在地．タッチで ぜんたい ⇔ ちかく．
- *            行ったページは明るく，まだのページは暗く．やられた場所に赤い印．ヒントを見せているときは隠しアイテム・牢屋の中身も出る
+ *            はじめから全部を同じ明るさで見せる．やられた場所に赤い印．ヒントを見せているときは隠しアイテム・牢屋の中身も出る
  *  ITEM   … なかま・鍵・爆弾・パチンコ・ダイヤ・体力，隠しアイテム 7 種（タッチで説明）
  *  HINT   … この面の隠しアイテムの出し方（押すボタン）と一覧，牢屋の中身．「ヒントをかくす／見せる」
  *  RECORD … 面ごとの記録（出口を開けた回数，そのときの残りタイムの最高，やられた回数，なかまを助けたか）
@@ -11,7 +11,8 @@
   var W = 320, H = 240, TOP = 20, VIEW_B = H - DS.TAB_H, VH = VIEW_B - TOP;
   var D = window.GOONIES_DATA || { areas: {}, icons: [], btn: [[], []] }, T = window.GOONIES_TEXT;
   var TABS = ["MAP", "ITEM", "HINT", "RECORD"], tab = +(DS.q.get("tab") || 0), zoom = +(DS.q.get("zoom") || 0);
-  var save = DS.load("goonies_ds", null) || { hide: true, seen: {}, dead: {}, deaths: {}, clear: {}, best: {}, rescued: {}, total: 0 };
+  var save = DS.load("goonies_ds", null) || { hide: true, dead: {}, deaths: {}, clear: {}, best: {}, rescued: {}, total: 0 };
+  delete save.seen;      // 前の版の「行ったページ」は捨てる
   var reveal = {}, sel = DS.q.get("sel") ? +DS.q.get("sel") : -1, prev = null, resetArm = 0, lastTime = 0, imgs = {}, dirty = false;
   var MAXLIFE = 23;
 
@@ -70,11 +71,7 @@
   function update(V, first) {
     var now = { g: inGame(V), area: V.area, lives: V.lives, goonies: V.goonies, mode: V.mode, pos: playerPos(V), exit: V.exit, time: timeOf(V) };
     if (now.g) {
-      var a = V.area, S = save.seen[a] || (save.seen[a] = {});
-      if (V.mode === 5) {
-        if (!S[V.page]) { S[V.page] = 1; dirty = true; }
-        if (V.scroll > 0 && !S[V.page + 1]) { S[V.page + 1] = 1; dirty = true; }
-      }
+      var a = V.area;
       if (prev && prev.g && !first) {
         // やられた：残り人数が 1 減った（最後の 1 人は 0 → 255）
         if (V.lives === prev.lives - 1 || (prev.lives === 0 && V.lives === 255)) {
@@ -121,7 +118,7 @@
     DS.rect(0, TOP, W, VH, "#000");
     if (!inGame(V) || !A) { DS.sys("ゲームが始まると，面の全体図が出ます", W / 2, 100, 11, "g", "center"); return; }
     if (!im) return;
-    var pos = playerPos(V), sc, ox, oy, a = V.area, seen = save.seen[a] || {};
+    var pos = playerPos(V), sc, ox, oy, a = V.area;
     if (zoom === 0) {                    // ぜんたい：エリア全部が入る縮尺
       sc = Math.min(W / A.w, (VH - 12) / A.h, 1); ox = Math.round((W - A.w * sc) / 2); oy = TOP + Math.round((VH - 12 - A.h * sc) / 2);
     } else {                             // ちかく：等倍で，今いる段を中心に
@@ -132,11 +129,6 @@
     }
     g.save(); g.beginPath(); g.rect(0, TOP, W, VH); g.clip();
     g.imageSmoothingEnabled = sc < 1; g.drawImage(im, 0, 0, A.w, A.h, ox, oy, A.w * sc, A.h * sc); g.imageSmoothingEnabled = false;
-    var k, p;
-    for (k in A.pages) {                 // まだ行っていないページは暗く
-      if (seen[k]) continue; p = A.pages[k];
-      g.fillStyle = "rgba(0,0,0,0.55)"; g.fillRect(ox + p[0] * sc, oy + p[1] * sc, 256 * sc + 0.5, A.ph * sc + 0.5);
-    }
     if (A.back && A.front && zoom === 0) {   // 表と裏の境
       var by = Math.round(oy + A.front * A.ph * sc);
       g.fillStyle = DS.COLORS.p; for (var bx = 0; bx < W; bx += 6) g.fillRect(bx, by, 3, 1);
@@ -162,7 +154,7 @@
         g.fillStyle = "#000"; g.fillRect(x - 3, y - 3, 7, 7); g.fillStyle = ct === 1 ? DS.COLORS.o : ct === 2 ? "#fff" : DS.COLORS.g; g.fillRect(x - 2, y - 2, 5, 5);
       });
     }
-    (save.dead[a] || []).forEach(function (d) {   // やられた場所
+    (save.dead[a] || []).slice(-8).forEach(function (d) {   // やられた場所（地図が汚れないよう，新しい 8 か所だけ）
       var x = Math.round(ox + d[0] * sc), y = Math.round(oy + d[1] * sc);
       g.fillStyle = DS.COLORS.r; for (var i = -2; i <= 2; i++) { g.fillRect(x + i, y + i, 1, 1); g.fillRect(x + i, y - i, 1, 1); }
     });
@@ -288,9 +280,7 @@
       DS.sys(hasG ? (save.rescued[a] ? "助けた" : "まだ") : "", 312, yy, 10, save.rescued[a] ? "o" : "d", "right");
     }
     y += 9 * 15 + 4;
-    var pages = 0, all = 0, k, k2; for (k in save.seen) for (k2 in save.seen[k]) pages++;
-    for (k in D.areas) for (k2 in D.areas[k].pages) all++;
-    DS.sys("やられた回数 合計 " + save.total + "　　行ったページ " + pages + " / " + all, 8, y, 10, "w");
+    DS.sys("やられた回数 合計 " + save.total, 8, y, 10, "w");
     sysButton("reset", 226, y + 14, 90, 22, resetArm ? "もう1回で消す" : "記録を消す", resetArm > 0);
     if (inGame(V)) DS.sys("周回 " + (V.round + 1) + " 周目　点数 " + score(V), 8, y + 18, 10, "g");
   }
@@ -326,7 +316,7 @@
       else if (id === "reveal") reveal[DS.V.area] = true;
       else if (id.indexOf("bag:") === 0) { var i = +id.slice(4); sel = sel === i ? -1 : i; }
       else if (id === "reset") {
-        if (resetArm > 0) { save.seen = {}; save.dead = {}; save.deaths = {}; save.clear = {}; save.best = {}; save.rescued = {}; save.total = 0; resetArm = 0; persist(); }
+        if (resetArm > 0) { save.dead = {}; save.deaths = {}; save.clear = {}; save.best = {}; save.rescued = {}; save.total = 0; resetArm = 0; persist(); }
         else resetArm = 45;
       }
     }

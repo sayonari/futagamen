@@ -82,7 +82,7 @@ def write():
     nes.run(10); S = nes.save_state(); v = values(nes); frames = []
     # 道具タブの各マスの中心（app.js の配置と同じ）
     for i, slot in enumerate([0, 1, 2, 4, 5, 6, 7, 8]):
-        x, y = 6 + (i & 3) * 48 + 23, 13 + 17 + (i >> 2) * 43 + 20
+        x, y = 10 + (i & 3) * 58 + 27, 24 + (i >> 2) * 55 + 25
         r = shotmod.shot("zelda", os.path.join(SH, "write_tap%d.png" % slot), "tab=2", json.dumps([{"v": v}, {"v": {}}, {"tap": [x, y]}]))
         nes.load_state(S); nes.run(1)
         for addr, val in r["writes"]: nes.poke(addr, val)
@@ -90,9 +90,15 @@ def write():
         print("マス %d → 書き込み %s → $0656=%d" % (slot, " ".join("%04X=%02X" % (x_, y_) for x_, y_ in r["writes"]), nes.ram[0x656]))
         assert r["writes"] == [[0x656, slot]]
         frames.append(np.concatenate([a[:64], b[64:]]))
+    # 地図・迷宮の下に並ぶ道具袋からも同じように持ち替えられる
+    for tab in (0, 1):
+        for i, slot in enumerate([0, 1, 2, 4, 5, 6, 7, 8]):
+            r = shotmod.shot("zelda", os.path.join(SH, "write_belt.png"), "tab=%d" % tab, json.dumps([{"v": v}, {"v": {}}, {"tap": [5 + i * 39 + 18, 180]}]))
+            assert r["writes"] == [[0x656, slot]], (tab, slot, r["writes"])
+    print("地図・迷宮の画面の道具袋からの持ち替え 16 通り 一致")
     # 持っていない道具は選べない（書き込みが出ない）
     v2 = dict(v); v2["candle"] = 0
-    r = shotmod.shot("zelda", os.path.join(SH, "write_notowned.png"), "tab=2", json.dumps([{"v": v2}, {"v": {}}, {"tap": [6 + 3 * 48 + 23, 50]}]))
+    r = shotmod.shot("zelda", os.path.join(SH, "write_notowned.png"), "tab=2", json.dumps([{"v": v2}, {"v": {}}, {"tap": [10 + 3 * 58 + 27, 49]}]))
     print("持っていない道具をタッチ → 書き込み", r["writes"]); assert r["writes"] == []
     montage(frames, 4, os.path.join("shots", "write_check.png"))
 

@@ -172,7 +172,7 @@
       var w = wall(x, y), wk = walked(x, y), near = walked(x - 1, y) || walked(x + 1, y) || walked(x, y - 1) || walked(x, y + 1);
       if (wk) DS.rect(p[0], p[1], CS, CS, "#3c5c8c");
       else if (w && (near || save.all)) { DS.rect(p[0], p[1], CS, CS, near ? "#a8a8a8" : "#585858"); }
-      else if (!w && near) { DS.rect(p[0], p[1], CS, CS, "#182030"); DS.rect(p[0] + 3, p[1] + 3, 3, 3, "#3c5c8c"); }      // 見えているがまだ歩いていない
+      else if (!w && near) { DS.rect(p[0], p[1], CS, CS, "#20304c"); }      // 見えているがまだ歩いていない
       else if (!w && save.all) DS.rect(p[0], p[1], CS, CS, "#101828");
       var ow = ONEWAY[x + "," + y];
       if (ow !== undefined && (wk || save.all)) arrow(p[0] + CS / 2, p[1] + CS / 2, ow, 3, "o");

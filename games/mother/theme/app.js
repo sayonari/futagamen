@@ -1,8 +1,8 @@
 /* MOTHER（ファミコン） 2画面目
  *  ちず     … 世界全体（256×256 区画＝建物の中や洞窟も同じ 1 枚の上にある）の本物の絵と現在地．タッチで 4 段階に拡大縮小．
- *             行った区域の記録（まだの所は暗くする），町の名前（まだの所は「？」）
+ *             町の名前（行った・まだの区別は出さない）
  *  なかま   … つよさ画面（B ボタン）を開いた人の LV・HP・PP・EX・つよさ・そうび・グッズ・PSI．戦闘中は HP・PP が生の値に変わる
- *  ばしょ   … 行った所の一覧
+ *  ばしょ   … 町や山の一覧と，いまの場所からの方角・遠さ
  *  ずかん   … 出会った敵（出会った数，倒した数，HP・オフェンス・ディフェンス・もらえる EX とお金）
  *  メロディ … 8 つのメロディーの入手状況（つよさ画面を開いたときに更新）と，さがす手がかり
  *  （戦闘中）… 敵の名前と HP，味方の HP・PP・状態．自動で切り替わる
@@ -16,13 +16,12 @@
   var D = window.MOTHER_DATA || { enemies: [], items: [], psi: [], dest: [], ch: [], z2: [], area: "" };
   var W = 320, H = 240, TOP = 13, BOT = H - DS.TAB_H, VH = BOT - TOP;
   var TABS = ["ちず", "なかま", "ばしょ", "ずかん", "メロディ"], tab = +(DS.q.get("tab") || 0);
-  var zoom = +(DS.q.get("zoom") || 1), fogOn = DS.q.get("fog") !== "0";
+  var zoom = +(DS.q.get("zoom") || 1);
   var selChar = DS.q.get("who") !== null ? +DS.q.get("who") : -1, sub = +(DS.q.get("sub") || 0), zpage = +(DS.q.get("page") || 0);
   var battleView = false, wasBattle = false, offN = 0, confirmReset = 0, dirty = false, msg = "", msgT = 0, curFoes = {};
-  function blank() { return { v: 1, seen: "", places: {}, chars: {}, mel: null, melT: 0, zukan: {}, last: null, out: null }; }
+  function blank() { return { v: 1, chars: {}, mel: null, melT: 0, zukan: {}, last: null, out: null }; }
   var store = DS.load("mother_ds", null) || blank();
-  var seen = new Uint8Array(4096);
-  (function () { for (var i = 0; i < 4096 && i < (store.seen || "").length; i++) seen[i] = store.seen.charCodeAt(i) === 49 ? 1 : 0; })();
+  delete store.seen; delete store.places;      // 前の版の「行った所」の記録は捨てる
   var AREA = new Uint8Array(4096);
   (function () { for (var i = 0; i < 4096; i++) AREA[i] = parseInt(D.area.substr(i * 2, 2), 16) || 0; })();
 
@@ -31,7 +30,6 @@
   // 外（地上）にあたる区域：1＝地上，2＝雪の町，$12＝山，$16＝マジカント
   var OUTDOOR = { 1: 1, 2: 1, 18: 1, 22: 1 };
   // 8つの町（マイホーム〜バレンタイン）の場所は，テレポーテーションの行き先の表と，実際に飛んで着いた所で確かめた（teleport_test.py）．
-  // 記録（store.places）は番号で覚えているので，並び順は変えない
   // 場所の表（自分で書いた）：[名前, 区画の左, 上, 右, 下, 区域]．名前はゲームの立て札・行き先の表の呼び方
   var PLACES = [
     ["マザーズデイ", 38, 96, 57, 117, 1], ["シュークリームどうぶつえん", 22, 51, 57, 65, 1], ["マイホーム", 38, 76, 52, 83, 1],
@@ -45,7 +43,7 @@
                  "さばくの うたうサボテン", "マジカントの ちかの ドラゴン", "やまの うえの ロボット イヴ", "やまの いただきの おはか"];
 
   function say(s) { msg = s; msgT = 40; }
-  function persist() { var s = ""; for (var i = 0; i < 4096; i++) s += seen[i] ? "1" : "0"; store.seen = s; DS.save("mother_ds", store); dirty = false; }
+  function persist() { DS.save("mother_ds", store); dirty = false; }
   function hx(o) { return (o < 16 ? "0" : "") + o.toString(16).toUpperCase(); }
   function M(V, o) { return V["m" + hx(o)] | 0; }
   function M2(V, o) { return M(V, o) | M(V, o + 1) << 8; }
@@ -146,15 +144,8 @@
     if (!b && cx >= 0 && cx < 256 && cy >= 32 && cy < 256) {
       var si = (cy >> 2) * 64 + (cx >> 2);
       if (AREA[si] === V.area) {                    // 区域の番号が地図と合うときだけ記録する（場面の切り替え中の値を拾わないため）
-        if (!seen[si]) { seen[si] = 1; dirty = true; fogDirty = true; }
         store.last = { x: P.x >> 4, y: P.y >> 4 };
-        if (OUTDOOR[V.area]) {
-          store.out = { x: P.x, y: P.y };
-          for (i = 0; i < PLACES.length; i++) {
-            var p = PLACES[i];
-            if (p[5] === V.area && cx >= p[1] && cx < p[3] && cy >= p[2] && cy < p[4] && !store.places[i]) { store.places[i] = 1; dirty = true; say(p[0] + " を きろくした"); }
-          }
-        }
+        if (OUTDOOR[V.area]) store.out = { x: P.x, y: P.y };
       }
     }
     var lv = readLive(V, b);
@@ -216,7 +207,7 @@
   }
 
   // ---- 地図 ----
-  var imgs = {}, order = [], fog = null, fogDirty = true;
+  var imgs = {}, order = [];
   function tile(src) {
     var im = imgs[src];
     if (!im) {
@@ -225,16 +216,6 @@
     }
     return im.complete && im.naturalWidth ? im : null;
   }
-  function fogCanvas() {
-    if (!fog) { fog = document.createElement("canvas"); fog.width = fog.height = 64; }
-    if (fogDirty) {
-      var x = fog.getContext("2d"), d = x.createImageData(64, 64);
-      for (var i = 0; i < 4096; i++) d.data[i * 4 + 3] = (!seen[i] && AREA[i]) ? 110 : 0;
-      x.putImageData(d, 0, 0); fogDirty = false;
-    }
-    return fog;
-  }
-  function seenCount() { var n = 0, all = 0; for (var i = 0; i < 4096; i++) if (AREA[i]) { all++; if (seen[i]) n++; } return [n, all]; }
   var ZN = ["ちかく", "ふつう", "ひろく", "ぜんたい"], ZS = [0.5, 0.25, 0.0625, 0.75 / 64];
   function drawMap(g, V) {
     DS.rect(0, TOP, W, VH, "#000");
@@ -244,13 +225,10 @@
     if (zoom === 3) {
       ox = 0; oy = TOP + 4 - 24;                      // 上の 32 行は空なので詰める
       g.drawImage(DS.img.wa, 0, 24, 192, 168, 0, TOP + 4, 192, 168);
-      if (fogOn) g.drawImage(fogCanvas(), 0, 8, 64, 56, 0, TOP + 4, 192, 168);
     } else {
       ox = Math.round(W / 2 - P.x * s); oy = Math.round(TOP + VH / 2 - P.y * s);
-      if (zoom === 2) {
-        g.drawImage(DS.img.ws, ox, oy);
-        if (fogOn) g.drawImage(fogCanvas(), ox, oy, 1024, 1024);
-      } else {
+      if (zoom === 2) g.drawImage(DS.img.ws, ox, oy);
+      else {
         var n = zoom === 0 ? 8 : 4, dir = zoom === 0 ? "assets/z2/" : "assets/z4/";
         for (var ty = 0; ty < n; ty++) for (var tx = 0; tx < n; tx++) {
           var x = ox + tx * 1024, y = oy + ty * 1024;
@@ -265,9 +243,9 @@
       var p = PLACES[i], lx = ox + (p[1] + p[3]) * 32 * s, ly = oy + (p[2] + p[4]) * 32 * s;
       if (lx < -60 || lx > W + 60 || ly < TOP - 10 || ly > BOT) continue;
       if (zoom === 3) {
-        g.fillStyle = store.places[i] ? "#f8d878" : "#9c9c9c"; g.fillRect(Math.round(lx) - 4, Math.round(ly) - 4, 9, 9);
+        g.fillStyle = "#f8d878"; g.fillRect(Math.round(lx) - 4, Math.round(ly) - 4, 9, 9);
         DS.sys(String.fromCharCode(65 + i), Math.round(lx) + 0.5, Math.round(ly) - 4, 8, "#000", "center");
-      } else shadow(store.places[i] ? p[0] : "？", Math.round(lx), Math.round(ly) - 5, zoom === 1 ? 10 : 9, store.places[i] ? "y" : "#d0d0d0", "center");
+      } else shadow(p[0], Math.round(lx), Math.round(ly) - 5, zoom === 1 ? 10 : 9, "y", "center");
     }
     if (ok && !OUTDOOR[V.area] && store.out && zoom >= 2) {          // さいごに外にいた場所（建物の中にいるとき）
       var qx = Math.round(ox + store.out.x * s), qy = Math.round(oy + store.out.y * s);
@@ -280,17 +258,14 @@
     DS.hit("zoom", 0, TOP, W, VH);
     if (zoom === 3) {
       DS.rect(192, TOP, 128, VH, "#000"); DS.rect(192, TOP, 1, VH, "#fff");
-      var sc = seenCount();
-      DS.sys("あるいた ところ " + Math.floor(sc[0] * 100 / Math.max(1, sc[1])) + "%", 196, TOP + 3, 9, "w");
       for (i = 0; i < PLACES.length; i++) {
-        var yy = TOP + 17 + i * 11;
-        DS.sys(String.fromCharCode(65 + i), 196, yy, 9, store.places[i] ? "y" : "g");
-        DS.sys(store.places[i] ? PLACES[i][0] : "？", 206, yy, PLACES[i][0].length > 11 ? 8 : 9, store.places[i] ? "w" : "g");
+        var yy = TOP + 6 + i * 11;
+        DS.sys(String.fromCharCode(65 + i), 196, yy, 9, "y");
+        DS.sys(PLACES[i][0], 206, yy, PLACES[i][0].length > 11 ? 8 : 9, "w");
       }
       DS.sys("はなれた しかくは たてものの なか・どうくつ", 4, TOP + 175, 8, "g");
     }
     DS.rect(2, BOT - 15, 52, 13, "rgba(0,0,0,.75)"); DS.sys("▲ " + ZN[zoom], 5, BOT - 14, 9, "w");
-    if (zoom >= 2) { DS.rect(58, BOT - 15, 74, 13, "rgba(0,0,0,.75)"); DS.sys(fogOn ? "■ きろくを だす" : "□ きろくを だす", 61, BOT - 14, 9, fogOn ? "y" : "g"); DS.hit("fog", 56, BOT - 19, 78, 19); }
     if (!ok) shadow("ゲームを はじめると げんざいちが でます", W / 2, TOP + 4, 10, "w", "center");
   }
 
@@ -351,19 +326,18 @@
   }
 
   // ---- ばしょ ----
+  function dirText(dx, dy) { return [dy ? (dy < 0 ? "きた" : "みなみ") + Math.abs(dy) : "", dx ? (dx < 0 ? "にし" : "ひがし") + Math.abs(dx) : ""].filter(String).join(" "); }
   function drawPlaces(g, V) {
     DS.rect(0, TOP, W, VH, "#000");
-    var n = 0, i; for (i = 0; i < PLACES.length; i++) if (store.places[i]) n++;
-    DS.sys("いった ところ  " + n + " / " + PLACES.length, 6, TOP + 4, 11, "y");
-    var cur = placeAt(V);
+    var i, cur = placeAt(V), P = valid(V) && OUTDOOR[V.area] ? pos(V) : null;
+    DS.sys("まちや やま", 6, TOP + 4, 11, "y"); DS.sys(P ? "いまの ばしょからの むきと とおさ" : "そとに でると むきと とおさが でます", W - 6, TOP + 6, 9, "g", "right");
     for (i = 0; i < PLACES.length; i++) {
-      var x = 8 + (i % 2) * 156, y = TOP + 22 + (i >> 1) * 18, v = store.places[i], here = v && cur === PLACES[i][0];
-      DS.rect(x - 2, y - 2, 152, 17, here ? "#503000" : "#181818");
-      DS.sys(v ? "●" : "○", x, y, 10, v ? "n" : "g");
-      DS.sys(v ? PLACES[i][0] : "？？？", x + 14, y + (PLACES[i][0].length > 11 ? 1 : 0), PLACES[i][0].length > 11 ? 9 : 10, v ? (here ? "y" : "w") : "g");
+      var p = PLACES[i], y = TOP + 20 + i * 10, here = cur === p[0];
+      if (here || i & 1) DS.rect(4, y - 1, W - 8, 10, here ? "#503000" : "#141414");
+      DS.sys(p[0], 10, y, 9, here ? "y" : "w");
+      if (here) DS.sys("いま ここ", W - 10, y, 9, "y", "right");
+      else if (P && p[5] === V.area) DS.sys(dirText((p[1] + p[3] >> 1) - (P.x >> 6), (p[2] + p[4] >> 1) - (P.y >> 6)), W - 10, y, 9, "c", "right");      // 同じ地図の上にある所だけ
     }
-    var sc = seenCount();
-    DS.sys("あるいた ところ  " + sc[0] + " / " + sc[1] + " くかく", 6, BOT - 30, 9, "w"); DS.sys("（たてものの なか・どうくつも ふくむ）", 6, BOT - 18, 8, "g");
     DS.button("reset", W - 100, BOT - 19, 96, 16, "", confirmReset > 0, "g"); DS.sys(confirmReset > 0 ? "もういちどで けす" : "きろくを けす", W - 52, BOT - 16, 9, confirmReset > 0 ? "r" : "g", "center");
   }
 
@@ -448,12 +422,11 @@
     if (id.indexOf("tab:") === 0) { tab = +id.substr(4); battleView = false; return; }
     if (id === "battle") { battleView = true; return; }
     if (id === "zoom") { zoom = (zoom + 1) % 4; return; }
-    if (id === "fog") { fogOn = !fogOn; return; }
     if (id.indexOf("who:") === 0) { selChar = +id.substr(4); return; }
     if (id.indexOf("sub:") === 0) { sub = +id.substr(4); return; }
     if (id === "zpage") { zpage++; if (zpage * 9 >= Object.keys(store.zukan).length) zpage = 0; return; }
     if (id === "reset") {
-      if (confirmReset > 0) { store = blank(); seen = new Uint8Array(4096); fogDirty = true; persist(); confirmReset = 0; say("きろくを けしました"); }
+      if (confirmReset > 0) { store = blank(); persist(); confirmReset = 0; say("きろくを けしました"); }
       else confirmReset = 45;
     }
   }

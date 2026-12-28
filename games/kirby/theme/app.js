@@ -114,7 +114,7 @@
   function doNow(V) {
     var S = resv.t === "give" ? save.slots[resv.i] : null, a = S ? S.a : NONE, had = V.abil, old = had !== NONE && stockable(had) ? { a: had, c: V.cnt } : null, i = resv.i, before = save.slots.slice();
     DS.writes(giveWrites(V, a, S ? S.c : 0));
-    if (S) { save.slots[i] = old; save.out++; flash = i; flashT = 14; say(AB[a].n + "に なった！" + (old ? "（" + AB[old.a].n + "を しまった）" : "")); }
+    if (S) { save.slots[i] = old; save.out++; flash = i; flashT = 14; DK.kick("swap"); say(AB[a].n + "に なった！" + (old ? "（" + AB[old.a].n + "を しまった）" : "")); }
     else put(had, V.cnt, "");
     resv = null; cand = null; dropInfo = null; persist();
     chk = { a: a, had: had, n: 8, before: before }; if (S) { save.seen[a] = 1; }
@@ -199,7 +199,7 @@
       save.slots[resv.i] = old; save.out++; flash = resv.i; flashT = 14; persist();
       swapChk = { i: resv.i, S: S, A: old, n: 10 };
       resv = null; cancelPend(V);
-      say(AB[S.a].n + "に 入れかえた！（" + AB[old.a].n + "を しまった）");
+      DK.kick("swap"); say(AB[S.a].n + "に 入れかえた！（" + AB[old.a].n + "を しまった）");
     }
   }
   function update(V, first) {
@@ -282,65 +282,76 @@
     }
   }
 
-  // ---- 描画 ----
-  function card(a, x, y, s, dim) {
-    var g = DS.g, idx = a === NONE || a >= AB.length ? 25 : a;
-    g.drawImage(DS.img.cards, idx * 32, 0, 32, 40, x, y, 32 * s, 40 * s);
-    if (dim) { g.fillStyle = "rgba(0,0,0," + dim + ")"; g.fillRect(x, y, 32 * s, 40 * s); }
+  // ---- 描画：夢の泉の星空と，絵本 ----
+  var INK = "#4a1c58", SOFT = "#8c5c98", PINK = "#ff70a8", GOLD = "#ffd84c";
+  function clip(x, y, w, h, fn) { var g = DS.g; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); fn(g); g.restore(); }
+  // 折り返し：日本語は「，」「．」などが行の頭に来ないようにする（英語は共通の折り返し）
+  function wrap(s, x, y, w, z, c, lh) {
+    if (DS.tr(s) !== String(s)) return DS.sysWrap(s, x, y, w, z, c, lh); var L = [], l = ""; Array.from(String(s)).forEach(function (ch) { if (l && DS.sysW(l + ch, z) > w && !/[，．、。）」！？ーっッ]/.test(ch)) { L.push(l); l = ch.trim(); } else l += ch; }); if (l) L.push(l);
+    L.forEach(function (t, i) { DS.sys(t, x, y + i * lh, z, c); }); return L.length;
   }
+  function night() {
+    DK.put("night", 0, 0, 320, 240, function (g, w, h) {
+      g.fillStyle = DK.grad(g, 0, 0, 0, h, ["#1a1a5e", "#3c2c8c", "#8c4cb0", "#f088b8"]); g.fillRect(0, 0, w, h); var R = DK.rnd(17), i;
+      for (i = 0; i < 90; i++) { g.globalAlpha = 0.3 + R() * 0.7; g.fillStyle = ["#fff", "#ffe8a0", "#b8e0ff"][i % 3]; var s = R() < 0.15 ? 1.5 : 0.8; g.fillRect(R() * w, R() * 190, s, s); } g.globalAlpha = 1;
+      // 泉：水の柱と，段になった水盤
+      g.globalAlpha = 0.55; g.strokeStyle = "#c8f0ff"; g.lineCap = "round"; for (i = -4; i <= 4; i++) { if (!i) continue; g.lineWidth = 2.4; g.beginPath(); g.moveTo(160, 128); g.quadraticCurveTo(160 + i * 16, 86 + Math.abs(i) * 7, 160 + i * 30, 214); g.stroke(); } g.globalAlpha = 0.8; g.fillStyle = "#ffe9a8"; g.fillRect(156, 126, 8, 90); [[176, 60, 9], [200, 104, 11]].forEach(function (q) { g.fillStyle = "#ffd070"; g.beginPath(); g.ellipse(160, q[0], q[1], q[2], 0, 0, 6.3); g.fill(); g.fillStyle = "#7cd8ff"; g.beginPath(); g.ellipse(160, q[0] - 2, q[1] - 5, q[2] - 4, 0, 0, 6.3); g.fill(); }); g.globalAlpha = 1;
+      // 雲
+      [[20, 214, 1.3], [92, 222, 1], [240, 220, 1.1], [304, 212, 1.4]].forEach(function (q) { g.fillStyle = "rgba(255,240,250,.85)"; [[-22, 4, 13], [-6, -4, 17], [14, 0, 15], [30, 7, 11]].forEach(function (p) { g.beginPath(); g.arc(q[0] + p[0] * q[2], q[1] + p[1] * q[2], p[2] * q[2], 0, 6.3); g.fill(); }); });
+    });
+    for (var i = 0; i < 6; i++) if ((DS.tick + i * 13) % 60 < 14) DK.glint([26, 80, 142, 206, 262, 300][i], [34, 96, 28, 92, 30, 98][i], 5, "#fff");
+  }
+  function star(x, y, r, c, edge, rot) { if (edge) DK.star(x, y, r + 2.4, edge, rot); DK.star(x, y, r, c, rot); }
+  // 絵本のページ
+  function page(x, y, w, h, key, c, c2) { DK.card(x, y, w, h, { c: c || "#fffaf0", c2: c2 || "#ffe9d8", line: "#ff9cc4", lw: 1.6, r: 9, key: "pg" + (key || ""), more: function (g, w, h) { g.strokeStyle = "#ffd0e0"; g.lineWidth = 0.8; g.setLineDash([3, 2.4]); DK.rr(g, 4, 4, w - 8, h - 8, 6); g.stroke(); g.setLineDash([]); } }); }
+  // 能力のカード：白いふち・まるい角・影．rot＝傾き，glow＝光
+  function card(a, x, y, s, dim, o) {
+    o = o || {}; var idx = a === NONE || a >= AB.length ? 25 : a, w = 32 * s, h = 40 * s, g = DS.g; g.save(); g.translate(x + w / 2, y + h / 2); if (o.rot) g.rotate(o.rot); if (o.z) g.scale(o.z, o.z);
+    if (o.glow) { g.fillStyle = DK.rad(g, 0, 0, w * 0.3, w * 1.05, [o.glow, "rgba(255,255,255,0)"]); g.fillRect(-w * 1.1, -h, w * 2.2, h * 2); }
+    if (DS.img.cards && DS.img.cards.width) { var k = "cd" + idx + "s" + s + (dim ? "d" : ""); g.drawImage(DK.tex(k, w + 12, h + 12, function (q) { q.save(); q.shadowColor = "rgba(40,0,60,.5)"; q.shadowBlur = 8; q.shadowOffsetY = 6; DK.rr(q, 6 - 2.4, 6 - 2.4, w + 4.8, h + 4.8, 5); q.fillStyle = dim ? "#c8b4d8" : "#ffffff"; q.fill(); q.restore(); q.save(); DK.rr(q, 6, 6, w, h, 3.4); q.clip(); q.imageSmoothingEnabled = false; if (dim) { q.fillStyle = "#9c84b4"; q.fillRect(6, 6, w, h); q.globalAlpha = 0.16; } q.drawImage(DS.img.cards, idx * 32, 0, 32, 40, 6, 6, w, h); q.restore(); }), -w / 2 - 6, -h / 2 - 6, w + 12, h + 12); } g.restore();
+  }
+  function hue(a) { return ["#ff6028", "#e0c818", "#58c878", "#5a96ff", "#ff8010", "#ff50aa", "#d878e8", "#c09678", "#e09040", "#ff7896", "#7882e8", "#6ed050", "#50c8f8", "#6eb4ff", "#46d8be", "#ffb818", "#a8a0ac", "#ff826e", "#8cb4d2", "#f03838", "#f0d440", "#d0a850", "#5abe96", "#aa6ef8", "#ffc83c"][a] || PINK; }
   function score(V) { return ((V.sc0 | (V.sc1 << 8) | (V.sc2 << 16)) * 10); }
   function header(V) {
-    DS.rect(0, 0, W, 20, "#000");
-    if (!inGame(V) && V.mode !== 7) { DS.text("KIRBY", 6, 8, "p"); DS.sys("ゲームを始めると表示されます", 60, 5, 10, "g"); return; }
-    var sn = stageNo(V), st = sn ? "-" + sn : "";
-    DS.text("LEVEL" + save.lv + st, 4, 8, "y");
-    // 体力（1目盛り＝8）
+    var g = DS.g; DK.put("hd", 0, 0, 320, 21, function (g, w) { g.fillStyle = DK.grad(g, 0, 0, 0, 20, ["#ff8cbc", "#e8508c"]); g.fillRect(0, 0, w, 19); g.fillStyle = "#fff0a0"; g.fillRect(0, 19, w, 1.4); }); var E = "#8c1c50";
+    if (!inGame(V) && V.mode !== 7) { DK.txt("ゲームを始めると表示されます", 160, 4, 11, "#fff", "center", E); return; }
+    var sn = stageNo(V); DK.txt("レベル", 5, 4.5, 9.5, "#fff", "left", E); DK.num(save.lv + (sn ? "-" + sn : ""), 38, 4.5, 1.33, "#fff4a0", { edge: E });
     var max = Math.max(1, (V.hpmax + 1) >> 3), hp = V.hp >= 0x80 ? 0 : (V.hp + 1) >> 3;
-    for (var i = 0; i < max && i < 8; i++) { DS.rect(76 + i * 9, 7, 7, 10, "#fff"); DS.rect(77 + i * 9, 8, 5, 8, i < hp ? (hp <= 2 ? "r" : "p") : "#000"); }
-    DS.text("×" + DS.pad(V.lives, 2, "0"), 152, 8, "w");
-    DS.text(DS.pad(score(V), 7, "0"), 184, 8, "w");
-    if (V.inv > 0 && V.inv < 0x80 && (DS.tick & 2)) DS.text("★", 244, 8, "y");
-    if (V.mode === 7) DS.text("PAUSE", 272, 8, "c");
+    for (var i = 0; i < max && i < 8; i++) { var x = 80 + i * 12.5, on = i < hp; DK.rr(g, x, 2.6, 10.6, 14, 5); g.fillStyle = "#fff"; g.fill(); DK.rr(g, x + 1.5, 4.1, 7.6, 11, 3.8); g.fillStyle = on ? (hp <= 2 && DS.tick % 10 < 5 ? "#ffe060" : "#ff3c7c") : "#8c3c68"; g.fill(); if (on) { g.fillStyle = "rgba(255,255,255,.75)"; g.beginPath(); g.arc(x + 3.8, 6.6, 1.3, 0, 6.3); g.fill(); } }
+    star(196, 10.2, 6.4, GOLD, E, DS.tick * 0.02); DK.num("×" + V.lives, 205, 4.5, 1.33, "#fff", { edge: E }); DK.num(DS.pad(score(V), 7, "0"), 316, 4.5, 1.33, "#fff", { al: "right", edge: E });
+    if (V.mode === 7) DK.tag("ポーズ", 236, 2, { bg: "#5c3ca0", z: 9.5, w: 46 }); else if (V.inv > 0 && V.inv < 0x80 && (DS.tick & 2)) star(232, 10, 5, "#fff", null, 0);
+  }
+  function puff(id, x, y, w, h, s, on, c) {          // まるいボタン
+    var g = DS.g, p = on ? 1.5 : 0; DK.rr(g, x + 1, y + 4, w, h, h / 2); g.fillStyle = "rgba(60,0,60,.35)"; g.fill(); DK.rr(g, x - 1.6, y - 1.6 + p, w + 3.2, h + 3.2, h / 2 + 2); g.fillStyle = "#fff"; g.fill(); DK.rr(g, x, y + p, w, h, h / 2); g.fillStyle = c[0]; g.fillStyle = DK.grad(g, 0, y, 0, y + h, c); g.fill(); DK.rr(g, x + 6, y + 2 + p, w - 12, h * 0.32, h / 4); g.fillStyle = "rgba(255,255,255,.4)"; g.fill(); DK.fitx(s, x + w / 2, y + h / 2 - 7.5 + p, 14, c[2] || "#fff", "center", w - 12, true); DS.hit(id, x - 4, y - 4, w + 8, h + 9);
   }
   function drawStock(V) {
-    DS.rect(0, 20, W, H - 20 - DS.TAB_H, "#100818");
-    var on = inGame(V) || V.mode === 7, a = V.abil, has = on && a < AB.length, info = has ? AB[a] : null;
-    // 今の能力
-    DS.frame(4, 22, 312, 76, "p", "#000");
-    card(on ? a : NONE, 10, 28, 1.5, 0);
-    DS.hit("store", 4, 22, 64, 76);
+    night(); var on = inGame(V) || V.mode === 7, a = V.abil, has = on && a < AB.length, info = has ? AB[a] : null, g = DS.g, t = DK.t("swap", 12), i;
+    // いまの能力（絵本のページ）
+    page(4, 24, 312, 70, "now"); var big = t >= 0; if (big) { clip(6, 26, 308, 66, function () { g.fillStyle = "rgba(255,240,120," + (0.8 - t * 0.7) + ")"; g.fillRect(6, 26, 308, 66); for (i = 0; i < 12; i++) { var q = i * 0.5236 + t; g.fillStyle = "rgba(255,170,210," + (0.8 - t * 0.7) + ")"; g.beginPath(); g.moveTo(38, 58); g.lineTo(38 + Math.cos(q) * 320, 58 + Math.sin(q) * 320); g.lineTo(38 + Math.cos(q + 0.26) * 320, 58 + Math.sin(q + 0.26) * 320); g.fill(); } }); }
+    card(on ? a : NONE, 14, 29, 1.5, 0, { glow: has ? hue(a) + "88" : null, z: big ? 1 + Math.sin(t * 3.14) * 0.22 : 1 }); DS.hit("store", 4, 24, 64, 70);
     if (info) {
-      DS.text(info.n, 66, 36, "y");
-      if (info.c) DS.text("のこり" + V.cnt, 66 + DS.textW(info.n) + 10, 36, V.cnt <= 1 ? "r" : "w");
-      DS.sysWrap(info.d, 66, 48, 176, 10, "w", 12);
-    } else {
-      DS.text("ノーマル", 66, 36, "w");
-      DS.sysWrap(on ? "B で吸いこみ，下で飲みこむ．能力を持つ敵を飲みこむとコピーできる．" : "", 66, 48, 176, 10, "g", 12);
-    }
-    var st = resv && resv.t === "store";
-    DS.button("store", 248, 68, 62, 24, "", st && (DS.tick & 4), has ? "w" : "g");
-    DS.ctext(st ? "よやく" : "しまう", 279, 78, st ? "y" : has ? "w" : "g");
-    // ストック3つ
-    for (var i = 0; i < NSLOT; i++) {
-      var S = save.slots[i], x = 4 + i * 105, y = 100, rs = resv && resv.t === "give" && resv.i === i;
-      DS.frame(x, y, 102, 88, rs ? ((DS.tick & 4) ? "y" : "o") : (flash === i && flashT > 0 && (flashT & 2)) ? "y" : "c", "#000820");
-      DS.text("" + (i + 1), x + 7, y + 7, "c");
+      DK.txt(info.n, 74, 28, 19, hue(a), "left", INK, 4); if (info.c) DK.fitx("のこり" + V.cnt, 80 + DK.fitw(info.n, 19), 35, 11, V.cnt <= 1 ? "#d02040" : INK, "left", 50, true); wrap(info.d, 74, 53, 164, 10, INK, 12.4);
+    } else { DK.txt("ノーマル", 74, 28, 19, "#ff8cc0", "left", INK, 4); wrap(on ? "B で吸いこみ，下で飲みこむ．能力を持つ敵を飲みこむとコピーできる．" : "コピー能力を3つまで しまっておけます．", 74, 53, 164, 10, INK, 12.4); }
+    var st = resv && resv.t === "store"; puff("store", 246, 62, 62, 24, st ? "よやく" : "しまう", st && (DS.tick & 4), has ? ["#58c0ff", "#2878d8"] : ["#c8b8d8", "#a090b4", "#f0e8f8"]);
+    for (i = 0; i < 3; i++) { var fl = !!save.slots[i]; star(258 + i * 19, 42, 6.5, fl ? GOLD : "#e8d8ec", fl ? "#c87c10" : "#b89cc4", 0); }
+    // ストック 3 つ
+    for (i = 0; i < NSLOT; i++) {
+      var S = save.slots[i], x = 4 + i * 105, y = 99, rs = resv && resv.t === "give" && resv.i === i, hot = flash === i && flashT > 0 && (flashT & 2), bob = S ? Math.sin(DS.tick * 0.13 + i * 2) * 1.4 : 0, c = S ? hue(S.a) : "#8c78c0";
+      DK.rr(g, x + 2, y + 5, 101, 96, 14); g.fillStyle = "rgba(20,0,60,.4)"; g.fill(); DK.rr(g, x, y, 101, 96, 14); g.fillStyle = "#fff"; g.fill(); DK.rr(g, x + 2.4, y + 2.4, 96.2, 91.2, 12); g.fillStyle = S ? DK.grad(g, 0, y, 0, y + 96, [c, "#ffffff"]) : "rgba(70,50,130,.75)"; g.fill(); if (S) { g.fillStyle = "rgba(255,255,255,.30)"; g.fill(); }
+      if (rs || hot) { g.strokeStyle = (DS.tick & 4) || hot ? "#ffe040" : "#ff9030"; g.lineWidth = 4; DK.rr(g, x, y, 101, 96, 14); g.stroke(); }
       if (S) {
-        card(S.a, x + 18, y + 6, 1.5, 0);
-        DS.ctext(AB[S.a].n, x + 51, y + 75, rs ? "y" : "w");
-        if (AB[S.a].c) DS.text("×" + S.c, x + 72, y + 30, "w");
-        if (rs) DS.text("よやく", x + 68, y + 48 + 8, "y");
-      } else DS.sys("あき", x + 51, y + 36, 10, "g", "center");
-      DS.hit("slot:" + i, x, y, 102, 88);
+        clip(x + 3, y + 3, 95, 90, function () { for (var q = 0; q < 5; q++) DK.star(x + 12 + (q * 37 % 80), y + 14 + (q * 53 % 66), 5 + q % 3 * 2, "rgba(255,255,255,.5)", q); });
+        card(S.a, x + 23.5, y + 4 + bob, 1.7, 0, { rot: (i - 1) * 0.05 }); DK.rr(g, x + 7, y + 75, 87, 17, 8.5); g.fillStyle = INK; g.fill(); DK.fitx(AB[S.a].n, x + 50.5, y + 77, 12.5, "#fff", "center", 80, true);
+        if (AB[S.a].c) { g.fillStyle = "#e82858"; g.beginPath(); g.arc(x + 85, y + 16, 10.5, 0, 6.3); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 1.6; g.stroke(); DK.num("×" + S.c, x + 85, y + 12, 1, "#fff", { al: "center" }); } if (rs) DK.tag("よやく", x + 30, y + 32, { bg: "#ff8020", z: 11, w: 44 });
+      } else { g.setLineDash([4, 3.4]); g.strokeStyle = "#d8c8ff"; g.lineWidth = 1.6; DK.rr(g, x + 23, y + 6, 56, 68, 6); g.stroke(); g.setLineDash([]); star(x + 51, y + 38, 15, "rgba(216,200,255,.45)", null, 0); DK.fitx("あき", x + 50.5, y + 77, 12, "#e8dcff", "center", 80, true); }
+      star(x + 13, y + 13, 9.5, GOLD, "#b86408", -0.15); DK.bold("" + (i + 1), x + 13, y + 7.6, 10, "#5c2400", "center"); DS.hit("slot:" + i, x, y, 102, 97);
     }
     if (flashT > 0) flashT--;
-    // ひとこと
-    var line = msgT > 0 ? msg : hint(V);
-    DS.sysWrap(line, 6, 190, 308, 10, msgT > 0 ? "y" : "g", 11);
+    var line = msgT > 0 ? msg : hint(V); DK.rr(g, 5, 197.5, 310, 15, 7.5); g.fillStyle = msgT > 0 ? "#fff27c" : "rgba(255,255,255,.92)"; g.fill(); DK.fitx(line, 160, 199.6, 10, msgT > 0 ? "#b01850" : INK, "center", 298, true);
   }
   function hint(V) {
     if (!inGame(V)) return "コピー能力を3つまで しまっておけます．";
-    if (DS.ext) return V.abil !== NONE ? "ストックをタッチすると その場で入れかえ．「しまう」か セレクトで ストックに入ります．" : "ストックをタッチすると その場で その能力になります．";
+    if (DS.ext) return V.abil !== NONE ? "ストックを さわると その場で 入れかわる！" : "ストックを さわると その場で へんしん！";
     var S = resv && resv.t === "give" ? save.slots[resv.i] : null;
     if (S) return V.abil === NONE ? "よやく中：敵を1ぴき飲みこむか，扉をくぐると " + AB[S.a].n + "になります．" : "よやく中：つぎの扉で " + AB[S.a].n + "と入れかえます．セレクトで外せば，飲みこみでも．";
     if (resv && resv.t === "store") return "よやく中：つぎの扉で しまいます．セレクトで外せば すぐ しまえます．";
@@ -362,62 +373,41 @@
     var n = 0, l, b; for (l = 1; l <= 7; l++) { for (b = V["cl" + l] | 0; b; b >>= 1) n += b & 1; for (b = V["sw" + l] | 0; b; b >>= 1) n += b & 1; n += (V["bs" + l] | 0) >> 7; }
     return Math.floor((n + ((V.prog | 0) & 8 ? 1 : 0)) * 100 / 64);
   }
+  function doorPic(x, y, w, h, c, k) { var g = DS.g; g.fillStyle = k; g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, y + w / 2); g.arc(x + w / 2, y + w / 2, w / 2, 3.1416, 0); g.lineTo(x + w, y + h); g.closePath(); g.fill(); g.fillStyle = c; g.beginPath(); g.moveTo(x + 1.4, y + h); g.lineTo(x + 1.4, y + w / 2); g.arc(x + w / 2, y + w / 2, w / 2 - 1.4, 3.1416, 0); g.lineTo(x + w - 1.4, y + h); g.closePath(); g.fill(); }
+  var LVC = ["#58b848", "#48b8e8", "#e8b030", "#a868d8", "#ff9058", "#3888d8", "#f06898"];
   function drawDoors(V) {
     var F = DS.ext && fileView ? fileOf(V, fileView) : null, real = V; if (DS.ext && fileView && !F) fileView = 0;
     if (F) { V = F; V.mode = 0; V.hp = 0xFF; }
-    DS.rect(0, 20, W, H - 20 - DS.TAB_H, "#000");
-    var done = 0, total = 0, g = DS.g;
+    night(); page(4, 24, 312, 186, "door"); var done = 0, total = 0, g = DS.g;
     for (var l = 0; l < 7; l++) {
-      var L = LEVELS[l], y = 22 + l * 23, cur = save.lv === l + 1 && inGame(V), cl = V["cl" + (l + 1)] | 0, sw = V["sw" + (l + 1)] | 0, bs = V["bs" + (l + 1)] | 0;
+      var L = LEVELS[l], y = 28 + l * 21.4, cur = save.lv === l + 1 && inGame(V), cl = V["cl" + (l + 1)] | 0, sw = V["sw" + (l + 1)] | 0, bs = V["bs" + (l + 1)] | 0;
       var open = (V.prog | 0) >= l || cl || cur;
-      if (cur) DS.rect(0, y, W, 22, "#202040");
-      DS.text("" + (l + 1), 4, y + 11, cur ? "y" : open ? "w" : "g");
-      DS.text(L.n, 16, y + 11, cur ? "y" : open ? "w" : "g");
+      DK.rr(g, 9, y, 302, 20, 6); g.fillStyle = cur ? "#ffe98c" : l & 1 ? "#fff0e4" : "#ffe4ee"; g.fill(); if (cur) { g.strokeStyle = "#ff8020"; g.lineWidth = 1.6; g.stroke(); }
+      star(21, y + 10.5, 8.6, open ? LVC[l] : "#c8bcd0", "#fff", 0); DK.bold("" + (l + 1), 21, y + 5.4, 9.5, "#fff", "center"); DK.fitx(L.n, 34, y + 4.8, 10, open ? INK : "#b4a0bc", "left", 88, true);
       for (var s = 1; s <= L.s; s++) {
-        var x = 122 + (s - 1) * 24, ok = bit(cl, s - 1), here = cur && stageNo(V) === s;
-        total++; if (ok) done++;
-        DS.rect(x, y + 3, 20, 16, here && (DS.tick & 4) ? "y" : ok ? "n" : open ? "w" : "g");
-        DS.rect(x + 1, y + 4, 18, 14, ok ? "#0a5010" : "#000");
-        DS.text("" + s, x + 3, y + 7, ok ? "w" : open ? "g" : "d");
-        // 大きなスイッチ：押したら黄色．ある扉（資料による）は枠だけ
-        if (bit(sw, s - 1)) { DS.rect(x + 12, y + 6, 6, 6, "y"); DS.rect(x + 13, y + 11, 4, 3, "o"); }
-        else if (L.sw.indexOf(s) >= 0) { g.strokeStyle = "#808080"; g.lineWidth = 1; g.strokeRect(x + 12.5, y + 6.5, 5, 5); }
+        var x = 128 + (s - 1) * 24, ok = bit(cl, s - 1), here = cur && stageNo(V) === s; total++; if (ok) done++;
+        doorPic(x, y + 2, 18, 17, ok ? "#58c850" : open ? "#fff" : "#e0d4e4", here && (DS.tick & 4) ? "#ff3020" : ok ? "#2c7c28" : open ? "#b06090" : "#c4b0cc"); DK.bold("" + s, x + 9, y + 6, 9.5, ok ? "#fff" : open ? "#a04880" : "#b4a0bc", "center");
+        if (bit(sw, s - 1)) { g.fillStyle = "#b86408"; g.beginPath(); g.arc(x + 18, y + 15.4, 4.2, 0, 6.3); g.fill(); g.fillStyle = GOLD; g.beginPath(); g.arc(x + 18, y + 15.4, 3, 0, 6.3); g.fill(); }
+        else if (L.sw.indexOf(s) >= 0) { g.fillStyle = "#fff"; g.strokeStyle = "#a080a8"; g.lineWidth = 1; g.beginPath(); g.arc(x + 18, y + 15.4, 3.4, 0, 6.3); g.fill(); g.stroke(); }
       }
-      var bx = 122 + 6 * 24 + 4, bok = (bs & 0x80) !== 0;
-      total++; if (bok) done++;
-      DS.rect(bx, y + 3, 44, 16, bok ? "r" : open ? "w" : "g"); DS.rect(bx + 1, y + 4, 42, 14, bok ? "#601008" : "#000");
-      DS.text("BOSS", bx + 6, y + 7, bok ? "w" : open ? "g" : "d");
+      var bok = (bs & 0x80) !== 0; total++; if (bok) done++; DK.rr(g, 274, y + 3, 34, 14, 7); g.fillStyle = bok ? "#e83048" : open ? "#fff" : "#e8dcec"; g.fill(); g.strokeStyle = bok ? "#8c1020" : "#c090b0"; g.lineWidth = 1.2; g.stroke(); DK.fitx("ボス", 291, y + 5, 9, bok ? "#fff" : open ? "#a04880" : "#b4a0bc", "center", 28, true);
     }
-    var y2 = 22 + 7 * 23, fin = (V.prog | 0) >= 8;
-    DS.text("8", 4, y2 + 9, (V.prog | 0) >= 7 ? "w" : "g"); DS.sys("夢の泉（最後の戦い）", 16, y2 + 6, 10, (V.prog | 0) >= 7 ? "w" : "g");
-    DS.text(fin ? "CLEAR" : "", 150, y2 + 9, "y");
-    if (DS.ext) { DS.sys("たっせい", 256, y2 + 6, 9, "g"); DS.rtext(F ? F.pct : percent(V), 305, y2 + 9, "c"); DS.sys("%", 306, y2 + 6, 10, "c"); } else DS.rtext(done + "/" + total, 314, y2 + 9, "c");
-    if (!DS.ext) { DS.sys("緑＝クリア　黄＝スイッチを押した　□＝スイッチのある扉", 4, y2 + 19, 8, "g"); return; }
-    DS.sys("緑＝クリア 黄＝スイッチ済 □＝あり", 4, y2 + 19, 8, "g");
+    var y2 = 178, fin = (V.prog | 0) >= 8, op = (V.prog | 0) >= 7; star(21, y2 + 6, 8, op ? GOLD : "#c8bcd0", "#fff", 0); DK.fitx("夢の泉（最後の戦い）", 34, y2 + 1, 10, op ? INK : "#b4a0bc", "left", 110, true); if (fin) DK.tag("クリア", 148, y2 - 1, { bg: "#e83048", z: 9.5, w: 40 });
+    if (DS.ext) { DK.fitx("たっせい", 232, y2 + 1, 10, SOFT, "right", 40, true); DK.num(F ? F.pct : percent(V), 290, y2 - 2, 2, PINK, { al: "right", edge: INK }); DK.bold("%", 295, y2 + 1, 12, INK); } else { DK.num(done + "/" + total, 308, y2, 1.5, INK, { al: "right" }); }
+    if (!DS.ext) { DK.fitx("緑＝クリア　黄＝スイッチを押した　○＝スイッチのある扉", 12, y2 + 18, 8.5, SOFT, "left", 290); return; }
+    DK.fitx("緑＝クリア　黄＝スイッチ", 12, y2 + 18, 8.5, SOFT, "left", 118);
     for (var n = 0; n <= 3; n++) {
-      var Q = n ? fileOf(real, n) : null, fx = 148 + n * 43, on = fileView === n;
-      if (on) DS.rect(fx - 2, y2 + 16, 42, 13, "#303060");
-      DS.sys(n ? n + ":" + (Q ? Q.pct + "%" : "なし") : "いま", fx + 19, y2 + 18, 9, on ? "y" : Q || !n ? "w" : "g", "center"); DS.hit("file:" + n, fx - 2, y2 + 12, 43, 18);
+      var Q = n ? fileOf(real, n) : null, fx = 136 + n * 44, on = fileView === n; DK.rr(g, fx, y2 + 14, 41, 15, 7); g.fillStyle = on ? PINK : Q || !n ? "#ffd0e0" : "#ece0ee"; g.fill();
+      DK.fitx(n ? n + ":" + (Q ? Q.pct + "%" : "なし") : "いま", fx + 20.5, y2 + 16.4, 9.5, on ? "#fff" : Q || !n ? INK : "#b4a0bc", "center", 37, true); DS.hit("file:" + n, fx - 1, y2 + 10, 43, 22);
     }
   }
-  function drawBook(V) {
-    DS.rect(0, 20, W, H - 20 - DS.TAB_H, "#000");
-    var n = 0, a;
+  function drawBook(V) {                       // ずかん：開いた絵本
+    night(); var n = 0, a, g = DS.g; page(4, 24, 112, 186, "bl"); page(116, 24, 200, 186, "br"); g.fillStyle = DK.grad(g, 106, 0, 126, 0, ["rgba(140,60,120,0)", "rgba(140,60,120,.35)", "rgba(140,60,120,0)"]); g.fillRect(106, 26, 20, 182);
     for (a = 0; a < 25; a++) {
-      var x = 7 + (a % 9) * 34, y = 23 + ((a / 9) | 0) * 42, seen = !!save.seen[a];
-      if (seen) n++;
-      card(a, x, y, 1, seen ? 0 : 0.82);
-      if (!seen) DS.text("?", x + 12, y + 16, "g");
-      if (pick === a) { DS.g.strokeStyle = (DS.tick & 4) ? "#f8d878" : "#fff"; DS.g.lineWidth = 2; DS.g.strokeRect(x - 1, y - 1, 34, 42); }
-      DS.hit("book:" + a, x, y, 34, 42);
+      var x = 124 + (a % 5) * 37.4, y = 28 + ((a / 5) | 0) * 36, seen = !!save.seen[a]; if (seen) n++; card(a, x + 5.6, y + 2, 0.78, seen ? 0 : 1); if (!seen) DK.txt("？", x + 18, y + 9, 15, "#fff", "center", "#7c6498"); if (pick === a) { g.strokeStyle = (DS.tick & 4) ? "#ff8020" : "#ffe040"; g.lineWidth = 2.6; DK.rr(g, x + 3, y - 0.6, 30, 36, 4); g.stroke(); } DS.hit("book:" + a, x, y, 37.4, 36);
     }
-    DS.text("あつめた", 250, 120, "c"); DS.text(n + "/25", 266, 132, "w");
-    DS.frame(4, 150, 312, 62, "w");
-    if (pick >= 0 && save.seen[pick]) {
-      DS.text(AB[pick].n, 12, 164, "y");
-      DS.sysWrap(AB[pick].d, 12, 176, 296, 10, "w", 12);
-    } else if (pick >= 0) { DS.sys("まだ手に入れていない能力です．", 12, 162, 10, "g"); }
-    else DS.sys("カードをタッチすると説明が出ます．", 12, 162, 10, "g");
+    if (pick >= 0) { var ok = !!save.seen[pick]; card(pick, 32, 32, 1.75, ok ? 0 : 1, { glow: ok ? hue(pick) + "88" : null }); if (!ok) DK.txt("？", 60, 50, 34, "#fff", "center", "#7c6498", 4); DK.fitx(ok ? AB[pick].n : "？？？", 60, 109, 15, ok ? "#d02868" : SOFT, "center", 98, true); wrap(ok ? AB[pick].d : "まだ手に入れていない能力です．", 12, 130, 96, 10, INK, 12.4); }
+    else { DK.txt("のうりょく", 60, 38, 15, PINK, "center", INK, 3.4); DK.txt("ずかん", 60, 57, 20, PINK, "center", INK, 4); DK.num(n, 62, 94, 3.33, "#d02868", { al: "right", edge: "#fff" }); DK.num("/25", 66, 106, 1.67, INK); wrap("カードをタッチすると説明が出ます．", 14, 146, 92, 10.5, INK, 13); star(60, 188, 11, GOLD, "#b86408", DS.tick * 0.03); }
   }
 
   DS.dbg = function () { return { chk: chk, stage: stageNo(DS.V), pct: percent(DS.V), files: DS.ext ? [1, 2, 3].map(function (n) { return fileOf(DS.V, n); }) : null, slots: save.slots, resv: resv, msg: msg, cand: cand, ourPend: ourPend, lv: save.lv, cur: save.cur, rooms: save.rooms, seen: save.seen }; };
@@ -439,7 +429,7 @@
       if (msgT > 0) msgT--;
       [drawStock, drawDoors, drawBook][tab](V);
       header(V);
-      DS.tabs(TABS, tab);
+      DK.tabs(TABS, tab, { bg: "#e87cb0", on: "#fffaf0", on2: "#ffe0ec", off: "#c04c8c", off2: "#8c3070", inkOn: "#c02068", inkOff: "#ffe8f4", line: "#fff", z: 13.5 });
     },
     tap: function (id) {
       var V = DS.V;

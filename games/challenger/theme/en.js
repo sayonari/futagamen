@@ -38,8 +38,6 @@ window.DS_EN = {
   "列車の上": "On the train",
   "ピラミッド": "Pyramid",
   "シーン1（列車）をぬけると，この島に出ます．出発点は右下の町です．": "After scene 1 (train), you arrive in the town at the island's bottom right.",
-  "行った画面 #/#": "Visited #/#",
-  "行った画面 # / #": "Visited # / #",
   "つぎは {}": "Next {}",
   "{}へ # 画面": "{}: # screens",
   "{} # 画面": "{} # screens",

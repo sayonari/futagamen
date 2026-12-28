@@ -14,7 +14,7 @@
 (function () {
   "use strict";
   var W = 320, H = 240, VIEW_H = H - DS.TAB_H, MAXP = 28;
-  var TABS = ["もちもの", "ちす゛", "きろく"], TABSX = ["もちもの", "コース", "ちす゛", "きろく"], tab = +(DS.q.get("tab") || 0);
+  var TABS = ["もちもの", "ちず", "きろく"], TABSX = ["もちもの", "コース", "ちず", "きろく"], tab = +(DS.q.get("tab") || 0);
   // 品物の番号はゲームと同じ（1〜13）
   var NAME = ["", "キノコ", "ファイアフラワー", "このは", "カエルスーツ", "タヌキスーツ", "ハンマースーツ", "ジュゲムの雲", "Pのはね", "スター", "いかり", "ハンマー", "ふえ", "オルゴール"];
   var SUITNAME = ["ちび", "スーパー", "ファイア", "しっぽ", "カエル", "タヌキ", "ハンマー"];
@@ -273,100 +273,106 @@
     visit = null;
   }
 
-  // ---- 描画 ----
-  function icon(t, x, y, s) { DS.g.drawImage(DS.img.items, t * 16, 0, 16, 16, x, y, 16 * (s || 1), 16 * (s || 1)); }
+  // ---- 描画：芝居の舞台（幕・書き割り・ねじ止めの板） ----
+  var INK = "#2c1408", SHORT = ["", "キノコ", "フラワー", "このは", "カエル", "タヌキ", "ハンマー服", "雲", "Pのはね", "スター", "いかり", "ハンマー", "ふえ", "オルゴール"];
+  function icon(t, x, y, s) { DK.art("i" + t, x + (16 - DK.size("i" + t)[0]) * (s || 1) / 2, y + (16 - DK.size("i" + t)[1]) * (s || 1) / 2, s || 1); }
+  function face(V, s) { return (DS.ext && V.pcur ? "l" : "m") + Math.max(0, Math.min(6, s)); }
+  // 書き割りの板：黒いふち，右下へ落ちるかたい影，四すみのねじ
+  function board(x, y, w, h, c, c2, o) {
+    o = o || {}; DK.put("bd" + [w, h, c, o.k || ""].join(), x - 2, y - 2, w + 10, h + 10, function (g) {
+      g.translate(2, 2); if (!o.flat) { g.fillStyle = "rgba(60,20,0,.38)"; g.fillRect(5, 5, w, h); } g.fillStyle = "#201008"; DK.rr(g, -1.4, -1.4, w + 2.8, h + 2.8, 4); g.fill(); g.fillStyle = DK.grad(g, 0, 0, 0, h, [c, c2]); DK.rr(g, 0, 0, w, h, 3); g.fill();
+      g.save(); g.clip(); g.fillStyle = "rgba(255,255,255,.45)"; g.fillRect(0, 0, w, 1.6); g.fillRect(0, 0, 1.6, h); g.fillStyle = "rgba(0,0,0,.22)"; g.fillRect(0, h - 2, w, 2); g.fillRect(w - 2, 0, 2, h); g.restore();
+      if (!o.plain) [[6, 6], [w - 6, 6], [6, h - 6], [w - 6, h - 6]].forEach(function (p, i) { g.save(); g.translate(p[0], p[1]); g.rotate(0.6 + i); g.fillStyle = "#201008"; g.beginPath(); g.arc(0, 0, 3.4, 0, 6.3); g.fill(); g.fillStyle = "#f4f0e4"; g.beginPath(); g.arc(0, 0, 2.5, 0, 6.3); g.fill(); g.fillStyle = "#605040"; g.fillRect(-2.2, -0.45, 4.4, 0.9); g.restore(); });
+    });
+  }
+  function hill(g, x, by, w, h, c, d) { g.fillStyle = "rgba(60,20,0,.25)"; g.beginPath(); g.moveTo(x + 5, by); g.lineTo(x + 5, by - h + w / 2); g.arc(x + 5 + w / 2, by - h + w / 2 + 3, w / 2, 3.1416, 0); g.lineTo(x + 5 + w, by); g.fill(); g.beginPath(); g.moveTo(x, by); g.lineTo(x, by - h + w / 2); g.arc(x + w / 2, by - h + w / 2, w / 2, 3.1416, 0); g.lineTo(x + w, by); g.closePath(); g.fillStyle = "#201008"; g.fill(); g.save(); g.clip(); g.beginPath(); g.moveTo(x + 1.4, by); g.lineTo(x + 1.4, by - h + w / 2); g.arc(x + w / 2, by - h + w / 2, w / 2 - 1.4, 3.1416, 0); g.lineTo(x + w - 1.4, by); g.closePath(); g.fillStyle = c; g.fill(); g.clip(); g.fillStyle = d; for (var yy = by - h - 4; yy < by; yy += 9) for (var xx = x - 9 + ((yy - by + 900) / 9 & 1) * 9; xx < x + w + 9; xx += 18) { g.beginPath(); g.moveTo(xx, yy + 9); g.lineTo(xx + 9, yy); g.lineTo(xx + 9, yy + 9); g.fill(); } g.restore(); }
+  function cloud(g, x, y, s) { g.strokeStyle = "#8c6a48"; g.lineWidth = 0.8; g.beginPath(); g.moveTo(x - 9 * s, 0); g.lineTo(x - 9 * s, y); g.moveTo(x + 9 * s, 0); g.lineTo(x + 9 * s, y); g.stroke(); [["#201008", 1.3, 0, 0], ["#fff", 0, 0, 0]].forEach(function (c) { g.fillStyle = c[0]; [[-12, 2, 7], [-3, -3, 9], [8, -1, 8], [14, 3, 6], [0, 4, 8]].forEach(function (q) { g.beginPath(); g.arc(x + q[0] * s, y + q[1] * s, q[2] * s + c[1], 0, 6.3); g.fill(); }); }); }
+  function stage() {
+    DK.put("stage", 0, 0, 320, 240, function (g, w, h) {
+      g.fillStyle = DK.grad(g, 0, 0, 0, h, ["#ffe9b8", "#ffd08c"]); g.fillRect(0, 0, w, h); g.globalAlpha = 0.5; g.fillStyle = "#ffdc9c"; for (var i = 0; i < 9; i++) g.fillRect(i * 40, 0, 20, h); g.globalAlpha = 1;
+      cloud(g, 60, 40, 0.9); cloud(g, 236, 34, 0.8); hill(g, 8, 200, 40, 88, "#40c838", "#189820"); hill(g, 262, 200, 46, 104, "#40c838", "#189820"); hill(g, 120, 200, 44, 70, "#ff9c70", "#e87048");
+      for (var x = 0; x < w; x += 16) for (var y = 0; y < 3; y++) { g.fillStyle = (x / 16 + y) & 1 ? "#fff8ec" : "#241410"; g.fillRect(x, 192 + y * 8, 16, 8); } g.fillStyle = "#201008"; g.fillRect(0, 190.6, w, 1.6);
+      [[0, 1], [320, -1]].forEach(function (q) { for (var i = 0; i < 3; i++) { var x0 = q[0] + q[1] * i * 5; g.fillStyle = DK.grad(g, x0, 0, x0 + q[1] * 6, 0, ["#7c0c10", "#e03028", "#a81418"]); g.beginPath(); g.moveTo(x0, 0); g.lineTo(x0 + q[1] * 5.4, 0); g.quadraticCurveTo(x0 + q[1] * (9 - i * 2), 120, x0 + q[1] * 5.4, h); g.lineTo(x0, h); g.fill(); } });
+    });
+  }
+  // 上の幕（ふさ飾りつき）．ワールド・人数・コイン・タイム
   function header(V) {
-    DS.rect(0, 0, W, 22, "#000");
-    DS.sys("WORLD", 4, 6, 9, "c"); DS.text(String(V.world + 1), 38, 7, "w");
-    DS.sys(who(V), 58, 5, DS.ext && V.pcur ? 8 : 10, "w"); DS.text("×" + DS.pad(V.lives, 2), 90, 7, "w");
-    DS.sys("コイン", 126, 5, 10, "y"); DS.text(coins < 0 ? "  " : DS.pad(coins, 2, "0"), 158, 7, "y");
-    var t = timeLeft(V), lv = inLevel(V);
-    DS.sys("タイム", 186, 5, 10, lv ? "w" : "g"); DS.text(DS.pad(t, 3, "0"), 218, 7, lv && t > 0 && t < 100 ? "r" : lv ? "w" : "g");
-    DS.sys(!ingame(V) ? "タイトル" : lv ? "コース" : "マップ", 314, 5, 10, lv ? "n" : "o", "right");
+    DK.put("val", 0, 0, 320, 34, function (g, w) {
+      g.save(); g.shadowColor = "rgba(60,10,0,.5)"; g.shadowBlur = 6; g.shadowOffsetY = 7; g.fillStyle = "#a01014"; g.beginPath(); g.moveTo(0, 0); g.lineTo(w, 0); g.lineTo(w, 21); for (var i = 7; i >= 0; i--) g.quadraticCurveTo(i * 40 + 20, 32, i * 40, 21); g.closePath(); g.fill(); g.restore(); g.save(); g.clip();
+      for (i = 0; i < 32; i++) { g.fillStyle = DK.grad(g, i * 10, 0, i * 10 + 10, 0, ["#8c0c10", "#d82c24", "#c01c1c", "#8c0c10"]); g.fillRect(i * 10, 0, 10, 34); } g.fillStyle = "rgba(0,0,0,.28)"; g.fillRect(0, 0, w, 3); g.restore();
+      g.strokeStyle = "#ffd048"; g.lineWidth = 2.2; g.beginPath(); g.moveTo(0, 21); for (i = 0; i < 8; i++) g.quadraticCurveTo(i * 40 + 20, 32, i * 40 + 40, 21); g.stroke(); g.fillStyle = "#ffd048"; for (i = 0; i <= 8; i++) { g.beginPath(); g.arc(i * 40, 22, 2.6, 0, 6.3); g.fill(); }
+    });
+    var g = DS.g, t = timeLeft(V), lv = inLevel(V), E = "#5a0408"; if (!ingame(V)) { DK.txt("タイトル", 160, 4, 13, "#ffe8a0", "center", E); return; }
+    DK.rr(g, 5, 3, 40, 17, 4); g.fillStyle = "#201008"; g.fill(); DK.rr(g, 6.2, 4.2, 37.6, 14.6, 3); g.fillStyle = "#ffd048"; g.fill(); DK.bold("W", 17, 5.6, 11, INK, "center"); DK.num(V.world + 1, 27, 6, 1.4, INK);
+    var f = face(V, 1); clip(52, 2, 20, 18, function () { DK.art(f, 53, 2, 1.1); }); DK.num("×" + V.lives, 73, 6, 1.33, "#fff", { edge: E });
+    g.fillStyle = "#201008"; g.beginPath(); g.ellipse(132, 11.5, 6.4, 8, 0, 0, 6.3); g.fill(); g.fillStyle = "#ffc828"; g.beginPath(); g.ellipse(132, 11.5, 5.2, 6.8, 0, 0, 6.3); g.fill(); g.fillStyle = "#c87c08"; g.fillRect(130.8, 7.5, 2.4, 8); DK.num(coins < 0 ? "--" : DS.pad(coins, 2, "0"), 142, 6, 1.33, "#ffe070", { edge: E });
+    g.strokeStyle = "#fff"; g.lineWidth = 1.6; g.beginPath(); g.arc(188, 11.5, 6, 0, 6.3); g.moveTo(188, 8); g.lineTo(188, 11.5); g.lineTo(191, 13); g.stroke(); DK.num(lv ? DS.pad(t, 3, "0") : "---", 198, 6, 1.33, lv && t > 0 && t < 100 ? ((DS.tick >> 2) & 1 ? "#fff" : "#ffa080") : "#fff", { edge: E });
+    DK.rr(g, 256, 3.5, 58, 16, 8); g.fillStyle = lv ? "#2c8c28" : "#1c64c0"; g.fill(); DK.fitx(lv ? "コース" : "マップ", 285, 6, 10.5, "#fff", "center", 50, true);
   }
-  function cell(x, y, t, on, hot) {
-    var g = DS.g;
-    g.drawImage(DS.img.items, 2, 2, 1, 1, x, y, 24, 24);
-    g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(x, y + 23, 24, 1); g.fillRect(x + 23, y, 1, 24);
-    if (t) icon(t, x + 4, y + 4);
-    if (on || hot) { g.fillStyle = on ? ((DS.tick >> 2) & 1 ? "#f83800" : "#ffffff") : "#f8d878"; g.fillRect(x, y, 24, 2); g.fillRect(x, y + 22, 24, 2); g.fillRect(x, y, 2, 24); g.fillRect(x + 22, y, 2, 24); }
-  }
+  function clip(x, y, w, h, fn) { var g = DS.g; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); fn(g); g.restore(); }
   function pmeter(V, x, y) {
-    var g = DS.g, v = V.pmeter, lit = 0; for (var b = 0; b < 6; b++) if (v >> b & 1) lit++;
-    for (var i = 0; i < 6; i++) {
-      g.fillStyle = i < lit ? "#f8d878" : "#404040";
-      g.beginPath(); g.moveTo(x + i * 11, y); g.lineTo(x + i * 11 + 8, y + 5); g.lineTo(x + i * 11, y + 10); g.fill();
-    }
-    var full = (v & 0x40) !== 0;
-    DS.rect(x + 68, y - 1, 16, 12, full ? ((DS.tick >> 1) & 1 ? "#f83800" : "#f8d878") : "#404040"); DS.sys("P", x + 76, y, 10, "k", "center");
+    var g = DS.g, v = V.pmeter, lit = 0, i, full = (v & 0x40) !== 0; for (var b = 0; b < 6; b++) if (v >> b & 1) lit++;
+    DK.rr(g, x - 3, y - 3, 84, 15, 4); g.fillStyle = "#201008"; g.fill();
+    for (i = 0; i < 6; i++) { g.fillStyle = i < lit ? (full && (DS.tick >> 1) & 1 ? "#ff6030" : "#ffe060") : "#6c5040"; g.beginPath(); g.moveTo(x + i * 10, y); g.lineTo(x + i * 10 + 8.4, y + 4.5); g.lineTo(x + i * 10, y + 9); g.fill(); }
+    DK.rr(g, x + 62, y - 1, 16, 11, 3); g.fillStyle = full ? ((DS.tick >> 1) & 1 ? "#f83800" : "#ffe060") : "#6c5040"; g.fill(); DK.bold("P", x + 70, y - 0.8, 10, full ? "#fff" : "#201008", "center");
+  }
+  // 品物のます．持っている数で大きさが変わる（8 個まで 4×2，15 個まで 5×3，それより多いと 7×4）
+  var BX = 10, BY = 34, BW = 206, BH = 101;
+  function layout(n) { var q = !DS.ext || n > 15 ? [7, 4] : n > 8 ? [5, 3] : [4, 2], w = (BW - 14) / q[0], h = (BH - 13) / q[1]; return { c: q[0], r: q[1], w: w, h: h, s: q[0] === 4 ? 1.67 : q[0] === 5 ? 1.5 : 1.1, at: function (i) { return [BX + 7 + (i % q[0]) * w, BY + 8 + ((i / q[0]) | 0) * h]; } }; }
+  function cell(x, y, w, h, t, s, on, hot, no) {
+    var g = DS.g, up = on ? 2 + Math.sin(DS.tick * 0.5) * 1.5 : 0;
+    if (!t) { DK.rr(g, x + 1.5, y + 1.5, w - 3, h - 3, 4); g.fillStyle = "rgba(0,20,80,.28)"; g.fill(); g.strokeStyle = "rgba(255,255,255,.25)"; g.lineWidth = 0.8; g.stroke(); return; }
+    DK.rr(g, x + 3, y + 3.5, w - 3, h - 3, 4); g.fillStyle = "rgba(0,10,50,.5)"; g.fill(); DK.rr(g, x + 1, y + 1 - up, w - 3, h - 3, 4); g.fillStyle = "#201008"; g.fill(); DK.rr(g, x + 2.2, y + 2.2 - up, w - 5.4, h - 5.4, 3); g.fillStyle = on ? DK.grad(g, 0, y, 0, y + h, ["#fffbd0", "#ffd848"]) : DK.grad(g, 0, y, 0, y + h, ["#fffaf0", hot ? "#ffe070" : "#ffdcc8"]); g.fill();
+    var nm = h > 40; DK.artc("i" + t, x + w / 2 - 0.5, y + (nm ? h / 2 - 6 : h / 2 - 0.5) - up, s, { a: no ? 0.45 : 1 }); if (nm) DK.fitx(SHORT[t], x + w / 2 - 0.5, y + h - 12.5 - up, 8.5, no ? "#a08878" : INK, "center", w - 7, true);
+    if (on) { g.strokeStyle = "#f83818"; g.lineWidth = 2; DK.rr(g, x + 1, y + 1 - up, w - 3, h - 3, 4); g.stroke(); }
+  }
+  function bigUse(why) {
+    var g = DS.g, x = 226, y = 109, w = 84, h = 26, p = why ? 0 : DK.pulse(14); DK.rr(g, x + 3, y + 4, w, h, 7); g.fillStyle = "rgba(60,20,0,.4)"; g.fill(); DK.rr(g, x - 1.4, y - 1.4, w + 2.8, h + 2.8, 8); g.fillStyle = "#201008"; g.fill(); DK.rr(g, x, y, w, h, 7); g.fillStyle = why ? "#a89c90" : DK.grad(g, 0, y, 0, y + h, p > 0.5 ? ["#a0f860", "#28a020"] : ["#78e040", "#188018"]); g.fill(); DK.rr(g, x + 3, y + 2, w - 6, 8, 4); g.fillStyle = "rgba(255,255,255,.35)"; g.fill();
+    DK.txt("つかう", x + w / 2, y + 5, 15, why ? "#e0d8d0" : "#fff", "center", why ? "#706458" : "#0c4808", 3); DS.hit("use", x - 4, y - 4, w + 8, h + 8);
   }
   function drawPouch(V) {
-    DS.rect(0, 22, W, VIEW_H - 22, "#000");
-    // ポーチ 7×4
-    DS.frame(4, 24, 176, 104, edit ? "y" : "w");
-    for (var i = 0; i < MAXP; i++) {
-      var x = 8 + (i % 7) * 24, y = 28 + ((i / 7) | 0) * 24, t = items()[i] || 0;
-      cell(x, y, t, i === sel && !edit, i === flashIdx && flashT > 0);
-      DS.hit("p:" + i, x, y, 24, 24);
-    }
+    stage(); var L = items(), q = layout(L.length), g = DS.g, i, st = sel >= 0 ? L[sel] : 0, lv = inLevel(V), s = suitNow(V);
+    if (!ingame(V) && DS.ext) { closed(); return; }
+    // 持ち物の箱
+    board(BX, BY, BW, BH, edit ? "#e8a020" : "#3c90f0", edit ? "#b06c08" : "#1c54b8", { k: edit ? "e" : "" });
+    for (i = 0; i < q.c * q.r; i++) { var p = q.at(i), t = L[i] || 0; cell(p[0], p[1], q.w, q.h, t, q.s, i === sel && !edit, i === flashIdx && flashT > 0 && (DS.tick >> 1) & 1, t && DS.ext && MAPONLY[t] && lv); if (i < MAXP) DS.hit("p:" + i, p[0], p[1], q.w, q.h); }
+    if (!L.length && !edit) { DK.txt("まだ からっぽ", BX + BW / 2, BY + 36, 17, "#fff", "center", "#0c2c70", 4); DK.txt("キノコの家の宝箱などで 手に入る", BX + BW / 2, BY + 62, 9.5, "#e0f0ff", "center", "#0c2c70"); }
+    DK.tag((DS.ext ? "持ち物 " : "ポーチ ") + L.length, BX + 8, BY - 8, { bg: "#d82c20", z: 9.5, w: 62 });
     if (flashT > 0) flashT--;
-    // マリオの状態
-    DS.frame(184, 24, 132, 104, "w");
-    var s = suitNow(V), lv = inLevel(V);
-    DS.sys(who(V), 192, 30, DS.ext && V.pcur ? 8 : 10, "g"); DS.sys(SUITNAME[s] || "?", 226, 29, 12, s ? "y" : "w");
-    var fx = 192;
-    if (lv ? V.fly === 0xFF : (V.mitem === 8 && s === 3)) { icon(8, fx, 44); fx += 20; }
-    if (lv ? V.star > 0 : V.mstar > 0) { icon(9, fx, 44); if (lv) DS.text(String(V.star >> 4), fx + 17, 49, (DS.tick >> 1) & 1 ? "y" : "w"); fx += 28; }
-    if (lv && V.kuribo) { DS.sys("クツ", fx, 46, 10, "n"); fx += 24; }
-    if (fx === 192) DS.sys(lv ? "コースの中" : ingame(V) ? "マップ" : "", 192, 46, 10, "d");
-    pmeter(V, 192, 66);
-    DS.sys("カード", 192, 84, 10, "g");
-    for (var c = 0; c < 3; c++) {
-      var cx = 228 + c * 26, k = save.cards[c] || 0;
-      DS.rect(cx, 80, 22, 22, "#3cbcfc"); DS.rect(cx + 1, 81, 20, 20, k ? "#fcfcfc" : "#a4e4fc");
-      if (k) icon(CARDICON[k], cx + 3, 83);
+    // 右：えらんだ品物か，いまの姿
+    if (st && !edit) {
+      var why = cannot(V, st); board(222, 34, 92, 70, "#fff6e0", "#ffd8a0", { k: "s" }); g.save(); g.fillStyle = DK.rad(g, 268, 60, 2, 34, ["rgba(255,220,60,.9)", "rgba(255,220,60,0)"]); g.fillRect(230, 36, 76, 50); g.restore();
+      DK.sticker("i" + st, 268, 60 + Math.sin(DS.tick * 0.25) * 1.5, 2.33, { edge: 2 }); DK.fitx(NAME[st], 268, 85, 12, "#c02018", "center", 80, true); bigUse(why);
+    } else {
+      board(222, 34, 92, 101, "#ffb0a8", "#f07870", { k: "m", plain: 1 }); clip(224, 36, 88, 62, function () { g.fillStyle = "rgba(255,250,210,.6)"; g.beginPath(); g.moveTo(258, 34); g.lineTo(278, 34); g.lineTo(304, 100); g.lineTo(232, 100); g.fill(); }); g.fillStyle = "rgba(90,20,10,.35)"; g.beginPath(); g.ellipse(268, 94, 30, 4, 0, 0, 6.3); g.fill();
+      DK.artb(face(V, s), 268, 94, 1.67); var fx = 229; if (lv ? V.fly === 0xFF : (V.mitem === 8 && s === 3)) { DK.sticker("i8", 236, 48, 1, { edge: 1.2 }); fx += 18; }
+      if (lv ? V.star > 0 : V.mstar > 0) { DK.sticker("i9", 300, 48, 1, { edge: 1.2, color: (DS.tick >> 1) & 1 ? "#ffe040" : "#fff" }); if (lv) DK.num(V.star >> 4, 304, 58, 1, "#fff", { al: "center", edge: INK }); } if (lv && V.kuribo) DK.tag("クツ", 228, 60, { bg: "#2c8c28", z: 8, w: 24 });
+      DK.txt(SUITNAME[s] || "?", 268, 98, 13, "#fff", "center", "#8c1810", 3); pmeter(V, 231, 119);
     }
-    DS.sys("とくてん", 192, 109, 10, "g"); DS.text(score < 0 ? "       " : DS.pad(score, 7, "0"), 240, 110, "w");
-    // 下の欄
-    DS.frame(4, 130, 312, 82, edit ? "y" : "w");
-    if (edit) {
-      DS.sys("なおす：下の品物をタッチ＝ポーチに足す／上の品物をタッチ＝消す", 12, 136, 9, "y");
-      for (var e = 1; e <= 13; e++) { var ex = 10 + (e - 1) * 23; cell(ex, 150, e, false, false); DS.hit("add:" + e, ex, 150, 23, 24); }
-      DS.sys("本体の持ち物とずれたときに，ここで合わせます", 12, 180, 9, "g");
-      DS.button("clear", 12, 192, 96, 18, "", resetArm > 0, "r"); DS.sys(resetArm > 0 ? "もう一度で空に" : "ポーチを空にする", 60, 196, 9, resetArm > 0 ? "y" : "r", "center");
-      DS.button("edit", 236, 190, 72, 20, "おわる", true);
-      if (resetArm > 0) resetArm--;
-      return;
-    }
-    var st = sel >= 0 ? items()[sel] : 0;
-    if (DS.ext) {
-      if (!st && inLevel(V)) {                             // 品物を選んでいないときは，コースの先読み図の小さい版
-        var lv0 = Course.level(V);
-        if (lv0) { drawCourseAt(V, lv0, 7, 133, 306, 76, 0.25); if (msgT > 0) { DS.rect(7, 133, 306, 15, "rgba(0,0,0,.8)"); DS.sys(msg, 12, 135, 10, "y"); } DS.hit("tab:1", 7, 133, 306, 76); return; }
-      }
-      if (!st) {
-        if (msgT > 0) { DS.sysWrap(msg, 12, 137, 296, 11, "y", 14); return; }
-        DS.sys("持ち物 " + bag.length + "/" + MAXP, 12, 137, 11, "w");
-        DS.sysWrap(!ingame(V) ? "ゲームを始めると 本体の持ち物が出ます" : bag.length ? "品物をタッチして選び，もう一度タッチすると使えます．コースの中でも その場で使えて，本体の持ち物から1つ減ります" : "キノコの家の宝箱などで手に入れた品物が ここに出ます", 12, 155, 290, 10, "g", 13);
-        return;
-      }
-    } else DS.button("edit", 252, 190, 56, 18, "なおす", false, "g");
-    if (msgT > 0) DS.sysWrap(msg, 12, 137, 230, 11, "y", 14);
-    if (st) {
-      var why = cannot(V, st);
-      if (msgT <= 0) {
-        icon(st, 12, 138, 2);
-        DS.sys(NAME[st], 50, 138, 12, "w");
-        DS.sysWrap(DESC[st], 50, 154, 180, 10, "c", 12);
-      }
-      DS.sysWrap(why ? why : "もう一度タッチ，または「つかう」で その場で使います", 12, 180, 230, 9, why ? "o" : "g", 11);
-      DS.frame(240, 136, 72, 34, why ? "d" : "n", why ? "#000" : "#003000"); DS.ctext("つかう", 276, 149, why ? "d" : "w"); DS.hit("use", 240, 136, 72, 34);
-    } else if (msgT <= 0) {
-      DS.sys("ポーチ " + save.pouch.length + "/" + MAXP, 12, 137, 11, "w");
-      DS.sysWrap(save.pouch.length ? "品物をタッチして選び，もう一度タッチすると コースの中でも その場で使えます" : "宝箱の品物や，上書きした前の変身が ここに入ります", 12, 153, 228, 10, "g", 13);
-      DS.sysWrap("（ゲーム本体の持ち物は読めないので，下画面が覚えている分です）", 12, 183, 236, 9, "d", 11);
-    }
+    // 下の舞台
+    if (edit) { editor(); return; }
+    var why2 = st ? cannot(V, st) : "";
+    if (DS.ext && !st && lv && msgT <= 0) { var lv0 = Course.level(V); if (lv0) { picture(6, 143, 308, 67); drawCourseAt(V, lv0, 10, 147, 300, 59, 0.25); DK.tag("この先", 12, 140, { bg: "#2c8c28", z: 8.5, w: 42 }); DS.hit("tab:1", 6, 140, 308, 70); return; } }
+    if (DS.ext && !st && onMap(V) && msgT <= 0 && Course.map(V)) { var M = Course.map(V), px = V.mapxhi * 256 + V.mapx, k = Math.max(0.55, 300 / (M.w - 32)), vw = 300 / k, vh = 59 / k, ox = Math.max(16, Math.min(M.w - 16 - vw, px + 8 - vw / 2)), oy = Math.max(28, Math.min(190 - vh, V.mapy + 8 - vh / 2)); picture(6, 143, 308, 67); clip(10, 147, 300, 59, function () { g.imageSmoothingEnabled = true; g.drawImage(M.cv, ox, oy, vw, vh, 10, 147, 300, 59); g.imageSmoothingEnabled = false; here(V, 10 + (px + 8 - ox) * k, 147 + (V.mapy + 8 - oy) * k, 0.8); }); DK.tag("いまの所", 12, 140, { bg: "#1c64c0", z: 8.5, w: 48 }); DS.hit("tab:2", 6, 140, 308, 70); return; }
+    board(8, 146, 304, 58, "#fffaf0", "#ffe4bc", { k: "p" });
+    if (msgT > 0) { var im = msg.indexOf("を使った") > 0; if (im) { var a = msgT > 38 ? 1 + (msgT - 38) * 0.05 : 1; burst(160, 175); g.save(); g.translate(160, 175); g.scale(a, a); DK.txt(msg, 0, -9, Math.min(19, 280 / Math.max(1, DS.sysW(msg, 10)) * 10), "#fff", "center", "#c01810", 5); g.restore(); } else { var mz = Math.min(14, 276 / Math.max(1, DK.fitw(msg, 10)) * 10); DK.fitx(msg, 160, 175 - mz / 2 - 1, mz, "#a81810", "center", 284, true); } if (!DS.ext) editBtn(); return; }
+    if (st) { icon(st, 20, 157, 2.2); DK.fitx(NAME[st], 64, 152, 13, "#c02018", "left", 180, true); DK.wrap(DESC[st], 64, 169, 232, 10.5, INK, 12); DK.fitx(why2 || "もう一度さわるか「つかう」で その場で 使える", 64, 189, 9.5, why2 ? "#b06000" : "#287820", "left", DS.ext ? 236 : 176, true); }
+    else { DK.fitx("えらんで，もう一度さわると 使える！", 160, 154, 15, "#c02018", "center", 280, true); DK.fitx(DS.ext ? "コースの中でも その場で 使える" : save.pouch.length ? "コースの中でも その場で 使える" : "宝箱の品物や，上書きした前の変身が ここに入ります", 160, 174, 10.5, INK, "center", 284); if (!DS.ext) DK.fitx("（ゲーム本体の持ち物は読めないので，下画面が覚えている分です）", 20, 191, 8, "#806850", "left", 210); }
+    if (!DS.ext) editBtn();
   }
+  function editBtn() { DK.btn("edit", 254, 184, 52, 17, "なおす", false, { c: "#8c6a48", c2: "#644628", z: 9.5 }); }
+  function editor() {
+    board(8, 143, 304, 64, "#fff6d8", "#ffe09c", { k: "ed" }); DK.fitx("なおす：下の品物をタッチ＝ポーチに足す／上の品物をタッチ＝消す", 16, 147, 9, "#a04808", "left", 288, true);
+    for (var e = 1; e <= 13; e++) { var ex = 12 + (e - 1) * 22.8; cell(ex, 159, 22.8, 24, e, 1, false, false); DS.hit("add:" + e, ex, 159, 22.8, 24); }
+    DK.btn("clear", 14, 186, 100, 18, resetArm > 0 ? "もう一度で空に" : "ポーチを空にする", resetArm > 0, { c: "#c03020", c2: "#801810", z: 9.5 }); DK.btn("edit", 236, 186, 70, 18, "おわる", false, { c: "#38a030", c2: "#1c6c18", z: 10 }); if (resetArm > 0) resetArm--;
+  }
+  function burst(x, y) { var g = DS.g; clip(9, 147, 302, 56, function () { g.fillStyle = "#ffd838"; g.fillRect(9, 147, 302, 56); g.fillStyle = "#ffb010"; for (var i = 0; i < 18; i++) { var a = i * 0.349 + DS.tick * 0.02; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 200, y + Math.sin(a) * 200); g.lineTo(x + Math.cos(a + 0.175) * 200, y + Math.sin(a + 0.175) * 200); g.fill(); } }); }
+  function picture(x, y, w, h) { var g = DS.g; DK.put("pic" + w + "," + h, x - 2, y - 2, w + 8, h + 8, function (g) { g.translate(2, 2); g.fillStyle = "rgba(60,20,0,.38)"; g.fillRect(4, 4, w, h); g.fillStyle = "#201008"; DK.rr(g, -1, -1, w + 2, h + 2, 3); g.fill(); g.fillStyle = DK.grad(g, 0, 0, 0, h, ["#ffe890", "#d89820", "#ffd860"]); DK.rr(g, 0, 0, w, h, 3); g.fill(); g.fillStyle = "#7c4c08"; g.fillRect(3, 3, w - 6, h - 6); }); }
+  function closed() {                       // 始まる前：幕が閉まっている
+    DK.put("closed", 0, 0, 320, 214, function (g, w, h) { for (var i = 0; i < 20; i++) { g.fillStyle = DK.grad(g, i * 16, 0, i * 16 + 16, 0, ["#780a0e", "#e03428", "#b81a1a", "#780a0e"]); g.fillRect(i * 16, 0, 16.5, h); } g.fillStyle = DK.rad(g, 160, 110, 20, 190, ["rgba(255,230,140,.35)", "rgba(40,0,0,.5)"]); g.fillRect(0, 0, w, h); g.fillStyle = "#ffd048"; g.fillRect(0, h - 12, w, 2.4); for (i = 0; i < 80; i++) g.fillRect(i * 4, h - 10, 2, 7); });
+    DK.txt("まもなく 開幕", 160, 52, 26, "#fff4c0", "center", "#5a0408", 6); for (var i = 0; i < 7; i++) DK.artb("m" + i, 46 + i * 38, 150 - Math.abs(Math.sin(DS.tick * 0.12 + i * 0.7)) * 7, 1.33); DK.txt("ゲームを始めると 本体の持ち物が出ます", 160, 168, 11, "#ffe8b0", "center", "#5a0408");
+  }
+  function here(V, x, y, s) { var g = DS.g, p = DK.pulse(16); g.strokeStyle = "rgba(255,255,255," + (1 - p * 0.6) + ")"; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 9 + p * 5, 0, 6.3); g.stroke(); DK.sticker(face(V, V.msuit), x, y - 4, s, { edge: 1.4, flat: 1, color: "#fff" }); }
 
   // ---- コースの先読み図（ext） ----
   // ブロックの中身：マスの番号 → 絵（数字＝品物の絵）か字．頭でたたいて出る物を1つずつ確かめた番号だけ
@@ -386,8 +392,8 @@
       for (var r = Math.max(0, cy >> 4); r < L.h >> 4 && r * 16 < cy + h / sc; r++) for (var c = Math.max(0, cx >> 4); c < cols && c * 16 < cx + w / sc; c++) {
         var it = INSIDE[L.old[r * cols + c]]; if (!it) continue;
         var ix = x + (c * 16 + 8 - cx) * sc, iy = y + (r * 16 + 8 - cy) * sc;
-        g.fillStyle = "#000"; g.fillRect(ix - sz / 2 - 1, iy - sz / 2 - 1, sz + 2, sz + 2); g.fillStyle = typeof it === "number" ? "#fcfcfc" : "#f8d878"; g.fillRect(ix - sz / 2, iy - sz / 2, sz, sz);
-        if (typeof it === "number") { g.imageSmoothingEnabled = true; g.drawImage(DS.img.items, it * 16, 0, 16, 16, ix - sz / 2, iy - sz / 2, sz, sz); g.imageSmoothingEnabled = false; }
+        g.fillStyle = "#201008"; DK.rr(g, ix - sz / 2 - 2, iy - sz / 2 - 2, sz + 4, sz + 4, 3); g.fill(); g.fillStyle = typeof it === "number" ? "#fffbe0" : "#ffd848"; DK.rr(g, ix - sz / 2 - 1, iy - sz / 2 - 1, sz + 2, sz + 2, 2); g.fill();
+        if (typeof it === "number") DK.artc("i" + it, ix, iy, sz / 16);
         else DS.sys(it === "1" ? "UP" : it, ix, iy - (it === "1" ? 3 : 4), it === "1" ? 6 : 8, it === "1" ? "#00a800" : "k", "center");
       }
     }
@@ -395,7 +401,7 @@
     var o = V.lvobj || [], camx = V.vert ? 0 : p.x;
     for (k = 1; k + 2 < o.length && o[k] !== 0xFF; k += 3) {
       var ox = o[k + 1] * 16 + 8, oy = o[k + 2] * 16 + 8, near = V.vert ? Math.abs(oy - p.y) < 160 : Math.abs(ox - camx) < 200;
-      if (o[k] === 0x41) { if (inside(ox, oy)) { var gx = Math.min(x + w - 15, x + (ox - cx) * sc), gy = y + (oy - cy) * sc; DS.rect(gx - 14, gy - 5, 28, 10, "k"); DS.sys("ゴール", gx, gy - 4, 8, blink ? "y" : "w", "center"); } continue; }
+      if (o[k] === 0x41) { if (inside(ox, oy)) { var gx = Math.min(x + w - 15, x + (ox - cx) * sc), gy = y + (oy - cy) * sc; DK.rr(g, gx - 15, gy - 6, 30, 12, 3); g.fillStyle = "#201008"; g.fill(); DK.fitx("ゴール", gx, gy - 5, 8.5, blink ? "#ffe060" : "#fff", "center", 28, true); } continue; }
       if (!near && inside(ox, oy) && o[k] < 0xB4) mark(x + (ox - cx) * sc, y + (oy - cy) * sc, sc < 0.4 ? 1.5 : 2.5, "#fca044");
     }
     // いま画面のあたりにいる物（赤＝敵など，緑＝アイテム）
@@ -404,8 +410,8 @@
       var ex = V.oxh[k] * 256 + V.oxl[k] + 8, ey = V.oyh[k] * 256 + V.oyl[k] + 8;
       if (inside(ex, ey)) mark(x + (ex - cx) * sc, y + (ey - cy) * sc, sc < 0.4 ? 2 : 3, POWER[V.oid[k]] ? "#58d854" : "#f83800", "#fff");
     }
-    var mx = x + (p.x + 8 - cx) * sc, my = y + (p.y + 16 - cy) * sc, a = Math.max(3, 8 * sc);
-    g.fillStyle = blink ? "#f83800" : "#fff"; g.fillRect(mx - a - 1, my - a - 1, 2 * a + 2, 2 * a + 2); g.fillStyle = blink ? "#fff" : "#f83800"; g.fillRect(mx - a + 1, my - a + 1, 2 * a - 2, 2 * a - 2);
+    var mx = x + (p.x + 8 - cx) * sc, my = y + (p.y + 32 - cy) * sc, pu = DK.pulse(14); if (sc < 0.2) { mark(mx, my - 3, 2.5 + pu, blink ? "#f83800" : "#fff", "#201008"); }
+    else { g.strokeStyle = "rgba(255,255,255," + (1 - pu * 0.6) + ")"; g.lineWidth = 2; g.beginPath(); g.arc(mx, my - 14 * sc, Math.max(8, 20 * sc) + pu * 4, 0, 6.3); g.stroke(); DK.sticker(face(V, V.suit), mx, my - DK.size(face(V, V.suit))[1] * Math.max(0.5, sc) / 2, Math.max(0.5, sc), { edge: 1.3, flat: 1 }); }
     g.restore();
   }
   function clamp(v, a, b) { return Math.max(a, Math.min(Math.max(a, b), v)); }
@@ -416,15 +422,15 @@
   }
   function drawCourse(V) {
     var y0 = 22, vh = VIEW_H - y0, L = inLevel(V) ? Course.level(V) : null, sc = view ? 1 : 0.5, p = playerPos(V);
-    DS.rect(0, y0, W, vh, "#000");
-    if (!L) { DS.sys(!ingame(V) ? "ゲームを始めてください" : onMap(V) ? "コースに入ると，コース全体の地図が出ます" : "ここには地図がありません", W / 2, 104, 11, "g", "center"); return; }
+    if (!L) { if (!ingame(V)) { closed(); return; } stage(); board(28, 74, 264, 64, "#fffaf0", "#ffe4bc", { k: "nl" }); DK.fitx(onMap(V) ? "コースに入ると，コース全体の地図が出ます" : "ここには地図がありません", W / 2, 98, 14, "#c02018", "center", 240, true); return; }
+    DS.rect(0, y0, W, vh, "#201008");
     if (look && --look.n <= 0) look = null;
     if (!L.vert) {
       var sh = 38, mh = vh - sh, vw = W / sc, sw = Math.min(W / L.w, 36 / L.h), stw = L.w * sw;
       var cx = clamp(look ? look.x - vw / 2 : p.x - vw * 0.3, 0, L.w - vw), cy = clamp(p.y + 16 - mh / sc * 0.65, 0, L.h - mh / sc);
       if (look && !view) cy = L.h - mh / sc;
       blit(V, L, 0, y0, W, mh, sc, cx, cy); DS.hit("cview", 0, y0, W, mh);
-      DS.rect(0, y0 + mh, W, sh, "#202020"); blit(V, L, 0, y0 + mh + 2, stw, L.h * sw, sw, 0, 0); DS.hit("cstrip", 0, y0 + mh, W, sh);
+      DS.rect(0, y0 + mh - 1.5, W, sh + 1.5, "#ffc838"); DS.rect(0, y0 + mh, W, sh, "#4c1410"); blit(V, L, 0, y0 + mh + 2, stw, L.h * sw, sw, 0, 0); DS.hit("cstrip", 0, y0 + mh, W, sh);
       box((cx) * sw, y0 + mh + 2 + cy * sw, Math.min(stw, vw * sw), mh / sc * sw);
       drawCourse.sw = sw;
     } else {
@@ -434,12 +440,12 @@
         var top = cy2 - i * hh; if (top <= -hh) break;
         var bx = view ? 4 : 4 + i * (L.w * sc + 8), cut = Math.max(0, -top);
         blit(V, L, bx, y0 + cut * sc, L.w * sc, vh - cut * sc, sc, 0, Math.max(0, top));
-        if (!view) { DS.rect(bx, y0, 46, 12, "rgba(0,0,0,.7)"); DS.sys(i ? "その上" : "いまの所", bx + 2, y0 + 1, 9, i ? "c" : "y"); }
+        if (!view) { DK.tag(i ? "その上" : "いまの所", bx + 2, y0 + 12, { bg: i ? "#1c64c0" : "#d82c20", z: 9, w: 50 }); }
       }
       blit(V, L, stx, y0, L.w * sv, vh, sv, 0, 0); box(stx, y0 + cy2 * sv, L.w * sv, hh * sv); DS.hit("cview", 0, y0, stx - 6, vh); DS.hit("cstripv", stx - 6, y0, W - stx + 6, vh);
       drawCourse.sv = sv;
     }
-    DS.button("inside", 206, y0 + 2, 60, 16, "", save.inside); DS.sys(save.inside ? "なかみ ○" : "なかみ ×", 236, y0 + 5, 9, save.inside ? "y" : "g", "center");
+    DK.btn("inside", 236, y0 + 13, 78, 20, save.inside ? "なかみ ○" : "なかみ ×", save.inside, { c: "#8c6a48", c2: "#644628", on: "#ffe060", on2: "#f0a020", line: "#201008", z: 11 });
   }
   function box(x, y, w, h) { var g = DS.g; g.fillStyle = "#fff"; g.fillRect(x, y, w, 1); g.fillRect(x, y + h - 1, w, 1); g.fillRect(x, y, 1, h); g.fillRect(x + w - 1, y, 1, h); }
 
@@ -454,80 +460,61 @@
     var g = DS.g, w = V.world + 1, MW = (window.SMB3_MAPS || {})[w] || 0, im = MW ? mapImg(w) : null, y0 = 22, vh = VIEW_H - 22;
     var live = DS.ext && ingame(V) ? Course.map(V) : null;
     if (live) { im = live.cv; MW = live.w; }
-    DS.rect(0, y0, W, vh, "#000");
+    stage();
     var p = onMap(V) && V.mapy >= 0x10 && V.mapy < 0xC0 && V.mapxhi < 4 ? { w: V.world, hi: V.mapxhi, x: V.mapx, y: V.mapy } : lastMap;
     if (p && p.w !== V.world) p = null;
     var px = p ? p.hi * 256 + p.x : 0, out = p && px >= MW;
-    if (!im) { DS.sys("このワールドの地図はありません", W / 2, 110, 11, "g", "center"); }
+    if (!im) { if (!ingame(V) && DS.ext) { closed(); return; } board(28, 74, 264, 64, "#fffaf0", "#ffe4bc", { k: "nl" }); DK.fitx("このワールドの地図はありません", W / 2, 98, 14, "#c02018", "center", 240, true); }
     else {
-      var sc = zoom === 1 ? Math.min(1, W / MW) : 1, vw = W / sc, ox = MW <= vw ? -(vw - MW) / 2 : Math.max(0, Math.min(MW - vw, px + 8 - vw / 2));
-      var dy = y0 + ((vh - 192 * sc) >> 1);
-      if (out) ox = MW <= vw ? ox : MW - vw;
-      g.imageSmoothingEnabled = sc < 1;
-      var sx = Math.max(0, ox), sw = Math.min(MW - sx, vw - (sx - ox));
-      g.drawImage(im, sx, 0, sw, 192, (sx - ox) * sc, dy, sw * sc, 192 * sc);
-      g.imageSmoothingEnabled = false;
-      // クリアした所・やられた所
-      for (var k in save.rec) {
-        var a = k.split(":"); if (+a[0] !== V.world) continue;
-        var r = save.rec[k], mx = (+a[1] - ox) * sc, my = dy + (+a[2]) * sc;
-        if (mx < -16 || mx > W) continue;
-        if (r.c > 0 && !live) { g.fillStyle = "#000"; g.fillRect(mx + 9 * sc, my - 1, 9, 9); g.fillStyle = "#58d854"; g.fillRect(mx + 9 * sc + 1, my, 7, 7); DS.sys("○", mx + 9 * sc + 4.5, my - 1, 7, "k", "center"); }
-        if (r.d > 0) { g.fillStyle = "#000"; g.fillRect(mx - 2, my + 9 * sc, 10, 9); DS.sys(String(Math.min(99, r.d)), mx + 3, my + 9 * sc, 8, "r", "center"); }
-      }
+      // まわりの黒いふち（左右 16，上 28，下 2）は切り落とし，金の額に入れる
+      var sc = zoom === 1 ? Math.min(1, 304 / (MW - 32)) : 1, vw = Math.min(MW - 32, 304 / sc), ox = Math.max(16, Math.min(MW - 16 - vw, px + 8 - vw / 2)), oy = 28, fw = vw * sc, fh = 162 * sc, fx = (W - fw) / 2, fy = 32 + (162 - fh) / 2;
+      if (out) ox = MW - 16 - vw; var dy = fy - oy * sc; ox -= fx / sc;
+      picture(fx - 4, fy - 4, fw + 8, fh + 8); g.save(); g.beginPath(); g.rect(fx, fy, fw, fh); g.clip();
+      g.imageSmoothingEnabled = sc < 1; g.drawImage(im, ox + fx / sc, oy, vw, 162, fx, fy, fw, fh); g.imageSmoothingEnabled = false;
       // うろつく敵・船など（ext）：$7EEB から Y，X の下位，X の上位，種類が 14 個ずつ並ぶ
       if (live && V.mobj) for (var q = 0; q < 14; q++) {
         var ty = V.mobj[42 + q]; if (!MOBJ[ty]) continue;
         var qx = (V.mobj[28 + q] * 256 + V.mobj[14 + q] - ox + 8) * sc, qy = dy + (V.mobj[q] + 8) * sc;
         if (qx < -8 || qx > W + 8) continue;
-        var qr = Math.max(5, 8 * sc); mark(qx, qy, qr, MOBJ[ty][1], "#fff"); DS.sys(MOBJ[ty][0], qx, qy - qr * 0.65, Math.round(qr * 1.3), "w", "center");
+        var qr = Math.max(5, 8 * sc); mark(qx, qy, qr, MOBJ[ty][1], "#fff"); DK.bold(MOBJ[ty][0], qx, qy - qr * 0.68, qr * 1.25, "#fff", "center");
       }
       if (p && !out) {
-        var bx = Math.round((px - ox) * sc), by = Math.round(dy + p.y * sc), s = Math.max(6, Math.round(16 * sc)), blink = (DS.tick >> 2) & 1;
-        g.fillStyle = blink ? "#f83800" : "#fff"; g.fillRect(bx - 1, by - 1, s + 2, 2); g.fillRect(bx - 1, by + s - 1, s + 2, 2); g.fillRect(bx - 1, by - 1, 2, s + 2); g.fillRect(bx + s - 1, by - 1, 2, s + 2);
+        here(V, (px - ox + 8) * sc, dy + (p.y + 8) * sc, 0.9);
       }
+      g.restore();
     }
     // 上の帯：今いる所の記録
     var info = "";
     if (!ingame(V)) info = "ゲームを始めると現在地が出ます";
     else if (out) info = "この先の地図の絵は まだありません";
     else if (p) { var rr = save.rec[posKey(p)]; info = (inLevel(V) ? "コースの中（入った所を表示）" : "現在地") + (live ? "　このワールドのクリア " + cleared(V) + " か所" : "") + (rr ? "　クリア" + rr.c + "　やられ" + rr.d + (rr.best >= 0 ? "　最高のこり" + rr.best : "") : ""); }
-    if (info) { g.fillStyle = "rgba(0,0,0,.7)"; g.fillRect(0, y0, W, 13); DS.sys(info, 4, y0 + 1, 9, "w"); }
-    if (MW > W) { g.fillStyle = "rgba(0,0,0,.7)"; g.fillRect(W - 62, VIEW_H - 14, 62, 14); DS.sys(zoom ? "ぜんたい" : "ちかく", W - 31, VIEW_H - 13, 10, "y", "center"); }
-    DS.hit("zoom", 0, y0, W, vh);
+    if (!im) return;
+    if (info) { board(5, 199, MW > W ? 236 : 310, 13, "#fffaf0", "#ffe4bc", { k: "in", plain: 1, flat: 1 }); DK.fitx(info, 11, 200.3, 9.5, INK, "left", MW > W ? 224 : 298, true); }
+    DS.hit("zoom", 0, y0, W, vh); if (MW > W) DK.btn("zoom", 246, 196, 70, 18, zoom ? "ちかくを見る" : "ぜんたい", false, { c: "#1c64c0", c2: "#103c80", line: "#201008", z: 10 });
   }
 
   // 本体のクリア済みの印（$7D00〜．1 人 64 バイト，1 ビットが 1 か所）を数える
   function cleared(V) { var n = 0, o = V.pcur ? 64 : 0; for (var i = 0; i < 64; i++) for (var b = V.comp[o + i]; b; b >>= 1) n += b & 1; return n; }
   function drawRecord(V) {
-    DS.rect(0, 22, W, VIEW_H - 22, "#000");
-    DS.frame(4, 24, 312, 74, "w");
-    DS.sys("ワールドごとの記録（クリアした所の数／やられた回数）", 12, 29, 10, "y");
+    stage(); var g = DS.g, i; board(8, 34, 304, 74, "#58c848", "#1c8424", { k: "r1" });
     var per = []; for (var w = 0; w < 9; w++) per.push([0, 0]);
     for (var k in save.rec) { var a = +k.split(":")[0], r = save.rec[k]; if (per[a]) { if (r.c > 0) per[a][0]++; per[a][1] += r.d; } }
-    for (var i = 0; i < 8; i++) {
-      var x = 12 + (i % 4) * 76, y = 46 + (i >> 2) * 24, cur = V.world === i;
-      DS.sys("W" + (i + 1), x, y, 10, cur ? "y" : "g"); DS.text(DS.pad(per[i][0], 2), x + 20, y + 1, per[i][0] ? "n" : "d"); DS.text("/", x + 38, y + 1, "d"); DS.text(DS.pad(per[i][1], 2), x + 46, y + 1, per[i][1] ? "r" : "d");
+    for (i = 0; i < 8; i++) {
+      var x = 18 + (i % 4) * 72, y = 42 + (i >> 2) * 31, cur = V.world === i && ingame(V); DK.rr(g, x, y, 68, 27, 4); g.fillStyle = "#201008"; g.fill(); DK.rr(g, x + 1.2, y + 1.2, 65.6, 24.6, 3); g.fillStyle = cur ? "#ffe060" : "#fffaf0"; g.fill();
+      DK.bold("W" + (i + 1), x + 6, y + 7, 12, "#c02018"); DK.num(per[i][0], x + 37, y + 5, 1.33, per[i][0] ? "#187018" : "#c8b8a0", { al: "right" }); DK.num(per[i][1], x + 63, y + 5, 1.33, per[i][1] ? "#c02018" : "#c8b8a0", { al: "right" }); DK.fitx("クリア", x + 36, y + 17, 6, "#806850", "center", 24); DK.fitx("やられ", x + 57, y + 17, 6, "#806850", "center", 20);
     }
-    DS.frame(4, 100, 312, 112, "w");
-    DS.sys("クリア " + save.clears + " 回", 12, 106, 10, "w"); DS.sys("やられた " + save.deaths + " 回", 100, 106, 10, "w");
-    DS.sys((DS.ext ? "ここから使った " : "ポーチから使った ") + save.used, 200, 106, 10, "w");
-    DS.sys("変身をしまった " + save.stocked + " 回", 12, 121, 10, "w");
-    DS.sys("ゴールのカード", 150, 121, 10, "w");
-    for (var c = 0; c < 3; c++) { icon(CARDICON[c + 1], 228 + c * 30, 117); DS.text(String(Math.min(99, save.cardCount[c])), 245 + c * 30, 123, "w"); }
-    DS.sys(DS.ext ? "手に入れた物（新しい順）" : "宝箱でもらった物（新しい順）", 12, 139, 10, "y");
-    var ch = save.chest.slice(-12).reverse();
-    if (!ch.length) DS.sys("まだありません", 12, 156, 10, "d");
-    ch.forEach(function (e, j) { var cx = 12 + j * 24; cell(cx, 153, e[1], false, false); DS.sys("W" + e[0], cx + 12, 178, 8, "g", "center"); });
-    DS.button("reset", 220, 190, 88, 18, "", resetArm > 0, "r"); DS.sys(resetArm > 0 ? "もう一度で消去" : "記録を消す", 264, 194, 9, resetArm > 0 ? "y" : "r", "center");
-    if (DS.ext) { DS.button("stock", 12, 190, 190, 18, "", save.stock, "g"); DS.sys("上書きした変身を 持ち物にしまう " + (save.stock ? "○" : "×"), 107, 194, 9, save.stock ? "y" : "g", "center"); }
-    else DS.sys("ポーチは消えません", 12, 195, 9, "d");
-    if (resetArm > 0) resetArm--;
+    board(8, 113, 304, 95, "#fffaf0", "#ffe4bc", { k: "r2" });
+    [["クリア", save.clears, "#187018"], ["やられた", save.deaths, "#c02018"], [DS.ext ? "使った" : "ポーチから", save.used, "#1c54b8"], ["しまった", save.stocked, "#a05808"]].forEach(function (e, i) { var x = 22 + i * 38; DK.fitx(e[0], x, 117, 8, "#806850", "left", 35); DK.num(e[1], x, 127, 1.5, e[2]); });
+    DK.fitx("ゴールのカード", 180, 117, 8, "#806850", "left", 90); for (var c = 0; c < 3; c++) { DK.artc("i" + CARDICON[c + 1], 188 + c * 40, 133, 1); DK.num(Math.min(99, save.cardCount[c]), 198 + c * 40, 128, 1.33, INK); }
+    DK.fitx(DS.ext ? "手に入れた物（新しい順）" : "宝箱でもらった物（新しい順）", 20, 145, 8.5, "#806850", "left", 180); var ch = save.chest.slice(-12).reverse(); if (!ch.length) DS.sys("まだありません", 20, 163, 10, "#a89878");
+    ch.forEach(function (e, j) { var cx = 18 + j * 23.6; cell(cx, 155, 23.6, 24, e[1], 1, false, false); DK.bold("W" + e[0], cx + 11, 179, 7, "#806850", "center"); });
+    if (DS.ext) DK.btn("stock", 18, 188, 196, 17, "上書きした変身を 持ち物にしまう " + (save.stock ? "○" : "×"), save.stock, { c: "#8c6a48", c2: "#644628", on: "#ffe060", on2: "#f0a020", z: 9.5 }); else DS.sys("ポーチは消えません", 20, 191, 9, "#806850");
+    DK.btn("reset", 222, 188, 80, 17, resetArm > 0 ? "もう一度で消去" : "記録を消す", resetArm > 0, { c: "#c03020", c2: "#801810", z: 9.5 }); if (resetArm > 0) resetArm--;
   }
 
-  DS.dbg = function () { return { bag: bag, pending: pending, auto: auto, msg: msg, stockQ: stockQ, press: DS.log.filter(function (w) { return typeof w[0] === "string"; }), coins: coins, score: score, cards: save.cards, save: save }; };
+  DS.dbg = function () { return { bag: bag, cells: function () { var q = layout(items().length), o = []; for (var i = 0; i < MAXP; i++) { var p = q.at(i); o.push([p[0] + q.w / 2, p[1] + q.h / 2]); } return o; }(), pending: pending, auto: auto, msg: msg, stockQ: stockQ, press: DS.log.filter(function (w) { return typeof w[0] === "string"; }), coins: coins, score: score, cards: save.cards, save: save }; };
   DS.start({
-    assets: { font: "assets/font.png", items: "assets/items.png" },
+    assets: { font: "assets/font.png", items: "assets/items.png", art: "assets/art.png" },
     font: { rows: ["0123456789/×.!?っ", "あいうえおかきくけこさしすせそた", "ちつてとなにぬねのはひふへほまみ", "むめもやゆよらりるれろわん゛゜を"], daku: "after", dakuIdx: 61, handakuIdx: 62 },
     init: function (V) {
       var d = { started: 0, tileset: 0, world: 0, lives: 4, suit: 0, msuit: 0, mapy: 0, mapxhi: 0, mapx: 0, pmeter: 0, t0: 0, t1: 0, t2: 0, dying: 0, star: 0, fly: 0,
@@ -541,7 +528,7 @@
       var pages = DS.ext ? [drawPouch, drawCourse, drawMap, drawRecord] : [drawPouch, drawMap, drawRecord];
       if (tab >= pages.length) tab = 0;
       pages[tab](V); header(V);
-      DS.tabs(DS.ext ? TABSX : TABS, tab);
+      DK.tabs(DS.ext ? TABSX : TABS, tab, { bg: "#241410", on: "#ffe060", on2: "#ffb820", off: "#c02420", off2: "#7c1014", inkOn: "#5a1408", inkOff: "#fff0d8", line: "#201008", z: 12, icons: DS.ext ? ["i1", "i8", "i12", "i9"] : ["i1", "i12", "i9"] });
     },
     tap: function (id, tx, ty) {
       var V = DS.V;

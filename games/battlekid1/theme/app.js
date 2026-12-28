@@ -38,7 +38,7 @@
       ids.forEach(function (q) {
         var p = at(q), r = s.rooms[q], me = q === cur; if (p[0] > 320 || p[0] < -CW || p[1] > 180 || p[1] < 20 - CH) return;
         g.fillStyle = me ? (DS.tick & 8 ? YEL : "#ffb020") : q === sel ? "#fff" : LINE; g.fillRect(p[0] - 1.6, p[1] - 1.6, CW + 3.2, CH + 3.2); roomPic(q, p[0], p[1], CW, CH);
-        if (r.d) { g.fillStyle = "rgba(200,20,30," + Math.min(0.45, 0.1 + r.d * 0.04) + ")"; g.fillRect(p[0], p[1], CW, CH); g.fillStyle = "rgba(20,0,10,.75)"; DK.rr(g, p[0] + 2, p[1] + 2, 24, 13, 3); g.fill(); skull(g, p[0] + 9, p[1] + 8, 0.8); DK.bold(r.d, p[0] + 20, p[1] + 3, 10, "#fff", "center"); }
+        if (r.d) { g.fillStyle = "rgba(20,0,10,.75)"; DK.rr(g, p[0] + 2, p[1] + 2, 24, 13, 3); g.fill(); skull(g, p[0] + 9, p[1] + 8, 0.8); DK.bold(r.d, p[0] + 20, p[1] + 3, 10, "#fff", "center"); }
         if (r.mark) flag(g, p[0] + CW - 10, p[1] + CH - 2); if (me) DK.artb(DS.tick & 4 ? "kid2" : "kid3", p[0] + CW / 2, p[1] + CH - 1, 1);
         DS.hit("room:" + q, p[0], p[1], CW, CH);
       });
