@@ -1,0 +1,171 @@
+{
+ "id": "PUNCHOUT",
+ "name": "Punch-Out!!",
+ "platform": "NES",
+ "gameIds": [
+  "2C818014",
+  "B95E9E7F"
+ ],
+ "dataPoints": [
+  {
+   "id": "phase",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0000"
+   }
+  },
+  {
+   "id": "opp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0001"
+   }
+  },
+  {
+   "id": "scr",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0004"
+   }
+  },
+  {
+   "id": "down",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0005"
+   }
+  },
+  {
+   "id": "round",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0006"
+   }
+  },
+  {
+   "id": "run",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0300"
+   }
+  },
+  {
+   "id": "mn",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0302"
+   }
+  },
+  {
+   "id": "s10",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0304"
+   }
+  },
+  {
+   "id": "s1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0305"
+   }
+  },
+  {
+   "id": "h10",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0323"
+   }
+  },
+  {
+   "id": "h1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0324"
+   }
+  },
+  {
+   "id": "star",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0342"
+   }
+  },
+  {
+   "id": "mhp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0391"
+   }
+  },
+  {
+   "id": "ohp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0398"
+   }
+  },
+  {
+   "id": "od",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03CA"
+   }
+  },
+  {
+   "id": "md",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03D0"
+   }
+  },
+  {
+   "id": "p4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03E9"
+   }
+  },
+  {
+   "id": "p3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03EA"
+   }
+  },
+  {
+   "id": "p2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03EB"
+   }
+  },
+  {
+   "id": "p1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03EC"
+   }
+  }
+ ]
+}

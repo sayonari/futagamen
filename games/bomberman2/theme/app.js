@@ -125,7 +125,7 @@
     }
     // パスワード：ゲームオーバーの画面で $0538〜$053F に英字 8 文字が入る
     var pw = "";
-    for (var i = 0; i < 8; i++) { var ch = V["pw" + i]; if (ch >= 0x41 && ch <= 0x5A) pw += String.fromCharCode(ch); }
+    for (var i = 0; i < 8; i++) { var ch = V["pw" + i]; if (ch >= 0x41 && ch <= 0x5A || DS.tag === "us" && ch >= 0x30 && ch <= 0x39) pw += String.fromCharCode(ch); }
     if (pw.length === 8 && V.area <= 5 && V.stage <= 7 && (!save.pw.length || save.pw[0].p !== pw)) {
       save.pw.unshift({ p: pw, k: key(V), s: scoreOf(V) }); save.pw = save.pw.slice(0, 6); persist();
     }

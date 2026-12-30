@@ -79,3 +79,7 @@ profile.json は `gen_profile.py` が書き出す（45 点．u8 と u16_le だ�
 - `tools/build.py` でビルドし，`tools/harness.js` で拡張・旧環境の動作を確認した．書き込みを行う機能は実ROMに適用して比較した．実機RG DDSでは未確認．
 - 上画面はMesenの実出力をPNG保存し目視した．`tools/live.py` はlocalhost待受けがPermissionError，Chrome/Firefox/WebKitも起動時に異常終了する環境だったため，上下のブラウザ同時撮影は未実施．
 - `.cache/<id>/ext_lower_check.png` は実テーマのCanvas命令を `games/zgundam/check_canvas.js` と `check_canvas.py` で簡易描画した配置確認画像．ブラウザの撮影ではない．文字幅・パス・クリップ等には差がある．ROM由来画像や合言葉の控えはキャッシュ／端末内だけに置く．
+
+## 米国版（2026-12-30）
+対象：`faxanadu_us.nes`（CRC32 E71DB268）．番地は同じ．名前・称号・経験値・画面のつながりの中身も同じで，ROM の中の場所だけ違う（build.py）．
+合言葉の会話スクリプトは `$A9F8` → `$A647`（前後の命令の並びが同じことを確認）．**合言葉が実際に控えられるところは，米国版では動かして確かめていない**．はじめの場面で全タブを見た．

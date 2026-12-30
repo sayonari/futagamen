@@ -2,6 +2,7 @@
 // CATALOG：id → [読み, 種類, 英語名]．CATALOG_EN：日本語の文の指紋（ui.js の fnv）→ 英文．
 // 紹介文が書きかわると指紋が合わなくなり，古い英訳は自然に出なくなる．
 var CATALOG={
+"punchout":["ぱんちあうと", "spo", "Punch-Out!!"],
 "meikyuu":["めいきゅうくみきょく", "act", "Milon's Secret Castle"],
 "adventureisland":["たかはしめいじんのぼうけんじま","act","Adventure Island"],
 "amazondiet":["みんなでまもってないとあまぞんのだいえっとだいさくせん","act","Protect Me Knight: Amazon's Diet"],
@@ -129,6 +130,14 @@ var CATALOG={
 "zgundam":["きどうせんしぜーたがんだむ ほっとすくらんぶる","stg","Mobile Suit Z Gundam: Hot Scramble"]
 };
 var CATALOG_EN={
+"82f95a4b":"You can pick an opponent only when choosing NEW on the title screen",
+"13a5e7b7":"The advice sums up well-known tactics; not every tip was tested",
+"ffeaf1":"Fastest KO and record for each opponent",
+"4482a513":"Start from any opponent",
+"c79aab78":"Advice for each opponent: tells and dodges",
+"7c334b61":"How many more punches to a knockdown",
+"624cc67c":"Both fighters' health in numbers",
+"a8e36893":"See health in numbers and punches to go, and take on any opponent",
 "11f1c7bc":"Enemy cards with art",
 "449aa84e":"Party HP and PP, cash and bank balance",
 "9617bdf6":"Sheet music for the eight melodies",

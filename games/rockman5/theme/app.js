@@ -14,6 +14,7 @@
   // =====================================================================================
   //  ゲームごとの違い
   // =====================================================================================
+  var BLUES = DS.tag === "us" ? "PROTO" : "BLUES";      // 米国版での名前（PROTO MAN．幅に入るよう PROTO だけ）
   var GAME = {
     saveKey: "rockman5_ds",
     lifeMax: 28,
@@ -39,7 +40,7 @@
     ],
     order: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     stages: ["GRAVITY MAN", "WAVE MAN", "STONE MAN", "GYRO MAN", "STAR MAN", "CHARGE MAN", "NAPALM MAN", "CRYSTAL MAN",
-             "BLUES STAGE 1", "BLUES STAGE 2", "BLUES STAGE 3", "BLUES STAGE 4", "WILY STAGE 1", "WILY STAGE 2", "WILY STAGE 3", "WILY STAGE 4"],
+             BLUES + " STAGE 1", BLUES + " STAGE 2", BLUES + " STAGE 3", BLUES + " STAGE 4", "WILY STAGE 1", "WILY STAGE 2", "WILY STAGE 3", "WILY STAGE 4"],
     // ボス8体（ステージ番号の順）．weak＝いちばん効く武器，get＝倒すと手に入る武器
     bosses: [
       { name: "グラビティーマン", weak: 9, get: [7] },

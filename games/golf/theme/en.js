@@ -28,6 +28,7 @@ window.DS_EN = {
   "流されます": "with the arrow",
   "グリーンでは風なし": "No wind on green",
   "クラブと飛距離の目安（m）": "Club / approx. range (m)",
+  "クラブと飛距離の目安（ヤード）": "Club / approx. range (yd)",
   "パター": "Putter",
   "緑の線＝届くクラブ": "Green: within reach",
   "スコアカード": "Scorecard",

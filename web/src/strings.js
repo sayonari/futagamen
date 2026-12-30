@@ -4,7 +4,7 @@ webTag:['ファミコンのゲームに，もう一枚の画面を．','A second
 origT:['すぐ遊べる 2画面ゲーム','Two-screen games, ready to play'],origS:['このサイトのために作ったオリジナル作品です．押すと始まります．','Original games made for this project. One click and you are playing.'],
 guestT:['ほかの作者の作品','Games by other authors'],guestS:['作者の条件にしたがって，手を加えずに入れています．','Included unchanged, under each author\'s terms.'],
 playNow:['あそぶ','Play'],more:['くわしく','Details'],
-romH:['自分の ROM を足す','Add your own ROMs'],romP:['.nes か，.nes の入った .zip を，ここへ落としてください．中身で見分けて，対応する下画面と結びつけます．','Drop .nes files, or .zip files that contain them. They are recognized by content and matched with a second screen. Most dedicated screens were made for the Japanese (Famicom) versions; US and European ROMs usually run with the general second screen instead.'],
+romH:['自分の ROM を足す','Add your own ROMs'],romP:['.nes か，.nes の入った .zip を，ここへ落としてください．中身で見分けて，対応する下画面と結びつけます．','Drop .nes files, or .zip files that contain them. They are recognized by content and matched with a second screen. Dedicated screens are matched to the Japanese (Famicom) versions and many US versions; other ROMs run with the general second screen.'],
 romLocal:['ROM はこのブラウザの中にだけ置きます．どこにも送りません．','ROMs stay inside this browser. They are never sent anywhere.'],romNone:['このサイトに市販ソフトは入っていません．入手方法の案内もしていません．','No commercial games are included here, and we cannot help you find them.'],
 pickF:['ファイルを選ぶ','Choose files'],pickD:['フォルダを選ぶ','Choose a folder'],dropHere:['ここで放すと読み込みます','Drop to add'],
 added:['{n} 本を足しました（専用の下画面あり {m} 本）','Added {n} ({m} with their own second screen)'],addedNone:['読み込める ROM がありませんでした','No usable ROMs were found'],already:['{n} 本は，もう入っています','{n} already here'],reading:['読んでいます','Reading'],

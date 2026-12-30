@@ -19,6 +19,9 @@ DMG_TABLE = 0x1FE22        # ボスへのダメージ：8バイト（武器 P C 
 N_WEAPON = 8; N_BOSS = 11; N_STAGE = 11
 
 
+US = {"PAGE_TABLE": 0x1B39F, "G_PAGE": 0x1B2E1, "G_BANK": 0x1B2EC, "DMG_TABLE": 0x1FDEE}      # 米国版では，中身は同じで場所だけ違う表
+
+
 def _mask_png(prg, offs, path, cols=16):
     """字の形を白，ほかを透明にして cols 列に並べる．数字（スプライト用）は第1プレーンだけが立っている所が字の形（両方立っている所は影），
     英字（背景用）は地が塗ってあって字が抜いてある作りなので第2プレーンの 0 の所が字の形"""
@@ -35,6 +38,7 @@ def _mask_png(prg, offs, path, cols=16):
 
 
 def build(g, theme, rom):
+    if g.get("tag") == "us": globals().update(US)
     prg = gamelib.prg(rom); assets = os.path.join(theme, "assets"); cache = os.path.join(g["cache"], "assets")
     # フォント：1段目 0〜9，2段目 A〜P，3段目 Q〜Z と記号（Z の次の1枚は字ではないので空ける）
     assert prg[FONT_DIGITS:FONT_DIGITS + 3] == bytes([0x7E, 0xFF, 0xE7]) and prg[FONT_ALPHA + 8:FONT_ALPHA + 11] == bytes([0xFF, 0x83, 0x39]), "フォントのタイルが想定の場所にない"

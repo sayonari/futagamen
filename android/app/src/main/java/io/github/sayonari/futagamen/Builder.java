@@ -56,11 +56,14 @@ final class Builder {
                 Library.write(stamp, v.getBytes(StandardCharsets.UTF_8));
             }
             unpacked = true; byte[] rom = lib.rom(g); if (rom == null) return false;
-            new File(root, ".cache").mkdirs(); return Library.write(new File(root, "roms/" + g.romName), rom);
+            new File(work(g), ".cache").mkdirs(); return Library.write(new File(work(g), "roms/" + g.romName), rom);
         } catch (IOException e) { Log.e("futagamen", "prepare", e); return false; }
     }
     private static String text(File f) { byte[] b = Library.file(f); return b == null ? "" : new String(b, StandardCharsets.UTF_8); }
     static void delete(File f) { File[] c = f.listFiles(); if (c != null) for (File x : c) delete(x); f.delete(); }
+
+    /** 作業場．海外版は，その中の版ごとのフォルダ（tools/usver.py の workroot と同じ場所） */
+    private File work(Library.Game g) { return g.tag.isEmpty() ? root : new File(root, g.tag); }
 
     private void run() {
         Library.Game g = cur; if (g == null || !on) { busy = false; cur = null; return; } String s = step < g.steps.size() ? g.steps.get(step) : "BUILD"; finished = false; okStep = false;
@@ -96,12 +99,12 @@ final class Builder {
     private void done(Library.Game g, boolean ok) { busy = false; cur = null; if (ok) made++; to.finished(g.id, ok, made, made + left()); if (on) kick(); }
     /** 出来たもののうち，同梱のプログラムと違うファイル（素材）だけを gen/<id>/ へ移す */
     private boolean collect(Library.Game g) {
-        File src = new File(root, "dist/themes/" + g.dist), tmp = lib.local("gen/" + g.id + ".tmp"), dst = lib.local("gen/" + g.id); delete(tmp); int[] n = {0, 0};
+        File src = new File(work(g), "dist/themes/" + g.dist), tmp = lib.local("gen/" + g.id + ".tmp"), dst = lib.local("gen/" + g.id); delete(tmp); int[] n = {0, 0};
         try (java.util.stream.Stream<Path> w = Files.walk(src.toPath())) {
             w.filter(Files::isRegularFile).forEach(p -> { String rel = src.toPath().relativize(p).toString(); if (rel.equals("ds.js") || rel.equals("theme.json")) return; byte[] b = Library.file(p.toFile()); if (b == null) { n[1]++; return; } if (Arrays.equals(b, lib.asset("packs/" + g.id + "/" + rel))) return; if (Library.write(new File(tmp, rel), b)) n[0]++; else n[1]++; });
         } catch (IOException e) { Log.e("futagamen", "collect", e); return false; }
         if (n[0] == 0 || n[1] > 0) { Log.e("futagamen", "collect " + g.id + " " + n[0] + " ok " + n[1] + " ng"); delete(tmp); return false; }      // 1つでも写せなければ，前のものを残す
         delete(dst); if (!tmp.renameTo(dst)) return false; lib.markBuild(g, true);
-        delete(src); delete(new File(root, ".cache/" + g.id)); new File(root, "roms/" + g.romName).delete(); return true;
+        delete(src); delete(new File(work(g), ".cache/" + g.base)); new File(work(g), "roms/" + g.romName).delete(); return true;
     }
 }

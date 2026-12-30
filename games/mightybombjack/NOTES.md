@@ -75,3 +75,6 @@ python3 tools/build.py mightybombjack                      # 部屋→ラウン�
 - Data Crystal「Mighty Bomb Jack/RAM map」（$A4，$03E0〜$03E5 の手がかり）
 - それ以外の番地と仕組みは，この ROM（Rev 1）を自分で逆アセンブルして調べた
 - 段階の色・効果の説明は一般に知られた攻略知識
+
+## 米国版（2026-12-30）
+対象：`mightybombjack_us.nes`（CRC32 AAC2E75E）．番地は同じ．違い：部屋の表の一覧が $8D7B（中身は日本版と同じ）．はじめの部屋で全タブを見た．

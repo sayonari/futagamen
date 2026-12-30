@@ -19,6 +19,9 @@ ROWS = [
     [KA + 80 + i for i in range(16)],                                                                # チ〜ミ
     [KA + 96 + i for i in range(13)] + [KA + 111, KA + 112, KA + 113],                               # ム〜ロ ぅぇぉ
 ]
+LO = KA + 64          # 米国版：かなの代わりに小文字・大文字・記号が並ぶ所（a＝LO）
+ROWS_US = [[AL + 12 + i for i in range(10)] + [AL + 8, AL + 9, LO + 59, LO + 60, LO + 52, LO + 56], [AL + 22 + i for i in range(16)],      # 0123456789:×%?!-／A〜P
+           [AL + 38 + i for i in range(10)] + [LO + 55, LO + 54, LO + 53, LO + 63], [LO + i for i in range(16)], [LO + 16 + i for i in range(10)]]      # Q〜Z.,'~／a〜p／q〜z
 
 # 能力ごとのカードの色：(濃い，中間，明るい)．ゲームのカードは 1 色なので，下画面では能力らしい色に染める
 HUE = [((110, 12, 8), (255, 96, 40), (255, 232, 150)), ((70, 70, 0), (232, 208, 24), (255, 255, 196)), ((20, 70, 40), (88, 200, 120), (230, 255, 220)), ((16, 40, 110), (90, 150, 255), (226, 244, 255)), ((120, 16, 0), (255, 128, 16), (255, 240, 120)),
@@ -38,7 +41,8 @@ def paint_cards(src, dst):
 
 def build(g, theme, rom):
     tiles = gamelib.chr_tiles(rom)
-    glyphs = [(tiles[t] == 3).astype(np.uint8) for row in ROWS for t in row]      # 3 番の色が字
+    rows = ROWS_US if g.get("tag") == "us" else ROWS; none = np.zeros((8, 8), np.uint8)
+    glyphs = [(tiles[t] == 3).astype(np.uint8) if t is not None else none for row in rows for t in row + [None] * (16 - len(row))]      # 3 番の色が字
     assert glyphs[0].sum() > 10 and glyphs[16 * 3].sum() > 10, "フォントが想定の場所にない"
     gamelib.font_png(glyphs, os.path.join(theme, "assets", "font.png"))
     src = os.path.join(g["cache"], "cards.png")

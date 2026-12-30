@@ -352,7 +352,7 @@
 
   DS.start({
     assets: { font: "assets/font.png", art: "assets/art.png", map1: "assets/hyrule.png", sheet: "assets/sheet.png", map: "assets/map.png", dun: "assets/dun.png" },
-    font: { rows: ["0123456789ABCDEF", "GHIJKLMNOPQRSTUV", "WXYZ.+ーァィゥェォャュョッ", "アイウエオカキクケコサシスセソタ", "チツテトナニヌネノハヒフヘホマミ", "ムメモヤユヨラリルレロワヲン"],
+    font: { rows: ["0123456789ABCDEF", "GHIJKLMNOPQRSTUV", "WXYZ.+ーァィゥェォャュョッ", "アイウエオカキクケコサシスセソタ", "チツテトナニヌネノハヒフヘホマミ", "ムメモヤユヨラリルレロワヲン"].map(function (r) { return DS.tag === "us" ? r.replace(/[ぁ-ゟァ-ヺ]/g, "\u0000") : r; }),
             daku: "above", dakuIdx: 94, handakuIdx: 95, alias: { "-": "ー" } },
     init: function (V) {
       var d = { mode: 0, level: 0, room: 0x77, x: 0x78, y: 0x8D, slot: 0, quest0: 0, quest1: 0, quest2: 0, deaths0: 0, deaths1: 0, deaths2: 0, cave: 0,

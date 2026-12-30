@@ -4,7 +4,7 @@
 import os, random, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rm2lib import nes_at, sheet, menu_switch
+from rm2lib import nes_at, sheet, menu_switch, PAL_TABLE
 from extrun import Rig
 import gamelib
 N = 12
@@ -80,7 +80,7 @@ def t2(trials=160, state="air", seed=1):
         for _ in range(rnd.randrange(1, 4)): rig.run(rnd.randrange(1, 40), "b"); rig.run(rnd.randrange(1, 12), *rnd.choice([(), ("a",), ("right",), ("left",)]))
         n = len(shots(nes)); had += n > 0; before = nes.frame.copy(); lg = len(rig.log)
         rig.tap(*cell(w2)); rig.run(1); r = nes.ram
-        good = r[0xA9] == w2 and nes.vpeek(0x900, 256).tobytes() == tiles(w2) and not shots(nes) and r[0xAA] == 0 and nes.vpeek(0x3F12, 2).tolist() == [PRG[0x3D2FF + 4 * w2 + 2], PRG[0x3D2FF + 4 * w2 + 3]]
+        good = r[0xA9] == w2 and nes.vpeek(0x900, 256).tobytes() == tiles(w2) and not shots(nes) and r[0xAA] == 0 and nes.vpeek(0x3F12, 2).tolist() == [PRG[PAL_TABLE + 4 * w2 + 2], PRG[PAL_TABLE + 4 * w2 + 3]]
         why = "" if good else "次のコマ A9=%d 枠=%s AA=%d 色=%s ボタンの直前=%s" % (r[0xA9], shots(nes), r[0xAA], nes.vpeek(0x3F12, 2).tolist(), r[0x2C])
         if i < 8: pics += [before, nes.frame.copy()]
         rig.run(60); clear_enemies(nes); e0 = nes.ram[0x9C:0xA7].copy()

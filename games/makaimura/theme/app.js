@@ -7,6 +7,7 @@
  */
 (function () {
   "use strict";
+  var ITEM5 = DS.tag === "us" ? "盾" : "十字架";      // 5 つめの武器は，米国版では盾の絵（はたらきは同じ）
   var W = 320, H = 240, TAB_H = 26, VIEW_B = H - TAB_H;
   var TABS = ["ブキ", "マップ", "きろく"], tab = +(DS.q.get("tab") || 0);
   // $053A の値，絵の色（$0553），名前，ひとこと
@@ -15,7 +16,7 @@
     { id: 0x42, pal: 0, name: "短剣", note: "速くて連射がきく" },
     { id: 0x44, pal: 2, name: "たいまつ", note: "山なりに飛び，地面で燃える" },
     { id: 0x36, pal: 1, name: "オノ", note: "山なりに飛び，敵をつらぬく" },
-    { id: 0x4F, pal: 0, name: "十字架", note: "近くまでしか飛ばない．敵の弾を消せる" }
+    { id: 0x4F, pal: 0, name: ITEM5, note: "近くまでしか飛ばない．敵の弾を消せる" }
   ];
   var CROSS = 0x4F;
   var STAGE_NAME = ["墓場と森", "氷の塔と町", "洞窟", "火の橋", "魔王の城・下", "魔王の城・上", "大魔王の間"];
@@ -65,7 +66,7 @@
       // 歩いた画面の記録（世界は 画面＝256×256 ドットのマス目）
       var m = save.seen[skey(V)] || (save.seen[skey(V)] = {}), c = V.xh + "," + V.yh;
       if (!m[c]) { m[c] = 1; persist(); }
-      if (lastStage >= 0 && st === 4 && lastStage === 5) { save.back++; persist(); say("十字架がなく ステージ5へ 戻された…"); }
+      if (lastStage >= 0 && st === 4 && lastStage === 5) { save.back++; persist(); say(ITEM5 + "がなく ステージ5へ 戻された…"); }
       if (st > save.reached) { save.reached = st; persist(); }
       lastStage = st; lastPos = { st: st, x: V.xh * 256 + V.xl, y: V.yh * 256 + V.yl };
     }
@@ -115,8 +116,8 @@
     var warn = needCross(V) && playing(V);
     DS.frame(2, 158, 316, 54, warn ? ((DS.tick >> 3) & 1 ? "r" : "y") : "g", warn ? "#300000" : "#000");
     icon(4, 8, 168, 2);
-    DS.sys(warn ? "十字架を持っていません！" : "十字架について", 62, 162, 11, warn ? "y" : "c");
-    DS.sys("ステージ6 の最後は 十字架を持っていないと", 62, 178, 9, "w");
+    DS.sys(warn ? ITEM5 + "を持っていません！" : ITEM5 + "について", 62, 162, 11, warn ? "y" : "c");
+    DS.sys("ステージ6 の最後は " + ITEM5 + "を持っていないと", 62, 178, 9, "w");
     DS.sys("先へ進めず，ステージ5 の最初へ戻されます", 62, 191, 9, "w");
   }
 
@@ -172,7 +173,7 @@
     DS.frame(4, 149, 312, 62, "w");
     DS.sys("やられた回数の合計  " + total, 12, 155, 10, "w");
     DS.sys("武器を持ち替えた回数  " + save.swaps, 12, 169, 10, "w");
-    DS.sys("十字架がなくて戻された回数  " + save.back, 12, 183, 10, "w");
+    DS.sys(ITEM5 + "がなくて戻された回数  " + save.back, 12, 183, 10, "w");
     DS.sys("いちばん進んだステージ  " + (save.reached + 1), 170, 155, 10, "w");
     DS.frame(226, 180, 86, 26, confirmReset ? "r" : "g");
     DS.sys(confirmReset ? "もう一度で消去" : "記録を消す", 269, 187, 10, confirmReset ? "r" : "g", "center");

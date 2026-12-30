@@ -1,6 +1,7 @@
 """迷宮組曲の ROM の読み方（表の場所と展開）．numpy だけで動く．
   PRG 32KB は $8000〜，CHR 32KB は 8KB × 4 の切り替え．部屋の升目・印・登場物の表は CHR 側（3 番の絵の表）に入っている．
   どの表も，実際のゲームの $8E0C〜$E561 の手順（NOTES.md に番地の表）をそのままなぞっている．"""
+import zlib
 import numpy as np
 
 PAL = ('666666 002a88 1412a7 3b00a4 5c007e 6e0040 6c0700 561d00 333500 0b4800 005200 004f08 00404d 000000 000000 000000 '
@@ -14,8 +15,17 @@ BLOCKS = (0, 1, 2, 3, 4, 5, 6, 7, None, 8, 9, 9, 10, 11)      # $B655：升目�
 class Rom:
     def __init__(self, rom):
         self.prg = rom[16:16 + 0x8000]; self.chr = rom[16 + 0x8000:16 + 0x10000]
+        self.us = zlib.crc32(rom[16:]) == 0x586A3277          # 米国版：表の中身は同じで，場所だけがずれている
+
+    def at(self, a):
+        """日本版の番地 → この ROM の番地"""
+        return a if not self.us else a - 126 if a < 0xAC00 else a - 141 if a < 0xB500 else a + 6
 
     def b(self, a, n=None):
+        return self.raw(self.at(a), n)
+
+    def raw(self, a, n=None):
+        """ROM に書いてある番地（表から読んだ飛び先）で，そのまま読む"""
         return self.prg[a - 0x8000] if n is None else self.prg[a - 0x8000:a - 0x8000 + n]
 
     def w(self, a):
@@ -56,7 +66,7 @@ class Rom:
             if c == 0xFF: break
             if c & 0x80: out.append(self.b(0xE617 + (c & 15))); continue
             p = self.w(0xE5BF + c * 2)
-            while self.b(p): out.append(self.b(p)); p += 1
+            while self.raw(p): out.append(self.raw(p)); p += 1
         out += bytes(480 - len(out)); return out[:480]
 
     def tiles(self, sheet):
@@ -76,7 +86,7 @@ class Rom:
             for i in (5, 6, 7): pal[i] = pal[i] & 0xF0 | c
         T = self.tiles(3 if room < 8 else 5); out = []
         for i in range(37):
-            t = self.b(pt + i) * 4 + 0xE6C6; c = self.b(pc + (i >> 2)) >> (i & 3) * 2 & 3; q = PAL[[pal[0]] + pal[c * 4 + 1:c * 4 + 4]]
+            t = self.raw(pt + i) * 4 + 0xE6C6; c = self.raw(pc + (i >> 2)) >> (i & 3) * 2 & 3; q = PAL[[pal[0]] + pal[c * 4 + 1:c * 4 + 4]]
             a, b, d, e = self.b(t, 4)
             out.append(np.vstack([np.hstack([q[T[a]], q[T[b]]]), np.hstack([q[T[d]], q[T[e]]])]))
         return out, pal

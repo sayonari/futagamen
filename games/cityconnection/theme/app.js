@@ -5,6 +5,7 @@
  */
 (function () {
   "use strict";
+  var U = DS.tag === "us" ? "MI" : "KM";      // 米国版の画面はマイル表示（数は同じ）
   var W = 320, H = 240, TABS = ["プレイ", "きろく", "めんべつ"], tab = +(DS.q.get("tab") || 0);
   var save = REC.init({ key: "cityconnection_ds", lastLife: true });
   var oilPrev = -1;
@@ -28,8 +29,8 @@
   function drawPlay(V) {
     var o = on(V), s = REC.sess, live = o || V.demo !== 0, i;
     REC.box(4, 4, 200, 76, "ぬった距離");
-    REC.rbig(live ? String(km(V)) : "-", 150, 24, 5, "c"); DS.text("KM", 156, 48, "c");
-    DS.sys(V.demo ? "デモ中" : o ? "これまでの最高 " + (save.x.km || 0) + " KM" : "ゲームをはじめてね", 12, 66, 9, "g");
+    REC.rbig(live ? String(km(V)) : "-", 150, 24, 5, "c"); DS.text(U, 156, 48, "c");
+    DS.sys(V.demo ? "デモ中" : o ? "これまでの最高 " + (save.x.km || 0) + " " + U : "ゲームをはじめてね", 12, 66, 9, "g");
     DS.frame(208, 4, 108, 76, "w");
     DS.sys("ステージ", 216, 10, 10, "o"); DS.rtext(String(V.stage), 308, 12, "o");
     DS.sys("のこり", 216, 28, 10, "w"); DS.rtext(String(V.lives === 0xFF ? 0 : V.lives), 308, 30, "w");
@@ -56,7 +57,7 @@
     draw: function (g, V) {
       DS.rect(0, 0, W, H, "#000");
       if (tab === 0) drawPlay(V);
-      else if (tab === 1) REC.drawSummary([["ぬった距離の最高", (save.x.km || 0) + "KM", "c"], ["ひろったオイル缶", save.x.oilGot || 0, "o"], ["つかったオイル缶", save.x.oilUsed || 0, "o"]]);
+      else if (tab === 1) REC.drawSummary([["ぬった距離の最高", (save.x.km || 0) + U, "c"], ["ひろったオイル缶", save.x.oilGot || 0, "o"], ["つかったオイル缶", save.x.oilUsed || 0, "o"]]);
       else REC.drawStages("ステージべつの記録", on(V) ? V.stage : undefined);
       DS.tabs(TABS, tab);
     },

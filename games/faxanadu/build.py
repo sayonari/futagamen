@@ -5,17 +5,18 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 NAMES = {"w": (0x31F75, 4), "a": (0x31FB5, 4), "s": (0x31FF5, 4), "m": (0x32035, 5), "i": (0x32085, 22)}     # PRG 内：16 バイトずつ（長さ 1＋名前 15）
 RANKS, EXP = 0x3091B, 0x3F811
+D_NAMES, RANKS_US, EXP_US = 0x31B81 - 0x31F75, 0x30943, 0x3F749      # 米国版：中身は同じで，場所だけ違う
 
 
 def build(g, theme, rom):
     import fxmap
-    prg = rom[16:]
+    prg = rom[16:]; us = g.get("tag") == "us"; dn, ra, ex = (D_NAMES, RANKS_US, EXP_US) if us else (0, RANKS, EXP)
     nm = lambda o: prg[o + 1:o + 16].decode("ascii", "replace").strip()
-    names = {k: [nm(o + 16 * i) for i in range(n)] for k, (o, n) in NAMES.items()}
+    names = {k: [nm(o + dn + 16 * i) for i in range(n)] for k, (o, n) in NAMES.items()}
     assert names["w"][0] == "HAND DAGGER" and names["i"][0] == "RING OF ELF" and names["i"][8] == "KEY JO", names
-    ranks = [nm(RANKS + 16 * i) for i in range(16)]
+    ranks = [nm(ra + 16 * i) for i in range(16)]
     assert ranks[0] == "NOVICE" and ranks[5] == "CHEVALIER", ranks
-    exp = [prg[EXP + 2 * i] | prg[EXP + 2 * i + 1] << 8 for i in range(15)]
+    exp = [prg[ex + 2 * i] | prg[ex + 2 * i + 1] << 8 for i in range(15)]
     assert exp[:2] == [1000, 2200]
     areas = []
     for ar in fxmap.areas(rom):

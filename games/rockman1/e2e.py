@@ -5,7 +5,7 @@
 結果は .cache/rockman1/shots/e2e_*.png（左＝ゲーム画面，右＝下画面）．"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rm1lib import CACHE, GID, ROOT, nes_at, menu_switch, all_weapons, calm, WNAMES, N_WEAPON, chr_ram, prg
+from rm1lib import CACHE, GID, ROOT, nes_at, menu_switch, all_weapons, calm, WNAMES, N_WEAPON, chr_ram, prg, G_BANK, G_PAGE, PAGE_TABLE
 from e2elib import run, sheet
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
@@ -27,8 +27,8 @@ def each(nes, n): calm(nes)
 def want_tiles(w, stage=0):
     """武器 w の絵16枚（ROM の表から．G はステージごと）"""
     P = prg()
-    if w == 6: bank, page = P[0x1B2E4 + stage], P[0x1B2D9 + stage]
-    else: bank, page = 2, P[0x1B397 + w]
+    if w == 6: bank, page = P[G_BANK + stage], P[G_PAGE + stage]
+    else: bank, page = 2, P[PAGE_TABLE + w]
     return P[bank * 0x4000 + (page << 8) - 0x8000:][:256]
 
 

@@ -1,0 +1,16 @@
+{
+  "id": "PunchoutDS",
+  "type": "theme",
+  "targetProfileId": "PUNCHOUT",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "パンチアウト!! 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "相手の体力の数値・あと何発・攻略メモ・最短KOの記録・好きな相手から始める",
+    "minAppVersion": 1
+  }
+}

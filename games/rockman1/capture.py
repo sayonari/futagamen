@@ -10,7 +10,7 @@ import os, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rm1lib import CACHE, nes_at, save, prg, to_boss, chr_ram
+from rm1lib import CACHE, nes_at, save, prg, to_boss, chr_ram, G_BANK, G_PAGE
 
 OUT = os.path.join(CACHE, "assets")
 os.makedirs(OUT, exist_ok=True)
@@ -47,7 +47,7 @@ def main():
         busy = 0
         for i in range(300): nes.run(1); busy += nes.ram[0x37] != 0
         all_weapons(nes); menu_switch(nes, 6)
-        bank, page = P[0x1B2E4 + sid], P[0x1B2D9 + sid]
+        bank, page = P[G_BANK + sid], P[G_PAGE + sid]
         same = chr_ram(nes, 0xE00, 0xF00) == P[bank * 0x4000 + (page << 8) - 0x8000:][:256]
         print("右 %d 回 → ステージ %d（%sマン）  G の絵が表（バンク %d の $%02X00）と同じ=%s  開始地点で $37 が 0 でなかったコマ %d/300" % (k, sid, names[sid], bank, page, same, busy))
         assert same

@@ -1,0 +1,11 @@
+{
+ "tag": "us",
+ "crc": "B4E4879E",
+ "rom": "makaimura_us.nes",
+ "titleEn": "Ghosts'n Goblins",
+ "points": {
+  "lives1": "0x0715",
+  "lives2": "0x0716",
+  "boss": "0x0719"
+ }
+}

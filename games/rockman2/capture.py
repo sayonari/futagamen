@@ -10,7 +10,7 @@ import json, os, random, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rm2lib import CACHE, nes_at, save, ROOT
+from rm2lib import CACHE, nes_at, save, ROOT, TAG, PAL_TABLE
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import gamelib
 
@@ -26,7 +26,7 @@ def boot(nes):
 
 def main():
     g = gamelib.game("rockman2"); prg = gamelib.prg(gamelib.rom_bytes(g))
-    pal = [prg[0x3D2FF + 4 * w + 2:0x3D2FF + 4 * w + 4] for w in range(12)]
+    pal = [prg[PAL_TABLE + 4 * w + 2:PAL_TABLE + 4 * w + 4] for w in range(12)]
     nes = nes_at(); boot(nes); save(nes, "sel")
     st_sel = nes.save_state()
 
@@ -82,7 +82,7 @@ def main():
     r = nes.ram
     print("エアーマン撃破後  $9A=%02X  $9B=%02X" % (r[0x9A], r[0x9B]))
     assert r[0x9A] == 0x02 and r[0x9B] == 0x02, "撃破ビットが想定と違う"
-    nes.run(1500)                                 # メッセージが終わると PASS WORD / STAGE SELECT の画面になる
+    nes.run(2400 if TAG == "us" else 1500)                                 # メッセージが終わると PASS WORD / STAGE SELECT の画面になる
     save(nes, "pwmenu")
     st_pw = nes.save_state()
 

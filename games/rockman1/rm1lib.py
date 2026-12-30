@@ -47,6 +47,8 @@ MENU_POS = [0, 5, 4, 1, 6, 2, 3, 7]      # 武器番号 → 武器選択画面�
 WNAMES = ["P", "C", "I", "B", "F", "E", "G", "M"]
 N_WEAPON = 8
 _PRG = None
+TAG = __import__("json").load(open(os.path.join(ROOT, "games", GID, "game.json"))).get("tag")      # "us"＝米国版
+PAGE_TABLE, G_PAGE, G_BANK = (0x1B39F, 0x1B2E1, 0x1B2EC) if TAG == "us" else (0x1B397, 0x1B2D9, 0x1B2E4)      # 武器の絵の場所の表（build.py と同じ）
 
 
 def prg():

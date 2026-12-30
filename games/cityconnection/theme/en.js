@@ -38,6 +38,7 @@ window.DS_EN = {
   "ぬった距離": "Painted distance",
   "デモ中": "Demo",
   "これまでの最高 # KM": "Best so far: # KM",
+  "これまでの最高 # MI": "Best so far: # MI",
   "オイル缶": "Oil cans",
   "オイル缶がありません！": "Out of oil cans!",
   "A ボタンで投げてパトカーをスピンさせる": "Press A to throw oil and spin patrol cars",

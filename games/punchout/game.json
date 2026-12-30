@@ -1,0 +1,8 @@
+{
+ "id": "punchout",
+ "title": "パンチアウト!!",
+ "rom": "punchout.nes",
+ "crc": "2C818014",
+ "profileId": "PUNCHOUT",
+ "themeId": "PunchoutDS"
+}

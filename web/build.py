@@ -57,8 +57,9 @@ def main():
         if gid in taken or gc in taken: continue      # 同梱した作品と同じ物は，2つ並べない
         e, g = pack_app.entry(os.path.join(R, "games", gid), gid, st.get(gid, {})); e["caveats"] = [c for c in e.get("caveats", []) if "NOTES.md" not in c and "app.js" not in c]
         if "rom" in e: e["rom"] = gid + ".nes"
-        ix.append(e)
-    src = {gid: "games/%s/theme/" % gid for gid in gamelib.games()}
+        ix.append(e); v = pack_app.variant(e, gid, OUT)
+        if v: ix.append(v)
+    src = {gid + t: "games/%s/theme/" % gid for gid in gamelib.games() for t in ("", "_us")}
     for d, _, fs in os.walk(os.path.join(OUT, "packs")):
         for f in fs:
             p = os.path.join(d, f); rel = os.path.relpath(p, os.path.join(OUT, "packs")); gid, _, q = rel.partition(os.sep)

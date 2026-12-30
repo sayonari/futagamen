@@ -1,0 +1,30 @@
+{
+ "tag": "us",
+ "crc": "1EBB5B42",
+ "rom": "bomberman2_us.nes",
+ "titleEn": "Bomberman II",
+ "points": {
+  "area": "0x004B",
+  "stage": "0x004C",
+  "alive": "0x009C",
+  "fire": "0x0093",
+  "bombs": "0x0090",
+  "wallp": "0x00AD",
+  "bombp": "0x00AE",
+  "remote": "0x00AF",
+  "cx": "0x009D",
+  "cy": "0x009E",
+  "moveSpeed": "0x00B3",
+  "t2": "0x055D",
+  "t1": "0x055C",
+  "t0": "0x055B",
+  "pw0": "0x053A",
+  "pw1": "0x053B",
+  "pw2": "0x053C",
+  "pw3": "0x053D",
+  "pw4": "0x053E",
+  "pw5": "0x053F",
+  "pw6": "0x0540",
+  "pw7": "0x0541"
+ }
+}

@@ -11,8 +11,8 @@ android {
         applicationId "io.github.sayonari.futagamen"
         minSdk 30
         targetSdk 36
-        versionCode 5
-        versionName "0.2.2"
+        versionCode 6
+        versionName "0.3.0"
         ndk { abiFilters "arm64-v8a" }
         externalNativeBuild { cmake { arguments "-DANDROID_STL=c++_static" } }
     }
@@ -35,6 +35,6 @@ chaquopy { defaultConfig {
 } }
 tasks.register("packScripts", Zip) {
     archiveFileName = "scripts.zip"; destinationDirectory = file("$buildDir/pysrc"); preserveFileTimestamps = false; reproducibleFileOrder = true
-    from(ROOT) { include "tools/gamelib.py", "tools/build.py", "tools/nesrun.py", "lib/ds.js", "games/*/*.py", "games/*/*.json", "games/*/theme/**"; exclude "**/shots*.py", "**/verify*.py", "**/test_*.py", "**/e2e.py", "**/e2e_*.py", "**/__pycache__/**" }
+    from(ROOT) { include "tools/gamelib.py", "tools/build.py", "tools/nesrun.py", "tools/usver.py", "lib/ds.js", "games/*/*.py", "games/*/*.json", "games/*/theme/**"; exclude "**/shots*.py", "**/verify*.py", "**/test_*.py", "**/e2e.py", "**/e2e_*.py", "**/__pycache__/**" }
 }
 tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") || it.name.toLowerCase().contains("lint") }.configureEach { dependsOn "packScripts" }

@@ -45,7 +45,7 @@ def slim(src):
 
 def main():
     pack_app.APP = tempfile.mkdtemp(); os.makedirs(os.path.join(pack_app.APP, "packs")); st = {s["id"]: s for s in json.load(open(os.path.join(R, "docs", "status.json")))}      # entry() の写し先を一時フォルダへ
-    z = {"tools/gamelib.py": read("tools", "gamelib.py"), "tools/build.py": read("tools", "build.py"), "tools/nesrun.py": open(os.path.join(HERE, "py", "nesrun.py"), encoding="utf-8").read(), "tools/webctypes.py": open(os.path.join(HERE, "py", "webctypes.py"), encoding="utf-8").read(), "lib/ds.js": ""}      # ds.js は素材ではないので空でよい
+    z = {"tools/gamelib.py": read("tools", "gamelib.py"), "tools/build.py": read("tools", "build.py"), "tools/usver.py": read("tools", "usver.py"), "tools/nesrun.py": open(os.path.join(HERE, "py", "nesrun.py"), encoding="utf-8").read(), "tools/webctypes.py": open(os.path.join(HERE, "py", "webctypes.py"), encoding="utf-8").read(), "lib/ds.js": ""}      # ds.js は素材ではないので空でよい
     ix = {}
     for gid in gamelib.games():
         d = os.path.join(R, "games", gid); e, g = pack_app.entry(d, gid, st.get(gid, {}))
@@ -53,7 +53,9 @@ def main():
         ix[gid] = {"title": e["title"], "crc": g["crc"].upper(), "build": e["build"], "steps": e["steps"] or [], "frames": e["frames"] or 0, "rom": e["rom"], "dist": e["dist"]}
         for m in needs(gid, ix[gid]["steps"]):
             s = read("games", gid, m + ".py"); z["games/%s/%s.py" % (gid, m)] = e2elib(s) if m == "e2elib" else s
-        for f in ("game.json", "profile.json", "art.json"):
+        v = pack_app.variant(e, gid, pack_app.APP)
+        if v: ix[v["id"]] = {**ix[gid], "title": v["title"], "crc": v["crc"][0], "build": v["build"], "base": gid}
+        for f in ("game.json", "profile.json", "art.json", "us.json"):
             if os.path.exists(os.path.join(d, f)): z["games/%s/%s" % (gid, f)] = read("games", gid, f)
         lits = {n.value for n in ast.walk(ast.parse(read("games", gid, "build.py"))) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
         for f in os.listdir(os.path.join(d, "theme")):                # build がプログラム自体を読んで書きかえるゲーム（ninjaryu2）だけ，その js も

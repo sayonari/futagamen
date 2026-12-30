@@ -12,9 +12,13 @@
   // ホールの長さ（m）とパー：画面の表示を 18 ホールぶん見て書き写したもの
   var LEN = [357, 361, 197, 355, 449, 364, 373, 452, 226, 361, 200, 375, 496, 159, 314, 366, 426, 469];
   var PAR = [4, 4, 3, 4, 5, 4, 4, 5, 3, 4, 3, 4, 5, 3, 4, 4, 4, 5];
+  var US = DS.tag === "us", UNIT = US ? "Y" : "M";      // 米国版はヤードと MPH．長さは米国版の画面と同じ値（ROM の表）
+  if (US) LEN = [390, 395, 215, 388, 491, 398, 408, 494, 247, 395, 220, 410, 542, 174, 343, 400, 466, 513];
   var CLUB = ["1W", "3W", "4W", "1I", "3I", "4I", "5I", "6I", "7I", "8I", "9I", "PW", "SW", "PT", "PT"];
   // クラブごとの飛距離の目安（m）：風 0m でいちばん強く打ったときの実測（games/golf/clubs.py）
   var FAR = [227, 207, 198, 190, 170, 159, 148, 140, 125, 112, 103, 82, 64, 0, 0];
+
+  if (US) { MPP *= 1.0936; FAR = FAR.map(function (m) { return Math.round(m * 1.0936); }); }
 
   var save = DS.load("golf_ds", null) || {};
   (function () { var d = { rounds: 0, best: 0, holeBest: [], cnt: {}, hist: [], cur: null, shots: 0 }; for (var k in d) if (!(k in save)) save[k] = d[k]; })();
@@ -107,7 +111,7 @@
     var X = 138, RW = 178;
     DS.frame(X, 2, RW, 44, "w");
     DS.text("HOLE", X + 8, 9, "y"); REC_big(String(h + 1), X + 44, 7, 2, "w");
-    DS.text("PAR " + PAR[h], X + 84, 9, "c"); DS.rtext(LEN[h] + "M", X + RW - 8, 9, "w");
+    DS.text("PAR " + PAR[h], X + 84, 9, "c"); DS.rtext(LEN[h] + UNIT, X + RW - 8, 9, "w");
     DS.sys(h < 9 ? "OUT（前半）" : "IN（後半）", X + 84, 22, 9, "g");
     var bestH = save.holeBest[h]; DS.sys("このホールの最少 " + (bestH ? bestH + " 打" : "-"), X + 8, 31, 9, "g");
 
@@ -123,18 +127,18 @@
       DS.sys("ここまで", X + 96, 53, 9, "g"); DS.rtext(o ? String(tot) : "-", X + RW - 40, 64, "w"); DS.rtext(o ? vsPar(tot - pt) : "", X + RW - 8, 64, tot - pt < 0 ? "n" : tot - pt > 0 ? "r" : "w");
       if (o) {
         if (gr) DS.sys("グリーンの上．カップをねらおう", X + 8, 82, 10, "n");
-        else { var rem = Math.round(Math.hypot(V.bx - V.pinx, V.by - V.piny) * MPP); DS.sys("ピンまで およそ", X + 8, 82, 10, "w"); DS.rtext(rem + "M", X + RW - 8, 84, "y"); }
+        else { var rem = Math.round(Math.hypot(V.bx - V.pinx, V.by - V.piny) * MPP); DS.sys("ピンまで およそ", X + 8, 82, 10, "w"); DS.rtext(rem + UNIT, X + RW - 8, 84, "y"); }
       }
     }
     DS.frame(X, 102, RW, 42, "w");
     DS.sys("風", X + 8, 107, 10, "y");
     if (o && wind && !gr) {
       if (wind.sp === 0) DS.sys("無風", X + 40, 116, 12, "w");
-      else { arrow(g, X + 44, 124, wind.dx, wind.dy, 11, "c"); REC_big(String(wind.sp), X + 70, 114, 2, "w"); DS.text("M", X + 72 + String(wind.sp).length * 16, 122, "w"); DS.sys("矢印の向きへ", X + 116, 112, 8, "g"); DS.sys("流されます", X + 116, 124, 8, "g"); }
+      else { arrow(g, X + 44, 124, wind.dx, wind.dy, 11, "c"); REC_big(String(wind.sp), X + 70, 114, 2, "w"); DS.text(US ? "MPH" : "M", X + 72 + String(wind.sp).length * 16, 122, "w"); DS.sys("矢印の向きへ", X + (US ? 129 : 116), 112, 8, "g"); DS.sys("流されます", X + (US ? 129 : 116), 124, 8, "g"); }
     } else DS.sys(gr ? "グリーンでは風なし" : "-", X + 40, 118, 10, "g");
 
     DS.frame(X, 146, RW, 66, "w");
-    DS.sys("クラブと飛距離の目安（m）", X + 8, 150, 9, "y");
+    DS.sys(US ? "クラブと飛距離の目安（ヤード）" : "クラブと飛距離の目安（m）", X + 8, 150, 9, "y");
     var rem2 = o && !gr ? Math.hypot(V.bx - V.pinx, V.by - V.piny) * MPP : -1, rec = -1;
     if (rem2 >= 0) { for (i = 12; i >= 0; i--) if (FAR[i] >= rem2) { rec = i; break; } if (rec < 0) rec = 0; }
     for (i = 0; i < 13; i++) {

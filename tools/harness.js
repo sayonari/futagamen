@@ -31,7 +31,7 @@ setTimeout(() => {
     const m = JSON.parse(line); out = [];
     if (m.v) { window.updateData(Buffer.from(JSON.stringify({ values: m.v, isConnected: true })).toString("base64"), false); DS.redraw(); }
     if (m.tap) down({ clientX: m.tap[0], clientY: m.tap[1], preventDefault() {} });
-    process.stdout.write(JSON.stringify({ w: out, dbg: DS.dbg ? DS.dbg() : null, err: DS.err || null, missing: wantLang ? Object.keys(DS.missing) : undefined, store: m.store ? store : undefined }) + "\n");
+    process.stdout.write(JSON.stringify({ w: out, dbg: DS.dbg ? DS.dbg() : null, err: DS.err || null, missing: wantLang ? Object.keys(DS.missing) : undefined, store: m.store ? Object.fromEntries(Object.entries(store).map(([k, v]) => [k.replace(/^us:/, ""), v])) : undefined }) + "\n");
   });
   process.stdout.write("ready\n");
 }, 50);

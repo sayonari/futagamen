@@ -10,7 +10,7 @@ import os, random, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rm3lib import CACHE, GID, nes_at, save, ROOT, PAL_TABLE, N_WEAPON, pw_model
+from rm3lib import CACHE, GID, nes_at, save, ROOT, PAL_TABLE, N_WEAPON, TAG, pw_model
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import gamelib
 
@@ -72,7 +72,9 @@ def pw_screen(nes, st, beat, phase, etank, wait=900):
 def main():
     g = gamelib.game(GID); prg = gamelib.prg(gamelib.rom_bytes(g))
     pal = [prg[PAL_TABLE + 4 * w + 1:PAL_TABLE + 4 * w + 3] for w in range(N_WEAPON)]
-    nes = nes_at(); nes.run(300); nes.press("start", 5, 200); save(nes, "sel")
+    nes = nes_at(); nes.run(300); nes.press("start", 5, 200)
+    if TAG == "us": nes.press("start", 5, 200)      # 米国版は GAME START／PASS WORD を選ぶ画面が1つ多い
+    save(nes, "sel")
     # --- ボスの顔 ---
     f = nes.frame
     faces = np.zeros((32, 32 * 8, 3), np.uint8)

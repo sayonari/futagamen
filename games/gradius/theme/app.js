@@ -268,7 +268,7 @@
   var resetArm = 0;
   DS.start({
     assets: { font: "assets/font.png", labels: "assets/labels.png" },
-    font: { rows: ["0123456789GAMEOV", "RLYSCTDKNHIUWX"], daku: "none" },
+    font: { rows: ["0123456789GAMEOV", DS.tag === "us" ? "RLYSCTDKNHIUF" : "RLYSCTDKNHIUWX"], daku: "none" },
     init: function (V) {
       var d = { mode: 0, pstate: 0, player: 0, lives: 0, stage: 0, loop: 0, phase: 0, posh: 0, posl: 0, gauge: 0, speed: 0, missile: 0, weapon: 0, option: 0, shield: 0,
                 sc0: 0, sc1: 0, sc2: 0, hi0: 0, hi1: 0, hi2: 0 };

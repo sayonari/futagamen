@@ -9,6 +9,8 @@ CACHE = os.path.join(ROOT, ".cache", "rockman2")
 os.makedirs(os.path.join(CACHE, "shots"), exist_ok=True)
 
 
+TAG = __import__("json").load(open(os.path.join(ROOT, "games", "rockman2", "game.json"))).get("tag")      # "us"＝米国版
+PAL_TABLE = 0x3D302 if TAG == "us" else 0x3D2FF      # 武器の色の表（build.py と同じ）
 _NES = None
 
 

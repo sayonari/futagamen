@@ -26,7 +26,7 @@ final class Library {
         boolean theme, original; JSONObject info = new JSONObject();
         List<Point> points = new ArrayList<>(); int interval = 6;
         String uri, zipEntry;         // 使う人が選んだフォルダの ROM
-        boolean builds; String build = ""; List<String> steps = new ArrayList<>(); int frames; String romName = "", dist = "";   // 端末の中で素材を作る手順
+        boolean builds; String build = "", base = "", tag = ""; List<String> steps = new ArrayList<>(); int frames; String romName = "", dist = "";   // 端末の中で素材を作る手順
         boolean assetRom;             // 同梱（オリジナル作品）
         boolean hasRom() { return uri != null || assetRom; }
     }
@@ -77,7 +77,7 @@ final class Library {
                 JSONArray ps = o.optJSONArray("points");
                 for (int k = 0; ps != null && k < ps.length(); k++) { JSONArray p = ps.getJSONArray(k); Point q = new Point(); q.id = p.getString(0); q.addr = p.getInt(1); q.size = p.getInt(2); q.type = p.getString(3); g.points.add(q); }
                 JSONArray cs = o.optJSONArray("crc"); for (int k = 0; cs != null && k < cs.length(); k++) byCrc.put(cs.getString(k), g.id);
-                g.builds = o.optBoolean("builds"); g.build = o.optString("build"); g.frames = o.optInt("frames"); g.romName = o.optString("rom"); g.dist = o.optString("dist"); JSONArray ss = o.optJSONArray("steps"); for (int k = 0; ss != null && k < ss.length(); k++) g.steps.add(ss.getString(k));
+                g.builds = o.optBoolean("builds"); g.build = o.optString("build"); g.frames = o.optInt("frames"); g.romName = o.optString("rom"); g.base = o.optString("base", g.id); g.tag = o.optString("tag"); g.dist = o.optString("dist"); JSONArray ss = o.optJSONArray("steps"); for (int k = 0; ss != null && k < ss.length(); k++) g.steps.add(ss.getString(k));
                 g.assetRom = hasAsset("roms/" + g.id + ".nes"); if (cs != null && cs.length() > 0) g.crc = cs.getString(0);
                 games.put(g.id, g);
             }
@@ -203,6 +203,7 @@ final class Library {
     String listJson() {
         JSONArray a = new JSONArray();
         for (Game g : games.values()) try {
+            if (!g.tag.isEmpty() && !g.hasRom()) continue;      // 海外版は，その ROM を持っている人にだけ見せる
             JSONObject o = new JSONObject().put("id", g.id).put("title", g.title).put("theme", g.theme ? g.id : JSONObject.NULL).put("hasRom", g.hasRom()).put("original", g.original)
                 .put("highlight", g.info.optString("highlight")).put("features", g.info.has("features") ? g.info.getJSONArray("features") : new JSONArray()).put("writes", g.info.optBoolean("writes"))
                 .put("kana", g.info.optString("kana")).put("caveats", g.info.has("caveats") ? g.info.getJSONArray("caveats") : new JSONArray())

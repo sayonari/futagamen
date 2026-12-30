@@ -2,7 +2,7 @@
   python3 tools/pack_app.py            … dist/app/packs/（配布してよいもの：下画面のプログラムと番地の表．原作由来の素材は入れない）"""
 import json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import gamelib
+import gamelib, usver
 R = gamelib.ROOT; APP = os.path.join(R, "dist", "app")
 
 
@@ -41,6 +41,21 @@ def entry(d, gid, st, original=False):
     return e, g
 
 
+
+def variant(e, gid, out):
+    """海外版の ROM 用の1本を，日本版の組み立て済みの1本 e から作る（下画面のプログラムは同じ物の写し．頭に版の印を付ける）．us.json が無ければ None"""
+    import hashlib
+    d = os.path.join(R, "games", gid); us = usver.load(os.path.join(R, "games"), gid)
+    if not us or not e["theme"]: return None
+    v = json.loads(json.dumps(e)); vid = "%s_%s" % (gid, us["tag"]); p = usver.profile(json.load(open(os.path.join(d, "profile.json"), encoding="utf-8")), us)
+    v.update(id=vid, base=gid, tag=us["tag"], crc=[us["crc"]], title=e["title"] + "（米国版）", titleEn=us["titleEn"] + " (US)", points=[[q["id"], int(q["addresses"]["default"], 16), q["size"], q["type"]] for q in p["dataPoints"] + p.get("extPoints", [])])
+    for k in ("caveats", "caveatsEn"):
+        if us.get(k): v[k] = us[k] + v.get(k, [])
+    if e.get("builds"): v["build"] = hashlib.sha1((e["build"] + json.dumps(us, sort_keys=True) + open(os.path.join(R, "tools", "usver.py"), encoding="utf-8").read()).encode()).hexdigest()[:12]
+    dst = os.path.join(out, "packs", vid); shutil.copytree(os.path.join(out, "packs", gid), dst); q = os.path.join(dst, "ds.js"); s = open(q, encoding="utf-8").read(); open(q, "w", encoding="utf-8").write(usver.DS_HEAD % us["tag"] + s)
+    return v
+
+
 def main():
     shutil.rmtree(APP, ignore_errors=True); os.makedirs(os.path.join(APP, "packs")); st = {s["id"]: s for s in json.load(open(os.path.join(R, "docs", "status.json")))}
     os.makedirs(os.path.join(APP, "ui")); shutil.copy(os.path.join(R, "lib", "automap", "automap.js"), os.path.join(APP, "ui"))      # 自動地図の下画面
@@ -60,11 +75,12 @@ def main():
             x = open(os.path.join(p, f), encoding="utf-8").read(); more.append("\n---- %s ----\n" % f + ("（GNU GPL version 3．全文は，このページの上のほうにあります / full text: see above）\n" if re.search(r"GNU GENERAL PUBLIC LICENSE\s+Version 3", x[:400]) else x))
     open(os.path.join(APP, "guests.txt"), "w", encoding="utf-8").write("".join(more))
     for gid in gamelib.games():
-        e, g = entry(os.path.join(R, "games", gid), gid, st.get(gid, {})); ix.append(e)
+        e, g = entry(os.path.join(R, "games", gid), gid, st.get(gid, {})); ix.append(e); v = variant(e, gid, APP)
+        if v: ix.append(v)
     # 端末の中へ広げるスクリプト一式の指紋（1つでも変われば広げ直す．素材を作り直すかどうかは，ゲームごとの build で決まる）
     import glob, hashlib
     h = hashlib.sha1()
-    for p in sorted(glob.glob(os.path.join(R, "games", "*", "*.py")) + glob.glob(os.path.join(R, "games", "*", "*.json")) + glob.glob(os.path.join(R, "games", "*", "theme", "**", "*"), recursive=True) + [os.path.join(R, "lib", "ds.js")] + [os.path.join(R, "tools", x) for x in ("nesrun.py", "gamelib.py", "build.py")]):
+    for p in sorted(glob.glob(os.path.join(R, "games", "*", "*.py")) + glob.glob(os.path.join(R, "games", "*", "*.json")) + glob.glob(os.path.join(R, "games", "*", "theme", "**", "*"), recursive=True) + [os.path.join(R, "lib", "ds.js")] + [os.path.join(R, "tools", x) for x in ("nesrun.py", "gamelib.py", "build.py", "usver.py")]):
         if os.path.isfile(p): h.update(os.path.relpath(p, R).encode()); h.update(open(p, "rb").read())
     open(os.path.join(APP, "packs", "version.txt"), "w").write(h.hexdigest()[:12])
     json.dump(ix, open(os.path.join(APP, "packs", "index.json"), "w"), ensure_ascii=False, separators=(",", ":"))

@@ -8,9 +8,9 @@ import json, os
 import gamelib
 
 
-def table(rom):
+def table(rom, top=0x0DD7):
     prg = gamelib.prg(rom)
-    base = prg[0x0DD7 + 2] | prg[0x0DD7 + 3] << 8          # 表の一覧の 1 番目
+    base = prg[top + 2] | prg[top + 3] << 8          # 表の一覧の 1 番目
     off = base - 0x8000
     return [list(prg[off + 5 * r:off + 5 * r + 5]) for r in range(256)]
 
@@ -34,7 +34,7 @@ def rounds(T):
 
 
 def build(g, theme, rom):
-    T = table(rom); rnd = rounds(T); kind = {}
+    T = table(rom, 0x0D7B if g.get("tag") == "us" else 0x0DD7); rnd = rounds(T); kind = {}
     for r in range(1, 256):
         if not any(T[r][1:]): continue
         if 0x90 <= r <= 0x9F: kind[r] = "P"

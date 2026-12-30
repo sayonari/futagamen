@@ -26,7 +26,7 @@
 
   var passwords = DS.load("faxanadu_passwords", []), pwSel = 0, pwCandidate = "", pwStable = 0;
   function capturePassword(V) {
-    if (!DS.ext || V.pwScript !== 0xA9F8 || V.pwStep !== 3 || !(V.dialog & 128) ||
+    if (!DS.ext || V.pwScript !== (DS.tag === "us" ? 0xA647 : 0xA9F8) || V.pwStep !== 3 || !(V.dialog & 128) ||
         (V.pwRemain !== 0 && V.pwPageCount !== 16) || !V.pwPageCount ||
         !Array.isArray(V.pwNt) || V.pwNt.length !== 960 || !Array.isArray(V.pwFont) || V.pwFont.length !== 4096) {
       pwCandidate = ""; pwStable = 0; return;

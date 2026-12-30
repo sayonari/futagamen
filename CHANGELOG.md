@@ -1,5 +1,11 @@
 # Changelog / 変更履歴
 
+## 0.3.0 (2026-12-30)
+
+- **US versions.** The dedicated lower screens of 43 games now also work with the US version of the game: *The Legend of Zelda*, *Super Mario Bros. 2* and *3*, *Mega Man 1–6*, *Kirby's Adventure*, *Ninja Gaiden I–III*, *DuckTales*, *Dr. Mario*, *Gradius* and more ([full list](https://sayonari.github.io/futagamen/en/games.html)). One revision of each was checked; where the list says Rev 1, only that one is matched. If you have both versions, they appear as two games with separate saves and records. / **米国版の ROM に対応．** 43 本の専用の下画面が，米国版の ROM でも出るようになりました（一覧はホームページの図鑑に）．確かめたのは，それぞれ1つの版だけです．日本版と両方を持っていれば，別々の2本として並び，保存も記録も分かれます．
+- New lower screen: *Punch-Out!!* (a boxing poster with both fighters' health in numbers, punches to go, advice for each opponent, and a fight card to start from anyone). 126 games are now supported. / 新しい下画面：『パンチアウト!!』（両者の体力の数字，あと何発，相手ごとの助言．好きな相手から始められる）．対応は 126 本に．
+- Some games prepare their maps and pictures again once after updating. / 更新のあと，地図や絵の準備が，もう一度だけ動くゲームがあります．
+
 ## 0.2.2 (2026-12-30)
 
 - **English made easy to find.** English was already built in, but hidden. The website now opens in English for visitors whose browser is not set to Japanese, and every page has a 日本語 / English switch, as does the browser version. The first screen of the Android app has the switch too, the app is now called “Futagamen” on devices not set to Japanese, and the logo has roman letters under it. There is a promo video in English. / **英語版を見つけやすく．** 英語は前から入っていましたが，気づきにくいものでした．日本語以外のブラウザでは，ホームページが英語で開きます．どのページにも，ブラウザ版にも，Android 版の最初の画面にも「日本語／English」の切り替えを付けました．日本語以外の端末では，アプリの名前が「Futagamen」になります．英語の紹介動画も作りました．

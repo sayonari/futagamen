@@ -45,7 +45,8 @@
   function items(V) { var a = []; for (var i = 0; i < 8; i++) { var n = itemName(V["i" + i]); if (n) a.push(n); } return a; }
   function flySec(V) { var r = FLY_RATE[Math.min(V.wing, 4)]; return r ? V.fly * 256 / r / 60 : Infinity; }
   function boss(V) { var m = 0; for (var i = 4; i < 12; i++) { var h = V["b" + i]; if (h >= BOSS_MIN && h <= 250 && h > m) m = h; } return m; }
-  function password(V) {                      // 発行されたとき：15 けたが $0590〜$059E に入り，$059F が $FF になる
+  function password(V) { if (DS.tag) return "";      // 海外版の合言葉は形が違う（調べていない）ので控えない
+                        // 発行されたとき：15 けたが $0590〜$059E に入り，$059F が $FF になる
     if (V.p15 !== 0xFF) return "";
     var s = "";
     for (var i = 0; i < 15; i++) { var d = V["p" + i]; if (d > 9) return ""; s += d; if (i === 7) s += "-"; }

@@ -10,6 +10,8 @@ FONT_ROWS = ["0123456789ABCDEF", "GHIJKLMNOPQRSTUV", "WXYZ.+ーァィゥェォ�
 # 名前登録画面の文字表：(タイル行, [(タイル列, 文字)…])
 TABLE = [(17, "アイウエオ ハヒフヘホ ァィゥェォ ABCDEF"), (19, "カキクケコ マミムメモ ャュョ ッ GHIJKL"), (21, "サシスセソ ヤ ユ ヨ ゛゜ー.+ MNOPQR"),
          (23, "タチツテト ラリルレロ 01234 STUVWX"), (25, "ナニヌネノ ワ  ヲン 56789 YZ")]
+TABLE_US = [(17, "A B C D E F G H I J K"), (19, "L M N O P Q R S T U V"), (21, "W X Y Z ー .       "), (23, "0 1 2 3 4 5 6 7 8 9")]      # 米国版は英数字だけ
+US = json.load(open(os.path.join(ROOT, "games", "zelda", "game.json"))).get("tag") == "us"
 
 
 def font():
@@ -18,12 +20,13 @@ def font():
     for _ in range(40):                       # カーソル（点滅する桃色）を避けるため，ずっと白い画素だけを文字とする
         nes.run(1); white &= nes.frame.min(-1) > 200
     where = {}
-    for ty, row in TABLE:
+    for ty, row in TABLE_US if US else TABLE:
         for i, ch in enumerate(row):
-            if ch != " ": where[ch] = (4 + i, ty)
+            if ch != " ": where[ch] = ((6 if US else 4) + i, ty)
     out = np.zeros((len(FONT_ROWS) * 8, 128, 4), np.uint8)
     for r, row in enumerate(FONT_ROWS):
         for c, ch in enumerate(row):
+            if ch not in where: continue                  # 仮名の無い米国版：マスを空けておき，下画面では本体の字で代わりに出す
             tx, ty = where[ch]
             out[r * 8:r * 8 + 8, c * 8:c * 8 + 8][white[ty * 8:ty * 8 + 8, tx * 8:tx * 8 + 8]] = 255
     Image.fromarray(out).save(os.path.join(C, "font.png"))

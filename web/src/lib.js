@@ -11,7 +11,7 @@ export async function reload() {
   const m = {}; L.crcs = {}; for (const e of L.index) { const g = { ...e, points: e.points || [], interval: Math.max(1, Math.min(60, e.interval || 6)), rom: null, crc: "", hasRom: !!(e.original || e.guest) }; m[g.id] = g; for (const c of e.crc || []) L.crcs[c] = g.id; if (g.hasRom) { g.original = true; g.crc = e.crc[0]; } }
   const roms = await S.get("kv", "roms") || {}; for (const c in roms) { const r = roms[c]; let g = m[L.crcs[c]]; if (!g) g = m["rom-" + c] = { id: "rom-" + c, title: r.name.replace(/\.(nes|zip)$/i, ""), points: [], interval: 6, theme: false, features: [], highlight: "" }; if (g.crc && g.hasRom) continue; g.crc = c; g.hasRom = true; }
   L.by = m; L.roms = roms; L.saved = new Set((await S.keys("data")).filter((k) => k.endsWith("/s0.st")).map((k) => k.split("/")[0])); await genScan();
-  L.games = Object.values(m); for (const g of L.games) stat(g);
+  L.games = Object.values(m).filter((g) => !g.tag || g.hasRom); for (const g of L.games) stat(g);      // 海外版は，その ROM を持っている人にだけ見せる
 }
 export async function genScan() { L.gen = new Set(); if (self.caches) try { for (const x of await FutaGen.listGen()) L.gen.add(x.id + "|" + x.key); } catch (e) {} for (const g of Object.values(L.by)) g.ready = ready(g); }
 function stat(g) { const p = L.play[g.id] || {}; g.last = p.last || 0; g.played = p.played || 0; g.fav = !!p.fav; g.canResume = g.hasRom && L.saved.has(dir(g)); g.ready = ready(g); }

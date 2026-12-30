@@ -1,0 +1,9 @@
+{
+ "tag": "us",
+ "crc": "5ED6F221",
+ "rom": "kirby_us.nes",
+ "titleEn": "Kirby's Adventure",
+ "points": {
+  "files": "0x7903"
+ }
+}

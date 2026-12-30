@@ -5,13 +5,13 @@ import os, random, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.append(os.path.join(os.path.dirname(HERE), "rockman2"))
-from rm1lib import nes_at, sheet, menu_switch, all_weapons, calm, prg, to_boss, N_WEAPON as N, WNAMES
+from rm1lib import nes_at, sheet, menu_switch, all_weapons, calm, prg, to_boss, G_BANK, G_PAGE, PAGE_TABLE, N_WEAPON as N, WNAMES
 from extrun import Rig
 PRG = prg()
 def cell(w): return (4 + (w % 4) * 78 + 30, 32 + (w // 4) * 42 + 20)
 def tiles(w, st):
     st = int(st)
-    b, pg = (PRG[0x1B2E4 + st], PRG[0x1B2D9 + st]) if w == 6 else (2, PRG[0x1B397 + w])
+    b, pg = (PRG[G_BANK + st], PRG[G_PAGE + st]) if w == 6 else (2, PRG[PAGE_TABLE + w])
     return PRG[b * 0x4000 + (pg << 8) - 0x8000:][:256]
 def pcol(w): return [PRG[0x1D485 + 2 * w], PRG[0x1D485 + 2 * w + 1]]
 def chrall(nes): return nes.vpeek(0, 0x2000).tobytes()

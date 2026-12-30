@@ -14,7 +14,7 @@
 
 ## What it does
 
-- **Dedicated lower screens for 125 games.** What each one offers differs a lot: some have full maps and touch controls, some only show a few numbers. Each game's page in the app lists its features and what is known to be missing.
+- **Dedicated lower screens for 126 games.** What each one offers differs a lot: some have full maps and touch controls, some only show a few numbers. Each game's page in the app lists its features and what is known to be missing.
 - **Six original games** made for two screens, ready to play without any ROM of your own: *Kazemachi Keep* (tower defense and shooting), *Naraku no Urakata* (stage action), *Horidashi* (digging and exploring), *Zanzo Drive* (side-scrolling shooter), *Family Bird 3* (flap and fly) and *Nanaboshi Session* (rhythm, with a keyboard you can touch).
 - **19 homebrew games by other authors**, included unchanged with clear permission. Three of them have a lower screen of their own. Each one shows its author and license. See [guests/CREDITS.md](guests/CREDITS.md).
 - **Any other `.nes` game** runs too. The general lower screen **draws a map from the places you have walked**, and has notes, a clock, buttons and a value finder. The map suits scrolling and room-by-room games; it is not useful for puzzle games, and some scenes with moving backgrounds do not come out well.
@@ -38,7 +38,7 @@
 
 1. Download the APK from the Releases page and open it on your device. Android asks you to allow installing from that app; allow it once.
 2. Start Futagamen. The included games can be played right away.
-3. To add your own games, put the `.nes` files (or `.zip` files containing them) in any folder on the device or SD card and choose that folder in the app. File names do not matter; games are recognized by their contents (CRC32). **Most dedicated lower screens were made for the Japanese (Famicom) version of a game.** US and European versions usually run with the general lower screen; the [catalog](https://sayonari.github.io/futagamen/en/games.html) says what each one was made for.
+3. To add your own games, put the `.nes` files (or `.zip` files containing them) in any folder on the device or SD card and choose that folder in the app. File names do not matter; games are recognized by their contents (CRC32). **Dedicated lower screens were made for the Japanese (Famicom) versions, and 43 of them also work with the US version** (one revision of each; see the [list](https://sayonari.github.io/futagamen/en/games.html)). Other versions run with the general lower screen.
 4. While you are on the game list, the app prepares the maps and pictures one game at a time. Most take seconds; some take several minutes, and the longest took about 20 minutes on an emulator. You can play in the meantime with the general lower screen. Preparation pauses while you play and continues later.
 
 ## Devices

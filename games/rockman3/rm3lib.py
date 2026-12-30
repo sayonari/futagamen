@@ -38,6 +38,7 @@ def find(ram, seq):
     return ["%03X" % i for i in range(0x800 - n) if list(ram[i:i + n]) == list(seq)]
 
 
+TAG = __import__("json").load(open(os.path.join(ROOT, "games", GID, "game.json"))).get("tag")      # "us"＝米国版
 N_WEAPON = 12
 WNAMES = "P GE NE HA MA TO SN RC SP RM SH RJ".split()
 PAL_TABLE = 0x4641     # 武器の色：4バイト×12（先頭3バイトが $611〜$613 に入る．うち後ろ2つが変わる色）

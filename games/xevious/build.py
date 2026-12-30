@@ -11,11 +11,11 @@ import gamelib
 LEN = {0x28: 2, 0x2C: 2, 0x32: 2, 0x34: 2, 0x4A: 2, 0x2E: 3}
 
 
-def parse(prg):
+def parse(prg, top=0xA8B3):
     def w(a): return prg[a - 0x8000] | prg[a - 0x7FFF] << 8
     out = []
     for area in range(16):
-        p = w(0xA8B3 + area * 2) - 0x8000 + 1
+        p = w(top + area * 2) - 0x8000 + 1
         for _ in range(400):
             row, typ = prg[p], prg[p + 1]
             if row == 0: break
@@ -41,6 +41,6 @@ def art(rom, a):
 
 def build(g, theme, rom):
     art(rom, os.path.join(theme, "assets"))
-    hidden = parse(gamelib.prg(rom))
+    hidden = parse(gamelib.prg(rom), 0xA8D5 if g.get("tag") == "us" else 0xA8B3)      # 米国版は表の場所が違う（中身は同じ）
     with open(os.path.join(theme, "assets", "romdata.js"), "w") as f:
         f.write("window.XV_ROM={hidden:%s};" % str(hidden).replace("'", '"').replace(" ", ""))

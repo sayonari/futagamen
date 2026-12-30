@@ -42,22 +42,23 @@ const list = p => { const r = web.walk(p), a = r.toJs(); r.destroy(); return a; 
 const readAll = (root, names) => { const o = {}; for (const n of names) o[n] = py.FS.readFile(root + "/" + n); return o; };
 const writeAll = (root, files) => { for (const n in files) { const p = root + "/" + n; py.FS.mkdirTree(p.slice(0, p.lastIndexOf("/"))); py.FS.writeFile(p, files[n]); } };
 
-async function build({ id, info, rom, key, resume }) {
+async function build({ id, info, rom, key, resume }) {      // gid＝スクリプトのあるゲーム．海外版（zelda_us など）は日本版と共用
+  const gid = info.base || id;
   const T0 = now(), steps = [...info.steps, "BUILD"], stat = { steps: [], heap: 0 }, total = info.frames; let base = 0, K;
   const say = (phase, i, n) => post({ type: "progress", id, phase, step: i, steps: steps.length, name: i < 0 ? "" : steps[i], frames: base + n, total, percent: phase === "start" ? 0 : phase === "build" ? 98 : total ? Math.min(97, Math.floor((base + n) * 97 / total)) : 50 });
   say("start", -1, 0); await start(); stat.startMs = now() - T0;
-  web.setup("/scripts.json", id, info.rom); const cache = W + "/.cache/" + id; py.FS.writeFile(W + "/roms/" + info.rom, rom);
+  web.setup("/scripts.json", gid, info.rom, !!info.base); const cache = W + "/.cache/" + gid; py.FS.writeFile(W + "/roms/" + info.rom, rom);
   let done = [], frames = 0; const old = resume && await idb("readonly", s => s.get(id));
   if (old && old.key === key) { done = old.steps; frames = old.frames; writeAll(cache, old.files); } else if (old) await idb("readwrite", s => s.delete(id));
   base = frames; stat.resumed = done.length;
   for (let i = 0; i < steps.length; i++) {
     const s = steps[i], last = s === "BUILD"; if (!last && done.includes(s)) continue;
     const t = now(); say(last ? "build" : "capture", i, 0); K = await newCore(); K.tick = n => say(last ? "build" : "capture", i, n);
-    const err = web.run(id, s, K); stat.steps.push({ step: s, ms: Math.round(now() - t), frames: K.frames, coreMs: Math.round(K.ms) }); base += K.frames; stat.heap = Math.max(stat.heap, py._module.HEAPU8.length + K.M.HEAPU8.length); K = null;
+    const err = web.run(gid, s, K); stat.steps.push({ step: s, ms: Math.round(now() - t), frames: K.frames, coreMs: Math.round(K.ms) }); base += K.frames; stat.heap = Math.max(stat.heap, py._module.HEAPU8.length + K.M.HEAPU8.length); K = null;
     if (err) throw Object.assign(new Error(id + " の「" + s + "」で失敗: " + err.trim().split("\n").pop()), { code: "script", log: err });
     if (!last) { done = [...done, s]; if (resume) await idb("readwrite", o => o.put({ key, steps: done, frames: base, files: readAll(cache, list(cache)) }, id)); }
   }
-  const c = web.collect(id, info.dist), [src, names] = c.toJs(); c.destroy(); const files = readAll(src, names); if (cfg.debug) stat.cache = list(cache); web.clear();
+  const c = web.collect(gid, info.dist), [src, names] = c.toJs(); c.destroy(); const files = readAll(src, names); if (cfg.debug) stat.cache = list(cache); web.clear();
   if (!names.length) throw Object.assign(new Error(id + " の素材が 1 つも出来ませんでした"), { code: "empty" });
   if (resume) await idb("readwrite", s => s.delete(id)); stat.ms = Math.round(now() - T0); stat.frames = base;
   post({ type: "done", id, files, stat }, Object.values(files).map(f => f.buffer));

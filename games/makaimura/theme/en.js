@@ -1,4 +1,10 @@
 window.DS_EN = {
+  "盾": "Shield",
+  "盾がなく ステージ5へ 戻された…": "No Shield: sent back to stage 5...",
+  "盾を持っていません！": "You need the Shield!",
+  "盾について": "About the Shield",
+  "ステージ6 の最後は 盾を持っていないと": "At the end of stage 6, without the Shield,",
+  "盾がなくて戻された回数  #": "Sent back without Shield  #",
   "ブキ": "Weapons",
   "マップ": "Map",
   "きろく": "Records",

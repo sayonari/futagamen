@@ -413,7 +413,7 @@
   DS.dbg = function () { return { chk: chk, stage: stageNo(DS.V), pct: percent(DS.V), files: DS.ext ? [1, 2, 3].map(function (n) { return fileOf(DS.V, n); }) : null, slots: save.slots, resv: resv, msg: msg, cand: cand, ourPend: ourPend, lv: save.lv, cur: save.cur, rooms: save.rooms, seen: save.seen }; };
   DS.start({
     assets: { font: "assets/font.png", cards: "assets/cards.png" },
-    font: { rows: ["0123456789:×％〜・…", "ABCDEFGHIJKLMNOP", "QRSTUVWXYZ！？「」。、", "あいうえおかきくけこさしすせそた", "ちつてとなにぬねのはひふへほまみ",
+    font: DS.tag === "us" ? { rows: ["0123456789:×%?!-", "ABCDEFGHIJKLMNOP", "QRSTUVWXYZ.,'~", "abcdefghijklmnop", "qrstuvwxyz"], daku: "none", alias: { "ー": "-", "％": "%", "！": "!", "？": "?", "〜": "~" } } : { rows: ["0123456789:×％〜・…", "ABCDEFGHIJKLMNOP", "QRSTUVWXYZ！？「」。、", "あいうえおかきくけこさしすせそた", "ちつてとなにぬねのはひふへほまみ",
                    "むめもやゆよらりるれろわをん\u0000\u0000", "ーっゃゅょッャュョァィゥェォぁぃ", "アイウエオカキクケコサシスセソタ", "チツテトナニヌネノハヒフヘホマミ", "ムメモヤユヨワンラリルレロぅぇぉ"],
             daku: "above", dakuIdx: 95, handakuIdx: 94, alias: { "-": "ー", "★": "・", "!": "！", "?": "？", "%": "％" } },
     init: function (V) {

@@ -99,3 +99,6 @@
 - 番地・表・処理はすべてこの ROM の実測と逆アセンブル
 - 敵の名前と得点の対応：アーケード版ゼビウスの得点表として一般に知られている内容（記憶にもとづく．今回 Web では確認していない）
 - 前回参照：https://ataricompendium.com/game_library/easter_eggs/arcade/arcadexevious.html （アーケード版の隠れキャラ．ファミコン版とは場所が違った）
+
+## 米国版（2026-12-30）
+対象：`xevious_us.nes`（CRC32 DFD70E27）．番地は同じ．違い：地上物の表の先頭が $A8D5（隠れキャラの表は日本版と同じ）．`test_restart.py` 合格，`test_hidden.py` も動いた．

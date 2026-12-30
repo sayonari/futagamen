@@ -204,7 +204,7 @@
     // 変身の上書き → 前の変身の品物をしまう（場面が変わってすぐは値が落ち着かないので見ない）
     var s2 = suitNow(V);
     if (ctxN > 8) {
-      if (suitPrev >= 1 && s2 >= 1 && s2 <= 6 && s2 !== suitPrev && !(c === "L" && V.dying)) {
+      if (suitPrev >= 1 && s2 >= 1 && s2 <= 6 && s2 !== suitPrev && !(c === "L" && (V.dying || DS.tag === "us" && s2 === 1))) {      // 米国版は，やられると しっぽ などから 大きいマリオ に戻る（日本版は 小さくなる）．それは着替えではないので しまわない
         if (DS.ext) { if (save.stock) stockQ.push(suitPrev); }
         else if (addItem(suitPrev)) { save.stocked++; persist(); say("前の姿の " + NAME[suitPrev] + " をポーチにしまった"); }
       }
@@ -515,7 +515,7 @@
   DS.dbg = function () { return { bag: bag, cells: function () { var q = layout(items().length), o = []; for (var i = 0; i < MAXP; i++) { var p = q.at(i); o.push([p[0] + q.w / 2, p[1] + q.h / 2]); } return o; }(), pending: pending, auto: auto, msg: msg, stockQ: stockQ, press: DS.log.filter(function (w) { return typeof w[0] === "string"; }), coins: coins, score: score, cards: save.cards, save: save }; };
   DS.start({
     assets: { font: "assets/font.png", items: "assets/items.png", art: "assets/art.png" },
-    font: { rows: ["0123456789/×.!?っ", "あいうえおかきくけこさしすせそた", "ちつてとなにぬねのはひふへほまみ", "むめもやゆよらりるれろわん゛゜を"], daku: "after", dakuIdx: 61, handakuIdx: 62 },
+    font: { rows: DS.tag === "us" ? ["0123456789/×.!?", "ABCDEFGHIJKLMNOP", "QRSTUVWXYZ"] : ["0123456789/×.!?っ", "あいうえおかきくけこさしすせそた", "ちつてとなにぬねのはひふへほまみ", "むめもやゆよらりるれろわん゛゜を"], daku: "after", dakuIdx: 61, handakuIdx: 62 },
     init: function (V) {
       var d = { started: 0, tileset: 0, world: 0, lives: 4, suit: 0, msuit: 0, mapy: 0, mapxhi: 0, mapx: 0, pmeter: 0, t0: 0, t1: 0, t2: 0, dying: 0, star: 0, fly: 0,
                 qsuit: 0, kuribo: 0, grow: 0, poof: 0, flash: 0, goal: 0, mstar: 0, mitem: 0, invopen: 0, o6id: 0, o6v: 0, g2: 0, g3: 0, c10: 0, c1: 0, g10: 0, g11: 0 };

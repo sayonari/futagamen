@@ -5,6 +5,7 @@ ROM 由来の絵なので git には入れない．  python3 games/ninjaryu3/cap
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nl import *
+import gamelib
 
 A_TIME, A_LIVES, A_NP, A_AREA = 0xD0, 0xC4, 0xCD, 0x5F
 
@@ -43,6 +44,7 @@ if __name__ == "__main__":
         out[:, t * 16:(t + 1) * 16, :3] = box; out[:, t * 16:(t + 1) * 16, 3] = (box.sum(-1) > 0) * 255
     Image.fromarray(out).save(os.path.join(C, "items.png"))
     Image.fromarray(out).resize((out.shape[1] * 4, 64), Image.NEAREST).save(os.path.join(C, "items_big.png"))
+    if gamelib.game(GID).get("tag") == "us": print("ok"); sys.exit()      # 米国版はやられると場面が戻るので，各エリアへは飛べない（素材には要らない）
     for a in range(48):
         if not warp(nes, st, a): print("エリア %d：プレイ中の状態にならなかった（$B4=%02X）" % (a, nes.ram[0xB4]))
         save(nes, "area%02d" % a)

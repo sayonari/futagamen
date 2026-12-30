@@ -158,3 +158,8 @@ PRG バンク $14 の **$A0A3** に，形 $05E0 を見て 15 通りの脚本へ�
 - 大スイッチが全部で 17 個であること：StrategyWiki「Kirby's Adventure/Hidden switches」の検索結果の要約（表の 17 個と数が合う）
 - 能力の説明・レベル名・ボス名は自分の言葉で短く書いた（名前は日本版の表記）
 - フォントと能力カードの絵は手元の ROM から作る（git には入れない）
+
+## 米国版（2026-12-30）
+対象：`kirby_us.nes`（CRC32 5ED6F221）．`$14:$A0A3`，`$D786`，カートリッジ側の脚本の番地は日本版と同じ．
+違い：保存ファイルが $7915 → **$7903**（us.json の points），かなのフォントが英小文字と記号．
+確かめた：`test_ext.py`（idle・motion・door 2266 項目，damage，other 41 項目で NG 0），`verify_play.py` すべて OK．従来の環境の `test_stock.py`，`test_swap.py` は回していない．

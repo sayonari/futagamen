@@ -72,6 +72,8 @@ def _atlas(pics, assets):
 
 
 def build(g, theme, rom):
+    global PAL_TABLE
+    if g.get("tag") == "us": PAL_TABLE = 0x3D302      # 米国版は，表の中身は同じで場所だけ違う
     prg = gamelib.prg(rom); assets = os.path.join(theme, "assets"); cache = os.path.join(g["cache"], "assets")
     # フォント：1段目 0〜9，2段目 A〜P，3段目 Q〜Z と記号5つ
     offs = [FONT_DIGITS + 16 * i for i in range(10)] + [None] * 6 + [FONT_ALPHA + 16 * i for i in range(31)]

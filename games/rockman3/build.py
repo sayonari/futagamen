@@ -37,7 +37,8 @@ def build(g, theme, rom):
     assert prg[BANK_TABLE:BANK_TABLE + 4] == bytes([1, 2, 7, 3]), "武器の絵のバンクの表が想定の場所にない"
     data = {"pal": [[prg[PAL_TABLE + 4 * w + 1], prg[PAL_TABLE + 4 * w + 2]] for w in range(N_WEAPON)],
             "bank": list(prg[BANK_TABLE:BANK_TABLE + N_WEAPON])}
-    ptr = [prg[DMG_PTR + w] | prg[DMG_PTR + 12 + w] << 8 for w in range(N_WEAPON)]
+    at = DMG_PTR + (0x22 if g.get("tag") == "us" else 0)      # 米国版は 34 バイト後ろ（中身は同じ）
+    ptr = [prg[at + w] | prg[at + 12 + w] << 8 for w in range(N_WEAPON)]
     assert all(0xA000 <= p < 0xC000 and p & 0xFF == 0 for p in ptr), "ダメージ表の場所が想定と違う"
     tab = [prg[0x0A * 0x2000 + p - 0xA000:][:256] for p in ptr]
     data["dmg"] = {oid: [tab[w][oid] for w in range(N_WEAPON)] for oid in range(256) if any(tab[w][oid] for w in range(N_WEAPON))}
