@@ -8,7 +8,9 @@
 
 *The pictures on this page are from* Kazemachi Keep *and* Naraku no Urakata*, original games included with the app.*
 
-**[Website](https://sayonari.github.io/futagamen/)** · **[Play in your browser](https://sayonari.github.io/futagamen/play/)** (Windows, Mac, Linux; nothing to install; the game and the lower screen can be two separate windows) · **[Download the APK](https://github.com/sayonari/futagamen/releases)**
+**English and Japanese are both built in**, in the browser version and in the APK. It follows your device's language, and you can switch at any time.
+
+**[Website](https://sayonari.github.io/futagamen/en/)** · **[Play in your browser](https://sayonari.github.io/futagamen/play/?lang=en)** (Windows, Mac, Linux; nothing to install; the game and the lower screen can be two separate windows) · **[Download the APK](https://github.com/sayonari/futagamen/releases)**
 
 ## What it does
 
@@ -36,7 +38,7 @@
 
 1. Download the APK from the Releases page and open it on your device. Android asks you to allow installing from that app; allow it once.
 2. Start Futagamen. The included games can be played right away.
-3. To add your own games, put the `.nes` files (or `.zip` files containing them) in any folder on the device or SD card and choose that folder in the app. File names do not matter; games are recognized by their contents (CRC32). Some games are supported only in one particular version.
+3. To add your own games, put the `.nes` files (or `.zip` files containing them) in any folder on the device or SD card and choose that folder in the app. File names do not matter; games are recognized by their contents (CRC32). **Most dedicated lower screens were made for the Japanese (Famicom) version of a game.** US and European versions usually run with the general lower screen; the [catalog](https://sayonari.github.io/futagamen/en/games.html) says what each one was made for.
 4. While you are on the game list, the app prepares the maps and pictures one game at a time. Most take seconds; some take several minutes, and the longest took about 20 minutes on an emulator. You can play in the meantime with the general lower screen. Preparation pauses while you play and continues later.
 
 ## Devices

@@ -120,7 +120,8 @@ function art(cv,g,tone){var x=cv.getContext('2d'),W=cv.width,H=cv.height,k=g._c,
 var LOGO=[[0,[[8,18,90,18],[82,10,70,58],[74,52,28,94]]],[2,[[44,4,12,54],[32,20,90,20],[83,12,70,60],[74,54,24,96],[38,44,70,66]]],[4,[[6,32,82,32],[75,24,68,92],[72,86,48,84],[42,6,36,58],[38,52,10,94],[84,0,92,15,11],[100,-6,108,9,11]]],[6,[[80,6,58,58],[63,52,12,94],[24,34,84,86]]],[7,[[12,14,40,34],[90,22,64,68],[70,62,14,92]]]];
 function logoSvg(w){var o='';LOGO.forEach(function(L,n){L[1].forEach(function(s,i){var c=ROWS[L[0]][2];c=i%2?mix(c,INK,.2):c;
   o+='<line x1="'+(s[0]+n*122)+'" y1="'+s[1]+'" x2="'+(s[2]+n*122)+'" y2="'+s[3]+'" stroke="'+c+'"'+(s[4]?' stroke-width="'+s[4]+'"':'')+' style="--i:'+(n*2+i)+'" pathLength="1"/>'})});
-  return '<svg class="logo" viewBox="-4 -8 604 112" width="'+w+'" fill="none" stroke-width="17">'+o+'</svg>'}
+  if(en())o+='<text x="2" y="156" textLength="590" lengthAdjust="spacing" font-family="Roboto,Helvetica Neue,Arial,sans-serif" font-size="58" font-weight="800" fill="'+INK+'" stroke="none">FUTAGAMEN</text>'; // カタカナが読めない人のため
+  return '<svg class="logo" viewBox="-4 -8 604 '+(en()?170:112)+'" width="'+w+'" fill="none" stroke-width="17">'+o+'</svg>'}
 
 /* ---- 重なる画面とパッド操作 ----
    層 {el, key(k)→処理したら true, close()}．いちばん上の層だけが操作を受ける．

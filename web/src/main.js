@@ -25,7 +25,7 @@ function card(g) {
 function drawHome() {
   dressAll(); document.title = en() ? "FUTAGAMEN - play in your browser" : "フタガメン ― ブラウザで遊ぶ"; document.documentElement.lang = en() ? "en" : "ja";
   const orig = L.games.filter((g) => g.original && !g.guest), guest = L.games.filter((g) => g.guest);
-  home.innerHTML = `<header class="top"><h1 aria-label="${T("appName")}">${logoSvg(250)}</h1><p>${T("webTag")}</p><nav><button class="lk" data-f data-o="lang">${en() ? "日本語" : "English"}</button><button class="bt sm" data-f data-o="settings">${svg("set")}${T("settings")}</button></nav></header>
+  home.innerHTML = `<header class="top"><h1 aria-label="${T("appName")}">${logoSvg(250)}</h1><p>${T("webTag")}</p><nav><div class="lgs" role="group" aria-label="Language / ことば"><button data-f data-o="lang" data-l="ja" lang="ja" aria-pressed="${!en()}">日本語</button><button data-f data-o="lang" data-l="en" lang="en" aria-pressed="${en()}">English</button></div><button class="bt sm" data-f data-o="settings">${svg("set")}${T("settings")}</button></nav></header>
 <section class="orig"><h2>${T("origT")}</h2><p class="sub">${T("origS")}</p><div class="cards">${orig.map(card).join("")}</div><p class="keys">${T("keysHint")}</p></section>
 <section class="rom"><div class="fold2"></div><div><h2>${T("romH")}</h2><p>${T("romP")}</p><p class="loc">${T("romLocal")}</p></div><div class="row"><button class="bt pri" data-f data-o="files">${T("pickF")}</button><button class="bt" data-f data-o="dir">${T("pickD")}</button></div><p class="small">${T("romNone")}</p></section>
 ${guest.length ? `<section class="orig gst"><h2>${T("guestT")}</h2><p class="sub">${T("guestS")}</p><div class="cards">${guest.map(card).join("")}</div></section>` : ""}
@@ -148,7 +148,7 @@ const ui = {
   blocked() { const l = dialog("msg", `<h2>${T("blockedT")}</h2><p>${T("blockedP")}</p><div class="row"><button class="bt" data-f data-a="one">${T("oneWin")}</button><button class="bt pri" data-f data-first data-a="again">${T("retry")}</button></div>`, { click(b) { l.close(); if (b.dataset.a === "again") G.split(); }, onclose() { $("#game").focus({ preventScroll: true }); } }); },
   gen(d) { if (P.mode === "home") { dressAll(); books(); const l = LAYERS[LAYERS.length - 1]; if (l.gid === d.id) { shut(l); info(d.id); } } },
 };
-home.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset; if (d.play) { const g = L.by[d.play]; go(g, g.canResume); } else if (d.info) info(d.info); else if (d.fl) { F = d.fl; books(); } else if (d.o === "files" || d.o === "dir") pick(d.o); else if (d.o === "settings") settings(); else if (d.o === "lic") licence(); else if (d.o === "lang") { B.setting("lang", en() ? "ja" : "en"); loadSet(L.set); drawHome(); } };
+home.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset; if (d.play) { const g = L.by[d.play]; go(g, g.canResume); } else if (d.info) info(d.info); else if (d.fl) { F = d.fl; books(); } else if (d.o === "files" || d.o === "dir") pick(d.o); else if (d.o === "settings") settings(); else if (d.o === "lic") licence(); else if (d.o === "lang") { if (d.l === (en() ? "en" : "ja")) return; B.setting("lang", d.l); loadSet(L.set); drawHome(); $(`[data-l=${d.l}]`, home).focus(); } };
 
 /** 通信なしでも遊べるようにする係を動かす．新しい版が出ていたら，棚にいるときに入れかわる */
 async function worker() {

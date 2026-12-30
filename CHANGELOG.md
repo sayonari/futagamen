@@ -1,5 +1,10 @@
 # Changelog / 変更履歴
 
+## 0.2.2 (2026-12-30)
+
+- **English made easy to find.** English was already built in, but hidden. The website now opens in English for visitors whose browser is not set to Japanese, and every page has a 日本語 / English switch, as does the browser version. The first screen of the Android app has the switch too, the app is now called “Futagamen” on devices not set to Japanese, and the logo has roman letters under it. There is a promo video in English. / **英語版を見つけやすく．** 英語は前から入っていましたが，気づきにくいものでした．日本語以外のブラウザでは，ホームページが英語で開きます．どのページにも，ブラウザ版にも，Android 版の最初の画面にも「日本語／English」の切り替えを付けました．日本語以外の端末では，アプリの名前が「Futagamen」になります．英語の紹介動画も作りました．
+- Pages in English now say which games need the Japanese (Famicom) version for their dedicated lower screen. / 英語のページに，日本版の ROM に合わせた下画面であることを書きました．
+
 ## 0.2.1 (2026-12-28)
 
 - Redrawn: *Dragon Quest II, III and IV* (a book of adventure for each, monsters with HP and about how many hits to win; II types the long password back in for you; III changes color from morning to night) and *MOTHER* (a folding road map with road signs). / 作り直し：『ドラゴンクエストII・III・IV』（作品ごとの冒険の書．敵の絵とHP，あと何回くらい．IIは長いじゅもんを代わりに入力．IIIは朝から夜へ色が変わる），『MOTHER』（道路標識つきのロードマップ）．

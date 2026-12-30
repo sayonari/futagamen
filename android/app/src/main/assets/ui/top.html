@@ -62,7 +62,7 @@
 <script>
 var stage=$('#stage'),now=null,lastT=0,X=600,shotT;
 function boot(){var b='',i,h;for(i=0;i<33;i++){h=fnv('b'+i)%100;b+='<i style="height:'+(38+Math.round(62*Math.abs(Math.sin(i*.42+h/160))))+'%;background:'+mix(ROWS[Math.floor(i/3)][2],h%2?'#FFFFFF':INK,h%3*.07)+';animation-delay:'+(i*14)+'ms"></i>'}
-  $('#boot').innerHTML='<div class="bars">'+b+'</div>'+logoSvg(780)+'<p>'+T('tagline')+'</p>'}
+  $('#boot').innerHTML='<div class="bars">'+b+'</div>'+logoSvg(780)+'<p'+(en()?' style="top:392px"':'')+'>'+T('tagline')+'</p>'}
 function sheet(g,anim){
   var k=g._c,p=g._p,dt=inkOn(k.d),H=586,a=vfit(p[0],H,!CJK.test(p[0])?64:p[1]?58:72,30),b=p[1]?vfit(p[1],H,30,20):0;
   var many=g._fe.join('').length>(en()?170:84)||g._hl.length>(en()?52:26);

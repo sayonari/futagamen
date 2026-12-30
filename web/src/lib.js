@@ -3,7 +3,7 @@ import * as S from "./store.js";
 export const L = { games: [], by: {}, play: {}, set: {}, crcs: {}, gen: new Set(), sw: false };
 const save = (k, v) => S.put("kv", k, v).catch((e) => console.warn("kv", e));
 export async function init() {
-  await S.open(); L.play = await S.get("kv", "play") || {}; L.set = await S.get("kv", "set") || {}; if (!L.set.lang) L.set.lang = (navigator.language || "ja").startsWith("ja") ? "ja" : "en"; if (!L.set.scale) L.set.scale = "full";
+  await S.open(); L.play = await S.get("kv", "play") || {}; L.set = await S.get("kv", "set") || {}; const ql = new URLSearchParams(location.search).get("lang"); if (ql === "ja" || ql === "en") { if (L.set.lang !== ql) { L.set.lang = ql; await S.put("kv", "set", L.set); } history.replaceState(null, "", location.pathname + location.hash); } if (!L.set.lang) L.set.lang = (navigator.language || "ja").startsWith("ja") ? "ja" : "en"; if (!L.set.scale) L.set.scale = "full";
   L.index = await (await fetch("packs/index.json")).json(); await reload();
 }
 export function setting(k, v) { L.set[k] = String(v); save("set", L.set); }
