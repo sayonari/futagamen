@@ -47,4 +47,4 @@
 |---|---|
 | 狩人行動（Calude Kodo） | 条件は MIT だが，**市販作品の借り物の音が ROM に残っている**．1UP の音がスーパーマリオブラザーズの 1UP と同じ6音（ミ ソ ミ ド レ ソ．`src/sound.s` の `arp_1up`，注釈に「SMB風の駆け上がり」．ROM の 0x2765 にもある）．跳ぶ音も，作者の日誌に「本家スーパーマリオの smb.asm からレジスタ列を移植」とあり，最新の版でも後半の値（$F6，$BC）が同じ．題名の絵の元画像の作り手も書かれていない．音が差し替わった版が出たら見直す |
 | Super Tilt Bro. | 作者本人は「再配布は全く問題ない（WTFPL）」と答えているが，**中の素材に許しの見つからない物がある**．曲 A Sagely Concerto は，作者のソースの表示が「© 2025 Liam Zaffora-Reeder」だけで条件の記載が無い．登場人物 Sunny（Matt Hughson さんの Super Sunny World）と VGSage（VideoGameSage）も，使用の許しの文が見つからない．ほかは確かめられた（Tuï と Kilirane の曲は CC BY，Fusolis は CC BY 4.0，Ozzed の2曲は CC BY-SA 3.0，Pepper は CC BY 4.0．Kiki と Sinbad の条件は未確認）．3点の許しが確かめられれば入れられる |
-| SLAUGHTER | 判断待ち |
+| SLAUGHTER | 条件は MIT だが，起動時の文の内容が収録の方針に合わないため見送り（2026-12-30） |

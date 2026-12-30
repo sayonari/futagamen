@@ -20,4 +20,4 @@ pts = [dict(id=i, type="u16_le" if n == -2 else "u8" if n == 1 else "bytes", siz
 crc = "%08X" % zlib.crc32(open(R + "/dist/familybird3.nes", "rb").read()[16:]); g = dict(id="familybird3", title="", rom="dist/familybird3.nes", crc=crc, profileId="FBD3", themeId="FamilyBird3DS", original=True); g.update(json.load(open(R + "/tools/info.json")))
 assert len(g["highlight"]) <= 40 and all(len(f) <= 25 for f in g["features"]) and len(g["highlightEn"]) <= 80 and all(len(f) <= 38 for f in g["featuresEn"])
 json.dump(g, open(R + "/game.json", "w"), ensure_ascii=False, indent=2)
-json.dump(dict(id="FBD3", name="FamilyBird 3", platform="NES", gameIds=[crc], dataPoints=pts), open(R + "/profile.json", "w"), ensure_ascii=False, indent=1); print("CRC32", crc, "列の数", [s["n"] for s in ST])
+json.dump(dict(id="FBD3", name="FamilyBird3", platform="NES", gameIds=[crc], dataPoints=pts), open(R + "/profile.json", "w"), ensure_ascii=False, indent=1); print("CRC32", crc, "列の数", [s["n"] for s in ST])

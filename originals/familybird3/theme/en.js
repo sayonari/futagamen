@@ -1,4 +1,4 @@
-// 下画面の英語．「FamilyBird 3」 GPL-3.0-or-later
+// 下画面の英語．「FamilyBird3」 GPL-3.0-or-later
 window.DS_EN = {
   "そよかぜの空": "Breezy Sky", "ゆうやけの街": "Sunset Town", "水晶の洞くつ": "Crystal Cave", "ほしぞらの宇宙": "Starry Space", "にじの空": "Rainbow Sky", "まだ見ぬ国": "Unknown",
   "ここは，歌が大好きな星の国．": "This is a land of stars that love to sing.", "夜空にはいつも「おんぷの星」が": "Each night the Note Stars", "きらきらと流れていました．": "drift glittering across the sky.", "ある夜，音を食べる雲「モヤ」が，": "One night the cloud Moya, eater of sounds,", "星をのみこんでしまいます．": "swallows them all.", "ピヨは，星をさがす旅に出ました．": "Piyo sets out to find them.",

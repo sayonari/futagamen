@@ -1,5 +1,12 @@
 # Changelog / 変更履歴
 
+## 0.3.1 (2026-12-30)
+
+- **Streams and videos: go ahead!** The website, the README and the app now say so clearly: you are free to use Futagamen and its original games in streams and videos, with no permission needed. When you show a commercial game, please follow the rules of the company that owns it. / **配信や動画に，ご自由にお使いください！** 許可はいらないことを，ホームページ，説明書，アプリの中に，はっきり書きました．市販のゲームを映すときは，そのゲームの会社の決まりに従ってください．
+- *Tenkaichi Bushi Keru Naguuru*: the names of moves, opponents and secrets are now shown from the start. To hide them until you find them, use the “Secrets” button on the map. / 『天下一武士ケルナグール』：技，相手，ヒミツの名前を，はじめから見せるようにしました．見つけるまで隠したいときは，地図の「ヒミツ」のボタンで切り替えられます．
+- The original game *FamilyBird 3* is now written *FamilyBird3*. / 自作ゲームの題名を『FamilyBird3』にそろえました．
+- Confirmed on a real Anbernic RG DDS (Android 16): the app starts and both screens show correctly. Long play is still being checked. / Anbernic RG DDS の実機（Android 16）で，起動と上下 2 画面の表示を確かめました．長く遊んだときの様子は確認中です．
+
 ## 0.3.0 (2026-12-30)
 
 - **US versions.** The dedicated lower screens of 43 games now also work with the US version of the game: *The Legend of Zelda*, *Super Mario Bros. 2* and *3*, *Mega Man 1–6*, *Kirby's Adventure*, *Ninja Gaiden I–III*, *DuckTales*, *Dr. Mario*, *Gradius* and more ([full list](https://sayonari.github.io/futagamen/en/games.html)). One revision of each was checked; where the list says Rev 1, only that one is matched. If you have both versions, they appear as two games with separate saves and records. / **米国版の ROM に対応．** 43 本の専用の下画面が，米国版の ROM でも出るようになりました（一覧はホームページの図鑑に）．確かめたのは，それぞれ1つの版だけです．日本版と両方を持っていれば，別々の2本として並び，保存も記録も分かれます．
@@ -35,7 +42,7 @@ First public version. / 最初の公開版．
 - Two-screen Famicom / NES emulator for Android, built on a modified Mesen core. One-screen devices are supported by splitting the screen.
 - Dedicated lower screens for 124 games. Their materials are made on the device from the user's own ROMs.
 - A general lower screen for every other game.
-- Six original games: *Kazemachi Keep*, *Horidashi*, *Naraku no Urakata*, *Zanzo Drive*, *Family Bird 3* and *Nanaboshi Session*.
+- Six original games: *Kazemachi Keep*, *Horidashi*, *Naraku no Urakata*, *Zanzo Drive*, *FamilyBird3* and *Nanaboshi Session*.
 - 19 homebrew games by other authors, included unchanged with permission.
 - A browser version for Windows, Mac and Linux, with two windows.
 - A map drawn automatically from the places you have walked, for games without a dedicated lower screen.
@@ -44,7 +51,7 @@ First public version. / 最初の公開版．
 - 2画面の Android 向けファミコンエミュレータ（Mesen を改変したコア）．1画面の端末では画面を分けて表示．
 - 124 本のゲームに専用の下画面．素材は，使う人の ROM から端末の中で作る．
 - そのほかのゲームのための共通の下画面．
-- 自作ゲーム 6 本：『風待ちの砦』『ホリダシ』『奈落の裏方』『ZANZO DRIVE』『ファミリーバード3』『七星セッション』．
+- 自作ゲーム 6 本：『風待ちの砦』『ホリダシ』『奈落の裏方』『ZANZO DRIVE』『FamilyBird3』『七星セッション』．
 - ほかの作者の同人ゲーム 19 本（許しを確かめ，変更なしで収録）．
 - ブラウザ版（Windows・Mac・Linux．2つの窓で遊べる）．
 - 専用の下画面が無いゲームでは，歩いた所が自動で地図になる．

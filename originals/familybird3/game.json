@@ -1,6 +1,6 @@
 {
   "id": "familybird3",
-  "title": "FamilyBird 3 — おんぷの星をさがして",
+  "title": "FamilyBird3 — おんぷの星をさがして",
   "rom": "dist/familybird3.nes",
   "crc": "5E755D3E",
   "profileId": "FBD3",
@@ -16,7 +16,7 @@
     "5つの国と2体のあるじ",
     "やさしいモード・日本語と英語"
   ],
-  "titleEn": "FamilyBird 3: The Search for the Note Stars",
+  "titleEn": "FamilyBird3: The Search for the Note Stars",
   "highlightEn": "Tap below to flap. The notes you catch become a tune of your own",
   "featuresEn": [
     "Play by just tapping",

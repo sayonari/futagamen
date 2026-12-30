@@ -16,7 +16,7 @@
   var q = function (k, d) { var v = DS.q.get(k); return v === null || v === undefined ? d : +v; };
   var tab = q("tab", 0), zoom = q("zoom", 1), sub = q("sub", 0), page = q("page", 0), peek = false;
   var look = null, card = null, detail = DS.q.get("det") || null, note = q("note", -1), sel = DS.q.get("sel") ? +DS.q.get("sel") : null, pinPick = false;
-  var S = DS.load("keru2", { v: 2, f: {}, foes: {}, opt: { mark: 1, line: 0 } }), F = null, fkey = -1, dirty = false, lastSave = 0;
+  var S = DS.load("keru2", { v: 2, f: {}, foes: {}, opt: { mark: 2, line: 0 } }), F = null, fkey = -1, dirty = false, lastSave = 0; if (!S.opt.all) { S.opt.all = 1; S.opt.mark = 2; }      // 0.3.1 から，技・相手・ヒミツの名は はじめから見せる（前の記録も1度だけ切り替える）
   var msg = "", msgT = 0, battle = null, sceneWas = "", prev = null, cand = "", candN = 0, askNew = false, wait = 0;
 
   // ---- 小物 ----
