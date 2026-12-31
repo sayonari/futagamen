@@ -188,7 +188,7 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
         }
         if (mode == PLAY) android.widget.Toast.makeText(panel.getContext(), t, android.widget.Toast.LENGTH_LONG).show(); else toMenu("toast", "{\"key\":\"" + k + "\",\"text\":" + JSONObject.quote(t) + "}");
     }
-    private final Runnable shot = new Runnable() { public void run() { Library.Game g = cur; if (g != null) { int[] px = Core.frame(); io.execute(() -> { File f = new File(lib.stateDir(g), "shot.png"); if (!f.exists()) { lib.putShot(f, px); ui.post(MainActivity.this::refreshList); } }); } } };
+    private final Runnable shot = new Runnable() { public void run() { Library.Game g = cur; if (g != null) { int[] px = Core.frame(); if (Library.blank(px)) { ui.postDelayed(this, 5000); return; } io.execute(() -> { File f = new File(lib.stateDir(g), "shot.png"); if (!f.exists() || Library.blank(f)) { lib.putShot(f, px); ui.post(MainActivity.this::refreshList); } }); } } };
     private void openPanel() {
         int[] r = new int[cur.points.size() * 2]; for (int i = 0; i < cur.points.size(); i++) { r[i * 2] = cur.points.get(i).addr; r[i * 2 + 1] = cur.points.get(i).size; }
         if (!cur.sys.equals("nes") && !lib.ready(cur)) { ranges = r; first = true; sentFrame = -1; newPanel(panel.getContext()); panel.go("ui/sys.html?id=" + cur.id); return; }      // 専用の下画面が無い，ファミコン以外のゲーム：共通の情報の画面（自動地図は使えない）
@@ -208,7 +208,7 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
         return io.submit(() -> {
             byte[] s = Core.saveState(); int[] px = Core.frame(); boolean ok = saveAll();
             if (s != null && lib.putState(g, 0, s)) lib.putShot(new File(lib.stateDir(g), "s0.png"), px); else ok = false;
-            boolean fok = ok; ui.post(() -> { refreshList(); if (!fok && !dead) toast("nosave"); });
+            boolean fok = ok; ui.post(() -> { refreshList(); if (dead) return; if (mode == MENU) toMenu("list", "{}"); if (!fok) toast("nosave"); });      // 書き終わる前に棚が開いていたら，「つづきから」が出るように読み直させる
         });
     }
     /** 電池保存と自動地図を書く（裏の係から呼ぶ） */

@@ -96,5 +96,8 @@ are included. Game titles and product names are trademarks of their owners.
 
 Games by other authors (guests/)
   These are separate works, distributed unchanged alongside this program under their own licenses. See guests/CREDITS.md.
+  Tobu Tobu Girl and Tobu Tobu Girl Deluxe (Game Boy) by Tangram Games, music by potato-tan:
+    code MIT, Copyright (c) 2017 Tangram Games; images, text, sound and music CC BY 4.0; no changes made.
+    https://github.com/SimonLarsen/tobutobugirl  https://github.com/SimonLarsen/tobutobugirl-dx
   Some of them are licensed for NON-COMMERCIAL use only ("nc": true in guests/<id>/game.json).
   If you charge money for this program or any part of it, remove those games first (how to: guests/README.md).

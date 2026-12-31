@@ -32,7 +32,7 @@ export const needsBuild = (g) => !!(g.theme && g.builds && g.hasRom && !ready(g)
 export function note(g, o) { L.play[g.id] = { ...L.play[g.id], ...o }; stat(g); save("play", L.play); }
 export function markSaved(g) { L.saved.add(dir(g)); g.canResume = true; }
 export async function romOf(g) {
-  let b = null; if (g.original) { const r = await fetch("roms/" + g.id + ".nes"); if (!r.ok) throw new Error("offline"); b = new Uint8Array(await r.arrayBuffer()); if (S.isNes(b) && S.romCrc(b) !== g.crc) g.crc = S.romCrc(b); return b; }
+  let b = null; if (g.original) { const r = await fetch("roms/" + g.id + "." + g.sys); if (!r.ok) throw new Error("offline"); b = new Uint8Array(await r.arrayBuffer()); if (g.sys !== "nes") return S.hex8(S.crc32(b)) === g.crc ? b : null; if (S.isNes(b) && S.romCrc(b) !== g.crc) g.crc = S.romCrc(b); return b; }      // ファミコン以外の指紋は，ファイル全体で計る
   const r = await S.get("roms", g.key || g.crc); b = r && r.data; if (!b) return null; return g.sys === "nes" ? S.isNes(b) && S.romCrc(b) === g.crc ? b : null : S.hex8(S.crc32(b)) === g.crc ? b : null;
 }
 /** ROM を足す．items＝[名前, 中身]．{add, theme, dup} を返す */

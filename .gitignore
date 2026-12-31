@@ -2,6 +2,10 @@
 roms/*
 !roms/.gitkeep
 *.nes
+*.gb
+*.gbc
+*.sfc
+*.smc
 *.fds
 *.unf
 *.unif
@@ -37,3 +41,5 @@ node_modules/
 .idea/
 .vscode/
 !guests/*/*.nes
+!guests/tobu/tobu.gb
+!guests/tobudx/tobudx.gb

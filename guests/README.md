@@ -1,6 +1,6 @@
 # ほかの作者の作品（guests/）
 
-再配布の許しが確かな同人ファミコン作品を，**1バイトも変えずに**入れる場所です．作者名と条件は [CREDITS.md](CREDITS.md)，機械で読む形は `credits.json`，下画面の案は [PANELS.md](PANELS.md)．
+再配布の許しが確かな，ほかの作者の同人作品（ファミコン 19本，ゲームボーイ 2本）を，**1バイトも変えずに**入れる場所です．作者名と条件は [CREDITS.md](CREDITS.md)，機械で読む形は `credits.json`，下画面の案は [PANELS.md](PANELS.md)．
 
 ## 入れる基準
 1. 再配布の許しが，**作者自身の文（LICENSE，README，説明書，題名画面，公式の頁）で確かめられた物だけ**．「広く出回っている」「ほかの所が許しをもらった」は理由にしない
@@ -8,7 +8,7 @@
 3. **AI を使う企画への利用を断っている作者の物は入れない**（README と itch.io の文も読む．条件の文が自由でも，作者の意向を優先する）
 4. 市販作品の人物・曲・効果音・絵を借りている物は入れない．音の旋律も見る
 5. ROM は作者が公開した物をそのまま使う．直し・翻訳・印の追加をしない
-6. ROM は作者の公式の場所から取った物だけ．CRC32 を記録する
+6. ROM は作者の公式の場所から取った物だけ．CRC32 を記録する．ゲームボーイの物は SHA-1 も記録し，`tools/romkind.py` の `ALLOW` に足す（そこに無い ROM は，組み立てと検査で止まる）
 
 ## 非営利に限る作品（有料で配る人は必ず読んでください）
 **この作品は非営利に限る：Pwn Adventure Z（`pwnz`），Steel Fortress（`steelfortress`）．アプリやその一部を有料で配る人は，nc の作品を外すこと．**
@@ -35,7 +35,9 @@
 2. `guests/<id>/` に ROM，条件の全文（作者の物を変えずに），`game.json` を置く．条件の文が独立したファイルで無いときは，該当の文を引用し URL と日付を書いた `LICENSE.md` を作る
 3. GPL の物は `SOURCE.md` に，**その ROM を作った版**のソースの場所を書く（リポジトリの最新ではない）
 4. `game.json` の `kind` は，アプリの分類の記号（act stg puz rpg adv spo fgt etc）
-5. `credits.json`，`CREDITS.md` に足し，`python3 guests/check.py` を通す
+5. ファミコン以外の物は，`game.json` に `"system": "gb"` と `romSha1` を書く．`crc` はどの機種もファイル全体の値
+6. 専用の下画面を付けるときは，`profile.json` と `theme/` もこのフォルダに置き，`panel` `panelFeatures` `panelFeaturesEn` を書く．ホームページと README の「専用の下画面 ○本」（`games/` の本数）には数えない
+7. `credits.json`，`CREDITS.md` に足し，`python3 guests/check.py` を通す
 
 `game.json` の `commit` が空の作品は，公開された ROM がどのコミットの物か，作者の記録から決められなかった物です（MIT・公有・CC BY の物だけ．推測では埋めない）．
 

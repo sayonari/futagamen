@@ -518,5 +518,61 @@
   "map": "none",
   "mapNote": "一人称の立体の画面なので地図にならない．ゲームの中に自前の地図がある（START）",
   "checked": "2026-12-28"
+ },
+ {
+  "id": "tobu",
+  "title": "Tobu Tobu Girl",
+  "titleEn": "Tobu Tobu Girl",
+  "author": "Tangram Games",
+  "year": "2017",
+  "license": "MIT ＋ CC-BY-4.0",
+  "licenseUrl": "https://github.com/SimonLarsen/tobutobugirl/blob/master/README.md#license",
+  "homeUrl": "https://tangramgames.itch.io/tobutobugirl",
+  "sourceUrl": "https://github.com/SimonLarsen/tobutobugirl",
+  "version": "itch.io の公開版",
+  "commit": "",
+  "crc": "ED12BE6C",
+  "changed": false,
+  "creditJa": "作：Tangram Games　曲：potato-tan　MIT ＋ CC BY 4.0（変更なし）",
+  "creditEn": "By Tangram Games, music by potato-tan. MIT + CC BY 4.0 (unchanged)",
+  "creditLong": "作者 Tangram Games．曲 potato-tan．プログラムは MIT（Copyright (c) 2017 Tangram Games），絵・文・音・曲は CC BY 4.0．変更なしで収録．",
+  "creditLongEn": "By Tangram Games, original soundtrack by potato-tan. Code: MIT (Copyright (c) 2017 Tangram Games). Images, text, sound and music: CC BY 4.0. Included unchanged.",
+  "licenseFiles": [
+   "LICENSE",
+   "LICENSE-assets.md",
+   "LICENSE-CC-BY-4.0.txt"
+  ],
+  "evidence": "README の License 節「The source code for Tobu Tobu Girl is licensed under the MIT License」「All assets (images, text, sound and music) are licensed under the Creative Commons Attribution 4.0 International License」，LICENSE 全文．曲の作者は公式の頁の「featuring an original soundtrack by potato-tan」",
+  "map": "none",
+  "mapNote": "専用の下画面があるので，自動の地図は使わない",
+  "checked": "2026-12-31"
+ },
+ {
+  "id": "tobudx",
+  "title": "Tobu Tobu Girl Deluxe",
+  "titleEn": "Tobu Tobu Girl Deluxe",
+  "author": "Tangram Games",
+  "year": "2019",
+  "license": "MIT ＋ CC-BY-4.0",
+  "licenseUrl": "https://github.com/SimonLarsen/tobutobugirl-dx/blob/master/README.md#license",
+  "homeUrl": "https://tangramgames.itch.io/tobu-tobu-girl-deluxe",
+  "sourceUrl": "https://github.com/SimonLarsen/tobutobugirl-dx",
+  "version": "itch.io の公開版",
+  "commit": "",
+  "crc": "16650A8B",
+  "changed": false,
+  "creditJa": "作：Tangram Games　曲：potato-tan　MIT ＋ CC BY 4.0（変更なし）",
+  "creditEn": "By Tangram Games, music by potato-tan. MIT + CC BY 4.0 (unchanged)",
+  "creditLong": "作者 Tangram Games．曲 potato-tan．プログラムは MIT（Copyright (c) 2017 Tangram Games），絵・文・音・曲は CC BY 4.0．『Tobu Tobu Girl』を作者自身が作り直した版．変更なしで収録．",
+  "creditLongEn": "By Tangram Games, original soundtrack by potato-tan. Code: MIT (Copyright (c) 2017 Tangram Games). Images, text, sound and music: CC BY 4.0. A remaster of Tobu Tobu Girl by the same team. Included unchanged.",
+  "licenseFiles": [
+   "LICENSE",
+   "LICENSE-assets.md",
+   "LICENSE-CC-BY-4.0.txt"
+  ],
+  "evidence": "README の License 節「The source code for Tobu Tobu Girl is licensed under the MIT License」「All assets (images, text, sound and music) are licensed under the Creative Commons Attribution 4.0 International License」，LICENSE 全文．曲の作者は公式の頁の「featuring an original soundtrack by potato-tan」",
+  "map": "none",
+  "mapNote": "専用の下画面があるので，自動の地図は使わない",
+  "checked": "2026-12-31"
  }
 ]

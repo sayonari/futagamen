@@ -34,7 +34,7 @@ searchHint:['題名を，かなで入れてください','Type part of a title']
 // ROM の案内
 romT:['自分の ROM を入れる','Add your own ROM'],romFor:['「{t}」の ROM が見つかっていません','The ROM for “{t}” was not found'],
 nes:['ファミコン','Famicom / NES'],sfc:['スーパーファミコン','Super Famicom / SNES'],gb:['ゲームボーイ','Game Boy'],
-rom1:['自分で持っているソフトから ROM ファイルを用意する','Prepare a ROM file from a cartridge you own'],rom1s:['拡張子は .nes（スーパーファミコンは .sfc .smc，ゲームボーイは .gb .gbc）です．このアプリに ROM は入っていません．','The file ends in .nes (.sfc or .smc for Super Famicom, .gb or .gbc for Game Boy). No ROMs are included. Dedicated screens are matched to Japanese and many US versions.'],
+rom1:['自分で持っているソフトから ROM ファイルを用意する','Prepare a ROM file from a cartridge you own'],rom1s:['拡張子は .nes（スーパーファミコンは .sfc .smc，ゲームボーイは .gb .gbc）です．市販ソフトの ROM は入っていません．','The file ends in .nes (.sfc or .smc for Super Famicom, .gb or .gbc for Game Boy). No commercial ROMs are included. Dedicated screens are matched to Japanese and many US versions.'],
 rom2:['端末か SD カードのフォルダに入れる','Copy it to a folder on the device or SD card'],rom2s:['フォルダはどこでもかまいません．ファイル名もそのままで使えます．','Any folder will do, and any file name is fine.'],
 rom3:['そのフォルダを，このアプリで選ぶ','Choose that folder in this app'],rom3s:['中身を調べて，対応するゲームを自動で見分けます．','The app checks the files and recognizes supported games.'],
 pick:['ROM の場所を選ぶ','Choose ROM folder'],

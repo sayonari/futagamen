@@ -2,7 +2,7 @@
   python3 tools/pack_app.py            … dist/app/packs/（配布してよいもの：下画面のプログラムと番地の表．原作由来の素材は入れない）"""
 import json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import gamelib, usver
+import gamelib, romkind, usver
 R = gamelib.ROOT; APP = os.path.join(R, "dist", "app")
 
 
@@ -85,9 +85,10 @@ def main():
         rom = os.path.join(R, "originals", d, g["rom"]); shutil.copy(rom, os.path.join(APP, "roms", gid + ".nes"))
     more = ["\n\n\nほかの作者の作品 / Games by other authors\n別々の作品を，それぞれの条件のまま，並べて収録しています．非営利の条件の作品は，有料で配るときは外してください．\nSeparate works, included unchanged under their own licenses. Remove the non-commercial ones if you charge money.\n"]
     for d in originals("guests"):      # ほかの作者の作品：1バイトも変えず，条件の全文も一緒に入れる
-        p = os.path.join(R, "guests", d); gid = json.load(open(os.path.join(p, "game.json")))["id"]; e, g = entry(p, gid, {}); ix.append(e); import zlib; rb = open(os.path.join(p, g["rom"]), "rb").read(); assert "%08X" % zlib.crc32(rb) == g["crc"], gid; e["crc"] = ["%08X" % zlib.crc32(rb[16:])]      # guests の crc はファイル全体，アプリは見出し 16 バイトを除いた中身の指紋
+        p = os.path.join(R, "guests", d); gid = json.load(open(os.path.join(p, "game.json")))["id"]; e, g = entry(p, gid, {}); ix.append(e); rom = os.path.join(p, g["rom"]); rb = open(rom, "rb").read(); s = g.get("system", "fc"); assert romkind.crc(rb, "all") == g["crc"], gid; e["crc"] = [romkind.crc(rb, s)]      # guests の crc はファイル全体．アプリは，ファミコンだけ見出し 16 バイトを除いた中身の指紋
+        assert s == "fc" and romkind.kind(rb) == "nes" or romkind.allowed(rb), gid + "：同梱を許した ROM ではない（tools/romkind.py の ALLOW）"
         os.makedirs(os.path.join(APP, "roms"), exist_ok=True)
-        assert g.get("guest") and g.get("creditJa") and g.get("creditEn"), gid; shutil.copy(os.path.join(p, g["rom"]), os.path.join(APP, "roms", gid + ".nes"))
+        assert g.get("guest") and g.get("creditJa") and g.get("creditEn"), gid; shutil.copy(rom, os.path.join(APP, "roms", gid + (".nes" if s == "fc" else "." + s)))
         more.append("\n\n" + "=" * 60 + "\n%s\n%s\n%s\n%s\n%s\n" % (g["titleEn"], g["creditLong"], g["creditLongEn"], g.get("homeUrl", ""), "変更なしで収録 / Included unchanged"))
         for f in sorted(os.listdir(p)):      # 条件の全文．GPLv3 の本文はアプリの分と同じなので，1つにまとめる
             if not f.startswith(("LICENSE", "SOURCE", "THIRD-PARTY")): continue

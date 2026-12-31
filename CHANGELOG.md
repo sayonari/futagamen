@@ -1,5 +1,15 @@
 # Changelog / 変更履歴
 
+## 0.5.0 (2027-01-01)
+
+- **Two Game Boy games you can play right away, no ROM needed: *Tobu Tobu Girl* and *Tobu Tobu Girl Deluxe*** by Tangram Games, with music by potato-tan. They are the first Game Boy works included with Futagamen, unchanged, and each has a lower screen of its own: enemies, spikes and clocks before they reach the top screen, a live score and rank, and stage records. Code: MIT. Images, text, sound and music: CC BY 4.0. Futagamen now includes 21 works by other authors. / **ROM が無くてもすぐ遊べる，はじめてのゲームボーイ作品『Tobu Tobu Girl』と『Tobu Tobu Girl Deluxe』**（作：Tangram Games，曲：potato-tan）を，変更なしで入れました．どちらにも専用の下画面があります（この先の敵・とげ・時計が先に見える，いまの点とランク，面ごとの記録）．プログラムは MIT，絵・文・音・曲は CC BY 4.0 です．ほかの作者の作品は 21 本になりました．
+- If you already played either game from your own ROM, your saves and records stay as they are. / 自分の ROM でこの2本を遊んでいた方の保存と記録は，そのまま残ります．
+- The number of games with a dedicated lower screen is now written as 215 instead of 217, because these two moved to the included works. Nothing was removed. / 「専用の下画面があるゲーム」の数は，この2本を同梱の作品のほうで数えるようにしたため，217 本から 215 本と書くようになりました．減った下画面はありません．
+- The picture on a game's page could be taken during a blank moment and stay plain white. It is now taken again a little later. / 棚で見せるゲームの絵が，場面の切り替わりの真っ白な瞬間に撮られ，そのままになることがあったのを直しました（少し待って撮り直します）．
+- Browser version on phones: in landscape, the SELECT and START buttons no longer cover the credits. / スマートフォンのブラウザ版：横向きのとき，SELECT と START のボタンが作者の表示に重なっていたのを直しました．
+- *Prince of Persia* (Super Famicom): preparing the lower screen is about 20% faster. It is prepared once more after this update. / 『プリンス・オブ・ペルシャ』（スーパーファミコン）：下画面の準備が，およそ2割短くなりました．更新のあと，準備がもう一度だけ動きます．
+- Android: right after returning to the shelf, “Continue” could be missing for the game you just played until the app was reopened. Fixed. / Android 版：棚に戻った直後，いま遊んだゲームに「つづきから」が出ないことがあったのを直しました（続きは保存されていました）．
+
 ## 0.4.1 (2027-01-01)
 
 - **A label on every spine shows its system:** FC (NES), SFC (SNES) or GB. The Android app can also sort the shelf by system. The browser version and the website catalog have the labels, too. / **棚の背に，機種の札（FC・SFC・GB）を付けました．** Android 版は「ならべる」で機種ごとにも並べられます．ブラウザ版の棚と，ホームページの図鑑にも付けました．

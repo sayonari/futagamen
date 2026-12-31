@@ -5,7 +5,7 @@
 要：先に core/build_web.sh，python3，node（自作ゲームの見出し絵を撮る）"""
 import ast, glob, hashlib, json, os, re, shutil, subprocess, sys, time, zipfile, zlib
 W = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(W); sys.path.insert(0, os.path.join(R, "tools"))
-import gamelib, pack_app
+import gamelib, pack_app, romkind
 arg = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 OUT = os.path.abspath(arg("--out", os.path.join(R, ".cache", "web"))); SOURCE = arg("--source", "https://github.com/sayonari/futagamen"); LINK = '<script src="../../link.js"></script>'
 UI = ("ui.css", "ui.js", "text.js", "catalog.js", "any.html", "sys.html")
@@ -35,7 +35,7 @@ def main():
         if f != "sw.js" and not f.startswith("."): shutil.copy(os.path.join(W, "src", f), OUT)
     # 下画面のプログラムと対応表：pack_app.py と同じ関数で作る（書き出し先だけ替える）
     pack_app.APP = OUT; ix = []; own = []; os.makedirs(os.path.join(OUT, "roms")); os.makedirs(os.path.join(OUT, "shots"))
-    guests = []; found = [(False, os.path.join(R, "originals", d)) for d in pack_app.originals()]; gd = arg("--guests", os.path.join(R, "guests"))
+    sysof = {}; guests = []; found = [(False, os.path.join(R, "originals", d)) for d in pack_app.originals()]; gd = arg("--guests", os.path.join(R, "guests"))
     for d in sorted(os.listdir(gd)) if os.path.isdir(gd) else []:      # ほかの作者の作品（許諾のある物だけが置かれる）
         try: json.load(open(os.path.join(gd, d, "game.json"), encoding="utf-8"))["rom"]; found.append((True, os.path.join(gd, d)))
         except (OSError, ValueError, KeyError): continue
@@ -51,7 +51,7 @@ def main():
             tx = [f for f in list(dict.fromkeys(g.get("licenseFiles", []) + sorted(os.listdir(p)))) if os.path.isfile(os.path.join(p, f)) and (f in g.get("licenseFiles", []) or f.upper().startswith(("LICENSE", "SOURCE")))]      # 条件の全文とソースの案内は，一緒に入れて画面から開けるようにする
             for f in tx: os.makedirs(os.path.join(OUT, "credits", gid), exist_ok=True); shutil.copy(os.path.join(p, f), os.path.join(OUT, "credits", gid, f))
             if tx: e["credit"]["texts"] = tx
-        rom = open(os.path.join(p, g["rom"]), "rb").read(); e["crc"] = ["%08X" % zlib.crc32(rom[16:])]; ix.append(e); own.append(gid); open(os.path.join(OUT, "roms", gid + ".nes"), "wb").write(rom)
+        rom = open(os.path.join(p, g["rom"]), "rb").read(); y = g.get("system", "fc"); e["crc"] = [romkind.crc(rom, y)]; ix.append(e); own.append(gid); f = gid + (".nes" if y == "fc" else "." + y); sysof[gid] = f; open(os.path.join(OUT, "roms", f), "wb").write(rom)
     taken = {c for e in ix for c in e["crc"]} | set(own)
     for gid in gamelib.games():
         gc = json.load(open(os.path.join(R, "games", gid, "game.json"), encoding="utf-8")).get("crc", "").upper()
@@ -81,7 +81,7 @@ def main():
     builder(ix)
     # 自作ゲームの見出し絵（自分たちの絵なので入れてよい）
     noshot = {e["id"] for e in ix if e.get("credit", {}).get("nd")}      # 改変禁止の作品は，切り抜いた絵も飾りに使わない（折り紙の模様を出す）
-    for gid in [x for x in own if x not in noshot]: subprocess.run(["node", os.path.join(W, "test", "shot_core.cjs"), os.path.join(OUT, "roms", gid + ".nes"), os.path.join(OUT, "shots", gid + ".png"), gid], check=True)
+    for gid in [x for x in own if x not in noshot]: subprocess.run(["node", os.path.join(W, "test", "shot_core.cjs"), os.path.join(OUT, "roms", sysof[gid]), os.path.join(OUT, "shots", gid + ".png"), gid], check=True)
     json.dump({"source": SOURCE, "builder": os.path.isdir(os.path.join(OUT, "builder"))}, open(os.path.join(OUT, "about.json"), "w"))
     # 全ファイルの指紋 → Service Worker
     files = {}
@@ -144,10 +144,12 @@ def check(own, guests, rl):
     """市販ソフトに由来する物と，手元の情報が入っていないか"""
     ng = []; crcs = {}; have = set()
     for gid in gamelib.games(): crcs[json.load(open(os.path.join(R, "games", gid, "game.json"), encoding="utf-8")).get("crc", "").upper()] = gid
-    real = set()
+    real = set(); mine = set()      # mine＝手元の市販 ROM のファイル全体（ファミコン以外）
     if os.path.isdir(os.path.join(R, "roms")):      # 手元の ROM の 16 バイト単位の絵（8x8）そのものが入っていないかは，絵のファイルを一切入れないことで守る
         for f in os.listdir(os.path.join(R, "roms")):
             if f.endswith(".nes"): b = open(os.path.join(R, "roms", f), "rb").read(); real.add(zlib.crc32(b[16:]))
+        for f in glob.glob(os.path.join(R, "roms", "*", "*")):
+            if os.path.isfile(f) and romkind.EXT.search(f): b = open(f, "rb").read(); romkind.allowed(b) or mine.update((zlib.crc32(b), zlib.crc32(b[512:])))
     for d, _, fs in os.walk(OUT):
         for f in fs:
             p = os.path.join(d, f); q = os.path.relpath(p, OUT).replace(os.sep, "/"); b = open(p, "rb").read(); have.add(q)
@@ -161,7 +163,10 @@ def check(own, guests, rl):
                             m = re.search(pat, t); m and name != "鍵・合言葉" and ng.append("%s：%s の %s  %s" % (name, q, n, m[0][:50]))
                 continue
             if len(b) >= 0x8000 and any("%08X" % zlib.crc32(x) in crcs for x in (b, b[512:])): ng.append("市販ソフトの ROM：" + q)
-            if b[:4] == b"NES\x1a":
+            if (k := romkind.kind(b)) in ("gb", "sfc") or romkind.EXT.search(q) and k != "nes" or mine & {zlib.crc32(b), zlib.crc32(b[512:])}:      # ファミコン以外は，許した2本だけ（名前と中身の両方が合うこと）
+                a = romkind.allowed(b)
+                if not a or q != "roms/" + os.path.basename(a): ng.append("許していない ROM：" + q)
+            elif k == "nes":
                 c = zlib.crc32(b[16:])
                 if q in ["roms/%s.nes" % g for g in guests]: pass
                 elif q not in ["roms/%s.nes" % g for g in own] or c in real or "%08X" % c in crcs: ng.append("ROM らしいファイル：" + q)

@@ -224,6 +224,9 @@ final class Library {
     }
     /** 空，または全部 0．良い控えを，壊れたり消えたりした中身で潰さないための見分け */
     private static boolean blank(byte[] b) { if (b == null) return true; for (byte x : b) if (x != 0) return false; return true; }
+    /** ほとんど1色の絵（暗転中など）．棚の写真には使わず，撮り直す */
+    static boolean blank(int[] px) { if (px == null || px.length == 0) return true; int[] s = px.clone(); java.util.Arrays.sort(s); int best = 0; for (int i = 0, j; i < s.length; i = j) { for (j = i; j < s.length && s[j] == s[i]; ) j++; best = Math.max(best, j - i); } return best > s.length * 0.985; }
+    static boolean blank(File f) { Bitmap b = BitmapFactory.decodeFile(f.getPath()); if (b == null) return true; int[] p = new int[b.getWidth() * b.getHeight()]; b.getPixels(p, 0, b.getWidth(), 0, 0, b.getWidth(), b.getHeight()); return blank(p); }
     void putShot(File f, int[] argb) {
         Bitmap b = Bitmap.createBitmap(argb, argb.length == 160 * 144 ? 160 : 256, argb.length == 160 * 144 ? 144 : 240, Bitmap.Config.ARGB_8888); ByteArrayOutputStream o = new ByteArrayOutputStream(); b.compress(Bitmap.CompressFormat.PNG, 100, o); write(f, o.toByteArray());
     }

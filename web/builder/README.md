@@ -63,6 +63,7 @@ python3 web/builder/test/compare.py <出力先> [比べる dist/themes] [--md �
 `node web/builder/test/flow.cjs [chromium|webkit|firefox]` は，間違った ROM，中断，再開，確認ページの試験．
 
 ### 結果（2026-12-28，Mac，Chrome 159）
+- **Playwright の Firefox で時間を測らないこと**．WebAssembly の最適化の段が動かず，コアが8倍ほど遅い（pop で 1 コマ 8.1 ミリ秒．本物の Firefox 162 は 1.1 ミリ秒で Chrome と同じ）．秒数は `web/test/firefox.cjs 10 <id>` で見る（2026-12-31）
 - 素材づくりのある **89 本すべてで，絵は全画素，データはバイト単位で Mac と一致**．コマ数も `game.json` の値とすべて同じ
 - うち goonies と dq3 は，手元の `dist/` とは一部の絵が違う（goonies は地図 5 枚，dq3 は `world_tiles.png` 87 画素と `world_small.png` 7 画素）．空の `.cache` から Mac で作り直した物とは一致したので，古いのは `dist/` の側．下の表では，この 2 本だけ作り直した物と比べている
 - 動作の試験は Chrome，WebKit 26.6，Firefox 137（どちらも Playwright の物）で合格．全数の比べは Chrome だけ．実際の Safari・スマートフォンでは試していない

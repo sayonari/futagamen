@@ -18,6 +18,8 @@ function crash(e) { console.error("core", e); const g = P.g; if (!g) return; P.g
 // ---- 保存 ----
 const bad = (e) => { console.warn("save", e); ui.toast("nosaveW"); return false; };
 async function keepBat(files, d = P.dir) { if (files) for (const f in files) await S.putFile(d, f, files[f]).catch(bad); }
+/** ほとんど1色の絵（暗転中など）は，棚の写真に使わない */
+function blank(px, w, h) { const v = new Uint32Array(px.slice().buffer), n = new Map(); let m = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = v[y * 256 + x], k = (n.get(c) || 0) + 1; n.set(c, k); if (k > m) m = k; } return m > w * h * 0.985; }
 async function keepAuto(m) { const g = P.g, d = P.dir, crc = P.crc; if (!g) return false; let ok = true; if (m.files) await keepBat(m.files, d); if (m.map) await S.putFile(d, "automap.bin", m.map).catch(bad); if (m.data) { try { await S.putFile(d, "s0.st", S.packState(crc, m.data)); await S.putFile(d, "s0.png", await png(m.px, P.w, P.h)); B.markSaved(g); } catch (e) { ok = bad(e); } } else ok = false; const t = Date.now(); B.note(g, { played: (g.played || 0) + (P.paused ? 0 : (t - playAt) / 1000) }); playAt = t; return ok; }
 async function saveAll() { if (!P.g) return; keepRec(); const r = await ask({ t: "all" }); return keepAuto(r); }
 export async function saveSlot(n) { const g = P.g; const r = await ask({ t: "save" }); if (!r.data || P.g !== g) { ui.toast("nosaveW"); return false; } try { await S.putFile(P.dir, "s" + n + ".st", S.packState(P.crc, r.data)); await S.putFile(P.dir, "s" + n + ".png", await png(r.px, P.w, P.h)); return true; } catch (e) { return bad(e); } }
@@ -45,7 +47,7 @@ export async function launch(g, cont) {
     if (!await ready) { spawn(); free(); return ui.toast("offline"); } const r = await ask({ t: "load", sys: g.sys, rom, files, state, map, automap: !open, points: g.points, interval: g.interval }); if (!r.ok) { console.warn(r.err); free(); W.terminate(); spawn(); return ui.toast("cantrunW"); }
     let lost = cont && !(state && r.stateOk); if (lost) { const x = raw || (await S.get("data", d + "/s0.st"))?.data; if (x) S.putFile(d, "s0.st.bad", x).catch(() => {}); }
     Object.assign(P, { g, crc, dir: d, mode: "play", paused: false, hid: false, any: !open, plugged: null, recDirty: false }); playAt = Date.now(); B.note(g, { last: playAt }); [P.w, P.h] = g.sys === "gb" ? [160, 144] : [256, 240]; input.sys = g.sys; video.view(P.w, P.h); video.clear(); ui.show(); look(); layout(); openPanel(); await plug(); await ask({ t: "run", on: true }); seen(); stayAwake(); input.clear(); $id("game").focus({ preventScroll: true });
-    if (lost) ui.toast("lostW"); if (!soundOn()) ui.toast("noSound"); if (!g.shot && !await S.getFile(d, "shot.png")) setTimeout(async () => { if (P.ses !== ses || !P.g) return; const s = await ask({ t: "shot" }); if (s.px) S.putFile(d, "shot.png", await png(s.px, P.w, P.h)).catch(() => {}); }, 12000);
+    if (lost) ui.toast("lostW"); if (!soundOn()) ui.toast("noSound"); if (!g.shot && !await S.getFile(d, "shot.png")) { const snap = async () => { if (P.ses !== ses || !P.g) return; const s = await ask({ t: "shot" }); if (s.px && blank(s.px, P.w, P.h)) return void setTimeout(snap, 5000); if (s.px) S.putFile(d, "shot.png", await png(s.px, P.w, P.h)).catch(() => {}); }; setTimeout(snap, 12000); }
   } catch (e) { console.error(e); free(); if (!P.g) ui.toast("cantrunW"); } finally { busy = false; }
 }
 async function stop() { clearPanel(); await ask({ t: "run", on: false }); await saveAll(); P.g = null; end(false); }

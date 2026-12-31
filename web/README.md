@@ -62,7 +62,7 @@ IndexedDB `futagamen`（`kv`＝設定と遊んだ記録，`roms`＝使う人の 
 - 書き出しは1つの `.futagamen` ファイルです．ROM は入りません
 
 ## ほかの作者の作品（guests/）
-`guests/<名前>/game.json` に `id title rom crc author license` があり，ROM と，`LICENSE` か `licenseUrl` があれば同梱します．使う項目：`creditJa creditEn creditLong licenseUrl homeUrl sourceUrl nc nd`．下画面（`profile.json` と `theme/`）が無ければ共通の下画面で動きます．`games/` に同じ ROM があるときは，同梱の方だけを棚に出します．
+`guests/<名前>/game.json` に `id title rom crc author license` があり，ROM と，`LICENSE` か `licenseUrl` があれば同梱します．使う項目：`creditJa creditEn creditLong licenseUrl homeUrl sourceUrl nc nd`．下画面（`profile.json` と `theme/`）が無ければ共通の下画面で動きます．`games/` に同じ ROM があるときは，同梱の方だけを棚に出します．ゲームボーイの作品は `"system": "gb"` を書きます．入れてよい ROM は `tools/romkind.py` の `ALLOW` にある物だけです．
 
 ## 試験
 Playwright（`playwright-core`）が要ります．場所は `PW=` で指定できます．画面は `.cache/webshot/` に残ります．
@@ -71,7 +71,7 @@ Playwright（`playwright-core`）が要ります．場所は `PW=` で指定で�
 | `node web/test/run.cjs [chrome\|webkit\|firefox]` | 通し：自作3本，保存と続き，2つの窓，ROM，素材の入れ物，書き出し，通信なし |
 | `node web/test/extra.cjs` | パッド，2人目，割り当て，タブの重なり，版の入れかわり，スマートフォンの形 |
 | `node web/test/hide.cjs [秒]` | 窓をしまったときの速さ（画面つきの Chrome．作業用の別プロファイル） |
-| `node web/test/firefox.cjs [秒]` | 本物の Firefox での速さと音 |
+| `node web/test/firefox.cjs [秒] [id …]` | 本物の Firefox での速さと音．id を書くと，そのゲームの素材づくりの秒数と，遊んだときの速さ（Playwright の Firefox は WebAssembly が8倍ほど遅いので，`multi.cjs --firefox` の速さと秒数は当てにしない） |
 | `node web/test/soak.cjs [等速の分] [早送りの分]` | 音の途切れの数と，メモリの漏れ |
 | `node web/test/builds.cjs` | ROM を足す → 素材ができる → 専用の下画面 |
 | `node web/test/multi.cjs [id …]` | スーパーファミコン・ゲームボーイを1本ずつ：ROM を足す → 素材 → 専用の下画面 → 速さ → 途中保存 → 続きから |

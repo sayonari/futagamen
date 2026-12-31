@@ -2,7 +2,8 @@
   python3 guests/check.py        … 全作品．1つでも合わなければ終了コード 1
   python3 guests/check.py --nc   … 有料で配る人が外すべき作品の名前だけを出す"""
 import json, os, re, sys, zlib
-G = os.path.dirname(os.path.abspath(__file__))
+G = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(G, "..", "tools"))
+import romkind
 NEED = "id title titleEn rom crc guest author year kind kana highlight features highlightEn featuresEn creditJa creditEn creditLong license licenseUrl homeUrl sourceUrl commit changed map checked licenseFiles".split()
 KINDS = {"act", "stg", "puz", "rpg", "adv", "spo", "fgt", "etc"}      # android/app/src/main/assets/ui/text.js と同じ
 EMPTY_OK = {"commit"}      # 版の印が無く，どのコミットの物か分からない作品は空
@@ -18,7 +19,13 @@ def check(i):
     else:
         b = open(rom, "rb").read(); c = "%08X" % zlib.crc32(b)
         if c != g["crc"]: bad.append("crc が違う：%s（正しくは %s）" % (c, g["crc"]))
-        if b[:4] != b"NES\x1a": bad.append("NES の ROM ではない")
+        s = g.get("system", "fc"); k = romkind.kind(b)
+        if k != {"fc": "nes"}.get(s, s): bad.append("機種が違う：system は %s，中身は %s" % (s, k))
+        if s != "fc" and romkind.allowed(b) != "guests/%s/%s" % (i, g["rom"]): bad.append("tools/romkind.py の ALLOW に無い ROM")
+        if s != "fc" and g.get("romSha1") != romkind.sha1(b): bad.append("romSha1 が違う")
+    for x in os.listdir(d):      # 名前を変えて紛れた物も，中身で見つける
+        q = os.path.join(d, x)
+        if x != g["rom"] and os.path.isfile(q) and (romkind.EXT.search(x) or romkind.kind(open(q, "rb").read())): bad.append("game.json に無い ROM：" + x)
     if g["guest"] is not True or g["changed"] is not False: bad.append("guest は true，changed は false")
     if g["kind"] not in KINDS: bad.append("kind が既存の分類に無い：" + g["kind"])
     if g["map"] not in ("good", "ok", "none"): bad.append("map が good / ok / none でない")

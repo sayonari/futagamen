@@ -1,10 +1,10 @@
-# ほかの作者の作品（19本）
+# ほかの作者の作品（21本）
 
 ここにある作品は，フタガメンの作者が作った物ではありません．それぞれの作者が，下の条件で公開している作品を，**1バイトも変えずに**並べて入れています．フタガメンの作者やフタガメンとの提携，作者による推薦を示す物ではありません．
 
 - アプリ本体（GPLv3）とこれらの作品は，それぞれ独立した別の作品です．作品の条件はアプリ本体へ及ばず，アプリの GPLv3 も作品の条件を変えません
 - 条件の全文は各フォルダの LICENSE など，ソースの場所は SOURCE.md か下の表にあります
-- 条件を確かめた日：2026-12-28（作者の配布物と公式の頁で確認）
+- 条件を確かめた日：2026-12-28（Tobu Tobu Girl の2本は 2026-12-31．作者の配布物と公式の頁で確認）
 - 作品名は，それぞれの持ち主の物です
 
 ## 非営利に限る作品（重要）
@@ -35,6 +35,8 @@
 | Coco Battle Royale II (Japanese edition)（ココバトル2） | Rodrigo Dornelles（PsyWave Games） | [GPL-3.0](https://github.com/psywave-games/coco-battle-royale-2/blob/0.4.0/LICENSE) | [公式](https://psywave-games.github.io/coco-battle-royale-2/) | [ソース](https://github.com/psywave-games/coco-battle-royale-2) 0.4.0 | なし |
 | Pwn Adventure Z（パウン・アドベンチャーZ） | Vector 35 | [GPL-3.0-or-later ＋ CC-BY-NC-SA-4.0](https://github.com/Vector35/PwnAdventureZ/blob/master/LICENSE.md)・**非営利** | [公式](https://github.com/Vector35/PwnAdventureZ) | [ソース](https://github.com/Vector35/PwnAdventureZ) CSAW 2015 student | なし |
 | Steel Fortress（スティール・フォートレス） | Infinity Factory | [GPL-3.0-only ＋ CC-BY-NC-ND-4.0](https://github.com/InfinityFactory/nfps/blob/v1.1.2/LICENSING.md)・**非営利** | [公式](https://github.com/InfinityFactory/nfps) | [ソース](https://github.com/InfinityFactory/nfps) v1.1.2 | なし |
+| Tobu Tobu Girl（ゲームボーイ） | Tangram Games | [MIT ＋ CC-BY-4.0](https://github.com/SimonLarsen/tobutobugirl/blob/master/README.md#license) | [公式](https://tangramgames.itch.io/tobutobugirl) | [ソース](https://github.com/SimonLarsen/tobutobugirl) itch.io の公開版 | なし |
+| Tobu Tobu Girl Deluxe（ゲームボーイ） | Tangram Games | [MIT ＋ CC-BY-4.0](https://github.com/SimonLarsen/tobutobugirl-dx/blob/master/README.md#license) | [公式](https://tangramgames.itch.io/tobu-tobu-girl-deluxe) | [ソース](https://github.com/SimonLarsen/tobutobugirl-dx) itch.io の公開版 | なし |
 
 ## 作者全員と素材ごとの条件
 
@@ -287,3 +289,21 @@ Anyone who charges for this app, or for a part of it, must remove these games
 first: delete guests/pwnz and guests/steelfortress and build again.
 Steel Fortress must not be shared in a changed form.
 ```
+
+### Tobu Tobu Girl
+作者 Tangram Games．曲 potato-tan．プログラムは MIT（Copyright (c) 2017 Tangram Games），絵・文・音・曲は CC BY 4.0．変更なしで収録．
+
+By Tangram Games, original soundtrack by potato-tan. Code: MIT (Copyright (c) 2017 Tangram Games). Images, text, sound and music: CC BY 4.0. Included unchanged.
+
+- 画面用の短い表示：作：Tangram Games　曲：potato-tan　MIT ＋ CC BY 4.0（変更なし） ／ By Tangram Games, music by potato-tan. MIT + CC BY 4.0 (unchanged)
+- 根拠：README の License 節「The source code for Tobu Tobu Girl is licensed under the MIT License」「All assets (images, text, sound and music) are licensed under the Creative Commons Attribution 4.0 International License」，LICENSE 全文．曲の作者は公式の頁の「featuring an original soundtrack by potato-tan」
+- CRC32：ED12BE6C　SHA-1：8a8f3c1f21f903ea5a7df8fc8b0a6aa5a602e150（公式の itch.io で配られている物と同じ）
+
+### Tobu Tobu Girl Deluxe
+作者 Tangram Games．曲 potato-tan．プログラムは MIT（Copyright (c) 2017 Tangram Games），絵・文・音・曲は CC BY 4.0．『Tobu Tobu Girl』を作者自身が作り直した版．変更なしで収録．
+
+By Tangram Games, original soundtrack by potato-tan. Code: MIT (Copyright (c) 2017 Tangram Games). Images, text, sound and music: CC BY 4.0. A remaster of Tobu Tobu Girl by the same team. Included unchanged.
+
+- 画面用の短い表示：作：Tangram Games　曲：potato-tan　MIT ＋ CC BY 4.0（変更なし） ／ By Tangram Games, music by potato-tan. MIT + CC BY 4.0 (unchanged)
+- 根拠：README の License 節「The source code for Tobu Tobu Girl is licensed under the MIT License」「All assets (images, text, sound and music) are licensed under the Creative Commons Attribution 4.0 International License」，LICENSE 全文．曲の作者は公式の頁の「featuring an original soundtrack by potato-tan」
+- CRC32：16650A8B　SHA-1：fe6eef70d48dda741f7ad3b6cc5e753e8cd13239（公式の itch.io で配られている物と同じ）

@@ -1,12 +1,12 @@
 # Tobu Tobu Girl（tobu）と Deluxe（tobudx）調査メモ
 
-対象 ROM：`roms/tobu.gb`（gb/tobutobugirl）（ED12BE6C，白黒），`gb/tobudx.gb`（16650A8B，カラー）．Tangram Games の作品．2作で下画面のプログラム（`theme/app.js`）を共有し，番地と色だけ `theme/cfg.js` に分けた（tobudx のほかの物は，ここへのつなぎ）．
+対象 ROM：`guests/tobu/tobu.gb`（ED12BE6C，白黒），`guests/tobudx/tobudx.gb`（16650A8B，カラー）．Tangram Games の作品．2作で下画面のプログラム（`theme/app.js`）を共有し，番地と色だけ `theme/cfg.js` に分けた（tobudx のほかの物は，ここへのつなぎ）．
 
 ## 配布の条件（作者の公開ページで確認．2026-12-31）
 - 公開ソース：github.com/SimonLarsen/tobutobugirl ，同 tobutobugirl-dx
 - プログラム：MIT License（Copyright (c) 2017 Tangram Games）．絵・文・音・曲：Creative Commons 表示 4.0 国際（CC BY 4.0）
-- 組み立て済みの ROM は itch.io で配られている．ROM だけについての別の条件は，ソースのページには書かれていない
-- `theme/app.js` の「どの敵が出るか」の表と点の式は，このソースから取った（出典をプログラムの中に書いた）．ROM と，ROM から出た絵は git に入れていない．絵は，遊んでいるゲームの VRAM から写す
+- 組み立て済みの ROM は，作者の itch.io で配られている（README に案内がある）．ROM だけについての別の条件は書かれていない．同じ条件のもとで，変えずに同梱した（SOURCE.md）
+- `theme/app.js` の「どの敵が出るか」の表と点の式は，このソースから取った（出典をプログラムの中に書いた）．ROM から出た絵は，下画面の部品としては持たない．絵は，遊んでいるゲームの VRAM から写す
 
 ## この先に出る敵の計算
 ゲームは 36 ドット登るごとに，乱数を 2 回引いて，次の敵の横の位置と種類を決める（時計が出る回は 3 回．Deluxe は，火の玉のときに向きでもう 1 回）．ほかでは乱数を使わないので，いまの種から先まで計算できる．

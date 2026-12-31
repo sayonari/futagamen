@@ -1,0 +1,64 @@
+{
+  "id": "tobudx",
+  "system": "gb",
+  "title": "Tobu Tobu Girl Deluxe",
+  "titleEn": "Tobu Tobu Girl Deluxe",
+  "rom": "tobudx.gb",
+  "crc": "16650A8B",
+  "romSha1": "fe6eef70d48dda741f7ad3b6cc5e753e8cd13239",
+  "guest": true,
+  "author": "Tangram Games",
+  "year": "2019",
+  "players": "1",
+  "kind": "act",
+  "kana": "とぶとぶがーるでらっくす",
+  "writes": true,
+  "highlight": "猫を追って空の上へ．カラーで作り直した版",
+  "features": [
+    "ゲームボーイカラーで色つきになった",
+    "敵をふんで，はね上がる",
+    "8方向へのダッシュは3回まで",
+    "腕を羽ばたかせて，上へひと飛び",
+    "下へのダッシュで敵をたおす"
+  ],
+  "highlightEn": "The sky-high cat rescue, remastered in full color",
+  "featuresEn": [
+    "Full color, a remaster for Game Boy Color",
+    "Bounce off enemies to climb",
+    "Dash in 8 directions, up to 3 times",
+    "Flap your arms to boost upwards",
+    "Dash down to knock enemies out"
+  ],
+  "panel": true,
+  "panelFeatures": [
+    "この先の敵・とげ・時計が，上の画面より先に見える",
+    "いまゴールしたら何点・どのランクかを，その場で計算",
+    "面ごとの記録と，噴射・ダッシュ・時間の補給"
+  ],
+  "panelFeaturesEn": [
+    "See enemies, spikes and clocks before the top screen",
+    "Live score and rank if you finished right now",
+    "Stage records, plus refills for boost, dashes and time"
+  ],
+  "creditJa": "作：Tangram Games　曲：potato-tan　MIT ＋ CC BY 4.0（変更なし）",
+  "creditEn": "By Tangram Games, music by potato-tan. MIT + CC BY 4.0 (unchanged)",
+  "creditLong": "作者 Tangram Games．曲 potato-tan．プログラムは MIT（Copyright (c) 2017 Tangram Games），絵・文・音・曲は CC BY 4.0．『Tobu Tobu Girl』を作者自身が作り直した版．変更なしで収録．",
+  "creditLongEn": "By Tangram Games, original soundtrack by potato-tan. Code: MIT (Copyright (c) 2017 Tangram Games). Images, text, sound and music: CC BY 4.0. A remaster of Tobu Tobu Girl by the same team. Included unchanged.",
+  "license": "MIT ＋ CC-BY-4.0",
+  "licenseUrl": "https://github.com/SimonLarsen/tobutobugirl-dx/blob/master/README.md#license",
+  "homeUrl": "https://tangramgames.itch.io/tobu-tobu-girl-deluxe",
+  "sourceUrl": "https://github.com/SimonLarsen/tobutobugirl-dx",
+  "version": "itch.io の公開版",
+  "commit": "",
+  "romOriginalName": "tobudx.gb",
+  "changed": false,
+  "map": "none",
+  "checked": "2026-12-31",
+  "licenseFiles": [
+    "LICENSE",
+    "LICENSE-assets.md",
+    "LICENSE-CC-BY-4.0.txt"
+  ],
+  "profileId": "TOBUDX",
+  "themeId": "TobudxDS"
+}
