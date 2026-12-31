@@ -31,7 +31,7 @@
 
 ## Before you start
 
-- **No commercial ROMs are included, and we do not tell you where to find any.** Use files made from cartridges you own. Please do not ask for ROMs in issues.
+- **No commercial ROMs are included.** Please dump them yourself from cartridges you own, for example with a cartridge reader that connects to your PC over USB. Please do not use ROMs shared on the internet.
 - The maps, pictures and fonts of commercial games are not included either. **The app makes them on your device, from your ROM.**
 
 ## Streaming and videos
