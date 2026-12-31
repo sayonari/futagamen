@@ -130,6 +130,7 @@ var CATALOG={
 "zgundam":["きどうせんしぜーたがんだむ ほっとすくらんぶる","stg","Mobile Suit Z Gundam: Hot Scramble"]
 };
 var CATALOG_EN={
+"23ff1838":"“Fun” for streams: bingo, challenges and an adventure diary",
 "82f95a4b":"You can pick an opponent only when choosing NEW on the title screen",
 "13a5e7b7":"The advice sums up well-known tactics; not every tip was tested",
 "ffeaf1":"Fastest KO and record for each opponent",

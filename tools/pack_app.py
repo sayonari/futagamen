@@ -56,6 +56,15 @@ def variant(e, gid, out):
     return v
 
 
+def check_crc(ix):
+    """同じ ROM を2本が名乗ると，アプリの台帳では後の1本だけに登録され，もう1本が「未登録」になる．組み立ての時点で止める"""
+    by = {}
+    for e in ix:
+        for c in e["crc"]: by.setdefault(c, []).append(e["id"])
+    bad = {c: v for c, v in by.items() if len(v) > 1}
+    if bad: sys.exit("同じ CRC を複数のゲームが名乗っている：%s" % bad)
+
+
 def main():
     shutil.rmtree(APP, ignore_errors=True); os.makedirs(os.path.join(APP, "packs")); st = {s["id"]: s for s in json.load(open(os.path.join(R, "docs", "status.json")))}
     os.makedirs(os.path.join(APP, "ui")); shutil.copy(os.path.join(R, "lib", "automap", "automap.js"), os.path.join(APP, "ui"))      # 自動地図の下画面
@@ -83,6 +92,7 @@ def main():
     for p in sorted(glob.glob(os.path.join(R, "games", "*", "*.py")) + glob.glob(os.path.join(R, "games", "*", "*.json")) + glob.glob(os.path.join(R, "games", "*", "theme", "**", "*"), recursive=True) + [os.path.join(R, "lib", "ds.js")] + [os.path.join(R, "tools", x) for x in ("nesrun.py", "gamelib.py", "build.py", "usver.py")]):
         if os.path.isfile(p): h.update(os.path.relpath(p, R).encode()); h.update(open(p, "rb").read())
     open(os.path.join(APP, "packs", "version.txt"), "w").write(h.hexdigest()[:12])
+    check_crc(ix)
     json.dump(ix, open(os.path.join(APP, "packs", "index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     print("対応 %d 本（下画面あり %d）" % (len(ix), sum(e["theme"] for e in ix)))
 

@@ -6,6 +6,7 @@
  *   じゅもん … 覚えた呪文（タッチで人を切り替え）
  *   ずかん   … 出会った敵・倒した数・見た最大 HP
  *   きろく／しるし … 章・歩数／自分で付ける目印
+ *   宴       … 配信むけ：冒険の日誌・きょうの冒険・冒険ビンゴ・お題ルーレット・ネタバレ防止の切り替え（utage.js，utage_data.js）
  *   戦闘中は自動で「たたかい」画面（敵の絵と 1 体ごとの HP，あと何回くらい，味方の HP・MP）に切り替わる
  *  従来の環境（$0000〜$07FF だけ）：つよさ等は $6000〜 にあって読めないので，ちず・きろく・しるし・せつめい だけ
  * 名前の表・世界地図の絵・入口の一覧は build.py が ROM から作る assets/（atlas.png，tiles.png，art.png，data.js＝window.DQ4）を使う．
@@ -15,7 +16,7 @@
   var W = 320, K = window.DK, B = window.BK, C = B.C;
   var D = window.DQ4 || { world: [256, 256], places: [] };
   var IDS = new Uint8Array(65536); try { var bin = atob(D.ids); for (var i0 = 0; i0 < bin.length; i0++) IDS[i0] = bin.charCodeAt(i0); } catch (e) {}      // 世界地図の各マスの絵の番号
-  var TABS = ["ちず", "きろく", "しるし", "せつめい"], TABSX = ["ちず", "つよさ", "もちもの", "じゅもん", "ずかん", "きろく", "しるし"];
+  var TABS = ["ちず", "きろく", "しるし", "せつめい"], TABSX = ["ちず", "つよさ", "もちもの", "じゅもん", "ずかん", "きろく", "しるし", "宴"];
   var tab = +(DS.q.get("tab") || 0), zoom = +(DS.q.get("zoom") || 2), pinSel = +(DS.q.get("pin") || 0), pinPage = 0;
   var showWorld = DS.q.get("world") === "1";
 
@@ -171,7 +172,8 @@
   // 位置の値（$42〜$45）は 1 歩の始めに変わり，画面の左上（$EC,$ED）は歩き終わりに変わる．歩き続けている間は locate() が
   // どちらとも言えないので，一度はっきり分かったあとは，マップ番号が変わるまでその判定のまま位置を記録する
   var last = null, settled = false, lastKey = "";
-  function update(V, first) {
+  function update(V, first) { if (first) battle = null; track(V); if (DS.ext) UT.update(V, first); }
+  function track(V) {
     if (DS.ext) {
       if (!playing(V)) { loc = null; settled = false; lastKey = ""; battle = null; Live.clear(); return; }
       updateBattle(V); if (battle) return;
@@ -207,8 +209,12 @@
   // ---- ちず ----
   var KN = { "しろ": "castle", "まち": "town", "とう": "tower", "どうくつ": "cave", "ほこら": "hokora" }, MY = 42;
   function lead(V) { var a = DS.ext && playing(V) ? party(V) : []; return a.length && !a[0].guest ? "p" + a[0].id : "none"; }
+  // 伏せている名前の組（作り置きの絵の名前に足す）
+  function lore() { var k = UT.spoil() ? "h" : ""; if (k) D.places.forEach(function (p) { k += UT.hides("m" + p.m) ? 0 : 1; }); return k; }
+  function kindAt(m) { return (D.places.filter(function (p) { return p.m === m; })[0] || {}).k; }
+  function deep(m) { var k = kindAt(m); return !MAPN[m] && k !== "しろ" && k !== "まち" && k !== "ほこら"; }
   function atlas(im, key, w, sk, fn) {
-    return K.tex("atlas" + key + sk, w, w, function (g) {
+    return K.tex("atlas" + key + sk + lore(), w, w, function (g) {
       var o = DS.g; if (im && im.width) g.drawImage(im, 0, 0, w, w); if (TINT[sk]) { g.globalCompositeOperation = "multiply"; g.fillStyle = TINT[sk]; g.fillRect(0, 0, w, w); g.globalCompositeOperation = "source-over"; }
       DS.g = g; try { fn(g); } finally { DS.g = o; }
     });
@@ -216,9 +222,9 @@
   function tinted(sk, fn) { var c = [C.label, C.halo]; if (sk === "night") { C.label = "#fff6cc"; C.halo = "rgba(10,16,52,.92)"; } try { return fn(); } finally { C.label = c[0]; C.halo = c[1]; } }
   function icons(u, sk, big) {
     var g = DS.g, list = [], done = {}; D.places.forEach(function (p) {
-      var n = KN[p.k], nm = MAPN[p.m] || "", key = p.x + "," + p.y; if (!n && !nm || done[key]) return; done[key] = 1; var cs = n === "castle", x = (p.x + (cs ? 1 : 0.5)) * u, y = (p.y + (cs ? 0 : 0.5)) * u, z = K.size(n || "town"), s = (big ? cs ? 14 : 12 : cs ? 9.6 : 7.6) / Math.max(1, z[0], z[1]);
+      var n = KN[p.k], hid = UT.hides("m" + p.m), nm = hid ? "" : MAPN[p.m] || "", key = p.x + "," + p.y; if (!n && !MAPN[p.m] || done[key]) return; done[key] = 1; var cs = n === "castle", x = (p.x + (cs ? 1 : 0.5)) * u, y = (p.y + (cs ? 0 : 0.5)) * u, z = K.size(n || "town"), s = (big ? cs ? 14 : 12 : cs ? 9.6 : 7.6) / Math.max(1, z[0], z[1]);
       if (sk === "night" && (n === "town" || cs)) { var r = big ? 15 : 10; g.fillStyle = K.rad(g, x, y, 1, r, ["rgba(255,214,110,.95)", "rgba(255,170,60,0)"]); g.fillRect(x - r, y - r, r * 2, r * 2); }
-      K.sticker(n || "town", x, y, s, { edge: big ? 1.3 : 1, color: sk === "night" ? "#0c1238" : "#3c1c08", flat: true }); list.push({ x: x, y: y, s: nm || (big ? p.k : ""), dup: !nm, r: big ? 6.5 : 4.6, must: !!nm && (cs || n === "town"), z: big ? nm ? 10 : 8 : 8.4 });
+      K.sticker(n || "town", x, y, s, { edge: big ? 1.3 : 1, color: sk === "night" ? "#0c1238" : "#3c1c08", flat: true }); list.push({ x: x, y: y, s: nm || (big && !hid ? p.k : ""), dup: !nm, r: big ? 6.5 : 4.6, must: !!nm && (cs || n === "town"), z: big ? nm ? 10 : 8 : 8.4 });
     }); return list;
   }
   // しるし（旗）．選んでいるものは赤，ほかは水色
@@ -262,7 +268,7 @@
       var x0 = 152 - px * 16, y0 = MY + 72 - py * 16, tl = DS.img.tiles; B.box(0, MY, W, mh, function () {
         for (y = py - 5; y <= py + 6; y++) for (x = px - 10; x <= px + 11; x++) { var id = IDS[((y % N + N) % N) * N + (x % N + N) % N]; if (tl && tl.naturalWidth) g.drawImage(tl, (id & 15) * 16, (id >> 4) * 16, 16, 16, x0 + x * 16, y0 + y * 16, 16, 16); }
         if (TINT[sk]) { g.globalCompositeOperation = "multiply"; g.fillStyle = TINT[sk]; g.fillRect(0, MY, W, mh); g.globalCompositeOperation = "source-over"; }
-        D.places.forEach(function (p) { var nm = MAPN[p.m] || p.k, cs = p.k === "しろ", qx = x0 + (px + sgnd(p.x - px)) * 16, qy = y0 + (py + sgnd(p.y - py)) * 16; if (!nm || qx < -40 || qx > W + 8 || qy < MY - 20 || qy + 31 > 195) return; B.sign(nm, qx + (cs ? 16 : 8), qy + 17, 10); });
+        D.places.forEach(function (p) { if (UT.hides("m" + p.m)) return; var nm = MAPN[p.m] || p.k, cs = p.k === "しろ", qx = x0 + (px + sgnd(p.x - px)) * 16, qy = y0 + (py + sgnd(p.y - py)) * 16; if (!nm || qx < -40 || qx > W + 8 || qy < MY - 20 || qy + 31 > 195) return; B.sign(nm, qx + (cs ? 16 : 8), qy + 17, 10); });
         save.pins.forEach(function (p, i) { flag(x0 + (px + sgnd(p.x - px)) * 16 + 8, y0 + (py + sgnd(p.y - py)) * 16 + 12, 1.4, i === pinSel); }); B.hero(x0 + px * 16 + 8, y0 + py * 16 + 13, 1.333, lead(V));
       });
     }
@@ -282,7 +288,7 @@
   function placeName(V) { return MAPN[V.map] || (D.places.filter(function (p) { return p.m === V.map; })[0] || {}).k || "この場所の地図"; }
   function drawInside(V) {
     var g = DS.g, L = Live.get(), mh = 195 - MY, px = sgn(V.px), py = sgn(V.py); B.cover();
-    if (L) {
+    if (UT.spoil() && deep(V.map)) UT.lid(30, MY + 10, 260, 134, "この 地図は ふせてあります"); else if (L) {
       var pw = L.w * 16, ph = L.h * 16, sc = inZoom ? Math.min(1, (W - 8) / pw, (mh - 6) / ph) : 1, vw = W / sc, vh = mh / sc;
       var cx = pw <= vw ? (pw - vw) / 2 : Math.max(0, Math.min(pw - vw, px * 16 + 8 - vw / 2)), cy = ph <= vh ? (ph - vh) / 2 : Math.max(0, Math.min(ph - vh, py * 16 + 8 - vh / 2)), sx = Math.max(0, cx), sy = Math.max(0, cy), sw = Math.min(pw, vw), sh = Math.min(ph, vh);
       if (inZoom) B.frame((sx - cx) * sc, MY + (sy - cy) * sc, sw * sc, sh * sc);
@@ -334,7 +340,7 @@
   }
   function drawBook(V) {
     var n = 0xC3, pages = Math.ceil(n / B.PER); page = Math.max(0, Math.min(pages - 1, page)); B.cover(); strip(V);
-    B.bestiary({ n: n, page: page, sel: sel, name: function (i) { return D.mons[i]; }, spr: function (i) { return "m" + i; }, seen: function (i) { return save.seen[i] || 0; }, kills: function (i) { return save.kills[i] || 0; }, rows: function (i) { var m = D.ms && D.ms[i] || {}; return [["HP", m.hp], ["こうげき", m.atk], ["しゅび", m.def], ["けいけん", m.exp], ["ゴールド", m.g]]; } });
+    B.bestiary({ hide: UT.spoil(), n: n, page: page, sel: sel, name: function (i) { return D.mons[i]; }, spr: function (i) { return "m" + i; }, seen: function (i) { return save.seen[i] || 0; }, kills: function (i) { return save.kills[i] || 0; }, rows: function (i) { var m = D.ms && D.ms[i] || {}; return [["HP", m.hp], ["こうげき", m.atk], ["しゅび", m.def], ["けいけん", m.exp], ["ゴールド", m.g]]; } });
   }
   // 1 回のダメージのめやす：（こうげき力−しゅび力÷2）の 0.4〜0.6 倍（verify_damage.py で実測．会心は別）
   function drawBattle(V) {
@@ -351,7 +357,7 @@
   function drawRecord(V) {
     var g = DS.g, ext = DS.ext && playing(V), ch = ext ? chapterNo(V) : -1, i; B.cover(); B.page(4, 4, 312, 70, "chap", 21); g.strokeStyle = C.gold; g.lineWidth = 0.9; g.strokeRect(8.5, 8.5, 303, 61);
     B.serif(ext ? CHAPTER[ch] || "" : "冒険の記録", 160, 13, 17, C.red, "center", 290); var here = ext ? everyone(V).map(function (r) { return r.id; }) : [];
-    for (i = 0; i < 8; i++) { var k = [6, 7, 1, 4, 5, 2, 3, 0][i], x = 30 + i * 37, on = here.indexOf(k) >= 0; g.fillStyle = on ? "rgba(255,216,90,.75)" : "rgba(90,60,30,.16)"; g.beginPath(); g.arc(x, 50, 14.6, 0, 7); g.fill(); g.strokeStyle = on ? C.gold : "rgba(90,60,30,.35)"; g.lineWidth = 1.2; g.stroke(); K.artc("p" + k, x, 50, 1.333, on || !ext ? null : { sil: "rgba(90,64,40,.62)" }); }      // いっしょにいる人は色つき
+    for (i = 0; i < 8; i++) { var k = [6, 7, 1, 4, 5, 2, 3, 0][i], x = 30 + i * 37, on = here.indexOf(k) >= 0; g.fillStyle = on ? "rgba(255,216,90,.75)" : "rgba(90,60,30,.16)"; g.beginPath(); g.arc(x, 50, 14.6, 0, 7); g.fill(); g.strokeStyle = on ? C.gold : "rgba(90,60,30,.35)"; g.lineWidth = 1.2; g.stroke(); if (!on && UT.hides("who" + k)) B.serif("？", x, 40, 18, C.sub, "center", 20); else K.artc("p" + k, x, 50, 1.333, on || !ext ? null : { sil: "rgba(90,64,40,.62)" }); }      // いっしょにいる人は色つき
     B.page(4, 78, 154, 132, "rcL", 6); B.serif("あるいた ほすう", 13, 83, 12, C.red, "left", 130); [["せかいちず", save.stepsW], ["まち・どうくつ", save.stepsS], ["あわせて", save.stepsW + save.stepsS], ["よるに なった かず", save.nights], ["しるし", save.pins.length]].forEach(function (r, i) { var y = 102 + i * 20.6; K.fitx(r[0], 13, y, 11, C.ink, "left", 84); K.num(r[1], 150, y, 1.333, i === 2 ? C.red : C.ink, { al: "right" }); B.rule(13, y + 14.6, 137); });
     B.page(162, 78, 154, 132, "rcR", 14); B.serif("いま", 171, 83, 12, C.red, "left", 60); if (!loc) { K.fitx("‥‥", 171, 106, 12, C.sub, "left", 60); return; }
     skyBox(V, 171, 100, 136, 34); if (phase >= 0) B.serif(PHASE_N[phase], 308, 83, 12, C.ink, "right", 60); B.serif(loc === "world" ? "せかいちず" : ext ? placeName(V) : mapLabel(V.map, V.sub), 171, 139, 12.5, C.ink, "left", 136); B.rule(171, 155, 136);
@@ -377,12 +383,30 @@
     K.wrap("つよさ（レベル・HP・MP・装備・持ち物・呪文），ゴールド，章，戦闘中の敵の名前や HP．\nこのゲームはこれらを電池バックアップ用のメモリに置いていて，2画面目から読める範囲（本体のメモリ 2KB）には入っていません．読めない値を推測で表示することはしていません．\n町や洞窟の絵も読めないため，中の地図は「歩いた所」だけを並べた見取り図です．", 11, y + 16, 298, 9.4, C.ink, 12.6);
   }
 
+  // ---- 宴（utage.js）に渡す，いまの様子 ----
+  var ROWS = ["0123456789あいうえおか", "きくけこさしすせそたちつてとなに", "ぬねのはひふへほまみむめもやゆよ", "らりるれろわをんっゃゅょ\u0000\u0000。ア", "イエオカキクコサシスソタテトナニ", "ヌネノハヒフホマミムメモラルレロ",
+              "ンャッドーじだどぶ\u0000\u0000．？！「＊", "：‥\u0000\u0000MP\u0000ABCDEFGH▼", "▶→"];
+  function letter(b) { b--; var c = b < 0 ? "" : (ROWS[b >> 4] || "").charAt(b & 15); return c === "\u0000" ? "" : c; }      // 画面の字の番号は，フォントの並び＋1
+  function message(V) { if (!V.bm) return undefined; var o = [], r, i, s; for (r = 0; r < 11; r++) { for (s = "", i = 0; i < 32; i++) s += letter(V.bm[r * 32 + i]); if (s) o.push(s); } return UT.base(o.join("\n").replace(/ /g, "")); }      // 戦いの文（画面の並び $2220〜 の 11 行．濁点は別の行なので落とす）
+  function nameOf(V, r) { if (r.name) return r.name; var s = "", i; for (i = 0; i < 4; i++) { var b = misc(V, 0x615D + i); s += b === 0x6B ? "\u3099" : b === 0x6A ? "\u309a" : letter(b); } return s.normalize("NFC").trim() || "ゆうしゃ"; }
+  function scan(V) {
+    if (!DS.ext || !playing(V) || !loc && !battle) return { ok: false }; var a = party(V), its = {}, eq = "", full = false, w = loc === "world" || !loc, k = kindAt(V.map), nm = MAPN[V.map] || k || "ふしぎな場所";
+    a.concat(wagon(V)).forEach(function (r) { UT.seen("who" + r.id); if (r.guest) return; if (r.items.length >= 8) full = true; r.items.forEach(function (it) { its[it.id] = (its[it.id] || 0) + 1; if (it.e) eq += r.id + ":" + it.id + ","; }); });
+    return { ok: true, gold: gold(V), x: w ? V.wx : V.px, y: w ? V.wy : V.py, wrap: 256, items: its, eq: eq, full: full, msg: battle ? message(V) : V.bm && "", night: V.time >= 132 && V.time < 192, chap: misc(V, 0x615A), chapName: CHAPTER[misc(V, 0x615A)],
+      bt: battle ? Object.keys(battle.id).map(function (s) { return { k: +s, id: battle.id[s], hp: battle.hp[s] }; }) : null,
+      g: a.map(function (r) { return [r, 0]; }).concat(wagon(V).map(function (r) { return [r, 1]; })).map(function (q) { var r = q[0], n = nameOf(V, r); return { id: r.guest ? "g" + n : r.id, nm: n, lv: r.guest ? 1 : r.lv, ex: r.ex || 0, hp: r.hp, mhp: r.mhp || r.hp, mp: r.mp, mmp: r.mmp || r.mp, on: alive(r), ps: alive(r) && !!(r.st & 0x20), cls: 0, w: q[1], sp: r.guest ? [] : spellsOf(r).map(function (s) { return D.spells[s.id]; }) }; }),
+      pl: w ? { key: "w", name: "せかいちず", v: "w", kind: "world" } : { key: mapKey(V), name: nm, v: "m" + V.map, kind: { "しろ": "castle", "まち": "town", "とう": "tower", "ほこら": "hokora" }[k] || (MAPN[V.map] ? "town" : "cave") } };
+  }
+  var BOSS = { 174: 1, 175: 1, 176: 1, 177: 1, 178: 1, 179: 1, 180: 1, 181: 1, 182: 1, 183: 1, 184: 1, 185: 1, 186: 1, 187: 1, 188: 1, 190: 1, 191: 1, 193: 1, 194: 1 }, SLIME = { 0: 1, 4: 1, 5: 1, 10: 1, 20: 1, 48: 1, 92: 1, 94: 1, 117: 1, 151: 1, 168: 1, 171: 1 };
+  function foeOf(i) { return { n: B.kn((D.mons || [])[i] || "？"), spr: "m" + i }; }
+  function short(l) { return l.map(function (q) { return [q[0], foeOf(q[0]).n, q[1]]; }); }
+  UT.start({ key: "dq4_utage", read: scan, boss: BOSS, slime: SLIME, heal: 83, item: function (n) { return B.kn((D.items || [])[n]) || "？"; }, gear: function (n) { return n < 81; }, keyItem: function (n) { return n >= 102 && n <= 126 && n !== 105 && n !== 116 && n !== 121; }, foe: foeOf, parts: { cover: B.cover, page: B.page, serif: B.serif, rule: B.rule, C: C, kn: B.kn, plate: B.plate },
+    cells: UTD.cells({ boss: BOSS, heal: true, party: true, night: true, poison: true, sleep: true, call: true, metal: [92, 117, 168], foes: short([[6, 0], [7, 0], [9, 0], [10, 0], [3, 0], [13, 1], [20, 1], [32, 1], [36, 1], [80, 2], [116, 2], [103, 2]]) }), odai: UTD.odai({ slime: SLIME }) });
+
   DS.dbg = function () { return { loc: loc, battle: battle, save: save, phase: phase, party: DS.ext && DS.V.chars ? everyone(DS.V) : null, live: Live.get() ? [Live.get().w, Live.get().h] : null }; };
   DS.start({
     assets: { font: "assets/font.png", tiles: "assets/tiles.png", atlas: "assets/atlas.png", atlasL: "assets/atlas_l.png", art: "assets/art.png" },
-    font: { rows: ["0123456789あいうえおか", "きくけこさしすせそたちつてとなに", "ぬねのはひふへほまみむめもやゆよ",
-                   "らりるれろわをんっゃゅょ\u0000\u0000。ア", "イエオカキクコサシスソタテトナニ", "ヌネノハヒフホマミムメモラルレロ",
-                   "ンャッドーじだどぶ\u0000\u0000．？！「＊", "：‥\u0000\u0000MP\u0000ABCDEFGH▼", "▶→"],
+    font: { rows: ROWS,
             daku: "above", dakuIdx: 0x6A, handakuIdx: 0x69,
             alias: { "リ": "り", "ヘ": "へ", "ウ": "う", "?": "？", "!": "！", ":": "：", "　": " ", "…": "‥", ".": "．" } },
     init: function (V) {
@@ -399,15 +423,15 @@
     },
     update: update,
     draw: function (g, V) {
-      var pages = DS.ext ? [drawMap, drawStatus, drawItems, drawSpells, drawBook, drawRecord, drawPins] : [drawMap, drawRecord, drawPins, drawHelp], bt = DS.ext && battle && !peek;
+      var pages = DS.ext ? [drawMap, drawStatus, drawItems, drawSpells, drawBook, drawRecord, drawPins, UT.draw] : [drawMap, drawRecord, drawPins, drawHelp], bt = DS.ext && battle && !peek;
       if (tab >= pages.length) tab = 0;
       skin(V);
       if (DS.ext && !playing(V) && tab < 5) notYet(V, "ぼうけんが始まると，ここに表示します．");
       else if (bt) drawBattle(V); else pages[tab](V);
-      B.tabs(DS.ext ? TABSX : TABS, bt ? -1 : tab); B.toast();
+      B.tabs(DS.ext ? TABSX : TABS, bt ? -1 : tab); if (DS.ext) UT.over(bt); B.toast();
     },
     tap: function (id) {
-      var V = DS.V, n = save.pins.length;
+      var V = DS.V, n = save.pins.length; if (UT.tap(id)) return;
       if (id && id.indexOf("tab:") === 0) { var nt = +id.slice(4); if (battle && peek && nt === tab) peek = false; else { tab = nt; if (battle) peek = true; } return; }      // 戦闘中にタブを押すとその画面，もう一度押すと戦闘画面へ
       if (battle && !peek) return;
       if (id === "zoom") zoom = (zoom + 2) % 3;
@@ -429,6 +453,6 @@
       else if (id === "pinpage") pinPage = (pinPage + 1) % Math.max(1, Math.ceil(n / PER));
       else if (id && id.indexOf("pin:") === 0) pinSel = +id.slice(4);
     },
-    closed: saveTrails
+    closed: function () { persist(); saveTrails(); UT.flush(); }
   });
 })();

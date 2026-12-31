@@ -153,7 +153,7 @@ window.BK = (function () {
   };
   B.battleEnd = function () { last = {}; hitT = {}; };
 
-  // ---- まもの図鑑（仲間の帯の下，y 44〜212）．o: {n 数, name(i), spr(i), seen(i), kills(i), rows(i) [[見出し, 値]…], page, sel} ----
+  // ---- まもの図鑑（仲間の帯の下，y 44〜212）．o: {hide 出会っていない敵の影も出さない, n 数, name(i), spr(i), seen(i), kills(i), rows(i) [[見出し, 値]…], page, sel} ----
   B.PER = 10;
   B.bestiary = function (o) {
     var g = DS.g, per = B.PER, pages = Math.max(1, Math.ceil(o.n / per)), pg = o.page, i, seen = 0, kills = 0; for (i = 0; i < o.n; i++) { if (o.seen(i)) seen++; kills += o.kills(i) || 0; }
@@ -161,7 +161,7 @@ window.BK = (function () {
     B.plate("pgprev", 258, 46, 18, 16, "◀"); K.num((pg + 1), 285, 50, 1, C.ink, { al: "center" }); B.plate("pgnext", 295, 46, 18, 16, "▶");
     for (i = 0; i < per; i++) {
       var id = pg * per + i; if (id >= o.n) break; var x = 8 + (i % 5) * 61, y = 64 + (i / 5 | 0) * 52, s = o.seen(id), on = id === o.sel, sp = o.spr(id); K.well(x, y, 58.5, 50, on ? "#ffe9a0" : s ? C.well : "rgba(90,60,30,.28)", 4); if (on) { g.strokeStyle = C.red; g.lineWidth = 1.5; K.rr(g, x, y, 58.5, 50, 4); g.stroke(); }
-      if (!K.has(sp)) serif("？", x + 29, y + 9, 22, C.sub, "center", 40); else { var z = K.size(sp), q = Math.min(50 / z[0], 34 / z[1], 1.667); if (q >= 1) q = Math.floor(q * 3) / 3; K.artb(sp, x + 29, y + 37, q, s ? null : { sil: "rgba(90,64,40,.62)" }); } K.fitx(s ? B.kn(o.name(id)) : "？？？", x + 29, y + 38.6, 9, s ? C.ink : C.sub, "center", 55, on); if (o.kills(id)) K.num(o.kills(id), x + 56, y + 2.4, 1, C.red, { al: "right" }); DS.hit("mon:" + id, x, y, 61, 52);
+      if (!K.has(sp) || !s && o.hide) serif("？", x + 29, y + 9, 22, C.sub, "center", 40); else { var z = K.size(sp), q = Math.min(50 / z[0], 34 / z[1], 1.667); if (q >= 1) q = Math.floor(q * 3) / 3; K.artb(sp, x + 29, y + 37, q, s ? null : { sil: "rgba(90,64,40,.62)" }); } K.fitx(s ? B.kn(o.name(id)) : "？？？", x + 29, y + 38.6, 9, s ? C.ink : C.sub, "center", 55, on); if (o.kills(id)) K.num(o.kills(id), x + 56, y + 2.4, 1, C.red, { al: "right" }); DS.hit("mon:" + id, x, y, 61, 52);
     }
     var y1 = 170; B.rule(9, y1 - 1.6, 302);
     if (o.seen(o.sel)) {

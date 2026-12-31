@@ -44,7 +44,7 @@ When you show a commercial game, please follow the rules of the company that own
 
 1. Download the APK from the Releases page and open it on your device. Android asks you to allow installing from that app; allow it once.
 2. Start Futagamen. The included games can be played right away.
-3. To add your own games, put the `.nes` files (or `.zip` files containing them) in any folder on the device or SD card and choose that folder in the app. File names do not matter; games are recognized by their contents (CRC32). **Dedicated lower screens were made for the Japanese (Famicom) versions, and 43 of them also work with the US version** (one revision of each; see the [list](https://sayonari.github.io/futagamen/en/games.html)). Other versions run with the general lower screen.
+3. To add your own games, put the `.nes` files (or `.zip` files containing them) in any folder on the device or SD card and choose that folder in the app. File names do not matter; games are recognized by their contents (CRC32). **Dedicated lower screens were made for the Japanese (Famicom) versions, and 42 of them also work with the US version** (one revision of each; see the [list](https://sayonari.github.io/futagamen/en/games.html)). Other versions run with the general lower screen.
 4. While you are on the game list, the app prepares the maps and pictures one game at a time. Most take seconds; some take several minutes, and the longest took about 20 minutes on an emulator. You can play in the meantime with the general lower screen. Preparation pauses while you play and continues later.
 
 ## Devices

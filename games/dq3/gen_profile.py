@@ -22,8 +22,8 @@ for k in range(4):
 prof = {"id": "DQ3", "name": "Dragon Quest III - Soshite Densetsu e... (Japan) (Rev B)", "platform": "NES", "gameIds": ["869501CA"],
         "dataPoints": [{"id": i, "type": t, "size": s, "addresses": {"default": "0x%04X" % a}} for i, t, s, a in P]}
 prof["extPoints"] = [{"id":"nextExp","type":"bytes","size":12,"addresses":{"default":"0x6A3F"}}] + [
-    {"id": i, "type": "bytes", "size": s, "addresses": {"default": "0x%04X" % a}} for i, s, a in      # 町・洞窟の中の地図（NOTES.md）
-    (("mt", 3072, 0x7400), ("mch", 128, 0x7200), ("mat", 32, 0x7300), ("chr", 4096, 0x11000), ("pal", 16, 0x13F00))]
+    {"id": i, "type": "bytes", "size": s, "addresses": {"default": "0x%04X" % a}} for i, s, a in      # 戦いの文（bm）と，町・洞窟の中の地図（NOTES.md）
+    (("bm", 352, 0x12220), ("mt", 3072, 0x7400), ("mch", 128, 0x7200), ("mat", 32, 0x7300), ("chr", 4096, 0x11000), ("pal", 16, 0x13F00))]
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "profile.json")
 with open(out, "w") as f:
     lines = ["{"]

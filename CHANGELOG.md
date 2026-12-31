@@ -1,5 +1,11 @@
 # Changelog / 変更履歴
 
+## 0.3.2 (2026-12-31)
+
+- **Dragon Quest I–IV: a new “Fun” page, made for streams.** A bingo card that marks itself as you play, challenges drawn by roulette, a diary that writes your adventure down, and a one-page summary for the end of the day. You can also hide places you have not been to, monster data and your password. (A password shown by the game itself on the upper screen cannot be hidden.) / **『ドラゴンクエスト』I〜IV に，配信で盛り上がる「宴」のページ．** 遊ぶと自動で印がつくビンゴ，ルーレットで決まるお題，自動で書かれる冒険の日誌，その日のまとめ．まだ行っていない所，敵の情報，じゅもんを伏せる切り替えもあります（上の画面にゲームが出すじゅもんは隠せません）．
+- *Dragon Quest I–IV*: a monster beaten with far more damage than it had HP is now counted as beaten. / 『ドラゴンクエスト』I〜IV：残りの HP を大きく超えるダメージで倒した敵も，倒した数に入るようにしました．
+- *Tetris 2 (US version)*: it was registered under *Tetris Flash* in 0.3.0 and 0.3.1, so its own lower screen did not appear. This is fixed, and the saves and records you made in those versions are carried over. / 『テトリス2』（北米版）：0.3.0 と 0.3.1 では『テトリスフラッシュ』の米国版として登録され，専用の下画面が出ませんでした．これを直しました．その間の保存と記録は，そのまま引き継ぎます．
+
 ## 0.3.1 (2026-12-30)
 
 - **Streams and videos: go ahead!** The website, the README and the app now say so clearly: you are free to use Futagamen and its original games in streams and videos, with no permission needed. When you show a commercial game, please follow the rules of the company that owns it. / **配信や動画に，ご自由にお使いください！** 許可はいらないことを，ホームページ，説明書，アプリの中に，はっきり書きました．市販のゲームを映すときは，そのゲームの会社の決まりに従ってください．

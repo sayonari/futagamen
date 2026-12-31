@@ -3,6 +3,7 @@
  *  つよさ／もちもの／じゅもん … 4 人ぶん．どのページでも，上の帯に 4 人の HP と MP
  *  ずかん   … 敵の絵・出会った数・倒した数・強さ
  *  くわしく … こうげき力・しゅび力・次のレベルまで・状態（DS.ext だけ）
+ *  宴       … 配信むけ：冒険の日誌・きょうの冒険・冒険ビンゴ・お題ルーレット・ネタバレ防止の切り替え（utage.js，utage_data.js）
  *  戦闘中は自動で「たたかい」画面（敵の絵・1 体ごとの HP・あと何回くらい）に切り替わる
  * 名前や強さの表，呪文の並び順，世界地図のデータは build.py が ROM から作る assets/data.js（window.DQ3）を使う．絵の部品は deco.js と book.js．
  */
@@ -10,7 +11,7 @@
   "use strict";
   var W = 320, K = window.DK, B = window.BK, C = B.C;
   var D = window.DQ3 || { items: [], spells: [], mons: [], classes: [], order: [[], [], []], places: [], ntiles: 0, ids: "" };
-  var TABS = ["ちず", "つよさ", "もちもの", "じゅもん", "ずかん", "くわしく"];
+  var TABS = ["ちず", "つよさ", "もちもの", "じゅもん", "ずかん", "くわしく", "宴"];
   var tab = +(DS.q.get("tab") || 0), zoom = +(DS.q.get("zoom") || 2), page = +(DS.q.get("page") || 0), sel = +(DS.q.get("sel") || 0), who = +(DS.q.get("who") || 0), spPage = 0;
   var showWorld = DS.q.get("world") === "1", peek = false;
   var N = 256, IDS = new Uint8Array(N * N);
@@ -109,8 +110,9 @@
     return o;
   }
   function sig(gs) { return gs.map(function (g) { return g.id + ":" + g.n; }).join(","); }
-  function update(V, first) {
-    if (!DS.ext && tab >= 5) tab = 0;
+  function update(V, first) { if (first) battle = null; track(V); UT.update(V, first); }
+  function track(V) {
+    if (!DS.ext && tab === 5) tab = 0;
     var bt = inBattle(V), world = V.area === 0;
     if (!bt && world) save.lastWorld = { x: V.wx, y: V.wy };
     else if (!bt && DS.ext) Live.update(V);
@@ -145,24 +147,30 @@
   // 名前：ルーラで行ける町は build.py が ROM の行き先の表から読む（places の n）．ほかは入って確かめたマップ番号ごとの呼び名，それも無ければ種類
   var SPOT = { 63: "シャンパーニのとう", 60: "ナジミのとう", 61: "ガルナのとう", 62: "アープのとう", 59: "ピラミッド", 21: "テドン", 22: "ムオル", 19: "ルザミ", 24: "かいぞくのいえ", 3: "バラモスのしろ", 37: "レイアムランド", 55: "ラーのどうくつ", 53: "ジパングのどうくつ" };
   function spotName(p) { return p.n !== undefined && D.names ? B.kn(D.names[p.n]) : SPOT[p.map] || ""; }
-  function mapName(V) { if (MAPN[V.map]) return B.kn(MAPN[V.map]); for (var i = 0; i < D.places.length; i++) if (D.places[i].map === V.map) return spotName(D.places[i]) || KIND[D.places[i].kind]; return "この場所の地図"; }
+  // 名前を伏せるかどうかの鍵（場所の一覧の番号）と，伏せている名前の組（作り置きの絵の名前に足す）
+  function placeKey(p) { return "p" + D.places.indexOf(p); }
+  function lore() { var k = UT.spoil() ? "h" : "", i; if (k) for (i = 0; i < D.places.length; i++) k += UT.hides("p" + i) ? 0 : 1; return k; }
+  function deep(p) { return !p || ["cave", "tower", "pyramid", "hole"].indexOf(p.kind) >= 0; }
+  // いま入っている場所：世界地図の上の位置（中にいる間も残る）にいちばん近い印
+  function placeAt(V) { var b = null, bd = 4; D.places.forEach(function (p) { var d = Math.abs(wrapD(p.x, V.wx)) + Math.abs(wrapD(p.y, V.wy)); if (d < bd) { bd = d; b = p; } }); return b; }
+  function mapName(V) { if (MAPN[V.map]) return B.kn(MAPN[V.map]); for (var i = 0; i < D.places.length; i++) if (D.places[i].map === V.map) return spotName(D.places[i]) || KIND[D.places[i].kind]; var q = placeAt(V); return q ? spotName(q) || KIND[q.kind] : "この場所の地図"; }
   function lead(V) { var ms = members(V); return "c" + (ms.length ? V["cls" + ms[0]] & 15 : 0); }
   function wrapD(a, b) { var d = ((a - b) % N + N) % N; return d > N / 2 ? d - N : d; }      // 地図は上下左右がつながっている
   var TINT = { day: null, dusk: "#ffc890", night: "#6c84d8", dawn: "#d0b4dc" };
   // 描いた世界地図（1 辺 side 画素の絵を，論理 w の大きさで）に，その時刻の色を重ねて作り置きする
   function atlas(im, key, w, sk, fn) {
-    return K.tex("atlas" + key + sk, w, w, function (g) {
+    return K.tex("atlas" + key + sk + lore(), w, w, function (g) {
       var o = DS.g; if (im && im.width) g.drawImage(im, 0, 0, w, w); if (TINT[sk]) { g.globalCompositeOperation = "multiply"; g.fillStyle = TINT[sk]; g.fillRect(0, 0, w, w); g.globalCompositeOperation = "source-over"; }
       DS.g = g; try { fn(g); } finally { DS.g = o; }
     });
   }
   function icons(u, sk, big) {
     var g = DS.g, list = []; D.places.forEach(function (p) {
-      var x = (p.x + p.w / 2) * u, y = (p.y + p.h / 2) * u, n = p.kind === "town" && p.w === 2 ? "town2" : p.kind, z = K.size(n), s = (big ? p.kind === "castle" || p.kind === "town" ? 13 : 11 : p.kind === "castle" || p.kind === "town" ? 9 : 7.4) / Math.max(1, z[0], z[1]), nm = spotName(p);
+      var x = (p.x + p.w / 2) * u, y = (p.y + p.h / 2) * u, n = p.kind === "town" && p.w === 2 ? "town2" : p.kind, z = K.size(n), s = (big ? p.kind === "castle" || p.kind === "town" ? 13 : 11 : p.kind === "castle" || p.kind === "town" ? 9 : 7.4) / Math.max(1, z[0], z[1]), hid = UT.hides(placeKey(p)), nm = hid ? "" : spotName(p);
       if (sk === "night" && (p.kind === "town" || p.kind === "castle" || p.kind === "oasis")) { var r = big ? 15 : 10; g.fillStyle = K.rad(g, x, y, 1, r, ["rgba(255,214,110,.95)", "rgba(255,170,60,0)"]); g.fillRect(x - r, y - r, r * 2, r * 2); }
       if (p.kind === "hole") { g.fillStyle = "#1c0c20"; g.beginPath(); g.ellipse(x, y, big ? 5 : 3.4, big ? 3.6 : 2.5, 0, 0, 7); g.fill(); g.strokeStyle = "#e8d0a0"; g.lineWidth = 0.8; g.stroke(); }
       else if (p.kind === "oasis") { K.sticker("castle", x, y, 0.28 * (big ? 1.45 : 1), { edge: 1, color: "#3c1c08", flat: true }); } else K.sticker(n, x, y, s, { edge: big ? 1.3 : 1, color: sk === "night" ? "#0c1238" : "#3c1c08", flat: true });
-      list.push({ x: x, y: y, s: nm || (big ? KIND[p.kind] : ""), dup: !nm, r: big ? 6.5 : 4.6, must: p.n !== undefined, z: big ? nm ? 10 : 8 : p.n !== undefined ? 8.6 : 7.6 });
+      list.push({ x: x, y: y, s: nm || (big && !hid ? KIND[p.kind] : ""), dup: !nm, r: big ? 6.5 : 4.6, must: p.n !== undefined, z: big ? nm ? 10 : 8 : p.n !== undefined ? 8.6 : 7.6 });
     }); return list;
   }
   function rose(g, x, y, r) {      // 羅針盤（自作）
@@ -195,7 +203,7 @@
       B.box(0, MY, W, mh, function () {
         for (y = py - 5; y <= py + 6; y++) for (x = px - 10; x <= px + 11; x++) { var id = IDS[((y % N + N) % N) * N + (x % N + N) % N]; if (tl && tl.naturalWidth) g.drawImage(tl, (id & 15) * 16, (id >> 4) * 16, 16, 16, x0 + x * 16, y0 + y * 16, 16, 16); }
         if (TINT[sk]) { g.globalCompositeOperation = "multiply"; g.fillStyle = TINT[sk]; g.fillRect(0, MY, W, mh); g.globalCompositeOperation = "source-over"; }
-        D.places.forEach(function (p) { var qx = x0 + (px + wrapD(p.x, px)) * 16, qy = y0 + (py + wrapD(p.y, py)) * 16; if (qx < -40 || qx > W + 8 || qy < MY - 20 || qy + p.h * 16 + 15 > 195) return; B.sign(spotName(p) || placeLabel(p), qx + p.w * 8, qy + p.h * 16 + 1, 10); });
+        D.places.forEach(function (p) { if (UT.hides(placeKey(p))) return; var qx = x0 + (px + wrapD(p.x, px)) * 16, qy = y0 + (py + wrapD(p.y, py)) * 16; if (qx < -40 || qx > W + 8 || qy < MY - 20 || qy + p.h * 16 + 15 > 195) return; B.sign(spotName(p) || placeLabel(p), qx + p.w * 8, qy + p.h * 16 + 1, 10); });
         B.hero(x0 + px * 16 + 8, y0 + py * 16 + 13, 1.333, lead(V));
       });
     }
@@ -205,7 +213,7 @@
   var inZoom = +(DS.q.get("in") || 0);
   function drawInside(V) {
     var g = DS.g, mw = V.mw, hh = V.mh, L = DS.ext ? Live.get() : null, mh = 195 - MY, x, y; B.cover();
-    if (L) {
+    if (UT.spoil() && V.map > 0 && V.map !== 65 && V.map !== 70 && V.map !== 71 && deep(placeAt(V))) UT.lid(30, MY + 10, 260, 134, "この 地図は ふせてあります"); else if (L) {
       var pw = L.w * 16, ph = L.h * 16, sc = inZoom ? Math.min(1, (W - 8) / pw, (mh - 6) / ph) : 1, vw = W / sc, vh = mh / sc;
       var cx = pw <= vw ? (pw - vw) / 2 : Math.max(0, Math.min(pw - vw, V.px * 16 + 8 - vw / 2)), cy = ph <= vh ? (ph - vh) / 2 : Math.max(0, Math.min(ph - vh, V.py * 16 + 8 - vh / 2)), sx = Math.max(0, cx), sy = Math.max(0, cy), sw = Math.min(pw, vw), sh = Math.min(ph, vh);
       if (inZoom) B.frame((sx - cx) * sc, MY + (sy - cy) * sc, sw * sc, sh * sc);
@@ -275,7 +283,7 @@
       });
     });
     K.card(5, 184, 310, 25, { c: C.paper, c2: C.paper2, r: 4, line: C.gold, key: "gold" + C.key }); K.fitx("ゴールド", 13, 190.4, 11, C.ink, "left", 50); K.num(gold(V), 130, 189, 1.667, "#8a6000", { al: "right" });
-    K.fitx("かぎ", 144, 187, 10, C.sub, "left", 24); K.num(keys, 184, 187, 1.333, C.blue, { al: "right" }); K.fitx("オーブ", 200, 187, 10, C.sub, "left", 34); K.num(orbs + "/6", 262, 187, 1.333, C.blue, { al: "right" }); K.fitx("いま持っている数", 144, 199, 8, C.sub, "left", 118); K.fitx("E＝そうび", 308, 191, 9.5, C.red, "right", 44);
+    K.fitx("かぎ", 144, 187, 10, C.sub, "left", 24); K.num(keys, 184, 187, 1.333, C.blue, { al: "right" }); if (orbs || !UT.spoil()) { K.fitx("オーブ", 200, 187, 10, C.sub, "left", 34); K.num(UT.spoil() ? orbs : orbs + "/6", 262, 187, 1.333, C.blue, { al: "right" }); } K.fitx("いま持っている数", 144, 199, 8, C.sub, "left", 118); K.fitx("E＝そうび", 308, 191, 9.5, C.red, "right", 44);
   }
 
   // ---- じゅもん：上の札を押して人を選ぶ ----
@@ -293,7 +301,7 @@
   // ---- ずかん ----
   function drawBook2(V) {
     var pages = Math.ceil(D.mons.length / B.PER) || 1; page = Math.max(0, Math.min(pages - 1, page)); B.cover(); B.strip(party(V));
-    B.bestiary({ n: D.mons.length, page: page, sel: sel, name: function (i) { return D.mons[i]; }, spr: function (i) { return "m" + i; }, seen: function (i) { return save.seen[i] || 0; }, kills: function (i) { return save.kills[i] || 0; },
+    B.bestiary({ hide: UT.spoil(), n: D.mons.length, page: page, sel: sel, name: function (i) { return D.mons[i]; }, spr: function (i) { return "m" + i; }, seen: function (i) { return save.seen[i] || 0; }, kills: function (i) { return save.kills[i] || 0; },
       rows: function (i) { var m = D.ms && D.ms[i] || {}; return [["HP", m.hp], ["こうげき", m.atk], ["しゅび", m.def], ["けいけん", m.exp], ["ゴールド", m.g]]; } });
   }
 
@@ -308,11 +316,31 @@
     B.battle({ groups: gs, members: ms, kind: V.area === 0 ? "field" : "cave", time: skinOf(V.time), big: big > 999 ? 999 : big, note: "ふつうの こうげき" });
   }
 
+  // ---- 宴（utage.js）に渡す，いまの様子 ----
+  var ROWS = ["\u00000123456789あいうえお", "かきくけこさしすせそたちつてとな", "にぬねのはひふへほまみむめもやゆ", "よらりるれろわをんっゃゅょアイオ",
+              "カキクコサシスタテトナソヌハヒフ", "ホマミムメモラルレロンエニネノャ", "ッ\u0000\u0000LMPV×。.\u0000\u0000\u0000\u0000？！", "「＊▶▼：‥\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000ー",
+              "\u0000\u0000\u0000\u0000→ABCDEFGH"];
+  function letter(b) { var c = (ROWS[b >> 4] || "").charAt(b & 15); return c === "\u0000" ? "" : c; }
+  function message(V) { if (!V.bm) return undefined; var o = [], r, i, s; for (r = 0; r < 11; r++) { for (s = "", i = 0; i < 32; i++) s += letter(V.bm[r * 32 + i]); s = s.replace(/[゛゜ ]/g, ""); if (s) o.push(s); } return UT.base(o.join("\n")); }      // 戦いの文（画面の並び $2220〜 の 11 行．濁点は別の行なので落とす）
+  function nameOf(V, k) { var a = V["nm" + k + "_0"], b = V["nm" + k + "_1"]; return B.kn([a & 255, a >> 8, b & 255, b >> 8].map(function (q) { return q === 0x6A ? "\u3099" : q === 0x6B ? "\u309a" : letter(q); }).join("").normalize("NFC").trim()); }
+  // 敵：出たときの組の数だけ前から．仲間を呼ばれると，そのうしろの枠に増える（種類は組の表に増えないので，最後の組と同じとみなす）
+  function foesNow(V) { var o = [], s = 0, id = 0; battle.gs.forEach(function (q) { for (var i = 0; i < q.n && s < 8; i++, s++) o.push({ k: s, id: q.id, hp: V["eh" + s] }); id = q.id; }); for (; s < 8; s++) if ((V["es" + s] & 0x80) && V["eh" + s] > 0) { battle.more = Math.max(battle.more || 0, s + 1); } for (s = o.length; s < (battle.more || 0); s++) o.push({ k: s, id: id, hp: V["eh" + s] }); return o; }
+  function scan(V) {
+    var ks = members(V), its = {}, eq = "", full = false, p = V.area === 0 ? null : placeAt(V), home = V.map === 0 || V.map === 65, cas = V.map === 70 || V.map === 71; if (!ks.length || !V.mhp0 || !(V.lv0 >= 1 && V.lv0 <= 99)) return { ok: false };
+    ks.forEach(function (k) { var l = itemsOf(V, k); if (l.length >= 8) full = true; l.forEach(function (it) { its[it.id] = (its[it.id] || 0) + 1; if (it.e) eq += k + ":" + it.id + ","; }); });
+    return { ok: true, gold: gold(V), x: V.area === 0 ? V.wx : V.px, y: V.area === 0 ? V.wy : V.py, wrap: V.area === 0 ? 256 : 0, items: its, eq: eq, full: full, msg: battle ? message(V) : V.bm && "", bt: inBattle(V) && battle ? foesNow(V) : null, night: isNight(V.time),
+      g: ks.map(function (k) { var c = {}; spellsOf(V, k).forEach(function (s) { c[D.spells[s.id]] = 1; }); return { id: nameOf(V, k) || "k" + k, nm: nameOf(V, k), lv: V["lv" + k], ex: exp(V, k), hp: V["hp" + k], mhp: V["mhp" + k], mp: V["mp" + k], mmp: V["mmp" + k], on: alive(V, k), ps: alive(V, k) && !!(V["st" + k] >> 8 & 0x20), cls: V["cls" + k] & 7, sp: Object.keys(c) }; }),
+      pl: V.area === 0 ? { key: "w", name: "せかいちず", v: "w", kind: "world" } : { key: "m" + V.map, name: home ? HOME : cas ? HOME + "のしろ" : mapName(V), v: cas ? "castle0" : p ? placeKey(p) : "m" + V.map, kind: home ? "town" : cas ? "castle" : !p ? "cave" : p.kind === "pyramid" || p.kind === "hole" ? "cave" : p.kind === "oasis" ? "town" : p.kind } };
+  }
+  var BOSS = { 101: 1, 111: 1, 130: 1, 131: 1, 132: 1, 133: 1, 134: 1, 136: 1, 137: 1 }, SLIME = { 0: 1, 6: 1, 9: 1, 43: 1, 49: 1, 57: 1, 63: 1, 104: 1, 108: 1 };
+  function foeOf(i) { return { n: B.kn(D.mons[i] || "？"), spr: "m" + i }; }
+  function short(l) { return l.map(function (q) { return [q[0], foeOf(q[0]).n, q[1]]; }); }
+  UT.start({ key: "dq3_utage", read: scan, boss: BOSS, slime: SLIME, heal: 101, item: function (n) { return B.kn(D.items[n]) || "？"; }, gear: function (n) { return n < 76; }, keyItem: function (n) { return n >= 81 && n <= 84 || n >= 86 && n <= 94 || n >= 109 && n <= 124 && n !== 115 && n !== 116; }, foe: foeOf, parts: { cover: B.cover, page: B.page, serif: B.serif, rule: B.rule, C: C, kn: B.kn, plate: B.plate },
+    cells: UTD.cells({ boss: BOSS, heal: true, party: true, night: true, poison: true, sleep: true, call: true, metal: [49, 108], foes: short([[1, 0], [2, 0], [5, 0], [6, 0], [9, 1], [7, 1], [22, 1], [31, 1], [83, 2], [112, 2], [124, 2]]) }), odai: UTD.odai({ slime: SLIME }) });
+
   DS.start({
     assets: { font: "assets/font.png", tiles: "assets/world_tiles.png", atlas: "assets/atlas.png", atlasL: "assets/atlas_l.png", art: "assets/art.png" },
-    font: { rows: ["\u00000123456789あいうえお", "かきくけこさしすせそたちつてとな", "にぬねのはひふへほまみむめもやゆ", "よらりるれろわをんっゃゅょアイオ",
-                   "カキクコサシスタテトナソヌハヒフ", "ホマミムメモラルレロンエニネノャ", "ッ\u0000\u0000LMPV×。.\u0000\u0000\u0000\u0000？！", "「＊▶▼：‥\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000ー",
-                   "\u0000\u0000\u0000\u0000→ABCDEFGH"],
+    font: { rows: ROWS,
             daku: "above", dakuIdx: 0x6A, handakuIdx: 0x6B,
             alias: { "リ": "り", "ヘ": "へ", "?": "？", "!": "！", ":": "：", "　": " ", "…": "‥", "X": "×" } },
     init: function (V) {
@@ -335,12 +363,12 @@
     draw: function (g, V) {
       var bt = inBattle(V) && !peek;
       B.skin(SKIN[DS.q.get("skin") || skinOf(V.time)]);
-      if (bt) drawBattle(V); else [drawMap, drawStatus, drawItems, drawSpells, drawBook2, drawDetails][tab](V);
-      B.tabs(DS.ext ? TABS : TABS.slice(0, 5), bt ? -1 : tab); B.toast();
+      if (bt) drawBattle(V); else [drawMap, drawStatus, drawItems, drawSpells, drawBook2, drawDetails, UT.draw][tab](V);
+      B.tabs(DS.ext ? TABS : TABS.slice(0, 5).concat(TABS[6]), bt ? -1 : !DS.ext && tab === 6 ? 5 : tab); UT.over(bt); B.toast();
     },
     tap: function (id) {
-      var V = DS.V, bt = inBattle(V);
-      if (id && id.indexOf("tab:") === 0) { var t = +id.slice(4); if (bt && peek && t === tab) peek = false; else { tab = t; if (bt) peek = true; } return; }
+      var V = DS.V, bt = inBattle(V); if (UT.tap(id)) return;
+      if (id && id.indexOf("tab:") === 0) { var t = +id.slice(4); if (!DS.ext && t === 5) t = 6; if (bt && peek && t === tab) peek = false; else { tab = t; if (bt) peek = true; } return; }
       if (bt && !peek) return;
       if (bt && peek && !id) { peek = false; return; }
       if (id === "inzoom") inZoom ^= 1;
@@ -352,6 +380,6 @@
       else if (id && id.indexOf("who:") === 0) { who = +id.slice(4); spPage = 0; }
       else if (id && id.indexOf("mon:") === 0) sel = +id.slice(4);
     },
-    closed: saveTrails
+    closed: function () { saveTrails(); UT.flush(); }
   });
 })();

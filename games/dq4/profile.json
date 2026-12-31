@@ -20,6 +20,7 @@
     { "id": "pal6", "type": "u8", "size": 1, "addresses": { "default": "0x0602" } }
   ],
   "extPoints": [
+    { "id": "bm", "type": "bytes", "size": 352, "addresses": { "default": "0x12220" } },
     { "id": "chars", "type": "bytes", "size": 282, "addresses": { "default": "0x6001" } },
     { "id": "misc", "type": "bytes", "size": 64, "addresses": { "default": "0x6157" } },
     { "id": "time", "type": "u8", "size": 1, "addresses": { "default": "0x62ED" } },

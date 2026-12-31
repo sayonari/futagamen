@@ -38,7 +38,13 @@ final class Library {
 
     Library(Context c) {
         ctx = c.getApplicationContext(); am = ctx.getAssets(); dir = ctx.getFilesDir(); sp = ctx.getSharedPreferences("app", 0);
-        reload();
+        adopt("tetrisflash_us", "tetris2usa"); reload();
+    }
+    /** 番号を変えたゲームの，遊んだ記録とお気に入りを1度だけ引き継ぐ（元の値は消さない）．0.3.0〜0.3.1 は北米版テトリス2を tetrisflash_us として登録していた．保存データは ROM の指紋で分けているので，そのまま使える */
+    private void adopt(String from, String to) {
+        if (sp.getBoolean("moved." + from, false) || !sp.contains("last." + from) && !sp.contains("fav." + from)) return;
+        sp.edit().putLong("last." + to, Math.max(sp.getLong("last." + to, 0), sp.getLong("last." + from, 0))).putLong("played." + to, sp.getLong("played." + to, 0) + sp.getLong("played." + from, 0))
+            .putBoolean("fav." + to, sp.getBoolean("fav." + to, false) || sp.getBoolean("fav." + from, false)).putBoolean("moved." + from, true).apply();
     }
 
     // ---- 小道具 ----

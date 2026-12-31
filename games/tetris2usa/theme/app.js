@@ -14,6 +14,15 @@
 
   var save = DS.load("tetris2usa_ds", null) || {};
   (function (d) { for (var k in d) if (!(k in save)) save[k] = d[k]; })({ best: { score: 0, round: 0 }, rd: {}, hist: [], games: 0, clears: 0 });
+  // 0.3.0〜0.3.1 では，この ROM が「テトリスフラッシュ（米国版）」に登録されていた．その記録を1度だけ足し合わせる（元の記録は消さない）
+  (function (o) {
+    if (!o || save.fromUs) return;
+    var b = o.best || {}, rd = o.rd || {};
+    save.best.score = Math.max(save.best.score, b.score || 0); save.best.round = Math.max(save.best.round, b.round || 0);
+    for (var k in rd) if (rd[k] > 0 && (!(save.rd[k] > 0) || rd[k] < save.rd[k])) save.rd[k] = rd[k];
+    save.hist = (o.hist || []).concat(save.hist).slice(0, 6); save.games += o.games || 0; save.clears += o.clears || 0;
+    save.fromUs = 1; DS.save("tetris2usa_ds", save);
+  })(DS.load("us:tetrisflash_ds", null));
   var sess = null, next = null, cur = null, lastPieces = -1, msg = "", msgT = 0, dirty = false, saveT = 0;
 
   function say(s) { msg = s; msgT = 40; }

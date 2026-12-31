@@ -4,6 +4,7 @@
  *  もちもの … 道具（やくそう・かぎの数も）と，覚えた呪文（消費 MP つき）
  *  ふっかつ … 王様が言った「ふっかつのじゅもん」を自動で控える（日時つきの履歴）．CONTINUE の画面では，控えを見せて書きまちがいを知らせ，DS.ext なら代わりに書きこむ
  *  ずかん   … 出会った敵・倒した数
+ *  宴       … 配信むけ：冒険の日誌・きょうの冒険・冒険ビンゴ・お題ルーレット・ネタバレ防止と じゅもんを伏せる切り替え（utage.js，utage_data.js）
  *  戦闘中は自動で「たたかい」画面（敵の絵・HP・あと何回で倒せるか・ダメージのめやす）に切り替わる
  * 名前や数値の表（敵・道具・呪文・経験値・出入口）は build.py が ROM から作る assets/data.js（window.DQ1）を使う．
  * この中に書いてあるのは，場所の呼び名（マップ番号ごと）と画面の文だけ．
@@ -12,9 +13,10 @@
   "use strict";
   var W = 320, H = 240, HEAD = 18, K = window.DK, VIEW_Y = HEAD, VIEW_H = H - DS.TAB_H - HEAD;   // 表示域 y=20〜214（高さ 194）
   var D = window.DQ1 || { exp: [0], mons: [], spells: [], mp: [], weapons: [""], armors: [""], shields: [""], items: [""], herb: "やくそう", key: "かぎ", places: [], maps: {}, world: [120, 120] };
-  var TABS = ["ちず", "つよさ", "もちもの", "ふっかつ", "ずかん"];
+  var TABS = ["ちず", "つよさ", "もちもの", "ふっかつ", "ずかん", "宴"];
   var tab = +(DS.q.get("tab") || 0), zoom = +(DS.q.get("zoom") || 2), page_ = +(DS.q.get("page") || 0), sel = +(DS.q.get("sel") || 0), pwSel = +(DS.q.get("pw") || 0);
   var showWorld = DS.q.get("world") === "1", peek = false;
+  var WON = String.fromCharCode(0x19, 0x0E, 0x15, 0x19);      // 「たおした」（字の番号）
   var HOME = { x: 43, y: 43 };      // ラダトームの城（世界地図上．出入口の表で確認）
 
   // 場所の呼び名（マップ番号 → 名前）．地名は build.py が ROM の文から読む．番号と場所の対応は ROM の出入口の表で確かめた（NOTES.md）
@@ -39,6 +41,8 @@
   // じゅもんを入れる画面（CONTINUE）では，窓の文字の控えの場所（$0400〜）にゲームの手順が置かれる．その決まった並びで見分ける
   function atInput(V) { return V.w0_0 === 0x04C9 && V.w0_1 === 0x05D0 && V.w0_2 === 0x90C6; }
   function inBattle(V) { return V.bwin !== 0xFF && V.bwin !== undefined && !atInput(V); }
+  // 敵の HP．残りより大きなダメージで倒すと，0 で止まらず 255 の側へ回りこむので，表の最大より大きいとき・「たおした」と出たときは 0 とみなす
+  function foeHp(V) { var m = D.mons[V.foe], i, s = ""; for (i = 0; i < 56; i++) { var v = V["w" + (i / 7 | 0) + "_" + i % 7]; s += (i % 7 ? "" : "\uffff") + String.fromCharCode(v & 255, v >> 8); } return m && V.foe_hp > m.hp || s.indexOf(WON) >= 0 ? 0 : V.foe_hp; }
   function level(V) { return Math.max(1, Math.min(30, V.lv || 1)); }
   function nextExp(V) { var l = level(V); return l >= 30 ? 0 : Math.max(0, D.exp[l] - V.exp); }
   function spellBits(V) { return (V.spells | ((V.flags & 3) << 8)); }
@@ -115,6 +119,23 @@
     return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
   }
 
+  // ---- 宴（utage.js）に渡す，いまの様子 ----
+  var ROWS = ["0123456789あいうえおか", "きくけこさしすせそたちつてとなに", "ぬねのはひふへほまみむめもやゆよ", "らりるれろわをんっゃゅょ\u0000\u0000\u0000メ", "ラロドルレコンタシホイマカムー。", "、\u0000\u0000゛゜＊▶▼：\u0000\u0000\u0000\u0000\u0000\u0000 ", "？！「HMPGEミスキト‥"];
+  function letter(b) { var c = (ROWS[b >> 4] || "").charAt(b & 15); return c === "\u0000" ? "" : c; }
+  function heroName(V) { return [V.n0, V.n1, V.n2, V.n3].map(letter).join("").replace(/゛/g, "\u3099").replace(/゜/g, "\u309a").normalize("NFC").trim(); }
+  // 戦いの文（窓の文字の控え $0640〜 の 9 行．濁点は別の行なので落とす）．自前アプリだけで読める
+  function message(V) { if (!V.bm) return undefined; var o = [], r, i, s; for (r = 0; r < 9; r++) { for (s = "", i = 0; i < 32; i++) s += letter(V.bm[r * 32 + i]); s = s.replace(/[゛゜ ]/g, ""); if (s) o.push(s); } return o.join("\n"); }
+  function itemsNow(V) { var o = {}, q = V.equip; if (V.herbs) o[90] = V.herbs; if (V.keys) o[91] = V.keys; inventory(V).forEach(function (n) { o[n] = (o[n] || 0) + 1; }); if (q >> 5) o[100 + (q >> 5)] = 1; if ((q >> 2) & 7) o[110 + ((q >> 2) & 7)] = 1; if (q & 3) o[120 + (q & 3)] = 1; return o; }
+  function itemName(n) { return kn(n === 90 ? D.herb : n === 91 ? D.key : n > 120 ? D.shields[n - 120] : n > 110 ? D.armors[n - 110] : n > 100 ? D.weapons[n - 100] : D.items[n]) || "？"; }
+  function scan(V) {
+    var m = V.map, bt = inBattle(V), nm = placeName(m); if (atInput(V) || !(V.lv >= 1 && V.lv <= 30) || !V.mhp || !mapSize(m)) return { ok: false };
+    var sb = spellBits(V), sp = D.spells.filter(function (_, i) { return sb >> i & 1; });
+    return { ok: true, gold: V.gold, g: [{ id: 0, nm: heroName(V), lv: V.lv, ex: V.exp, hp: V.hp, mhp: V.mhp, mp: V.mp, mmp: V.mmp, on: V.hp > 0, ps: false, cls: 0, sp: sp }], x: V.px, y: V.py, items: itemsNow(V), eq: String(V.equip), msg: message(V),
+      pl: { key: m, name: nm, v: nm, kind: m === 1 ? "world" : m === 13 || m === 14 ? "hokora" : m === 5 || m === 6 || m === 12 ? "castle" : kindOf(m) }, bt: !bt ? null : V.foe < D.mons.length ? [{ k: 0, id: V.foe, hp: foeHp(V) }] : [] };
+  }
+  var BOSS = { 24: 1, 30: 1, 35: 1, 36: 1, 37: 1, 38: 1, 39: 1 }, SLIME = { 0: 1, 1: 1, 16: 1 };
+  function short(l) { return l.map(function (q) { return [q[0], kn((D.mons[q[0]] || { n: "？" }).n), q[1]]; }); }
+
   // ---- 値が届くたび ----
   var telling = null, wasInput = false, savedT = 0, lastMap = 0, pwCand = null, pwCount = 0, battle = null, wasBattle = false;
   function update(V, first) {
@@ -128,11 +149,11 @@
     // 戦闘：敵の窓が出ている間．HP が入ったら「出会った」，窓が消えたとき HP が 0 なら「倒した」
     if (bt) {
       if (!battle) battle = { id: -1, max: 0, hp: 0 };
-      if (battle.id < 0 && V.foe_hp > 0 && V.foe < D.mons.length) {
+      if (battle.id < 0 && foeHp(V) > 0 && V.foe < D.mons.length) {
         battle.id = V.foe; battle.max = V.foe_hp;
         save.seen[V.foe] = (save.seen[V.foe] || 0) + 1; persist();
       }
-      if (battle.id >= 0) battle.hp = V.foe_hp;
+      if (battle.id >= 0) battle.hp = foeHp(V);
     } else if (battle) {
       if (battle.id >= 0 && battle.hp === 0) { save.kills[battle.id] = (save.kills[battle.id] || 0) + 1; persist(); }
       battle = null; peek = false;
@@ -141,7 +162,7 @@
     // 王様が教えはじめた → 書きとめる紙を出す．CONTINUE の画面 → 控えを出す
     var tl = readTelling(V), at = atInput(V);
     if (tl !== null) { if (telling === null) { if (save.pw.length && save.pw[0].s === tl) tl = null; else { tab = 3; pwSel = 0; } } } telling = tl;
-    if (at && !wasInput) { tab = 3; pwSel = 0; } wasInput = at; typeStep(V);
+    if (at && !wasInput) { tab = 3; pwSel = 0; } wasInput = at; typeStep(V); UT.update(V, first);
     // ふっかつのじゅもん：同じ読みが 3 回つづいたら控える（表示の途中を拾わないため）
     var pw = readPassword(V);
     if (pw && pw === pwCand) pwCount++; else { pwCand = pw; pwCount = pw ? 1 : 0; }
@@ -204,7 +225,7 @@
     used.push([hx - 8, hy - 17, 16, 20]); var pts = [];
     D.places.forEach(function (p) { var x = BX + (p.x + 0.5) * BU, y = BY + (p.y + 0.5) * BU, n = kindOf(p.m); pts.push([p, x, y]); K.sticker(n, x, y, 0.667, { edge: 1.2, color: "#4a1c08", flat: true }); used.push([x - 5, y - 5, 10, 10]); });
     pts.forEach(function (q) {                          // 名前を書く．ほかの名前と重ならない所を選ぶ
-      var s = placeName(q[0].m); if (labels.indexOf(s) >= 0) return; labels.push(s); var z = 9, w = Math.min(84, DS.lang === "ja" ? DS.sysW(s, z) : K.fitw(s, z)) + 3, best = null;
+      var s = placeName(q[0].m); if (labels.indexOf(s) >= 0 || UT.hides(s)) return; labels.push(s); var z = 9, w = Math.min(84, DS.lang === "ja" ? DS.sysW(s, z) : K.fitw(s, z)) + 3, best = null;
       var pr = { 4: [-w * 0.62, -28], 8: [7, -5.5], 2: [7, -5.5], 21: [-w / 2, 15] }[q[0].m];      // 込み合う所は先に決めておく
       if (pr) best = [Math.max(BX + 1, Math.min(BX + 199 - w, q[1] + pr[0])), q[2] + pr[1], w, 11, 0]; else [[-w / 2, 6], [-w / 2, -17], [7, -5.5], [-w - 7, -5.5], [-w * 0.2, 6], [-w * 0.8, 6], [-w * 0.2, -17], [-w * 0.8, -17], [7, 4], [-w - 7, 4]].forEach(function (d) { var r = [Math.max(BX + 1, Math.min(BX + 199 - w, q[1] + d[0])), q[2] + d[1], w, 11], n = 0; if (r[1] < BY || r[1] + 11 > BY + 200) return; used.forEach(function (u) { if (overlap(r, u)) n++; }); if (!best || n < best[4]) best = [r[0], r[1], w, 11, n]; });
       if (best) { used.push(best.slice(0, 4)); serif(s, best[0] + w / 2, best[1], z, "#4a1408", "center", w - 2, "rgba(255,244,206,.95)", 2.6); }
@@ -251,12 +272,12 @@
     }
     if (world) {
       var f = drawMapImage(mapImg(1), 1, px, py, [0, HEAD, W, 178], zoom), cs = 16 * f.scale;
-      D.places.forEach(function (p) { if (p.x < f.x0 || p.x > f.x1 || p.y < f.y0 || p.y > f.y1) return; var q = f(p.x, p.y); if (q[1] + cs + 15 < 194) sign(placeName(p.m), q[0] + cs / 2, q[1] + cs + 1); });
+      D.places.forEach(function (p) { if (UT.hides(placeName(p.m)) || p.x < f.x0 || p.x > f.x1 || p.y < f.y0 || p.y > f.y1) return; var q = f(p.x, p.y); if (q[1] + cs + 15 < 194) sign(placeName(p.m), q[0] + cs / 2, q[1] + cs + 1); });
       var q0 = f(px, py); hero(q0[0] + cs / 2, q0[1] + cs * 0.85, Math.max(1, f.scale)); g.fillStyle = "#2c0a06"; g.fillRect(0, 195, W, 19); g.fillStyle = "#d8a048"; g.fillRect(0, 195, W, 0.8);
       K.fitx(compass(px, py), 8, 199, 11, "#fff0c8", "left", 190, true); DS.hit("zoom", 0, HEAD, W, 177); plate("zoom", 226, 196, 90, 17, zoom === 0 ? "ひろく見る" : "ぜんたいを見る"); return;
     }
     cover(); page(3, 3, 206, 206, "town", 21); var ph = [10, 24, 192, 178], f2 = drawMapImage(mapImg(m), m, V.px, V.py, ph, zoom === 0 ? 0 : 2), cs2 = 16 * f2.scale, q2 = f2(V.px, V.py);
-    serif(MAPN[m] || "？", 106, 8, 12, C.ink, "center", 190); hero(q2[0] + cs2 / 2, q2[1] + cs2 * 0.85, Math.max(1, f2.scale)); DS.hit("zoom", 3, 22, 206, 187);
+    serif(MAPN[m] || "？", 106, 8, 12, C.ink, "center", 190); if (UT.spoil() && kindOf(m) === "cave") UT.lid(10, 24, 192, 178, "洞窟の 地図は ふせてあります"); else hero(q2[0] + cs2 / 2, q2[1] + cs2 * 0.85, Math.max(1, f2.scale)); DS.hit("zoom", 3, 22, 206, 187);
     side(V, function (x, w) { plate("zoom", x + 7, 150, w - 14, 24, zoom === 0 ? "ぜんたいを見る" : "ちかくを見る"); plate("world", x + 7, 180, w - 14, 24, "せかいちず"); });
   }
 
@@ -301,14 +322,14 @@
     g.fillStyle = "#3a2210"; g.beginPath(); g.moveTo(0, 0); g.lineTo(3, -8); g.lineTo(6.5, -6); g.closePath(); g.fill(); g.restore();
   }
   function drawPassword(V) {
-    var g = DS.g, n = save.pw.length, at = atInput(V), live = telling !== null && savedT <= 0 && !(n && save.pw[0].s === telling); cover(); page(4, 5, 312, 131, "pw", 15); g.strokeStyle = "#a8742c"; g.lineWidth = 0.8; g.strokeRect(8.5, 9.5, 303, 122); if (savedT > 0) savedT--;
+    var g = DS.g, n = save.pw.length, at = atInput(V), live = telling !== null && savedT <= 0 && !(n && save.pw[0].s === telling), shut = UT.pwShut(); cover(); page(4, 5, 312, 131, "pw", 15); g.strokeStyle = "#a8742c"; g.lineWidth = 0.8; g.strokeRect(8.5, 9.5, 303, 122); if (savedT > 0) savedT--;
     pwSel = Math.max(0, Math.min(n - 1, pwSel)); var e = save.pw[pwSel], bad = at && e ? wrongAt(V, e.s) : -1, i, head = live ? "王様の じゅもんを 書きとめ中…" : at && e ? (bad >= 0 ? (bad + 1) + " 文字目が ちがいます！" : "この じゅもんを 入れよう") : "ふっかつのじゅもん";
     serif(head, 17, 14, 15, bad >= 0 ? C.red : "#8a1c0c", "left", 208);
-    if (live) { var pen = sheet(telling, 39); if (pen) quill(pen[0], pen[1]); }
+    if (live && shut) UT.lid(14, 34, 292, 78, telling.length + " 文字目まで 書きとめました"); else if (live) { var pen = sheet(telling, 39); if (pen) quill(pen[0], pen[1]); }
     else if (!e) { K.artc("castle", 282, 34, 2); K.wrap("まだ控えがありません．\n王様に話しかけて「ふっかつのじゅもん」を聞くと，画面に出た呪文をここに自動で控えます．", 18, 58, 284, 12, C.ink, 17); }
     else {
       DS.sys(stamp(e.t), 306, 14, 9, C.sub, "right"); K.fitx(pwSel === 0 ? "いちばん新しい控え" : pwSel + " つ前", 306, 25, 8.5, C.sub, "right", 76);
-      sheet(e.s, 39, at ? function (i) { return i === bad ? "bad" : i < V.lv && (bad < 0 || i < bad) ? "ok" : i === V.lv && bad < 0 ? "next" : ""; } : null);
+      if (shut) UT.lid(14, 36, 292, 78, "ふれている 間だけ 見えます", true); else sheet(e.s, 39, at ? function (i) { return i === bad ? "bad" : i < V.lv && (bad < 0 || i < bad) ? "ok" : i === V.lv && bad < 0 ? "next" : ""; } : null);
       K.fitx("このときの つよさ", 17, 118, 9, C.sub, "left", 84); K.fitx("レベル", 116, 118, 9, C.sub, "left", 34); K.num(e.lv, 168, 118, 1, C.ink, { al: "right" }); K.fitx("G", 186, 118, 9, C.sub, "left", 10); K.num(e.g, 236, 118, 1, C.ink, { al: "right" }); K.fitx("E", 252, 118, 9, C.sub, "left", 10); K.num(e.e, 304, 118, 1, C.ink, { al: "right" });
       if (savedT > 0) { var a = Math.min(1, (90 - savedT) / 7), z = 1 + (1 - a) * 1.6; g.save(); g.globalAlpha = Math.min(1, savedT / 8) * a; g.translate(276, 92); g.scale(z, z); K.stamp("控えた", 0, 0, 25, "#c01c0c", -0.22, 15); g.restore(); if (savedT > 60) for (i = 0; i < 6; i++) { var an = i * 1.047 + 0.4, d = 28 + (90 - savedT) * 0.7; K.glint(276 + Math.cos(an) * d, 92 + Math.sin(an) * d * 0.7, 5 * (savedT - 60) / 30, "#ffb818"); } }
     }
@@ -323,7 +344,7 @@
     }
     var top = Math.max(0, Math.min(Math.max(0, n - 3), pwSel - 1)), sl = savedT > 0 ? Math.max(0, 1 - (90 - savedT) / 9) : 0; page(4, 140, 246, 70, "pwl", 17); if (!n) K.fitx("控えた じゅもんが ここに ならびます", 127, 168, 11, C.sub, "center", 220);
     g.save(); g.beginPath(); g.rect(4, 140, 246, 70); g.clip();
-    for (i = 0; i < 3 && top + i < n; i++) { var k = top + i, p = save.pw[k], y = 143.5 + i * 21.6 - (top === 0 ? sl * 21.6 : 0), on = k === pwSel; if (on) { K.rr(g, 8, y, 238, 20, 3); g.fillStyle = "rgba(255,210,80,.85)"; g.fill(); } DS.sys(stamp(p.t).slice(5), 13, y + 5, 10, on ? C.red : C.sub); serif(p.s.slice(0, 5) + " " + p.s.slice(5, 12) + "…", 84, y + 3.4, 12.5, on ? C.ink : C.sub, "left", 158); DS.hit("pw:" + k, 8, y, 238, 21); }
+    for (i = 0; i < 3 && top + i < n; i++) { var k = top + i, p = save.pw[k], y = 143.5 + i * 21.6 - (top === 0 ? sl * 21.6 : 0), on = k === pwSel; if (on) { K.rr(g, 8, y, 238, 20, 3); g.fillStyle = "rgba(255,210,80,.85)"; g.fill(); } DS.sys(stamp(p.t).slice(5), 13, y + 5, 10, on ? C.red : C.sub); serif(shut ? "＊＊＊＊＊ ＊＊＊＊＊＊＊" : p.s.slice(0, 5) + " " + p.s.slice(5, 12) + "…", 84, y + 3.4, 12.5, on ? C.ink : C.sub, "left", 158); DS.hit("pw:" + k, 8, y, 238, 21); }
     g.restore();
     if (n) { K.fitx("控え", 285, 143, 10, "#ffe0a0", "center", 50, true); K.num(n, 285, 155, 2, "#fff", { al: "center", sh: "#1c0604" }); }
     plate("pwprev", 254, 174, 30, 35, "▲", false); plate("pwnext", 286, 174, 30, 35, "▼", false);
@@ -337,7 +358,7 @@
     plate("page", 271, 26, 40, 17, (page_ + 1) + "/" + pages + " ▶");
     for (i = 0; i < per; i++) {
       var id = page_ * per + i; if (id >= D.mons.length) break; var x = 10 + (i % 5) * 60.6, y = 46 + (i / 5 | 0) * 55, s = save.seen[id], on = id === sel; K.well(x, y, 58, 52, on ? "#ffe9a0" : s ? "#d2e4c0" : "#c4aa7a", 4); if (on) { g.strokeStyle = C.red; g.lineWidth = 1.5; K.rr(g, x, y, 58, 52, 4); g.stroke(); }
-      var q = K.fit("m" + id, 46, 34, 1.667); K.artb("m" + id, x + 29, y + 38, q, s ? null : { sil: "#8a6c44" }); K.fitx(s ? kn(D.mons[id].n) : "？？？", x + 29, y + 40, 9, s ? C.ink : C.sub, "center", 54, on); if (save.kills[id]) K.num(save.kills[id], x + 55, y + 3, 1, C.red, { al: "right" }); DS.hit("mon:" + id, x, y, 60, 54);
+      var q = K.fit("m" + id, 46, 34, 1.667); if (!s && UT.spoil()) serif("？", x + 29, y + 9, 22, C.sub, "center", 40); else K.artb("m" + id, x + 29, y + 38, q, s ? null : { sil: "#8a6c44" }); K.fitx(s ? kn(D.mons[id].n) : "？？？", x + 29, y + 40, 9, s ? C.ink : C.sub, "center", 54, on); if (save.kills[id]) K.num(save.kills[id], x + 55, y + 3, 1, C.red, { al: "right" }); DS.hit("mon:" + id, x, y, 60, 54);
     }
     var mn = D.mons[sel], y1 = 159; rule(10, y1 - 1, 300);
     if (mn && save.seen[sel]) {
@@ -369,9 +390,9 @@
   }
   var hitT = 0, lastHp = -1;
   function drawBattle(V) {
-    var g = DS.g, id = battle && battle.id >= 0 ? battle.id : -1, mn = id >= 0 ? D.mons[id] : null, max = battle ? Math.max(battle.max, V.foe_hp) : 0, m = V.map, dead = mn && V.foe_hp === 0;
+    var g = DS.g, ehp = foeHp(V), id = battle && battle.id >= 0 ? battle.id : -1, mn = id >= 0 ? D.mons[id] : null, max = battle ? Math.max(battle.max, ehp) : 0, m = V.map, dead = mn && ehp === 0;
     scene(m === 2 || m === 6 || m >= 15 && m <= 20 ? "castle" : m === 12 || m >= 21 ? "cave" : "field");
-    if (lastHp >= 0 && V.foe_hp < lastHp) hitT = 10; lastHp = mn ? V.foe_hp : -1; if (hitT > 0) hitT--;
+    if (lastHp >= 0 && ehp < lastHp) hitT = 10; lastHp = mn ? ehp : -1; if (hitT > 0) hitT--;
     if (mn) {
       var n = "m" + id, z = K.size(n), s = K.fit(n, 132, 88, 5), cx = 108 + (hitT ? Math.sin(hitT * 2.4) * 4 : 0), by = 130; g.fillStyle = "rgba(20,40,10,.35)"; g.beginPath(); g.ellipse(108, by - 2, z[0] * s * 0.55, 7, 0, 0, 7); g.fill();
       if (!dead) K.artb(n, cx, by + Math.sin(DS.tick * 0.16) * 0.8, s, hitT > 4 && hitT & 1 ? { sil: "#fff" } : null); else K.artb(n, 108, by, s, { sil: "#ffffff", a: 0.3 });
@@ -379,7 +400,7 @@
     } else serif("‥‥", 10, 7, 22, "#fff", "left", 90, "#1c0c04", 5);
     // あと何回で倒せるか
     page(216, 6, 98, 124, "cnt", 23); if (mn) {
-      var a = range(V.atk, mn.def), b = V.def >= mn.atk ? [0, Math.floor((mn.atk + 4) / 6)] : range(mn.atk, V.def), lo = Math.ceil(V.foe_hp / a[1]), av = Math.ceil(V.foe_hp * 2 / (a[0] + a[1])), hi = a[0] > 0 ? Math.ceil(V.foe_hp / a[0]) : 0;
+      var a = range(V.atk, mn.def), b = V.def >= mn.atk ? [0, Math.floor((mn.atk + 4) / 6)] : range(mn.atk, V.def), lo = Math.ceil(ehp / a[1]), av = Math.ceil(ehp * 2 / (a[0] + a[1])), hi = a[0] > 0 ? Math.ceil(ehp / a[0]) : 0;
       if (dead) { serif("たおした！", 265, 46, 16, C.red, "center", 88); K.star(265, 88, 16, "#f0a818", DS.tick * 0.05); }
       else {
         K.fitx("あと", 238, 13, 13, C.ink, "center", 34, true); serif(String(av), av > 9 ? 268 : 265, av > 9 ? 28 : 17, av > 9 ? 54 : 72, C.red, "center", 92, "#fff2c8", 5);
@@ -388,7 +409,7 @@
     }
     // 敵の HP
     g.fillStyle = K.grad(g, 0, 138, 0, 164, ["#4a140c", "#2c0a06"]); g.fillRect(0, 138, W, 26); g.fillStyle = "#d8a048"; g.fillRect(0, 137, W, 1.2);
-    if (mn) { K.num("HP", 10, 145, 1.667, "#ffe0a0"); hpGauge(44, 143, 196, 16, V.foe_hp, max); K.num(V.foe_hp + "/" + max, 312, 144, 1.667, "#fff", { al: "right", sh: "#000" }); }
+    if (mn) { K.num("HP", 10, 145, 1.667, "#ffe0a0"); hpGauge(44, 143, 196, 16, ehp, max); K.num(ehp + "/" + max, 312, 144, 1.667, "#fff", { al: "right", sh: "#000" }); }
     // 自分
     cover2(); page(4, 167, 312, 44, "me", 25); K.artc("hero", 21, 186, 1.333); name2(V, 38, 173, 1.333, C.ink); K.fitx("レベル", 38, 190, 9, C.sub, "left", 30); K.num(level(V), 80, 189, 1.333, C.ink, { al: "right" });
     K.fitx("HP", 90, 173, 10, C.ink, "left", 16, true); hpGauge(108, 173, V.mhp > 99 ? 52 : 62, 10, V.hp, V.mhp); K.num(V.hp, 194, 173, 1.333, hpInk(V.hp, V.mhp), { al: "right" }); K.fitx("MP", 90, 191, 10, C.ink, "left", 16, true); gauge(108, 191, V.mhp > 99 ? 52 : 62, 10, V.mp, V.mmp, "#1c5cb0", "#70c0ff"); K.num(V.mp, 194, 191, 1.333, C.blue, { al: "right" });
@@ -403,10 +424,13 @@
     if (msgT <= 0) return; msgT--; var w = Math.min(280, K.fitw(msg, 12) + 28); K.card(160 - w / 2, 186, w, 24, { c: "#fff4cc", c2: "#f0d488", line: "#8a5a1c", r: 12 }); K.fitx(msg, 160, 191.5, 12, C.ink, "center", w - 12, true);
   }
 
+  UT.start({ key: "dq1_utage", pw: true, read: scan, boss: BOSS, slime: SLIME, heal: 90, item: itemName, gear: function (n) { return n > 100; }, keyItem: function (n) { return [5, 7, 8, 10, 12, 13, 14].indexOf(n) >= 0; }, foe: function (i) { return { n: kn((D.mons[i] || { n: "？" }).n), spr: "m" + i }; },
+    parts: { cover: cover, page: page, serif: serif, rule: rule, C: C, kn: kn, plate: function (id, x, y, w, h, s, on, z) { K.btn(id, x, y, w, h, s, on, { c: "#a03820", c2: "#6c1c10", on: "#ffe08a", on2: "#d89a28", line: "#3c0c06", ink: "#fff0c8", z: z || 11 }); } },
+    cells: UTD.cells({ boss: BOSS, heal: true, metal: [16], foes: short([[2, 0], [3, 0], [6, 0], [7, 1], [11, 1], [14, 1], [21, 1], [25, 2], [30, 2]]) }), odai: UTD.odai({ slime: SLIME }) });
+
   DS.start({
     assets: { font: "assets/font.png", world: "assets/world.png", book: "assets/book.png", art: "assets/art.png" },
-    font: { rows: ["0123456789あいうえおか", "きくけこさしすせそたちつてとなに", "ぬねのはひふへほまみむめもやゆよ",
-                   "らりるれろわをんっゃゅょ\u0000\u0000\u0000メ", "ラロドルレコンタシホイマカムー。", "、\u0000\u0000゛゜＊▶▼：\u0000\u0000\u0000\u0000\u0000\u0000 ", "？！「HMPGEミスキト‥"],
+    font: { rows: ROWS,
             daku: "above", dakuIdx: 0x51, handakuIdx: 0x52,
             alias: { "リ": "り", "ヘ": "へ", "?": "？", "!": "！", ":": "：", "　": " ", "…": "‥" } },
     init: function (V) {
@@ -422,12 +446,12 @@
     update: update,
     draw: function (g, V) {
       var bt = inBattle(V) && !peek;
-      if (bt) drawBattle(V); else { [drawMap, drawStatus, drawItems, drawPassword, drawMons][tab](V); if (tab && tab !== 3 || !tab && zoom < 2 && (V.map === 1 || showWorld)) header(V); }
+      if (bt) drawBattle(V); else { [drawMap, drawStatus, drawItems, drawPassword, drawMons, UT.draw][tab](V); if (tab && tab !== 3 && tab !== 5 || !tab && zoom < 2 && (V.map === 1 || showWorld)) header(V); }
       K.tabs(TABS, bt ? -1 : tab, { on: "#ffeebc", on2: "#e8c884", off: "#8c2c1c", off2: "#5c140c", inkOn: "#7a1408", inkOff: "#ffe6b8", bg: "#1c0604", line: "#2c0a06", z: 12 });
-      toast();
+      UT.over(bt); toast();
     },
     tap: function (id) {
-      var V = DS.V, bt = inBattle(V);
+      var V = DS.V, bt = inBattle(V); if (UT.tap(id)) return;
       if (id && id.indexOf("tab:") === 0) { var t = +id.slice(4); if (bt && peek && t === tab) peek = false; else { tab = t; if (bt) peek = true; } return; }
       if (bt && !peek) return;
       if (bt && peek && !id) { peek = false; return; }
@@ -442,6 +466,6 @@
       else if (id && id.indexOf("pw:") === 0) pwSel = +id.slice(3);
       else if (id && id.indexOf("mon:") === 0) sel = +id.slice(4);
     },
-    closed: persist
+    closed: function () { persist(); UT.flush(); }
   });
 })();

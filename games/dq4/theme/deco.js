@@ -177,9 +177,9 @@ window.DK = (function () {
     names.forEach(function (s, i) {
       var x = i * w + 1.5, q = w - 3, on = i === cur, yy = on ? y - 1 : y + 3, h = on ? 27 : 23; g.save(); K.rr(g, x, yy - (o.up ? 0 : 6), q, h + 6, 5); if (!o.up) { g.beginPath(); g.moveTo(x, yy); g.lineTo(x, yy + h - 6); g.arcTo(x, yy + h - 2, x + 5, yy + h - 2, 5); g.lineTo(x + q - 5, yy + h - 2); g.arcTo(x + q, yy + h - 2, x + q, yy + h - 8, 5); g.lineTo(x + q, yy); g.closePath(); }
       g.fillStyle = on ? K.grad(g, 0, yy, 0, yy + h, [o.on || "#f0dfb4", o.on2 || o.on || "#e2cc96"]) : K.grad(g, 0, yy, 0, yy + h, [o.off || "#7c5a34", o.off2 || o.off || "#5e4226"]); g.fill(); if (o.line) { g.strokeStyle = on ? (o.lineOn || o.line) : o.line; g.lineWidth = 1; g.stroke(); } g.restore();
-      var z = Math.min(o.z || 12, (q - 8) / Math.max(1, K.fitw(s, 10)) * 10), ic = o.icons && o.icons[i], tw = K.fitw(s, z), room = ic && K.has(ic) && q > tw + 26, is = 0;
+      var z = Math.min(o.z || 12, (q - (n > 6 ? 3 : 8)) / Math.max(1, K.fitw(s, 10)) * 10), ic = o.icons && o.icons[i], tw = K.fitw(s, z), room = ic && K.has(ic) && q > tw + 26, is = 0;
       if (room) { is = Math.min(K.fit(ic, 16, 16, 2), 18 / K.size(ic)[1], 18 / K.size(ic)[0]); K.artc(ic, x + q / 2 - tw / 2 - 5, y + 12, is, { a: on ? 1 : 0.65 }); }
-      K.fitx(s, x + q / 2 + (room ? 7 : 0), y + 12 - z / 2 - 0.5, z, on ? (o.inkOn || "#3a2210") : (o.inkOff || "#f0dcb0"), "center", q - 6, on); DS.hit("tab:" + i, i * w, y, w, 26);
+      K.fitx(s, x + q / 2 + (room ? 7 : 0), y + 12 - z / 2 - 0.5, z, on ? (o.inkOn || "#3a2210") : (o.inkOff || "#f0dcb0"), "center", q - (n > 6 ? 2 : 6), on); DS.hit("tab:" + i, i * w, y, w, 26);
     });
   };
   // 吹き出し（しっぽの先は tx, ty）

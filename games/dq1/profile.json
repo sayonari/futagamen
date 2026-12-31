@@ -93,7 +93,8 @@
     { "id": "w7_6",   "type": "u16_le", "size": 2, "addresses": { "default": "0x0755" } }
   ],
   "extPoints": [
-    { "id": "pin",    "type": "bytes",  "size": 20, "addresses": { "default": "0x001A" } }
+    { "id": "pin",    "type": "bytes",  "size": 20, "addresses": { "default": "0x001A" } },
+    { "id": "bm",     "type": "bytes",  "size": 288, "addresses": { "default": "0x0640" } }
   ],
   "credits": [
     { "name": "Data Crystal", "url": "https://datacrystal.tcrf.net/", "reason": "北米版の番地を当たりとして使用（日本版で実測して確認）" }

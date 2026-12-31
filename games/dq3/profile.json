@@ -145,6 +145,7 @@
   ],
   "extPoints": [
     {"id": "nextExp", "type": "bytes", "size": 12, "addresses": {"default": "0x6A3F"}},
+    {"id": "bm", "type": "bytes", "size": 352, "addresses": {"default": "0x12220"}},
     {"id": "mt", "type": "bytes", "size": 3072, "addresses": {"default": "0x7400"}},
     {"id": "mch", "type": "bytes", "size": 128, "addresses": {"default": "0x7200"}},
     {"id": "mat", "type": "bytes", "size": 32, "addresses": {"default": "0x7300"}},

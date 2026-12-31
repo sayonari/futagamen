@@ -7,7 +7,14 @@ export async function init() {
   L.index = await (await fetch("packs/index.json")).json(); await reload();
 }
 export function setting(k, v) { L.set[k] = String(v); save("set", L.set); }
+/** 番号を変えたゲームの記録と保存を1度だけ引き継ぐ（Library.java の adopt と同じ．こちらは保存先にも番号が入るので，保存も写す）．元は消さない．両方にあれば新しいほうを使い，古いほうは .old に残す */
+async function adopt(from, to, crc) {
+  const p = L.play[from]; if (!p || p.moved) return; const a = from + "-" + crc, b = to + "-" + crc;
+  for (const k of await S.keys("data")) { if (!k.startsWith(a + "/")) continue; const n = k.slice(a.length + 1), r = await S.getRec(a, n), q = await S.getRec(b, n); if (!r || q && q.time >= r.time) continue; if (q) await S.putFile(b, n + ".old", q.data, q.time); await S.putFile(b, n, r.data, r.time); }
+  const o = L.play[to] || {}; L.play[to] = { ...o, last: Math.max(o.last || 0, p.last || 0), played: (o.played || 0) + (p.played || 0), fav: !!(o.fav || p.fav) }; L.play[from] = { ...p, moved: 1 }; await S.put("kv", "play", L.play);
+}
 export async function reload() {
+  await adopt("tetrisflash_us", "tetris2usa", "9C537919").catch((e) => console.warn("adopt", e));
   const m = {}; L.crcs = {}; for (const e of L.index) { const g = { ...e, points: e.points || [], interval: Math.max(1, Math.min(60, e.interval || 6)), rom: null, crc: "", hasRom: !!(e.original || e.guest) }; m[g.id] = g; for (const c of e.crc || []) L.crcs[c] = g.id; if (g.hasRom) { g.original = true; g.crc = e.crc[0]; } }
   const roms = await S.get("kv", "roms") || {}; for (const c in roms) { const r = roms[c]; let g = m[L.crcs[c]]; if (!g) g = m["rom-" + c] = { id: "rom-" + c, title: r.name.replace(/\.(nes|zip)$/i, ""), points: [], interval: 6, theme: false, features: [], highlight: "" }; if (g.crc && g.hasRom) continue; g.crc = c; g.hasRom = true; }
   L.by = m; L.roms = roms; L.saved = new Set((await S.keys("data")).filter((k) => k.endsWith("/s0.st")).map((k) => k.split("/")[0])); await genScan();
