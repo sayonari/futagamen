@@ -1,0 +1,29 @@
+{
+ "id": "hebereke",
+ "system": "sfc",
+ "title": "すごいへべれけ",
+ "rom": "hebereke.smc",
+ "crc": "72123EF0",
+ "profileId": "HEBEREKE",
+ "themeId": "HeberekeDS",
+ "titleEn": "Sugoi Hebereke",
+ "kana": "すごいへべれけ",
+ "kind": "fgt",
+ "writes": true,
+ "highlight": "体力が少ない時だけ出せる 大わざまで，8人の わざの出し方",
+ "highlightEn": "Every special for all 8 fighters, even the low-health supers",
+ "features": [
+  "4人までの体力を大きな棒で．いま受けたダメージも出る",
+  "8人の とくいわざと 大わざの出し方．押している方向とボタンが光る",
+  "わざを出せた回数と，その時の姿の写真",
+  "けいこ：時間を止める，体力を戻す，相手をヘトヘトに",
+  "相手ごとの勝ち負けの記録"
+ ],
+ "featuresEn": [
+  "Big health bars for up to 4 players, with damage pop-ups",
+  "Special and super move inputs for all 8 fighters; your presses light up",
+  "How often you landed each special, with a snapshot",
+  "Practice: stop the clock, refill health, wear rivals down",
+  "Win-loss record against each rival"
+ ]
+}

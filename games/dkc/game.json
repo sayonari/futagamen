@@ -1,0 +1,27 @@
+{
+ "id": "dkc",
+ "system": "sfc",
+ "title": "スーパードンキーコング",
+ "rom": "dkc.smc",
+ "crc": "50F2D1BC",
+ "profileId": "DKC",
+ "themeId": "DkcDS",
+ "titleEn": "Super Donkey Kong",
+ "kana": "すーぱーどんきーこんぐ",
+ "kind": "act",
+ "writes": true,
+ "highlight": "コースの全体図と，KONG の文字・ボーナスの入口",
+ "highlightEn": "Whole-course maps with K-O-N-G letters and bonus entrances",
+ "features": [
+  "コースの全体図（水の中や トロッコのコースも）",
+  "KONG の文字・風船・DK タル・ボーナスの入口の場所",
+  "コースごとに 見つけたボーナスの数と さいそくタイム",
+  "のこりの数を 預けておける 風船の棚"
+ ],
+ "featuresEn": [
+  "Whole-course maps, underwater and mine carts included",
+  "Where the letters, balloons, DK Barrels and bonuses are",
+  "Bonuses found and best time for each course",
+  "A shelf to store spare lives as balloons"
+ ]
+}

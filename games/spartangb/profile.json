@@ -1,0 +1,27 @@
+{
+ "id": "SPARTANGB",
+ "name": "スパルタンX",
+ "platform": "GB",
+ "gameIds": [
+  "CA7B4229"
+ ],
+ "dataPoints": [
+  { "id": "ms", "type": "u8", "size": 1, "addresses": { "default": "0xFFBB" } },
+  { "id": "lvl", "type": "u8", "size": 1, "addresses": { "default": "0xC68B" } },
+  { "id": "hp", "type": "u8", "size": 1, "addresses": { "default": "0xC717" } },
+  { "id": "col", "type": "u8", "size": 1, "addresses": { "default": "0xC685" } },
+  { "id": "sub", "type": "u8", "size": 1, "addresses": { "default": "0xC693" } },
+  { "id": "px", "type": "u8", "size": 1, "addresses": { "default": "0xC704" } },
+  { "id": "act", "type": "u8", "size": 1, "addresses": { "default": "0xC700" } },
+  { "id": "atk", "type": "u8", "size": 1, "addresses": { "default": "0xC70E" } },
+  { "id": "bon", "type": "u8", "size": 1, "addresses": { "default": "0xC219" } },
+  { "id": "bhp", "type": "u8", "size": 1, "addresses": { "default": "0xC21D" } },
+  { "id": "dead", "type": "u8", "size": 1, "addresses": { "default": "0xC719" } },
+  { "id": "diff", "type": "u8", "size": 1, "addresses": { "default": "0xFFC3" } },
+  { "id": "t0", "type": "u8", "size": 1, "addresses": { "default": "0xC73F" } },
+  { "id": "t1", "type": "u8", "size": 1, "addresses": { "default": "0xC73E" } },
+  { "id": "t2", "type": "u8", "size": 1, "addresses": { "default": "0xC73D" } },
+  { "id": "t3", "type": "u8", "size": 1, "addresses": { "default": "0xC73C" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0xFFD0" } }
+ ]
+}

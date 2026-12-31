@@ -1,0 +1,218 @@
+{
+ "id": "HEBEREKE",
+ "name": "Sugoi Hebereke (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "72123EF0"
+ ],
+ "dataPoints": [
+  {
+   "id": "sc1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06000007"
+   }
+  },
+  {
+   "id": "mode",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06000005"
+   }
+  },
+  {
+   "id": "time",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0901"
+   }
+  },
+  {
+   "id": "c0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1010"
+   }
+  },
+  {
+   "id": "h0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1016"
+   }
+  },
+  {
+   "id": "x0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1000"
+   }
+  },
+  {
+   "id": "m0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1031"
+   }
+  },
+  {
+   "id": "s0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0388"
+   }
+  },
+  {
+   "id": "c1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1110"
+   }
+  },
+  {
+   "id": "h1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1116"
+   }
+  },
+  {
+   "id": "x1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1100"
+   }
+  },
+  {
+   "id": "m1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1131"
+   }
+  },
+  {
+   "id": "s1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0389"
+   }
+  },
+  {
+   "id": "c2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1210"
+   }
+  },
+  {
+   "id": "h2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1216"
+   }
+  },
+  {
+   "id": "x2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1200"
+   }
+  },
+  {
+   "id": "m2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1231"
+   }
+  },
+  {
+   "id": "s2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E038A"
+   }
+  },
+  {
+   "id": "c3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1310"
+   }
+  },
+  {
+   "id": "h3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1316"
+   }
+  },
+  {
+   "id": "x3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1300"
+   }
+  },
+  {
+   "id": "m3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1331"
+   }
+  },
+  {
+   "id": "s3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E038B"
+   }
+  },
+  {
+   "id": "p1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E00F7"
+   }
+  },
+  {
+   "id": "p2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E00F6"
+   }
+  },
+  {
+   "id": "y0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1001"
+   }
+  }
+ ]
+}

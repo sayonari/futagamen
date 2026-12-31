@@ -1,0 +1,14 @@
+{"id": "KIRBYSDX", "name": "Hoshi no Kirby Super Deluxe (J)", "platform": "SNES", "gameIds": ["151BD470"], "dataPoints": [
+  {"id": "ab", "type": "u8", "size": 1, "addresses": {"default": "0x400149F"}},
+  {"id": "mouth", "type": "u8", "size": 1, "addresses": {"default": "0x4001467"}},
+  {"id": "inab", "type": "u8", "size": 1, "addresses": {"default": "0x400146F"}},
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x400137A"}},
+  {"id": "x", "type": "u16_le", "size": 2, "addresses": {"default": "0x5000382"}},
+  {"id": "y", "type": "u16_le", "size": 2, "addresses": {"default": "0x5000386"}},
+  {"id": "w", "type": "u16_le", "size": 2, "addresses": {"default": "0x5000751"}},
+  {"id": "h", "type": "u16_le", "size": 2, "addresses": {"default": "0x5000757"}},
+  {"id": "bright", "type": "u8", "size": 1, "addresses": {"default": "0x6000000"}},
+  {"id": "sc", "type": "u8", "size": 1, "addresses": {"default": "0x6000007"}},
+  {"id": "sc2", "type": "u8", "size": 1, "addresses": {"default": "0x6000008"}},
+  {"id": "sc3", "type": "u8", "size": 1, "addresses": {"default": "0x6000009"}}
+ ]}

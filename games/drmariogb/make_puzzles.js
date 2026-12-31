@@ -1,0 +1,12 @@
+// 「ぜんめつ もんだい」を作る（自作．乱数でウイルスを置き，決まった数のカプセルで ちょうど全滅できる物だけを残す）
+//   node games/drmariogb/make_puzzles.js  → theme/puzzles.js
+// 1 問＝「ウイルスの 場所（16 進 2 桁）と色 … ： カプセルの色 …」．答えは 6 通り以下．1 つ少ない数では全滅できない
+const fs = require("fs"), path = require("path"); require("./theme/bottle.js"); const B = globalThis.BTL; let s = 19900727; const R = (n) => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return Math.floor(s / 4294967296 * n); };
+const left = (f) => f.reduce((a, v) => a + (v >= 0x80), 0);
+function count(f, caps, k, cap) { let sols = 0, seen = {}, early = false; const go = (f, i) => { if (sols > cap || early) return; for (const t of B.tries(...caps[i])) for (let c = 0; c < 8; c++) { const g = B.put(f, c, ...t); if (!g || g.at[0] < 24) continue; const h = B.lines(g.f) ? B.simulate(g.f) : { f: g.f, v: 0 }, v = left(h.f); if (!v) { if (i < caps.length - 1) { early = true; return; } sols++; continue; } if (i === caps.length - 1) continue; const key = i + h.f.join(); if (seen[key]) continue; seen[key] = 1; const need = B.need(h.f); let m = 0; for (const q in need) m = Math.max(m, need[q]); if (m > 2 * (caps.length - 1 - i)) continue; go(h.f, i + 1); if (sols > cap || early) return; } }; go(f, 0); return early ? 99 : sols; }
+const out = []; for (const [N, vir, many] of [[2, [2, 4], 40], [3, [3, 5], 40], [4, [4, 6], 20]]) {
+  const list = []; let tried = 0; while (list.length < many) {
+    tried++; const f = new Array(128).fill(0), nv = vir[0] + R(vir[1] - vir[0] + 1), x0 = R(4), v = []; for (let i = 0; i < nv * 3 && v.length < nv; i++) { const p = (15 - R(5)) * 8 + x0 + R(5); if (!f[p]) { f[p] = 0x81 + R(3); v.push(p); } } if (B.lines(f) || new Set(v.map((p) => f[p] & 3)).size < 2) continue;
+    const caps = []; for (let i = 0; i < N; i++) { const q = v.map((p) => f[p] & 3); caps.push([q[R(q.length)], q[R(q.length)]]); } if (caps.filter((c) => c[0] !== c[1]).length < N - 1 || new Set(caps.map((c) => c.slice().sort().join())).size < 2) continue; const k = count(f, caps, 0, 6); if (k < 1 || k > 6) continue;
+    v.sort((a, b) => a - b); list.push(v.map((p) => (p + 256).toString(16).slice(1) + (f[p] & 3)).join("") + ":" + caps.map((c) => c.join("")).join("")); } out.push([N, list]); console.log(N, list.length, "ためした数", tried, list[0]); }
+fs.writeFileSync(path.join(__dirname, "theme", "puzzles.js"), "/* ぜんめつ もんだい．make_puzzles.js が作った自作の問題（ゲームのデータではない） */\nwindow.PUZZLES = " + JSON.stringify(out) + ";\n");

@@ -1,0 +1,170 @@
+{
+ "id": "POPSFC",
+ "name": "Prince of Persia (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "CFC71E89"
+ ],
+ "dataPoints": [
+  {
+   "id": "lvl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0579"
+   }
+  },
+  {
+   "id": "lv2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0544"
+   }
+  },
+  {
+   "id": "f1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0216"
+   }
+  },
+  {
+   "id": "f2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0217"
+   }
+  },
+  {
+   "id": "hp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0508"
+   }
+  },
+  {
+   "id": "hpm",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E050A"
+   }
+  },
+  {
+   "id": "hps",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E051D"
+   }
+  },
+  {
+   "id": "st",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0533"
+   }
+  },
+  {
+   "id": "room",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0472"
+   }
+  },
+  {
+   "id": "view",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E04E2"
+   }
+  },
+  {
+   "id": "kx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0468"
+   }
+  },
+  {
+   "id": "ky",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0469"
+   }
+  },
+  {
+   "id": "groom",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0482"
+   }
+  },
+  {
+   "id": "gx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0478"
+   }
+  },
+  {
+   "id": "gy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0479"
+   }
+  },
+  {
+   "id": "ghp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E050B"
+   }
+  },
+  {
+   "id": "ghm",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E050D"
+   }
+  },
+  {
+   "id": "t",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E052D"
+   }
+  },
+  {
+   "id": "t0",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E054E"
+   }
+  },
+  {
+   "id": "start",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7FF110"
+   }
+  }
+ ]
+}

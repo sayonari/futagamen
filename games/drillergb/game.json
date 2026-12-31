@@ -1,0 +1,31 @@
+{
+ "id": "drillergb",
+ "system": "gb",
+ "title": "ミスタードリラー",
+ "rom": "drillergb.gbc",
+ "crc": "773729AF",
+ "profileId": "DRILLERGB",
+ "themeId": "DrillerGbDS",
+ "titleEn": "Mr. Driller",
+ "kana": "みすたーどりらー",
+ "kind": "puz",
+ "writes": true,
+ "highlight": "ほる前に，上が落ちてくるかが分かる．エアカプセルへの道，ボンベ",
+ "highlightEn": "Know what falls before you dig, find air capsules, bank spare air",
+ "features": [
+  "上 11 段・下 6 段の たて長の図．画面の外まで見える",
+  "ほると どうなる：4 方向それぞれの消える数と，あたまの上に落ちてくるか",
+  "エアカプセルまでの道と，×をよけられるか",
+  "エアが あと約 何秒もつか",
+  "ボンベ：エアを 20% ずつ ためて，あぶない時に使う",
+  "遊び方ごとの最高の深さ，100m ごとの最速，8 つの勲章"
+ ],
+ "featuresEn": [
+  "A tall view: 11 rows up and 6 rows down, beyond the screen",
+  "Dig forecast in all four directions: blocks cleared and what drops on you",
+  "A route to the nearest air capsule, avoiding X blocks when it can",
+  "About how many seconds your air will last",
+  "Air tanks: bank 20% at a time and use it in a pinch",
+  "Deepest run per mode, fastest 100 m splits and eight medals"
+ ]
+}

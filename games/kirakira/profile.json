@@ -1,0 +1,20 @@
+{"id": "KIRAKIRA", "name": "Kirby no KiraKira Kids (J, NP)", "platform": "SNES", "gameIds": ["035265BF"], "dataPoints": [
+  {"id": "chk", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E8914"}},
+  {"id": "chk2", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E891C"}},
+  {"id": "live", "type": "u8", "size": 1, "addresses": {"default": "0x7E09B8"}},
+  {"id": "game", "type": "u8", "size": 1, "addresses": {"default": "0x7E0A10"}},
+  {"id": "mode", "type": "u8", "size": 1, "addresses": {"default": "0x7E095E"}},
+  {"id": "na", "type": "u8", "size": 1, "addresses": {"default": "0x7E8926"}},
+  {"id": "nb", "type": "u8", "size": 1, "addresses": {"default": "0x7E8928"}},
+  {"id": "star", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E892E"}},
+  {"id": "a", "type": "u8", "size": 1, "addresses": {"default": "0x7E8936"}},
+  {"id": "b", "type": "u8", "size": 1, "addresses": {"default": "0x7E8938"}},
+  {"id": "rot", "type": "u8", "size": 1, "addresses": {"default": "0x7E893B"}},
+  {"id": "ax", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E893C"}},
+  {"id": "ay", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E893E"}},
+  {"id": "bx", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E8940"}},
+  {"id": "by", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E8942"}},
+  {"id": "ch", "type": "u8", "size": 1, "addresses": {"default": "0x7E895C"}},
+  {"id": "cnt", "type": "u8", "size": 1, "addresses": {"default": "0x7E8978"}},
+  {"id": "field", "type": "bytes", "size": 144, "addresses": {"default": "0x7E89A0"}}
+]}

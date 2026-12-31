@@ -1,0 +1,18 @@
+{"id": "KIRBY3", "name": "Hoshi no Kirby 3 (J)", "platform": "SNES", "gameIds": ["43373AEE"], "dataPoints": [
+  {"id": "w", "type": "u16_le", "size": 2, "addresses": {"default": "0x4003659"}},
+  {"id": "ph", "type": "u16_le", "size": 2, "addresses": {"default": "0x4003663"}},
+  {"id": "listp", "type": "u16_le", "size": 2, "addresses": {"default": "0x4003653"}},
+  {"id": "listb", "type": "u16_le", "size": 2, "addresses": {"default": "0x4003655"}},
+  {"id": "doorp", "type": "u16_le", "size": 2, "addresses": {"default": "0x4003649"}},
+  {"id": "doorb", "type": "u16_le", "size": 2, "addresses": {"default": "0x400364B"}},
+  {"id": "x", "type": "u16_le", "size": 2, "addresses": {"default": "0x4001A22"}},
+  {"id": "y", "type": "u16_le", "size": 2, "addresses": {"default": "0x4001AA2"}},
+  {"id": "hp", "type": "u16_le", "size": 2, "addresses": {"default": "0x40039D1"}},
+  {"id": "lives", "type": "u16_le", "size": 2, "addresses": {"default": "0x40039CF"}},
+  {"id": "ab", "type": "u16_le", "size": 2, "addresses": {"default": "0x40054A9"}},
+  {"id": "wld", "type": "u16_le", "size": 2, "addresses": {"default": "0x40053CF"}},
+  {"id": "stg", "type": "u16_le", "size": 2, "addresses": {"default": "0x40053D3"}},
+  {"id": "bright", "type": "u8", "size": 1, "addresses": {"default": "0x6000000"}},
+  {"id": "sc", "type": "u8", "size": 1, "addresses": {"default": "0x6000007"}},
+  {"id": "sc2", "type": "u8", "size": 1, "addresses": {"default": "0x6000008"}}
+]}

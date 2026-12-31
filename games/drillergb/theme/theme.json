@@ -1,0 +1,16 @@
+{
+ "id": "DrillerGbDS",
+ "type": "theme",
+ "targetProfileId": "DRILLERGB",
+ "targetConsole": "GB",
+ "screenTarget": "secondary",
+ "interval": 4,
+ "hideOverlay": true,
+ "meta": {
+  "name": "ミスタードリラー 2画面",
+  "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+  "version": "0.1.0",
+  "description": "ほる前に，上が落ちてくるかが分かる．エアカプセルへの道，ボンベ",
+  "minAppVersion": 1
+ }
+}

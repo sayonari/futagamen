@@ -1,0 +1,29 @@
+{
+ "id": "sailorgb",
+ "system": "gb",
+ "title": "美少女戦士セーラームーン",
+ "rom": "sailorgb.gb",
+ "crc": "C2763E73",
+ "profileId": "SAILORGB",
+ "themeId": "SailorGbDS",
+ "titleEn": "Sailor Moon (Game Boy)",
+ "kana": "びしょうじょせんしせーらーむーん",
+ "kind": "act",
+ "writes": true,
+ "highlight": "町も学校も全体図に．扉の行き先が小さな絵で見え，「つぎは どこ？」を押すと行く所への道が光る",
+ "highlightEn": "Whole maps of the town and school, a small picture of where each door leads, and a button that lights the way to your next goal",
+ "features": [
+  "場面の全体図と，扉ひとつひとつの行き先の絵．「つぎは どこ？」で道案内",
+  "変身してからは，この先の敵と，かべに かくれた道具の場所，番人の体力（キック あと何回）",
+  "聞いた話と おまじないを，顔の絵つきで自動でメモ．いつでも読みかえせる",
+  "ハンバーガーゲーム：いまの高さで うつと何 Kcal か．最高記録も残る",
+  "行ったステージから はじめる（押した時だけ）"
+ ],
+ "featuresEn": [
+  "Whole-area maps with a picture of where every door leads, and a guide to your next goal",
+  "As Sailor Moon: foes ahead, items hidden in the walls, and how many kicks the boss has left",
+  "Conversations and lucky charms are saved automatically with portraits",
+  "Burger game: how many Kcal a shot from this height scores, plus your best",
+  "Start from any stage you have reached (only when you ask)"
+ ]
+}

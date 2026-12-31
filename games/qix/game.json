@@ -1,0 +1,27 @@
+{
+ "id": "qix",
+ "system": "gb",
+ "title": "クイックス",
+ "rom": "qix.gb",
+ "crc": "9185E89E",
+ "profileId": "QIXGB",
+ "themeId": "QixDS",
+ "titleEn": "Qix",
+ "kana": "くいっくす",
+ "kind": "puz",
+ "writes": false,
+ "highlight": "線を引く前に，何％ 取れるかが見える",
+ "highlightEn": "See what percentage a cut will claim before you draw it",
+ "features": [
+  "いまの場所から まっすぐ線をのばすと，何％ 取れて，やく何秒かかるか",
+  "どちら側が陣地になるかを，盤に重ねて見せる（クイックスのいる側で変わる）",
+  "目標までの残りと，クイックス・火花の近さ",
+  "1 回で取った いちばん広い陣地，最高の点，さいきんの成績"
+ ],
+ "featuresEn": [
+  "Shows the percentage and rough time of a straight cut from where you are",
+  "Paints which side becomes yours, following the Qix as it moves",
+  "Progress to the target, and how close the Qix and Sparx are",
+  "Biggest single cut, high score and recent results"
+ ]
+}

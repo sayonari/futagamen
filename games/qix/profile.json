@@ -1,0 +1,21 @@
+{
+ "id": "QIXGB",
+ "name": "Qix (GB)",
+ "platform": "GB",
+ "gameIds": [
+  "9185E89E"
+ ],
+ "dataPoints": [
+  { "id": "m0", "type": "bytes", "size": 4, "addresses": { "default": "0x1001800" } },
+  { "id": "pct", "type": "u8", "size": 1, "addresses": { "default": "0xC640" } },
+  { "id": "goal", "type": "u8", "size": 1, "addresses": { "default": "0xC462" } },
+  { "id": "left", "type": "u8", "size": 1, "addresses": { "default": "0xC642" } },
+  { "id": "px", "type": "u8", "size": 1, "addresses": { "default": "0xC2BF" } },
+  { "id": "py", "type": "u8", "size": 1, "addresses": { "default": "0xC2BE" } },
+  { "id": "draw", "type": "u8", "size": 1, "addresses": { "default": "0xC2C2" } },
+  { "id": "qx", "type": "u8", "size": 1, "addresses": { "default": "0xC2EC" } },
+  { "id": "qy", "type": "u8", "size": 1, "addresses": { "default": "0xC2ED" } },
+  { "id": "sc", "type": "bytes", "size": 2, "addresses": { "default": "0xC522" } },
+  { "id": "oam", "type": "bytes", "size": 48, "addresses": { "default": "0xC000" } }
+ ]
+}

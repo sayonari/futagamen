@@ -1,0 +1,29 @@
+{
+ "id": "yoshi",
+ "system": "sfc",
+ "title": "ヨッシーアイランド",
+ "rom": "yoshi.smc",
+ "crc": "F1063FAD",
+ "profileId": "YOSHIISLAND",
+ "themeId": "YoshiDS",
+ "titleEn": "Yoshi's Island",
+ "kana": "よっしーあいらんど",
+ "kind": "act",
+ "writes": true,
+ "highlight": "赤コインと花の場所がわかるコースの全体図",
+ "highlightEn": "Whole-course map showing red coins and flowers",
+ "features": [
+  "コースの全体図（赤コイン・花・中間の輪・扉の印つき．赤コインはかくせる）",
+  "部屋ごとの，花と赤コインの残り",
+  "はさんだ所から また始められる しおり",
+  "たまごの休みどころと，スターの貯金",
+  "コースごとの最高てんすうの表"
+ ],
+ "featuresEn": [
+  "Whole-course map with red coins, flowers, middle rings and doors (red coins can be hidden)",
+  "Flowers and red coins left in each room",
+  "Marks you can return to in the same course",
+  "Rest stop for eggs and a star bank",
+  "Best score table for every course"
+ ]
+}

@@ -16,7 +16,8 @@ globalThis.addEventListener = () => {};
 globalThis.innerWidth = 320; globalThis.innerHeight = 240;
 globalThis.setInterval = () => 0;
 globalThis.Image = class { set src(v) { setImmediate(() => this.onload && this.onload()); } get width() { return 128; } get height() { return 24; } };
-globalThis.emulink = { write: (a, n, v) => out.push([a, v]), log: () => {} };
+let mem = {};      // {"mem":{"番地（10進）":"base64"}} を流すと，DS.read がそこから答える
+globalThis.emulink = { write: (a, n, v) => out.push([a, v]), log: () => {}, peek: (a, n) => { for (const k in mem) { const b = mem[k], o = a - k; if (o >= 0 && o + n <= b.length) return b.subarray(o, o + n).toString("base64"); } return ""; } };
 let seed = +(process.argv[4] || 1) >>> 0;        // 試験を再現できるように乱数を固定する
 Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 // index.html に並んでいる script を順に読む（無ければ ds.js と app.js）
@@ -28,7 +29,7 @@ for (const f of scripts) { (0, eval)(fs.readFileSync(path.join(dir, f), "utf8"))
 setTimeout(() => {
   const rl = readline.createInterface({ input: process.stdin });
   rl.on("line", (line) => {
-    const m = JSON.parse(line); out = [];
+    const m = JSON.parse(line); out = []; if (m.mem) for (const k in m.mem) mem[k] = Buffer.from(m.mem[k], "base64");
     if (m.v) { window.updateData(Buffer.from(JSON.stringify({ values: m.v, isConnected: true })).toString("base64"), false); DS.redraw(); }
     if (m.tap) down({ clientX: m.tap[0], clientY: m.tap[1], preventDefault() {} });
     process.stdout.write(JSON.stringify({ w: out, dbg: DS.dbg ? DS.dbg() : null, err: DS.err || null, missing: wantLang ? Object.keys(DS.missing) : undefined, store: m.store ? Object.fromEntries(Object.entries(store).map(([k, v]) => [k.replace(/^us:/, ""), v])) : undefined }) + "\n");

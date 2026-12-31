@@ -1,0 +1,16 @@
+{
+ "id": "DrMarioGbDS",
+ "type": "theme",
+ "targetProfileId": "DRMARIOGB",
+ "targetConsole": "GB",
+ "screenTarget": "secondary",
+ "interval": 4,
+ "hideOverlay": true,
+ "meta": {
+  "name": "ドクターマリオ（ゲームボーイ） 2画面",
+  "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+  "version": "0.1.0",
+  "description": "ホールドと 6 つ先までの さきよみ，しょほうせん，ぜんめつ もんだい 100 問",
+  "minAppVersion": 1
+ }
+}

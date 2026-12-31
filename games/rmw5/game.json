@@ -1,0 +1,27 @@
+{
+ "id": "rmw5",
+ "system": "gb",
+ "title": "ロックマンワールド5",
+ "rom": "rmw5.gb",
+ "crc": "EEABD3C6",
+ "profileId": "RMW5",
+ "themeId": "Rmw5DS",
+ "titleEn": "Rockman World 5",
+ "kana": "ろっくまんわーるど5",
+ "kind": "act",
+ "writes": true,
+ "highlight": "武器をさわって持ち替え．いまのボスに効く武器が「×3」と光る",
+ "highlightEn": "Touch a weapon to equip it, with what works on the boss lit up",
+ "features": [
+  "面の全体図を ボスの部屋まで（みちのり／ちかく）",
+  "E缶・Pチップ・クリスタルの場所，E缶は下画面からも使える",
+  "13 種類の武器をさわって持ち替え．ボスに何倍効くか，あと何発かも分かる",
+  "パスワードの画面を自動で写して 4 つまで残す"
+ ],
+ "featuresEn": [
+  "Whole-stage maps all the way to the boss room",
+  "Where E-Tanks, P-chips and crystals are; use an E-Tank from the lower screen",
+  "Touch any of the weapons to equip it, with damage and hits to go",
+  "Password screens are copied automatically (last 4)"
+ ]
+}

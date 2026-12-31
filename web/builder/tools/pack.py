@@ -29,6 +29,17 @@ def needs(gid, steps):
     return seen
 
 
+def borrow(gid, mods):
+    """部品を借りているゲーム（スクリプトの中に名前が出てくる，ほかのゲーム）と，写し（リンク）の元"""
+    d = os.path.join(R, "games", gid); out = []
+    for m in mods:
+        for n in ast.walk(ast.parse(read("games", gid, m + ".py"))):
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) and n.value != gid and os.path.exists(os.path.join(R, "games", n.value, "game.json")) and "/" not in n.value and n.value and gamelib.game(n.value).get("system", "fc") != "fc": out.append(n.value)
+        o = os.path.basename(os.path.dirname(os.path.realpath(os.path.join(d, m + ".py"))))
+        if o != gid: out.append(o)
+    return sorted(set(out))
+
+
 def e2elib(src):
     """rockman3〜6 の部品が使うのは nes_at だけ．残り（Chrome を起こす試験の台）は落とす"""
     t = ast.parse(src); f = next(n for n in t.body if isinstance(n, ast.FunctionDef) and n.name == "nes_at")
@@ -45,17 +56,19 @@ def slim(src):
 
 def main():
     pack_app.APP = tempfile.mkdtemp(); os.makedirs(os.path.join(pack_app.APP, "packs")); st = {s["id"]: s for s in json.load(open(os.path.join(R, "docs", "status.json")))}      # entry() の写し先を一時フォルダへ
-    z = {"tools/gamelib.py": read("tools", "gamelib.py"), "tools/build.py": read("tools", "build.py"), "tools/usver.py": read("tools", "usver.py"), "tools/nesrun.py": open(os.path.join(HERE, "py", "nesrun.py"), encoding="utf-8").read(), "tools/webctypes.py": open(os.path.join(HERE, "py", "webctypes.py"), encoding="utf-8").read(), "lib/ds.js": ""}      # ds.js は素材ではないので空でよい
+    z = {"tools/gamelib.py": read("tools", "gamelib.py"), "tools/build.py": pack_app.material(os.path.join(R, "tools", "build.py")).decode(), "tools/retro.py": read("tools", "retro.py"), "tools/usver.py": read("tools", "usver.py"), "tools/nesrun.py": open(os.path.join(HERE, "py", "nesrun.py"), encoding="utf-8").read(), "tools/webctypes.py": open(os.path.join(HERE, "py", "webctypes.py"), encoding="utf-8").read(), "lib/ds.js": ""}      # ds.js は素材ではないので空でよい
     ix = {}
     for gid in gamelib.games():
         d = os.path.join(R, "games", gid); e, g = pack_app.entry(d, gid, st.get(gid, {}))
         if not e["builds"]: continue
-        ix[gid] = {"title": e["title"], "crc": g["crc"].upper(), "build": e["build"], "steps": e["steps"] or [], "frames": e["frames"] or 0, "rom": e["rom"], "dist": e["dist"]}
-        for m in needs(gid, ix[gid]["steps"]):
+        ix[gid] = {"title": e["title"], "crc": g["crc"].upper(), "build": e["build"], "steps": e["steps"] or [], "frames": e["frames"] or 0, "rom": e["rom"], "dist": e["dist"], **({"sys": e["system"]} if "system" in e else {})}
+        mods = needs(gid, ix[gid]["steps"]); lend = borrow(gid, mods) if "system" in e else []
+        if lend: ix[gid]["lend"] = lend
+        for m in mods:
             s = read("games", gid, m + ".py"); z["games/%s/%s.py" % (gid, m)] = e2elib(s) if m == "e2elib" else s
         v = pack_app.variant(e, gid, pack_app.APP)
         if v: ix[v["id"]] = {**ix[gid], "title": v["title"], "crc": v["crc"][0], "build": v["build"], "base": gid}
-        for f in ("game.json", "profile.json", "art.json", "us.json"):
+        for f in ("game.json", "profile.json", "art.json", "us.json", "recipe.json"):
             if os.path.exists(os.path.join(d, f)): z["games/%s/%s" % (gid, f)] = read("games", gid, f)
         lits = {n.value for n in ast.walk(ast.parse(read("games", gid, "build.py"))) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
         for f in os.listdir(os.path.join(d, "theme")):                # build がプログラム自体を読んで書きかえるゲーム（ninjaryu2）だけ，その js も

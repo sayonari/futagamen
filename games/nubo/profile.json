@@ -1,0 +1,19 @@
+{
+ "id": "NUBO",
+ "name": "Noobow",
+ "platform": "GB",
+ "gameIds": ["8BBCC8BB"],
+ "dataPoints": [
+  { "id": "st", "type": "u8", "size": 1, "addresses": { "default": "0xD4C0" } },
+  { "id": "ro", "type": "u8", "size": 1, "addresses": { "default": "0xD4C2" } },
+  { "id": "cx", "type": "u16_le", "size": 2, "addresses": { "default": "0xD4C3" } },
+  { "id": "cy", "type": "u16_le", "size": 2, "addresses": { "default": "0xD4C5" } },
+  { "id": "mx", "type": "u16_le", "size": 2, "addresses": { "default": "0xD4D2" } },
+  { "id": "my", "type": "u16_le", "size": 2, "addresses": { "default": "0xD4D4" } },
+  { "id": "sc", "type": "u8", "size": 1, "addresses": { "default": "0xFFA9" } },
+  { "id": "sb", "type": "u8", "size": 1, "addresses": { "default": "0xFFAA" } },
+  { "id": "sl", "type": "u8", "size": 1, "addresses": { "default": "0xD93D" } },
+  { "id": "ln", "type": "u8", "size": 1, "addresses": { "default": "0xD93E" } },
+  { "id": "lc", "type": "u8", "size": 1, "addresses": { "default": "0xFF40" } }
+ ]
+}

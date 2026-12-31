@@ -1,0 +1,27 @@
+{
+ "id": "penguinboy",
+ "system": "gb",
+ "title": "おさわがせ！ペンギンBOY",
+ "rom": "penguinboy.gb",
+ "crc": "54913227",
+ "profileId": "PENGUINBOY",
+ "themeId": "PenguinBoyDS",
+ "titleEn": "Amazing Penguin",
+ "kana": "おさわがせぺんぎんぼーい",
+ "kind": "act",
+ "writes": false,
+ "highlight": "パネルごとの「あと何こ」と，つぎに めくれる点",
+ "highlightEn": "Dots left on every panel, and which one to clear next",
+ "features": [
+  "部屋のパネルごとに，あと何この点で めくれるかを数字で見せる",
+  "いちばん早く めくれるパネルと，その近い点への矢印",
+  "敵までの近さ．近づくと赤で知らせる",
+  "部屋ごとの いちばん短い時間，いちばん先の部屋，最高の点"
+ ],
+ "featuresEn": [
+  "Numbers on each panel show how many dots it still needs",
+  "An arrow to the nearest dot of the quickest panel",
+  "How close the enemies are, turning red when one is near",
+  "Best time for every room, furthest room and high score"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "redarremer",
+ "system": "gb",
+ "title": "レッドアリーマー 魔界村外伝",
+ "rom": "redarremer.gb",
+ "crc": "AE0122AA",
+ "profileId": "REDARREMER",
+ "themeId": "RedArremerDS",
+ "titleEn": "Gargoyle's Quest",
+ "kana": "れっどありーまーまかいむらがいでん",
+ "kind": "act",
+ "writes": false,
+ "highlight": "魔界の全体図を本物の絵で．アクションの面は先の足場とトゲまで見え，聞いた話とパスワードは自動でメモに残る",
+ "highlightEn": "The demon realm's full maps in the game's own art, spikes and footholds ahead included, and every conversation and password saved as a note",
+ "features": [
+  "アクションの面も，歩く地図も，全体図に．ひろく・ちかくを切りかえられる",
+  "ちから：いのち，羽で飛べる残り，ジャンプ，ほのおの種類，たましい",
+  "メモ：ひとの話を絵のまま自動で控える．パスワードも残る．さわると「とっておく」"
+ ],
+ "featuresEn": [
+  "Full maps of both the action stages and the walking maps, with a wide and a close view",
+  "Your power: life, wing time left, jump, kinds of fire, souls",
+  "Notes: conversations are saved automatically as pictures, passwords too; tap one to keep it"
+ ]
+}

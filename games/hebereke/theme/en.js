@@ -1,0 +1,11 @@
+window.DS_EN = {
+  "たいせん": "Battle", "わざ": "Moves", "けいこ": "Practice", "きろく": "Record", "すごい へべれけ": "Sugoi Hebereke",
+  "へべ": "Hebe", "おう": "O-chan", "すけ": "Suke", "ぢぇに": "Jenny", "ぼぼ": "Bobo", "うつー": "Utsu", "ぺん": "Pen", "うにょ": "Unyo",
+  "のこり": "Time", "のこってる人 #": "# left", "けいこ中": "Practice", "やられた～": "Knocked out!", "とくいわざ！": "Special!", "{}の とくいわざ": "{}: specials", "とくいわざ #": "Special #", "出た！": "You did it!", "出した": "Landed", "#回": "x#", "まだ": "-", "？": "?",
+  "半円を まわして": "Half circle", "半円を まわして（すぐ）": "Half circle", "ぐるっと 1回転して": "Full circle", "行って 来い": "There and back", "ダッシュ中に": "While dashing", "ダッシュ中に（すぐ）": "Right as you dash", "おしっぱなし": "Hold it down", "走りだして すぐ": "Right as you start", "1びょう ためて はなす": "Hold 1 s, release", "2びょう ためて はなす": "Hold 2 s, release", "＋ボタン": "+ button",
+  "大わざ": "Super", "大わざ！！": "SUPER!!", "いま！": "Now!", "体力 1/4 から": "At 1/4 HP", "いまなら 大わざが 出せる！": "Your super move is ready!", "れんだ！": "Mash it!", "ためて 反対へ": "Hold, then reverse", "同じ向き 3回": "Same way x3", "1びょう おしてから 反対": "Hold 1 s, then the other way", "4びょう ためて はなす": "Hold 4 s, release", "6びょう ためて はなす": "Hold 6 s, release", "すばやく 5回": "5 quick taps", "1回転より 多めに": "A bit more than a full turn", "つづけて すばやく": "Quick taps in a row", "キック": "Kick", "同じ 向き 2回で ダッシュ": "Tap a way twice to dash",
+  "パンチ": "Punch", "キック（A も）": "Kick (A too)", "ジャンプ": "Jump", "同じ 向きを 2回 トントンで ダッシュ": "Tap the same way twice to dash", "たいせんが はじまると，みんなの 体力が 出るよ": "Everyone's health shows up when the match starts",
+  "時間を とめる": "Stop the clock", "のこり時間が 90 に もどり続けます": "The timer keeps going back to 90", "じぶんは たおれない": "I never fall", "体力が 半分を 切ると いっぱいに": "Refills whenever you drop below half", "大わざの けいこ": "Practice supers", "体力が 4分の1 で 止まり，大わざが 出せます": "Health stays at 1/4 so supers work",
+  "あいても たおれない": "Rivals never fall", "ずっと わざの けいこが できます": "Practice your moves as long as you like", "あいてを ヘトヘトに する": "Wear the rivals out", "つぎの 一発で やっつけられます．けいこの しあいは きろくに 入りません": "One more hit finishes them. Practice matches are not recorded",
+  "たいせんが はじまってから さわってね": "Start a match first", "けいこ中：この しあいは きろくに 入りません": "Practice: this match won't be recorded", "もとに もどしたよ": "Back to normal", "もう ヘトヘトです": "They are already worn out", "あいては ヘトヘト！ もう ひと息": "They're worn out! One more hit!", "ぜんぶで #勝 #敗": "Total: # wins, # losses", "#勝 #敗": "#W #L"
+};

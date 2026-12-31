@@ -1,0 +1,25 @@
+{
+ "id": "sml",
+ "system": "gb",
+ "title": "スーパーマリオランド",
+ "rom": "sml.gb",
+ "crc": "2C27EC70",
+ "profileId": "SML",
+ "themeId": "SmlDS",
+ "titleEn": "Super Mario Land",
+ "kana": "すーぱーまりおらんど",
+ "kind": "act",
+ "writes": true,
+ "highlight": "コースの全体図と，電源を切っても残る アイテムだな",
+ "highlightEn": "Whole-course maps and an item shelf that survives power-off",
+ "features": [
+  "コースの全体図．ブロックの中身，入れる土管，ミスした時に戻る所",
+  "キノコ・フラワー・スター・マリオの数を たなに しまって，好きな時に使える",
+  "行ったことのあるコースから始められる（12 コースの絵つき）"
+ ],
+ "featuresEn": [
+  "Whole-course map with block contents, usable pipes and restart points",
+  "Bank Mushrooms, Flowers, Stars and lives, then use them any time",
+  "Begin from any course you have reached, picked from 12 moving pictures"
+ ]
+}

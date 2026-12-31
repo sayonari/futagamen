@@ -1,0 +1,29 @@
+{
+ "id": "popndis",
+ "system": "gb",
+ "title": "ポップンミュージックGB ディズニーチューンズ",
+ "rom": "popndis.gbc",
+ "crc": "48C3C6EF",
+ "profileId": "POPNDIS",
+ "themeId": "PopndisDS",
+ "titleEn": "Pop'n Music GB Disney Tunes",
+ "kana": "ぽっぷんみゅーじっくでぃずにーちゅーんず",
+ "kind": "etc",
+ "writes": true,
+ "highlight": "5秒 先の音符が見える．ボタンを減らして片手ずつ練習",
+ "highlightEn": "Read five seconds ahead, and practise one hand at a time",
+ "features": [
+  "上の画面に まだ出ていない音符を，5秒 先まで見せる",
+  "曲の全体の山と，いまの正確さ・自分のいちばんとの差",
+  "1曲ぶんの譜面を1枚に．よく間違える所に色が付く",
+  "曲ごとの いちばん良い正確さ・つながりを残す",
+  "ボタンごとに音符を休ませて，片手ずつ練習できる"
+ ],
+ "featuresEn": [
+  "See notes up to five seconds ahead, long before the top screen",
+  "The shape of the whole song, live accuracy and your gap to your best",
+  "A full sheet of every song, coloured where you slip most",
+  "Keeps your best accuracy and combo for each song",
+  "Rest any button's notes and practise one hand at a time"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "qbillion",
+ "system": "gb",
+ "title": "Ｑビリオン",
+ "rom": "qbillion.gb",
+ "crc": "979ED154",
+ "profileId": "QBILLION",
+ "themeId": "QBillionDS",
+ "titleEn": "Q Billion",
+ "kana": "きゅーびりおん",
+ "kind": "puz",
+ "writes": false,
+ "highlight": "答えまで計算するヒントと，何度でも もどせる ためし盤",
+ "highlightEn": "Hints that work out a full solution, plus a try-out board with undo",
+ "features": [
+  "いまの盤を積み木で．どの山を どちらへ押せるかが見える",
+  "ヒント：終わりまでの手順を計算して，つぎの 1 手と残りの手数を出す（押した時だけ）",
+  "ためす：いまの盤を写して，自由に押してみる．もどすのも やり直しも自由",
+  "面ごとの いちばん少ない手数を残す"
+ ],
+ "featuresEn": [
+  "Your board as building blocks, with arrows for every legal push",
+  "Hint: works out a full solution and shows the next push, only when you ask",
+  "Try board: copy the position, push freely, undo and restart at will",
+  "Keeps your fewest pushes for each stage"
+ ]
+}

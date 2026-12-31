@@ -1,0 +1,31 @@
+{
+ "id": "KIRBYGB",
+ "name": "Hoshi no Kirby (V1.1)",
+ "platform": "GB",
+ "gameIds": [
+  "04342C83"
+ ],
+ "dataPoints": [
+  { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0xD03B" } },
+  { "id": "roomno", "type": "u8", "size": 1, "addresses": { "default": "0xD03E" } },
+  { "id": "rw", "type": "u8", "size": 1, "addresses": { "default": "0xD03F" } },
+  { "id": "rh", "type": "u8", "size": 1, "addresses": { "default": "0xD040" } },
+  { "id": "bx", "type": "u8", "size": 1, "addresses": { "default": "0xD051" } },
+  { "id": "by", "type": "u8", "size": 1, "addresses": { "default": "0xD052" } },
+  { "id": "scx", "type": "u8", "size": 1, "addresses": { "default": "0xFF43" } },
+  { "id": "scy", "type": "u8", "size": 1, "addresses": { "default": "0xFF42" } },
+  { "id": "kx", "type": "u8", "size": 1, "addresses": { "default": "0xD05C" } },
+  { "id": "ky", "type": "u8", "size": 1, "addresses": { "default": "0xD05D" } },
+  { "id": "hp", "type": "u8", "size": 1, "addresses": { "default": "0xD086" } },
+  { "id": "hpmax", "type": "u8", "size": 1, "addresses": { "default": "0xD087" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0xD089" } },
+  { "id": "boss", "type": "u8", "size": 1, "addresses": { "default": "0xD093" } },
+  { "id": "s0", "type": "u8", "size": 1, "addresses": { "default": "0xD06F" } },
+  { "id": "s1", "type": "u8", "size": 1, "addresses": { "default": "0xD070" } },
+  { "id": "s2", "type": "u8", "size": 1, "addresses": { "default": "0xD071" } },
+  { "id": "s3", "type": "u8", "size": 1, "addresses": { "default": "0xD072" } },
+  { "id": "s4", "type": "u8", "size": 1, "addresses": { "default": "0xD073" } },
+  { "id": "lcdc", "type": "u8", "size": 1, "addresses": { "default": "0xFF40" } },
+  { "id": "bgp", "type": "u8", "size": 1, "addresses": { "default": "0xFF47" } }
+ ]
+}

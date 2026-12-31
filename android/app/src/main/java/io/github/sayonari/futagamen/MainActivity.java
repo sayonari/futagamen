@@ -142,10 +142,10 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
     private final class GameView extends SurfaceView implements SurfaceHolder.Callback {
         GameView(Context c) { super(c); getHolder().addCallback(this); getHolder().setFormat(PixelFormat.RGBX_8888); }
         @Override protected void onMeasure(int ws, int hs) {
-            int w = MeasureSpec.getSize(ws), h = MeasureSpec.getSize(hs); String fit = set("aspect", "square");
-            double par = fit.equals("tv") ? 8 / 7.0 : 1; int k = (int) Math.min(w / (256 * par), h / 240.0);
-            double s = k < 1 || set("scale", "int").equals("full") ? Math.min(w / (256 * par), h / 240.0) : k;
-            setMeasuredDimension((int) Math.round(256 * par * s), (int) Math.round(240 * s));
+            int w = MeasureSpec.getSize(ws), h = MeasureSpec.getSize(hs); String fit = set("aspect", "square"); boolean gb = cur != null && cur.sys.equals("gb"); int pw = gb ? 160 : 256, ph = gb ? 144 : 240;      // ゲームボーイは 160×144 だけを大きく映す（画素は正方形）
+            double par = fit.equals("tv") && !gb ? 8 / 7.0 : 1; int k = (int) Math.min(w / (pw * par), h / (double) ph);
+            double s = k < 1 || set("scale", "int").equals("full") ? Math.min(w / (pw * par), h / (double) ph) : k;
+            setMeasuredDimension((int) Math.round(pw * par * s), (int) Math.round(ph * s));
         }
         @Override public void surfaceCreated(SurfaceHolder h) {}
         @Override public void surfaceChanged(SurfaceHolder h, int f, int w, int hh) { if (this == game) Core.setSurface(h.getSurface(), look()); }
@@ -161,8 +161,8 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
             String err = null; boolean lost = false, fixed = false; byte[] rom = lib.rom(g); byte[] st = cont && rom != null ? lib.getState(g, 0) : null;
             if (rom == null) err = "badrom";
             else {
-                File rf = lib.local("rom/game.nes"), sd = lib.saveDir(g); sd.mkdirs(); lib.stateDir(g).mkdirs(); fixed = lib.keepOld(g);      // 電池保存は saveDir/game.sav などにコアが書く
-                if (!Library.write(rf, rom)) err = "nospace"; else if (!Core.load(ses, rf.getPath(), sd.getPath())) err = "cantrun";
+                File rf = lib.local("rom/game." + g.sys), sd = lib.saveDir(g); sd.mkdirs(); lib.stateDir(g).mkdirs(); fixed = lib.keepOld(g);      // 電池保存は saveDir/game.sav などにコアが書く
+                if (!Library.write(rf, rom)) err = "nospace"; else if (!Core.load(ses, rf.getPath(), sd.getPath(), Library.coreLib(g.sys))) err = "cantrun";
                 else if (st != null && !Core.loadState(st)) lost = true; else if (cont && st == null && lib.stateFile(g, 0).exists()) lost = true;
                 if (lost) { File f = lib.stateFile(g, 0); f.renameTo(new File(f.getPath() + ".bad")); }      // 読めなかった続きは消さずに控える
             }
@@ -171,7 +171,7 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
     }
     private void begin(Library.Game g) {
         builder.enable(false); cur = g; mode = PLAY; clearInput(); lib.sp.edit().putLong("last." + g.id, System.currentTimeMillis()).apply(); playStart = lastSave = SystemClock.elapsedRealtime();
-        openPanel(); show(); volume(); if (resumed) Core.setPaused(false); ui.removeCallbacks(shot); ui.postDelayed(shot, 12000);
+        openPanel(); show(); game.requestLayout(); volume(); if (resumed) Core.setPaused(false); ui.removeCallbacks(shot); ui.postDelayed(shot, 12000);
     }
     private boolean ja() { String l = set("lang", "auto"); return l.equals("auto") ? Locale.getDefault().getLanguage().equals("ja") : l.equals("ja"); }
     private void toast(String k) {
@@ -191,6 +191,7 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
     private final Runnable shot = new Runnable() { public void run() { Library.Game g = cur; if (g != null) { int[] px = Core.frame(); io.execute(() -> { File f = new File(lib.stateDir(g), "shot.png"); if (!f.exists()) { lib.putShot(f, px); ui.post(MainActivity.this::refreshList); } }); } } };
     private void openPanel() {
         int[] r = new int[cur.points.size() * 2]; for (int i = 0; i < cur.points.size(); i++) { r[i * 2] = cur.points.get(i).addr; r[i * 2 + 1] = cur.points.get(i).size; }
+        if (!cur.sys.equals("nes") && !lib.ready(cur)) { ranges = r; first = true; sentFrame = -1; newPanel(panel.getContext()); panel.go("ui/sys.html?id=" + cur.id); return; }      // 専用の下画面が無い，ファミコン以外のゲーム：共通の情報の画面（自動地図は使えない）
         if (!lib.ready(cur)) { String mf = new File(lib.stateDir(cur), "automap.bin").getPath(); io.execute(() -> Core.automapOn(mf)); }      // 専用の下画面が無いゲームは，歩いた所を地図にする
         ranges = r; first = true; sentFrame = -1; newPanel(panel.getContext()); panel.go(lib.ready(cur) ? "t/" + cur.id + "/index.html" : "ui/any.html?id=" + cur.id + ("none".equals(cur.info.optString("map")) ? "&map=none" : ""));
     }
@@ -257,9 +258,10 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
         @JavascriptInterface public void writes(String json) { if (json == null || json.length() > 1 << 20) return; try { JSONArray a = new JSONArray(json); int[] l = new int[a.length() * 2]; for (int i = 0; i < a.length(); i++) { JSONArray w = a.getJSONArray(i); l[i * 2] = w.getInt(0); l[i * 2 + 1] = w.getInt(1); } Core.poke(ses, l); } catch (JSONException e) { Log.w("futagamen", "writes " + e); } }
         @JavascriptInterface public void press(int mask, int frames) { Core.press(ses, mask, Math.max(1, Math.min(600, frames))); }
         @JavascriptInterface public void pad(int mask) { ui.post(() -> { if (ses != session) return; touchMask = mask; Core.setPad(0, keyMask | axisMask | touchMask); }); }      // 画面上のボタン（押している間）
-        @JavascriptInterface public String peek(int addr, int len) { if (ses != session) return ""; return Base64.encodeToString(Core.peek(new int[]{addr, Math.max(1, Math.min(0x4000, len))}), Base64.NO_WRAP); }
+        @JavascriptInterface public String peek(int addr, int len) { if (ses != session) return ""; return Base64.encodeToString(Core.peek(new int[]{addr, Math.max(1, Math.min(0x10000, len))}), Base64.NO_WRAP); }
         @JavascriptInterface public String automap(int full) { if (ses != session) return ""; byte[] b = Core.automap(full != 0); return b == null ? "" : Base64.encodeToString(b, Base64.NO_WRAP); }      // 自動地図の，前回から変わった所（lib/automap/README.md）
         @JavascriptInterface public void automapDo(int op, int id) { if (ses == session) Core.automapDo(op, id); }
+        @JavascriptInterface public String info() { Library.Game g = cur; if (ses != session || g == null) return "{}"; try { return new JSONObject(g.facts.toString()).put("sys", g.sys).put("name", g.title).put("crc", g.crc).put("soon", g.theme).toString(); } catch (JSONException e) { return "{}"; } }      // ROM の見出しから分かること（ui/sys.html）
         @JavascriptInterface public String lang() { return ja() ? "ja" : "en"; }
         @JavascriptInterface public void buzz(int ms) { vibrate(ms); }
         @JavascriptInterface public void log(String s) { Log.i("futagamen.js", s); }
@@ -325,6 +327,9 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
         return null;
     }
     private static int bit(String n) { switch (n) { case "a": case "a2": return A; case "b": case "b2": return B; case "start": return START; case "select": return SELECT; case "up": return UP; case "down": return DOWN; case "left": return LEFT; case "right": return RIGHT; } return 0; }
+    /** スーパーファミコンは X・Y・L・R も使う（値は libretro のボタン番号のビット）．ほかの機種は今までどおり X→A，Y→B */
+    private boolean sfc() { Library.Game g = cur; return g != null && g.sys.equals("sfc"); }
+    private int bitNow(String n) { if (sfc()) switch (n) { case "b2": return 2; case "a2": return 512; case "l": return 1024; case "r": return 2048; } return bit(n); }
     @Override public boolean dispatchKeyEvent(KeyEvent e) { return key(e) || super.dispatchKeyEvent(e); }
     boolean key(KeyEvent e) {
         int c = e.getKeyCode(); if (KeyEvent.isGamepadButton(c) && e.isCanceled()) return true; boolean dn = e.getAction() == KeyEvent.ACTION_DOWN;
@@ -334,8 +339,8 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
         String n = nameOf(c); if (n == null) return false;
         if (n.equals("menu")) { if (dn && e.getRepeatCount() == 0) back(); return true; }
         if (mode == PLAY) {
-            if (n.equals("r")) { Core.setFast(dn); return true; }
-            int b = bit(n); keyMask = dn ? keyMask | b : keyMask & ~b; Core.setPad(0, keyMask | axisMask | touchMask); return true;
+            if (n.equals("r") && !sfc()) { Core.setFast(dn); return true; }
+            int b = bitNow(n); keyMask = dn ? keyMask | b : keyMask & ~b; Core.setPad(0, keyMask | axisMask | touchMask); return true;
         }
         if (dn) toMenu("key", "\"" + (n.equals("a2") ? "x" : n.equals("b2") ? "y" : n) + "\""); return true;
     }

@@ -1,0 +1,30 @@
+{
+ "id": "VSCOL",
+ "name": "VS Collection",
+ "platform": "SNES",
+ "gameIds": ["A9FCFD53"],
+ "dataPoints": [
+  { "id": "md", "type": "u8", "size": 1, "addresses": { "default": "0x6000005" } },
+  { "id": "r7", "type": "u8", "size": 1, "addresses": { "default": "0x6000007" } },
+  { "id": "e0", "type": "u8", "size": 1, "addresses": { "default": "0x7E1E0E" } },
+  { "id": "f0", "type": "u8", "size": 1, "addresses": { "default": "0x7E0F00" } },
+  { "id": "q0", "type": "u8", "size": 1, "addresses": { "default": "0x7E1050" } },
+  { "id": "rx0", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1090" } },
+  { "id": "ry0", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E10D0" } },
+  { "id": "e1", "type": "u8", "size": 1, "addresses": { "default": "0x7E1E10" } },
+  { "id": "f1", "type": "u8", "size": 1, "addresses": { "default": "0x7E0F02" } },
+  { "id": "q1", "type": "u8", "size": 1, "addresses": { "default": "0x7E1052" } },
+  { "id": "rx1", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1092" } },
+  { "id": "ry1", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E10D2" } },
+  { "id": "e2", "type": "u8", "size": 1, "addresses": { "default": "0x7E1E12" } },
+  { "id": "f2", "type": "u8", "size": 1, "addresses": { "default": "0x7E0F04" } },
+  { "id": "q2", "type": "u8", "size": 1, "addresses": { "default": "0x7E1054" } },
+  { "id": "rx2", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1094" } },
+  { "id": "ry2", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E10D4" } },
+  { "id": "e3", "type": "u8", "size": 1, "addresses": { "default": "0x7E1E14" } },
+  { "id": "f3", "type": "u8", "size": 1, "addresses": { "default": "0x7E0F06" } },
+  { "id": "q3", "type": "u8", "size": 1, "addresses": { "default": "0x7E1056" } },
+  { "id": "rx3", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1096" } },
+  { "id": "ry3", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E10D6" } }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "drmariogb",
+ "system": "gb",
+ "title": "ドクターマリオ（ゲームボーイ）",
+ "rom": "drmariogb.gb",
+ "crc": "10C98DD1",
+ "profileId": "DRMARIOGB",
+ "themeId": "DrMarioGbDS",
+ "titleEn": "Dr. Mario (Game Boy)",
+ "kana": "どくたーまりお",
+ "kind": "puz",
+ "writes": true,
+ "highlight": "ホールドと 6 つ先までの さきよみ，しょほうせん，ぜんめつ もんだい 100 問",
+ "highlightEn": "Hold, six-capsule look-ahead, prescriptions and 100 puzzles",
+ "features": [
+  "ウイルスごとに「あと何こ」で消えるか，いま落とすと何びき消えるかが見える",
+  "ホールド：落ちているカプセルと，しまってある 1 つを入れ替える",
+  "つぎの つぎ．「さきよみ」を入れると 6 つ先まで見える",
+  "しょほうせん：おすすめの置き場所（押した時だけ）",
+  "もんだい：決まった数のカプセルで全滅させる，自作の問題集 100 問",
+  "速さとレベルごとの，いちばん少ないカプセル数と時間．電源を切ると消える最高点も残す"
+ ],
+ "featuresEn": [
+  "See how many more pills each virus needs, and what a drop will clear",
+  "Hold: swap the falling capsule with a stored one",
+  "See upcoming capsules, up to six ahead with Look on",
+  "Prescription: a suggested spot, only when you ask",
+  "100 original puzzles: wipe out the viruses with a fixed set of capsules",
+  "Fewest capsules and best time by speed and level, plus the high score the cartridge forgets"
+ ]
+}

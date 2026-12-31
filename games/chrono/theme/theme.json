@@ -1,0 +1,2 @@
+{ "id": "ChronoDS", "type": "theme", "targetProfileId": "CHRONO", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "クロノ・トリガー 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "いまの場所の全体図と宝，敵のようす，連携技，冒険の年表を2画面目に表示する", "minAppVersion": 1 } }

@@ -1,0 +1,16 @@
+{
+ "id": "QBillionDS",
+ "type": "theme",
+ "targetProfileId": "QBILLION",
+ "targetConsole": "GB",
+ "screenTarget": "secondary",
+ "interval": 4,
+ "hideOverlay": true,
+ "meta": {
+  "name": "Ｑビリオン 2画面",
+  "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+  "version": "0.1.0",
+  "description": "答えまで計算するヒントと，何度でも もどせる ためし盤",
+  "minAppVersion": 1
+ }
+}

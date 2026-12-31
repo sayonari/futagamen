@@ -1,0 +1,29 @@
+{
+ "id": "kirbypin",
+ "system": "gb",
+ "title": "カービィのピンボール",
+ "rom": "kirbypin.gb",
+ "crc": "8B44FB7D",
+ "profileId": "KIRBYPIN",
+ "themeId": "KirbyPinDS",
+ "titleEn": "Kirby's Pinball Land",
+ "kana": "かーびぃのぴんぼーる",
+ "kind": "etc",
+ "writes": true,
+ "highlight": "玉の道すじと，フリッパーに来るまでの秒数．落ちそうなら「はねる」",
+ "highlightEn": "See the ball's path and flipper timing, and hop to save it",
+ "features": [
+  "玉がこれから通る道すじを，壁でのはね返りまで計算して見せる",
+  "左右どちらのフリッパーに，あと何秒で来るか．まんなかに落ちる時は赤で知らせる",
+  "はねる：落ちそうな玉を上へ打ち上げる（1 球に 3 回まで）",
+  "3 つの台×4 つの階の全体図．行った階の写真が入る",
+  "得点の上位，台ごとの最高，いちばん長くもった球"
+ ],
+ "featuresEn": [
+  "Shows where the ball will go, including bounces off the walls",
+  "Tells you which flipper it reaches and in how many seconds, and warns of a drain",
+  "Hop: knock a falling ball back up, three times per ball",
+  "A chart of three tables with four floors each, filled in with snapshots",
+  "Top scores, best by table and your longest-lived ball"
+ ]
+}

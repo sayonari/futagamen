@@ -1,0 +1,2 @@
+{ "id": "NuboDS", "type": "theme", "targetProfileId": "NUBO", "targetConsole": "GB", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "ぬ～ぼ～ 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "面の全体図と，あいことばの記録・自動の入力，行った面から始めるを2画面目に表示する", "minAppVersion": 1 } }

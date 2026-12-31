@@ -1,0 +1,27 @@
+{
+ "id": "rmw4",
+ "system": "gb",
+ "title": "ロックマンワールド4",
+ "rom": "rmw4.gb",
+ "crc": "16AEC559",
+ "profileId": "RMW4",
+ "themeId": "Rmw4DS",
+ "titleEn": "Rockman World 4",
+ "kana": "ろっくまんわーるど4",
+ "kind": "act",
+ "writes": true,
+ "highlight": "武器をさわって持ち替え．いまのボスに効く武器が「×3」と光る",
+ "highlightEn": "Touch a weapon to equip it, with what works on the boss lit up",
+ "features": [
+  "面の全体図を ボスの部屋まで（みちのり／ちかく）",
+  "E缶・Pチップ・プレートの場所，E缶は下画面からも使える",
+  "13 種類の武器をさわって持ち替え．ボスに何倍効くか，あと何発かも分かる",
+  "パスワードの画面を自動で写して 4 つまで残す"
+ ],
+ "featuresEn": [
+  "Whole-stage maps all the way to the boss room",
+  "Where E-Tanks, P-chips and plates are; use an E-Tank from the lower screen",
+  "Touch any of the weapons to equip it, with damage and hits to go",
+  "Password screens are copied automatically (last 4)"
+ ]
+}

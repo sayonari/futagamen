@@ -1,0 +1,35 @@
+{
+ "id": "CHOMAKAI",
+ "name": "Chohmakaimura (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "CF8A8DBA"
+ ],
+ "dataPoints": [
+  {"id": "idx", "type": "u8", "size": 1, "addresses": {"default": "0x7E028D"}},
+  {"id": "half", "type": "u8", "size": 1, "addresses": {"default": "0x7E028F"}},
+  {"id": "mode", "type": "u8", "size": 1, "addresses": {"default": "0x7E0278"}},
+  {"id": "x", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E045B"}},
+  {"id": "y", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E045E"}},
+  {"id": "face", "type": "u8", "size": 1, "addresses": {"default": "0x7E044A"}},
+  {"id": "cx", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E15DD"}},
+  {"id": "cy", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E15E1"}},
+  {"id": "cx1", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E1733"}},
+  {"id": "cy1", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E1737"}},
+  {"id": "arm", "type": "u8", "size": 1, "addresses": {"default": "0x7E14BA"}},
+  {"id": "wep", "type": "u8", "size": 1, "addresses": {"default": "0x7E14D3"}},
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x7E02A4"}},
+  {"id": "t0", "type": "u8", "size": 1, "addresses": {"default": "0x7E02A7"}},
+  {"id": "t1", "type": "u8", "size": 1, "addresses": {"default": "0x7E02A8"}},
+  {"id": "t2", "type": "u8", "size": 1, "addresses": {"default": "0x7E02A9"}},
+  {"id": "sw", "type": "u8", "size": 1, "addresses": {"default": "0x7E19E7"}},
+  {"id": "sh", "type": "u8", "size": 1, "addresses": {"default": "0x7E19E9"}},
+  {"id": "b0", "type": "u8", "size": 1, "addresses": {"default": "0x7E15E8"}},
+  {"id": "b1", "type": "u8", "size": 1, "addresses": {"default": "0x7E15EB"}},
+  {"id": "b2", "type": "u8", "size": 1, "addresses": {"default": "0x7E15EE"}},
+  {"id": "c0", "type": "u8", "size": 1, "addresses": {"default": "0x7E173E"}},
+  {"id": "c1", "type": "u8", "size": 1, "addresses": {"default": "0x7E1741"}},
+  {"id": "c2", "type": "u8", "size": 1, "addresses": {"default": "0x7E1744"}},
+  {"id": "live", "type": "u8", "size": 1, "addresses": {"default": "0x7E043C"}}
+ ]
+}

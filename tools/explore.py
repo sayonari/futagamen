@@ -11,10 +11,11 @@ from nesrun import Nes, ROOT
 
 def montage(frames, cols=6):
     rows = (len(frames) + cols - 1) // cols
-    sheet = np.zeros((rows * 240, cols * 256, 3), np.uint8)
+    H, W = max(f.shape[0] for f in frames), max(f.shape[1] for f in frames)      # ファミコン 240×256，スーパーファミコン 224×256（場面により横 512），ゲームボーイ 144×160
+    sheet = np.zeros((rows * H, cols * W, 3), np.uint8)
     for i, f in enumerate(frames):
         r, c = divmod(i, cols)
-        sheet[r*240:(r+1)*240, c*256:(c+1)*256] = f
+        sheet[r*H:r*H+f.shape[0], c*W:c*W+f.shape[1]] = f
     return Image.fromarray(sheet)
 
 def main():

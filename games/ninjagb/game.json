@@ -1,0 +1,27 @@
+{
+ "id": "ninjagb",
+ "system": "gb",
+ "title": "忍者龍剣伝GB",
+ "rom": "ninjagb.gb",
+ "crc": "D2BE3397",
+ "profileId": "NINJAGB",
+ "themeId": "NinjaGbDS",
+ "titleEn": "Ninja Gaiden Shadow (Game Boy)",
+ "kana": "にんじゃりゅうけんでんげーむぼーい",
+ "kind": "act",
+ "writes": true,
+ "highlight": "場面の全体図と，火の忍術をしまっておける ふくろ．行った場面から始められる",
+ "highlightEn": "Whole-scene maps, a pouch that banks your fire art, and a start from any scene you have reached",
+ "features": [
+  "いまの場面の全体図．曲がりくねった道も，先まで見える",
+  "忍術の玉をしまって，ボスの前で取り出す．体力が3もどる おにぎり",
+  "歩いた場面の絵巻．題名の画面でさわると，そこから始められる（5ステージ18場面）",
+  "ボスの体力と，あと何撃か"
+ ],
+ "featuresEn": [
+  "A map of the whole scene, including the winding parts ahead",
+  "Bank fire arts for the boss, plus rice balls that restore three health",
+  "A picture scroll of the scenes you walked; pick one on the title screen to start there",
+  "Boss health and how many hits are left"
+ ]
+}

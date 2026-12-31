@@ -1,0 +1,2 @@
+{ "id": "SpygbDS", "type": "theme", "targetProfileId": "SPYGB", "targetConsole": "GB", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "スパイvsスパイ 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "建物の見取り図・二人の居場所・品物の持ち主を2画面目に表示する", "minAppVersion": 1 } }

@@ -1,0 +1,27 @@
+{
+ "id": "smcol",
+ "system": "sfc",
+ "title": "スーパーマリオコレクション",
+ "rom": "smcol.smc",
+ "crc": "91B28D56",
+ "profileId": "SMCOL",
+ "themeId": "SmcolDS",
+ "titleEn": "Super Mario All-Stars",
+ "kana": "すーぱーまりおこれくしょん",
+ "kind": "act",
+ "writes": true,
+ "highlight": "4つの作品を見分けて，コースの全体図とブロックの中身",
+ "highlightEn": "Follows all four games with whole-course maps and hidden contents",
+ "features": [
+  "収録4作を自動で見分けて，コースの全体図と世界の地図",
+  "ブロックや草の中身（見えないブロック，どくキノコも）",
+  "強いときに取ったアイテムを しまえる棚（1・2）",
+  "マップの品物を コースの中で使う（3），ハートのびん（USA）"
+ ],
+ "featuresEn": [
+  "Whole-course and world maps for all four games",
+  "What blocks and grass hide, invisible blocks included",
+  "A shelf for spare items (SMB 1 and 2)",
+  "Use map items inside courses (SMB 3), a heart jar (USA)"
+ ]
+}

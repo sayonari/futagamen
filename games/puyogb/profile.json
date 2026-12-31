@@ -1,0 +1,27 @@
+{
+ "id": "PUYOGB",
+ "name": "Puyo Puyo (GB)",
+ "platform": "GB",
+ "gameIds": [
+  "9E372D13"
+ ],
+ "dataPoints": [
+  { "id": "hud", "type": "u8", "size": 1, "addresses": { "default": "0x1001828" } },
+  { "id": "hud2", "type": "u8", "size": 1, "addresses": { "default": "0x10018A1" } },
+  { "id": "on", "type": "u8", "size": 1, "addresses": { "default": "0xC8B2" } },
+  { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0xC1BE" } },
+  { "id": "pause", "type": "u8", "size": 1, "addresses": { "default": "0xC1E5" } },
+  { "id": "f1", "type": "bytes", "size": 136, "addresses": { "default": "0xC780" } },
+  { "id": "f2", "type": "bytes", "size": 136, "addresses": { "default": "0xCA40" } },
+  { "id": "q", "type": "bytes", "size": 128, "addresses": { "default": "0xCD00" } },
+  { "id": "ptr", "type": "u8", "size": 1, "addresses": { "default": "0xCE09" } },
+  { "id": "nx", "type": "bytes", "size": 2, "addresses": { "default": "0xC8CC" } },
+  { "id": "cols", "type": "u8", "size": 1, "addresses": { "default": "0xCE1D" } },
+  { "id": "p1", "type": "bytes", "size": 38, "addresses": { "default": "0xCE24" } },
+  { "id": "p2", "type": "bytes", "size": 38, "addresses": { "default": "0xCF24" } },
+  { "id": "sc", "type": "bytes", "size": 3, "addresses": { "default": "0xC8F3" } },
+  { "id": "chain", "type": "u8", "size": 1, "addresses": { "default": "0xC8D9" } },
+  { "id": "oj1", "type": "u8", "size": 1, "addresses": { "default": "0xC8C4" } },
+  { "id": "oj2", "type": "u8", "size": 1, "addresses": { "default": "0xCB84" } }
+ ]
+}

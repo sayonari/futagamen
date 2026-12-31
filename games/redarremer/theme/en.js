@@ -1,0 +1,3 @@
+/* 英語の辞書 */
+window.DS_EN = { "ちず": "Map", "ちから": "Power", "メモ": "Notes", "まかいを 歩く": "On foot", "アクション": "Action", "レッドアリーマー": "Gargoyle's Quest", "はね": "Wings", "地図を ひろげています…": "Unrolling the map…", "ゲームが はじまると，まかいの 全体図が ここに 出ます．": "Start the game and the map of the demon realm appears here.", "ちかく": "Close", "ひろく": "Wide", "みる": "view", "ゲームが はじまると わかります": "Shown once the game starts",
+  "いのち": "Life", "ジャンプ": "Jump", "ほのお": "Fire", "たましい": "Souls", "ずっと": "Endless", "#びょう": "# sec", "#しゅるい": "# kinds", "のこり #": "Lives #", "ひとの 話を，ここに 絵のまま 書きとめます．教えてもらった パスワードも のこります．": "What people tell you is noted here as a picture. Passwords are kept as well.", "とってある": "Kept", "とっておく": "Keep", "さわると のこしておけます（#つまで）": "Tap to keep a note (up to #)" };

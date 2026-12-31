@@ -1,0 +1,27 @@
+{
+ "id": "kirbygb2",
+ "system": "gb",
+ "title": "星のカービィ2",
+ "rom": "kirbygb2.gb",
+ "crc": "4BEDF22C",
+ "profileId": "KIRBYGB2",
+ "themeId": "KirbyGb2DS",
+ "titleEn": "Kirby's Dream Land 2",
+ "kana": "ほしのかーびぃ2",
+ "kind": "act",
+ "writes": true,
+ "highlight": "全ステージの部屋と扉のつながり．仲間，虹のしずく，能力をくれる敵の場所が分かる",
+ "highlightEn": "Every stage's rooms and linked doors, with friends, Rainbow Drops and ability enemies marked",
+ "features": [
+  "ステージの全体図．同じ番号の扉どうしがつながる．仲間の袋，虹のしずく，能力をくれる敵，回復，1UP も",
+  "のうりょくの棚．敵をほおばっている間にさわると，好きな能力になれる",
+  "虹のしずくの棚．まだのしずくは影で見え，さわると部屋までの扉の順番が分かる",
+  "押した時だけ効く「げんき まんたん」"
+ ],
+ "featuresEn": [
+  "Whole-stage maps with numbered door pairs, animal friends, Rainbow Drops, ability enemies, food and 1UPs",
+  "An ability shelf: touch one while your mouth is full to copy it",
+  "A Rainbow Drop shelf; touch a shadow to see which doors lead there",
+  "A refill button that works only when you press it"
+ ]
+}

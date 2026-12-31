@@ -1,0 +1,16 @@
+{
+  "id": "RedArremerDS",
+  "type": "theme",
+  "targetProfileId": "REDARREMER",
+  "targetConsole": "GB",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "レッドアリーマー 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "魔界の全体図，ちからの様子，話とパスワードの自動メモ",
+    "minAppVersion": 1
+  }
+}

@@ -1,0 +1,2 @@
+{ "id": "TobuDS", "type": "theme", "targetProfileId": "TOBU", "targetConsole": "GB", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "Tobu Tobu Girl 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "この先に出てくる敵・ランクの見こみ・記録を2画面目に表示する", "minAppVersion": 1 } }

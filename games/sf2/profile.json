@@ -1,0 +1,66 @@
+{
+ "id": "SF2",
+ "name": "Street Fighter 2 World Warrior (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "5556C5C9"
+ ],
+ "dataPoints": [
+  {
+   "id": "a",
+   "type": "bytes",
+   "size": 96,
+   "addresses": {
+    "default": "0x7E0C00"
+   }
+  },
+  {
+   "id": "am",
+   "type": "bytes",
+   "size": 128,
+   "addresses": {
+    "default": "0x7E0C80"
+   }
+  },
+  {
+   "id": "ac",
+   "type": "bytes",
+   "size": 48,
+   "addresses": {
+    "default": "0x7E0D80"
+   }
+  },
+  {
+   "id": "b",
+   "type": "bytes",
+   "size": 96,
+   "addresses": {
+    "default": "0x7E0E00"
+   }
+  },
+  {
+   "id": "bm",
+   "type": "bytes",
+   "size": 128,
+   "addresses": {
+    "default": "0x7E0E80"
+   }
+  },
+  {
+   "id": "bc",
+   "type": "bytes",
+   "size": 48,
+   "addresses": {
+    "default": "0x7E0F80"
+   }
+  },
+  {
+   "id": "time",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1AC8"
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "bomber5",
+ "system": "sfc",
+ "title": "スーパーボンバーマン5",
+ "rom": "bomber5.smc",
+ "crc": "4590AE9D",
+ "profileId": "BOMBER5",
+ "themeId": "Bomber5DS",
+ "titleEn": "Super Bomberman 5",
+ "kana": "すーぱーぼんばーまんふぁいぶ",
+ "kind": "act",
+ "writes": true,
+ "highlight": "火の届く範囲が見える地図と，かくれたアイテムの虫めがね",
+ "highlightEn": "A map that shows blast reach, and a lens for hidden items",
+ "features": [
+  "置いた爆弾の火がどこまで届くか，いま置いたらどうなるかを，本物の画面の上に色で表示",
+  "ブロックの下に残っているアイテムの数．場所は「虫めがね」を押した時だけ",
+  "ミスで消える リモコンやキックなどの力を，もどせる控え",
+  "アイテム20種の図鑑（ゲームの本物の絵）"
+ ],
+ "featuresEn": [
+  "See how far placed bombs will reach, and what happens if you drop one now",
+  "Count of items still under blocks; their spots only when you tap the lens",
+  "Get back remote, kick and other powers lost to a miss",
+  "An item book with the game's own art"
+ ]
+}

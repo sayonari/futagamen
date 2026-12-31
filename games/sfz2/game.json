@@ -1,0 +1,29 @@
+{
+ "id": "sfz2",
+ "system": "sfc",
+ "title": "ストリートファイターZERO2",
+ "rom": "sfz2.smc",
+ "crc": "7455A7CF",
+ "profileId": "SFZ2",
+ "themeId": "Sfz2DS",
+ "titleEn": "Street Fighter Zero 2",
+ "kana": "すとりーとふぁいたーぜろつー",
+ "kind": "fgt",
+ "writes": true,
+ "highlight": "18人の必殺技とスーパーコンボの出し方，本物の当たり判定",
+ "highlightEn": "Every special and Super Combo for 18 fighters, with real hitboxes",
+ "features": [
+  "攻撃の当たる所・やられる所・体の大きさを，本物の絵に重ねて表示",
+  "18人の必殺技とスーパーコンボの出し方．入力が進むと矢印が光り，出せた回数も数える",
+  "人物ごとに違う ピヨリにくさと，いまの たまり方",
+  "けいこ：相手を止める，体力と時間を戻す，つぎの一発でピヨる，ゲージをいつも満タンに",
+  "相手ごとの勝ち負けと，れんぞく技の番付"
+ ],
+ "featuresEn": [
+  "Attack, hurt and body boxes drawn over the real sprites",
+  "Specials and Super Combos for all 18; arrows light up as you enter them",
+  "Dizzy meters that know each fighter's own limit",
+  "Dojo: freeze the rival, refill health and time, one-hit dizzy, or a gauge that stays full",
+  "Win-loss record per opponent and a combo ranking"
+ ]
+}

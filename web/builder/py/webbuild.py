@@ -28,9 +28,9 @@ def reset():
     gc.collect()
 
 
-def setup(path, gid, rom_name, us=False):
+def setup(path, gid, rom_name, us=False, lend=""):
     """そのゲームに要る物だけを /work に広げる"""
-    os.chdir("/"); shutil.rmtree(W, ignore_errors=True); LOG.clear(); pre = ("tools/", "lib/", "games/%s/" % gid)
+    os.chdir("/"); shutil.rmtree(W, ignore_errors=True); LOG.clear(); pre = ("tools/", "lib/", "games/%s/" % gid, *("games/%s/" % x for x in lend.split()))      # lend＝部品を借りるゲーム
     for n, t in json.load(open(path, encoding="utf-8")).items():
         if n.startswith(pre):
             f = os.path.join(W, n); os.makedirs(os.path.dirname(f), exist_ok=True)

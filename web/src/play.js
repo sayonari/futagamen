@@ -1,7 +1,7 @@
 // 遊ぶ画面：コアの Worker，音，下画面，2つの窓，保存．GPLv3
 import * as S from "./store.js"; import * as B from "./lib.js"; import { Video, png } from "./video.js"; import { Input } from "./input.js";
 const { L } = B, $id = (x) => document.getElementById(x);
-const P = { g: null, crc: "", dir: "", ses: 0, mode: "home", paused: false, st: [0, 0, 0, 0, 0, 0, 0, 0], rec: {}, any: false, low: null, frame: null, hid: false };
+const P = { g: null, crc: "", dir: "", ses: 0, mode: "home", paused: false, st: [0, 0, 0, 0, 0, 0, 0, 0], rec: {}, any: false, w: 256, h: 240, low: null, frame: null, hid: false };
 export { P };
 let W = null, rq = 0, wait = {}, ready = null, video = null, ctx = null, node = null, gain = null, ui = null, busy = false, unlock = null, playAt = 0, recT = 0, wake = null, lastFast = false;
 
@@ -18,9 +18,9 @@ function crash(e) { console.error("core", e); const g = P.g; if (!g) return; P.g
 // ---- 保存 ----
 const bad = (e) => { console.warn("save", e); ui.toast("nosaveW"); return false; };
 async function keepBat(files, d = P.dir) { if (files) for (const f in files) await S.putFile(d, f, files[f]).catch(bad); }
-async function keepAuto(m) { const g = P.g, d = P.dir, crc = P.crc; if (!g) return false; let ok = true; if (m.files) await keepBat(m.files, d); if (m.map) await S.putFile(d, "automap.bin", m.map).catch(bad); if (m.data) { try { await S.putFile(d, "s0.st", S.packState(crc, m.data)); await S.putFile(d, "s0.png", await png(m.px)); B.markSaved(g); } catch (e) { ok = bad(e); } } else ok = false; const t = Date.now(); B.note(g, { played: (g.played || 0) + (P.paused ? 0 : (t - playAt) / 1000) }); playAt = t; return ok; }
+async function keepAuto(m) { const g = P.g, d = P.dir, crc = P.crc; if (!g) return false; let ok = true; if (m.files) await keepBat(m.files, d); if (m.map) await S.putFile(d, "automap.bin", m.map).catch(bad); if (m.data) { try { await S.putFile(d, "s0.st", S.packState(crc, m.data)); await S.putFile(d, "s0.png", await png(m.px, P.w, P.h)); B.markSaved(g); } catch (e) { ok = bad(e); } } else ok = false; const t = Date.now(); B.note(g, { played: (g.played || 0) + (P.paused ? 0 : (t - playAt) / 1000) }); playAt = t; return ok; }
 async function saveAll() { if (!P.g) return; keepRec(); const r = await ask({ t: "all" }); return keepAuto(r); }
-export async function saveSlot(n) { const g = P.g; const r = await ask({ t: "save" }); if (!r.data || P.g !== g) { ui.toast("nosaveW"); return false; } try { await S.putFile(P.dir, "s" + n + ".st", S.packState(P.crc, r.data)); await S.putFile(P.dir, "s" + n + ".png", await png(r.px)); return true; } catch (e) { return bad(e); } }
+export async function saveSlot(n) { const g = P.g; const r = await ask({ t: "save" }); if (!r.data || P.g !== g) { ui.toast("nosaveW"); return false; } try { await S.putFile(P.dir, "s" + n + ".st", S.packState(P.crc, r.data)); await S.putFile(P.dir, "s" + n + ".png", await png(r.px, P.w, P.h)); return true; } catch (e) { return bad(e); } }
 export async function loadSlot(n) { const s = S.openState(P.crc, await S.getFile(P.dir, "s" + n + ".st")); const r = s && await ask({ t: "state", data: s }); if (!r || !r.ok) { ui.toast("badstateW"); return false; } return true; }
 export async function reset() { await ask({ t: "reset" }); }
 function keepRec() { clearTimeout(recT); recT = 0; if (P.g && P.recDirty) { P.recDirty = false; S.putFile(P.dir, "rec.json", new TextEncoder().encode(JSON.stringify(P.rec))).catch(bad); } }
@@ -40,12 +40,12 @@ export async function launch(g, cont) {
     if (P.g) await stop(); if (!W) spawn();
     P.free = await lock(g); if (!P.free) return ui.toast("busyTab");
     let rom; try { rom = await B.romOf(g); } catch (e) { free(); return ui.toast("offline"); } if (!rom) { free(); return ui.toast("badromW"); }
-    const crc = g.crc, d = B.dir(g), files = await S.batteries(d), raw = cont ? await S.getFile(d, "s0.st") : null, state = cont ? S.openState(crc, raw) : null, open = B.ready(g) && (!g.builds || L.sw), map = open ? null : await S.getFile(d, "automap.bin");
+    const crc = g.crc, d = B.dir(g), files = await S.batteries(d), raw = cont ? await S.getFile(d, "s0.st") : null, state = cont ? S.openState(crc, raw) : null, open = B.ready(g) && (!g.builds || L.sw), nes = g.sys === "nes", map = open || !nes ? null : await S.getFile(d, "automap.bin");
     try { P.rec = JSON.parse(new TextDecoder().decode(await S.getFile(d, "rec.json") || new Uint8Array(0)) || "{}"); } catch (e) { P.rec = {}; } P.rec = Object.assign(Object.create(null), P.rec);
-    if (!await ready) { spawn(); free(); return ui.toast("offline"); } const r = await ask({ t: "load", rom, files, state, map, automap: !open, points: g.points, interval: g.interval }); if (!r.ok) { console.warn(r.err); free(); W.terminate(); spawn(); return ui.toast("cantrunW"); }
+    if (!await ready) { spawn(); free(); return ui.toast("offline"); } const r = await ask({ t: "load", sys: g.sys, rom, files, state, map, automap: !open, points: g.points, interval: g.interval }); if (!r.ok) { console.warn(r.err); free(); W.terminate(); spawn(); return ui.toast("cantrunW"); }
     let lost = cont && !(state && r.stateOk); if (lost) { const x = raw || (await S.get("data", d + "/s0.st"))?.data; if (x) S.putFile(d, "s0.st.bad", x).catch(() => {}); }
-    Object.assign(P, { g, crc, dir: d, mode: "play", paused: false, hid: false, any: !open, plugged: null, recDirty: false }); playAt = Date.now(); B.note(g, { last: playAt }); video.clear(); ui.show(); look(); layout(); openPanel(); await plug(); await ask({ t: "run", on: true }); seen(); stayAwake(); input.clear(); $id("game").focus({ preventScroll: true });
-    if (lost) ui.toast("lostW"); if (!soundOn()) ui.toast("noSound"); if (!g.shot && !await S.getFile(d, "shot.png")) setTimeout(async () => { if (P.ses !== ses || !P.g) return; const s = await ask({ t: "shot" }); if (s.px) S.putFile(d, "shot.png", await png(s.px)).catch(() => {}); }, 12000);
+    Object.assign(P, { g, crc, dir: d, mode: "play", paused: false, hid: false, any: !open, plugged: null, recDirty: false }); playAt = Date.now(); B.note(g, { last: playAt }); [P.w, P.h] = g.sys === "gb" ? [160, 144] : [256, 240]; input.sys = g.sys; video.view(P.w, P.h); video.clear(); ui.show(); look(); layout(); openPanel(); await plug(); await ask({ t: "run", on: true }); seen(); stayAwake(); input.clear(); $id("game").focus({ preventScroll: true });
+    if (lost) ui.toast("lostW"); if (!soundOn()) ui.toast("noSound"); if (!g.shot && !await S.getFile(d, "shot.png")) setTimeout(async () => { if (P.ses !== ses || !P.g) return; const s = await ask({ t: "shot" }); if (s.px) S.putFile(d, "shot.png", await png(s.px, P.w, P.h)).catch(() => {}); }, 12000);
   } catch (e) { console.error(e); free(); if (!P.g) ui.toast("cantrunW"); } finally { busy = false; }
 }
 async function stop() { clearPanel(); await ask({ t: "run", on: false }); await saveAll(); P.g = null; end(false); }
@@ -66,7 +66,7 @@ function clearPanel() { const f = P.frame; P.frame = null; send({ t: "panel", po
 const host = () => P.low ? P.low.document.getElementById("pbox") : $id("pbox");
 export function openPanel(any) {
   clearPanel(); const g = P.g; if (!g) return; if (any) P.any = true; const h = host(), f = h.ownerDocument.createElement("iframe"), my = P.frame = f; P.met = null; f.setAttribute("title", "下画面");
-  f.src = new URL(P.any ? "ui/any.html?id=" + encodeURIComponent(g.id) : (L.sw ? "t/" : "packs/") + g.id + "/index.html", location.href).href; h.prepend(f);
+  f.src = new URL(P.any ? (g.sys === "nes" ? "ui/any.html?id=" : "ui/sys.html?id=") + encodeURIComponent(g.id) : (L.sw ? "t/" : "packs/") + g.id + "/index.html", location.href).href; h.prepend(f);
   if (P.low) P.low.document.getElementById("wait").hidden = true; light();
   f.onload = () => { if (P.frame === my && P.met !== f.contentWindow && !P.any) { console.warn("panel did not start"); send({ t: "mapOn" }); openPanel(true); } };      // 下画面のプログラムが読めないときは，共通の下画面で続ける
 }
@@ -92,7 +92,7 @@ export function layout() {
   const area = $id("area"), one = !P.low, how = one ? arrange() : "game", R = area.getBoundingClientRect(), side = how === "side", q = Math.max(.2, Math.min(.8, +(L.set["web.ratio." + how]) || (side ? .5 : .54))), gb = $id("gbox"), pb = $id("pbox"), gr = $id("grip"); area.dataset.how = how; const G = 14;
   let w = R.width, h = R.height; const only = how === "game"; pb.hidden = gr.hidden = only; if (side) { w = Math.round((w - G) * q); pb.style.cssText = `left:${w + G}px;top:0;width:${R.width - w - G}px;height:${h}px`; gr.style.cssText = `left:${w}px;top:0;width:${G}px;height:${h}px`; } else if (!only) { h = Math.round((h - G) * q); pb.style.cssText = `left:0;top:${h + G}px;width:${w}px;height:${R.height - h - G}px`; gr.style.cssText = `left:0;top:${h}px;width:${w}px;height:${G}px`; } gb.style.cssText = `left:0;top:0;width:${w}px;height:${h}px`; light();
   // 画素の数で計算し，整数倍ならドットの大きさがきっちりそろう
-  const dpr = window.devicePixelRatio || 1, par = L.set.aspect === "tv" ? 8 / 7 : 1, fit = Math.min(w * dpr / (256 * par), h * dpr / 240), k = Math.floor(fit), s = L.set.scale === "int" && k >= 1 ? k : fit, cw = Math.max(1, Math.round(256 * par * s)), ch = Math.max(1, Math.round(240 * s)), cv = $id("game"); video.size(cw, ch); cv.style.width = cw / dpr + "px"; cv.style.height = ch / dpr + "px"; cv.style.left = Math.floor((w * dpr - cw) / 2) / dpr + "px"; cv.style.top = Math.floor((h * dpr - ch) / 2) / dpr + "px";
+  const dpr = window.devicePixelRatio || 1, par = L.set.aspect === "tv" && P.w === 256 ? 8 / 7 : 1, fit = Math.min(w * dpr / (P.w * par), h * dpr / P.h), k = Math.floor(fit), s = L.set.scale === "int" && k >= 1 ? k : fit, cw = Math.max(1, Math.round(P.w * par * s)), ch = Math.max(1, Math.round(P.h * s)), cv = $id("game"); video.size(cw, ch); cv.style.width = cw / dpr + "px"; cv.style.height = ch / dpr + "px"; cv.style.left = Math.floor((w * dpr - cw) / 2) / dpr + "px"; cv.style.top = Math.floor((h * dpr - ch) / 2) / dpr + "px";
 }
 export function look() { video.look = { crt: 1, soft: 2 }[L.set.look] || 0; video.ask(); }
 
@@ -106,7 +106,7 @@ let polled = 0; function beat() { const t = performance.now(); if (t - polled < 
 window.FG = {
   win: window, P, stats: () => ({ frames: P.st[0], busyMs: P.st[1], fillMs: P.st[2], underruns: P.st[3], targetMs: P.st[4], writes: P.st[5], heap: P.st[6], slipMs: P.st[7], drawn: video.drawn, latencyMs: ctx ? (ctx.baseLatency || 0) * 1000 + (ctx.outputLatency || 0) * 1000 : null, sound: ctx && ctx.state, ses: P.ses, mode: P.mode, paused: P.paused, hid: P.hid, two: !!P.low, id: P.g && P.g.id, any: P.any, sw: L.sw }),
   peek: async (a, n) => Array.from((await ask({ t: "peek", a, n })).data), launch: (id, c) => launch(L.by[id], c),
-  hello(w) { if (!P.frame || P.frame.contentWindow !== w) return null; P.met = w; const c = new MessageChannel(); send({ t: "panel", port: c.port1 }, [c.port1]); setTimeout(() => w.postMessage({ fgPort: c.port2 }, location.origin, [c.port2]), 0); return { ses: P.ses, rec: P.rec, any: P.any, map: P.any, lang: L.set.lang === "en" ? "en" : "ja" }; },
+  hello(w) { if (!P.frame || P.frame.contentWindow !== w) return null; P.met = w; const c = new MessageChannel(); send({ t: "panel", port: c.port1 }, [c.port1]); setTimeout(() => w.postMessage({ fgPort: c.port2 }, location.origin, [c.port2]), 0); return { ses: P.ses, rec: P.rec, any: P.any, map: P.any && P.g.sys === "nes", info: P.g.sys === "nes" ? null : { ...P.g.facts, sys: P.g.sys, name: P.g.title, crc: P.crc, soon: !!P.g.theme, web: true }, lang: L.set.lang === "en" ? "en" : "ja" }; },
   recChanged(ses) { if (ses !== P.ses || !P.g) return; P.recDirty = true; if (!recT) recT = setTimeout(keepRec, 800); },
   key: (e, on) => { if (on) FG.wake(); return input.key(e, on); }, blur: () => input.clear(), wake: () => { if (P.g && !soundOn()) audioOn(); }, buzz: (ms) => { if (L.set.vibe !== "0" && navigator.vibrate) try { navigator.vibrate(Math.max(1, Math.min(300, ms | 0))); } catch (e) {} },
   lowerReady, lowerClosed, seen,

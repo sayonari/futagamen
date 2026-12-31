@@ -1,0 +1,29 @@
+{
+ "id": "milongb",
+ "system": "gb",
+ "title": "ミロンの迷宮組曲",
+ "rom": "milongb.gb",
+ "crc": "F188C94C",
+ "profileId": "MILONGB",
+ "themeId": "MilonGbDS",
+ "titleEn": "Milon's Secret Castle (Game Boy)",
+ "kana": "みろんのめいきゅうくみきょく",
+ "kind": "act",
+ "writes": false,
+ "highlight": "いまいる部屋の本物の全体図．かくれた扉・はちみつ・お金は，ヒントを押した時だけ光る",
+ "highlightEn": "The real map of the whole room; hidden doors, honey and coins glow only when you ask",
+ "features": [
+  "部屋の全体図．ヒントを押すと，まだ取っていないかくし物と，かくし扉の場所が10秒ほど光る",
+  "カギが出るまで，あとお金がいくつ要るか",
+  "お城の絵の上に，7つの部屋の入口と，カギ・はちみつ・音符の箱の取り残し",
+  "12の道具の棚．何に使うか，どこの店でいくらか",
+  "番人の体力と，シャボン玉があと何発か"
+ ],
+ "featuresEn": [
+  "Whole-room map; press the hint and what you have not found yet glows for ten seconds",
+  "How many coins are left before the key can appear",
+  "The castle picture with all seven room doors and what is left in each room",
+  "A shelf of 12 items: what each does, which shop sells it and for how much",
+  "Boss health and how many more bubbles it takes"
+ ]
+}

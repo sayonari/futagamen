@@ -1,0 +1,16 @@
+{
+  "id": "Dq12GbDS",
+  "type": "theme",
+  "targetProfileId": "DQ12GB",
+  "targetConsole": "GB",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ドラゴンクエストI・II 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "世界と町・洞くつの全体図，宝箱の中身，仲間の様子，敵の HP，出る敵，図鑑",
+    "minAppVersion": 1
+  }
+}

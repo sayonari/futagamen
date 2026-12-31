@@ -40,7 +40,7 @@
   function nameGlyphs(V, x, y, c) { [V.n0, V.n1, V.n2, V.n3].forEach(function (b, i) { if (b < 0x70) DS.glyph(b, x + i * 8, y, c || "w"); }); }
   // じゅもんを入れる画面（CONTINUE）では，窓の文字の控えの場所（$0400〜）にゲームの手順が置かれる．その決まった並びで見分ける
   function atInput(V) { return V.w0_0 === 0x04C9 && V.w0_1 === 0x05D0 && V.w0_2 === 0x90C6; }
-  function inBattle(V) { return V.bwin !== 0xFF && V.bwin !== undefined && !atInput(V); }
+  function inBattle(V) { return V.bwin !== 0xFF && V.bwin !== undefined && !atInput(V) && V.lv >= 1 && V.lv <= 30 && V.mhp > 0; }      // 題名の画面では，強さがまだ入っていない
   // 敵の HP．残りより大きなダメージで倒すと，0 で止まらず 255 の側へ回りこむので，表の最大より大きいとき・「たおした」と出たときは 0 とみなす
   function foeHp(V) { var m = D.mons[V.foe], i, s = ""; for (i = 0; i < 56; i++) { var v = V["w" + (i / 7 | 0) + "_" + i % 7]; s += (i % 7 ? "" : "\uffff") + String.fromCharCode(v & 255, v >> 8); } return m && V.foe_hp > m.hp || s.indexOf(WON) >= 0 ? 0 : V.foe_hp; }
   function level(V) { return Math.max(1, Math.min(30, V.lv || 1)); }

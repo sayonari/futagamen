@@ -4,7 +4,8 @@ Windows / Mac / Linux のブラウザで，何も入れずに，ゲームの窓�
 
 ## 組み立てと試し方
 ```sh
-core/build_web.sh                      # コア（WebAssembly）．作ってあれば不要
+core/build_web.sh                      # ファミコンのコア（WebAssembly）．作ってあれば不要
+core/build_web2.sh                     # スーパーファミコンとゲームボーイのコア
 python3 web/builder/tools/fetch_pyodide.py   # 素材づくりの部品．無ければ「共通の下画面だけ」の版になる
 python3 web/build.py                   # → .cache/web/ （検査に落ちたら終了コード 1）
 node web/test/serve.cjs 8123           # → http://localhost:8123/futagamen/play/
@@ -35,6 +36,8 @@ node web/test/serve.cjs 8123           # → http://localhost:8123/futagamen/pla
 - **隠れた窓**：Worker・音・下画面は MessagePort で直接つながっているので，ゲームの窓が隠れて遅くなっても影響しません．両方の窓が見えなくなると止め，自動で保存します
 - **値の受け渡し**は Android 版と同じです：6 コマごと（`interval`），`_ext`＝1，`extPoints` も届く．1回の `writes` は1通で送り，次のコマの頭でまとめて書く．ゲームが替わると MessagePort を閉じるので，前のゲームの書き込みは届きません
 - **`peek` はその場で値を返します**：値の便と一緒に届いた写しから返します．`any.html` には `$0000〜$07FF` と `$6000〜$7FFF` をはじめから届けます．それ以外の範囲は，はじめて頼んだときだけ 0 が返り，次の便からは正しい値です（いま専用の下画面で `peek` を使うものはありません）
+- **`DS.read`（`emulink.read`）** は，頼んだ範囲を1回だけ Worker に読ませ，答えが少しあとに届きます．スーパーファミコン・ゲームボーイの下画面はこれで VRAM などを読みます
+- **機種**：コアは `core/mesen.js`（ファミコン），`core/sfc.js`（Supafaust），`core/gb.js`（SameBoy）．Worker は1本のゲームに1つなので，始めるときに要る方だけを読みます．スーパーファミコンの絵は，スレッドを使わない描き方（`supafaust_renderer`＝`st`）です．音はどの機種も 48000Hz でコアから受け取ります
 - **`automap(full)`** は頼んだ分が次の呼び出しで返ります（1回遅れ）
 
 ## 素材の入れ物（gen.js）
@@ -71,6 +74,8 @@ Playwright（`playwright-core`）が要ります．場所は `PW=` で指定で�
 | `node web/test/firefox.cjs [秒]` | 本物の Firefox での速さと音 |
 | `node web/test/soak.cjs [等速の分] [早送りの分]` | 音の途切れの数と，メモリの漏れ |
 | `node web/test/builds.cjs` | ROM を足す → 素材ができる → 専用の下画面 |
+| `node web/test/multi.cjs [id …]` | スーパーファミコン・ゲームボーイを1本ずつ：ROM を足す → 素材 → 専用の下画面 → 速さ → 途中保存 → 続きから |
+| `python3 core/web2_check.py` | ブラウザ用のコアが，Mac 用のコアと同じ絵・RAM になるか |
 | `node web/test/credit.cjs` | 作者と権利の表示 |
 | `node web/test/guests.cjs` | 同梱した ほかの作者の作品を1本ずつ始める |
 | `bash web/test/all.sh` | 上のおもな物を1本ずつ順に流す |

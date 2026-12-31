@@ -1,0 +1,146 @@
+{
+ "id": "GOKUPARO",
+ "name": "Gokujyou Parodius (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "04EE98ED"
+ ],
+ "dataPoints": [
+  {
+   "id": "stg",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E0090"
+   }
+  },
+  {
+   "id": "chr",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E00C2"
+   }
+  },
+  {
+   "id": "ship",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E0B70"
+   }
+  },
+  {
+   "id": "sx",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E0B7A"
+   }
+  },
+  {
+   "id": "sy",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E0B7E"
+   }
+  },
+  {
+   "id": "ptr",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1B54"
+   }
+  },
+  {
+   "id": "scr",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1B5A"
+   }
+  },
+  {
+   "id": "bcol",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1B9A"
+   }
+  },
+  {
+   "id": "drop",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1B9E"
+   }
+  },
+  {
+   "id": "cap",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1D40"
+   }
+  },
+  {
+   "id": "opt",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1DE2"
+   }
+  },
+  {
+   "id": "wep",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1DE6"
+   }
+  },
+  {
+   "id": "spd",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1DE8"
+   }
+  },
+  {
+   "id": "mis",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1DF6"
+   }
+  },
+  {
+   "id": "shl",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1DF8"
+   }
+  },
+  {
+   "id": "bell",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1E02"
+   }
+  },
+  {
+   "id": "big",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1E12"
+   }
+  }
+ ]
+}

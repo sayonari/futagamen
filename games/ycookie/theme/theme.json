@@ -1,0 +1,2 @@
+{ "id": "YCookieDS", "type": "theme", "targetProfileId": "YCOOKIE", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "ヨッシーのクッキー 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "ひらめきヒント・パズルの ひとつもどす・あと少しの列・クリアの印とパスワード帳・記録を2画面目に表示する", "minAppVersion": 1 } }

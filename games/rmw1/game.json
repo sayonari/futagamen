@@ -1,0 +1,27 @@
+{
+ "id": "rmw1",
+ "system": "gb",
+ "title": "ロックマンワールド",
+ "rom": "rmw1.gb",
+ "crc": "3BE6AC04",
+ "profileId": "RMW1",
+ "themeId": "Rmw1DS",
+ "titleEn": "Rockman World",
+ "kana": "ろっくまんわーるど",
+ "kind": "act",
+ "writes": true,
+ "highlight": "武器をさわって持ち替え．いまのボスに効く武器が「×3」と光る",
+ "highlightEn": "Touch a weapon to equip it, with what works on the boss lit up",
+ "features": [
+  "面の全体図を ボスの部屋まで（みちのり／ちかく）",
+  "置いてある 1UP やエネルギーの場所",
+  "11 種類の武器をさわって持ち替え．ボスに何倍効くか，あと何発かも分かる",
+  "パスワードの画面を自動で写して 4 つまで残す"
+ ],
+ "featuresEn": [
+  "Whole-stage maps all the way to the boss room",
+  "Where 1UPs and energy are placed",
+  "Touch any of the weapons to equip it, with damage and hits to go",
+  "Password screens are copied automatically (last 4)"
+ ]
+}

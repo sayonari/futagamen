@@ -1,0 +1,25 @@
+{
+ "id": "kirbygb",
+ "system": "gb",
+ "title": "星のカービィ（ゲームボーイ）",
+ "rom": "kirbygb.gb",
+ "crc": "04342C83",
+ "profileId": "KIRBYGB",
+ "themeId": "KirbyGbDS",
+ "titleEn": "Kirby's Dream Land",
+ "kana": "ほしのかーびぃ",
+ "kind": "act",
+ "writes": true,
+ "highlight": "部屋の全体図と，元気のビン",
+ "highlightEn": "Whole-room map and a pep jar",
+ "features": [
+  "部屋の全体図（3つの色から選べる）",
+  "体力をためておける 元気のビンと，おまもり",
+  "行ったことのあるステージから始められる"
+ ],
+ "featuresEn": [
+  "Whole-room map in three color sets",
+  "A jar to bank health, with an automatic charm",
+  "Begin from any stage you have reached"
+ ]
+}

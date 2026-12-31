@@ -1,0 +1,21 @@
+{
+ "id": "KOROKORO",
+ "name": "Koro Koro Kirby (J)",
+ "platform": "GB",
+ "gameIds": [
+  "C0FACE3D"
+ ],
+ "dataPoints": [
+  { "id": "scene", "type": "u8", "size": 1, "addresses": { "default": "0xC114" } },
+  { "id": "set", "type": "u8", "size": 1, "addresses": { "default": "0xFFB6" } },
+  { "id": "dim", "type": "bytes", "size": 8, "addresses": { "default": "0xC1AA" } },
+  { "id": "pos", "type": "bytes", "size": 6, "addresses": { "default": "0xFFA5" } },
+  { "id": "cam", "type": "bytes", "size": 4, "addresses": { "default": "0xFFDC" } },
+  { "id": "tilt", "type": "bytes", "size": 5, "addresses": { "default": "0xC243" } },
+  { "id": "vel", "type": "bytes", "size": 4, "addresses": { "default": "0xFFD2" } },
+  { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0xC194" } },
+  { "id": "left", "type": "u8", "size": 1, "addresses": { "default": "0xC192" } },
+  { "id": "hud", "type": "bytes", "size": 20, "addresses": { "default": "0x1001C00" } },
+  { "id": "raw", "type": "bytes", "size": 3, "addresses": { "default": "0xFFF3" } }
+ ]
+}

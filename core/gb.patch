@@ -1,0 +1,57 @@
+diff --git a/libretro/libretro.c b/libretro/libretro.c
+index 2cb699e..a677219 100644
+--- a/libretro/libretro.c
++++ b/libretro/libretro.c
+@@ -118,7 +118,7 @@ struct retro_vfs_interface *vfs_interface;
+ 
+ static void fallback_log(enum retro_log_level level, const char *fmt, ...)
+ {
+-    (void)level;
++    if (level < RETRO_LOG_WARN) return;
+     va_list va;
+     va_start(va, fmt);
+     vfprintf(stderr, fmt, va);
+@@ -194,6 +194,14 @@ static void GB_update_keys_status(GB_gameboy_t *gb, unsigned port)
+     GB_set_key_state_for_player(gb, GB_KEY_START,  emulated_devices == 1 ? port : 0,
+         joypad_bits & (1 << RETRO_DEVICE_ID_JOYPAD_START));
+ 
++    /* futagamen: MBC7 (tilt) cartridges are played with the d-pad, easing towards the target */
++    if (GB_has_accelerometer(gb) && port == 0) {
++        static double tx, ty;
++        double wx = (joypad_bits >> RETRO_DEVICE_ID_JOYPAD_LEFT & 1) - (joypad_bits >> RETRO_DEVICE_ID_JOYPAD_RIGHT & 1);
++        double wy = (joypad_bits >> RETRO_DEVICE_ID_JOYPAD_UP & 1) - (joypad_bits >> RETRO_DEVICE_ID_JOYPAD_DOWN & 1);
++        tx += (wx * 0.6 - tx) * 0.2; ty += (wy * 0.6 - ty) * 0.2;
++        GB_set_accelerometer_values(gb, tx, ty);
++    }
+ }
+ 
+ static void rumble_callback(GB_gameboy_t *gb, double amplitude)
+@@ -1327,6 +1335,7 @@ void retro_deinit(void)
+     free(frame_buf_copy);
+     frame_buf = NULL;
+     frame_buf_copy = NULL;
++    initialized = false;
+ 
+     free_output_audio_buffer();
+ 
+@@ -1696,9 +1705,10 @@ bool retro_load_game_special(unsigned type, const struct retro_game_info *info,
+ 
+ size_t retro_serialize_size(void)
+ {
++    if (emulated_devices == 1 && GB_is_inited(&gameboy[0])) return GB_get_save_state_size(&gameboy[0]); /* futagamen: the exact size (128KB SRAM cartridges exceed the estimate below) */
+     static size_t maximum_save_size = 0;
+     if (maximum_save_size) {
+-        return maximum_save_size * 2;
++        return maximum_save_size;
+     }
+ 
+     GB_gameboy_t temp;
+@@ -1715,7 +1725,7 @@ size_t retro_serialize_size(void)
+     maximum_save_size = MAX(maximum_save_size, GB_get_save_state_size(&temp));
+     GB_free(&temp);
+ 
+-    return maximum_save_size * 2;
++    return maximum_save_size;
+ }
+ 
+ bool retro_serialize(void *data, size_t size)

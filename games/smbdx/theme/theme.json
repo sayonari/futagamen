@@ -1,0 +1,16 @@
+{
+  "id": "SmbDxDS",
+  "type": "theme",
+  "targetProfileId": "SMBDX",
+  "targetConsole": "GB",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "スーパーマリオブラザーズDX 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "コースの全体図とブロックの中身，チャレンジの赤コインとタマゴの場所，メダルの表，アイテムの棚",
+    "minAppVersion": 1
+  }
+}

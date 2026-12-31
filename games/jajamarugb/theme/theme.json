@@ -1,0 +1,16 @@
+{
+  "id": "JajamaruGbDS",
+  "type": "theme",
+  "targetProfileId": "JAJAMARUGB",
+  "targetConsole": "GB",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "おいらじゃじゃ丸！世界大冒険 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "場面の全体図，ハートのつぼ，おまもり",
+    "minAppVersion": 1
+  }
+}

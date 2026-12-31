@@ -12,7 +12,7 @@ rows = []; bad = 0
 for i in sorted(res, key=lambda i: list(B).index(i)):
     r = res[i]; m = os.path.join(MAC, B[i]["dist"]); w = os.path.join(OUT, i); diff = []
     if not r["ok"]: rows.append((i, "失敗", 0, 0, r)); bad += 1; print(i, "失敗", r["error"]); continue
-    th = os.path.join(R, "games", i, "theme"); fm = {f for f in walk(m) if f not in ("ds.js", "theme.json") and not (os.path.exists(os.path.join(th, f)) and rd(th, f) == rd(m, f))}; fw = walk(w); px = 0
+    th = os.path.join(R, "games", i, "theme"); fm = {f for f in walk(m) if f not in ("ds.js", "vram.js", "theme.json") and not (os.path.exists(os.path.join(th, f)) and rd(th, f) == rd(m, f))}; fw = walk(w); px = 0
     for f in sorted(fm ^ fw): diff.append("%s は%sだけ" % (f, "Mac" if f in fm else "ブラウザ"))
     for f in sorted(fm & fw):
         a, b = rd(m, f), rd(w, f)

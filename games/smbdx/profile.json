@@ -1,0 +1,24 @@
+{
+ "id": "SMBDX",
+ "name": "Super Mario Bros. Deluxe (JP)",
+ "platform": "GB",
+ "gameIds": [
+  "866B1212"
+ ],
+ "dataPoints": [
+  { "id": "sc", "type": "u8", "size": 1, "addresses": { "default": "0xFFB5" } },
+  { "id": "lv", "type": "u8", "size": 1, "addresses": { "default": "0xC163" } },
+  { "id": "room", "type": "u8", "size": 1, "addresses": { "default": "0xC161" } },
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0xC165" } },
+  { "id": "cam", "type": "u16_le", "size": 2, "addresses": { "default": "0xC1EE" } },
+  { "id": "scy", "type": "u8", "size": 1, "addresses": { "default": "0xFF42" } },
+  { "id": "x", "type": "u16_le", "size": 2, "addresses": { "default": "0xFFA7" } },
+  { "id": "y", "type": "u16_le", "size": 2, "addresses": { "default": "0xFFA9" } },
+  { "id": "act", "type": "u8", "size": 1, "addresses": { "default": "0xC1C2" } },
+  { "id": "big", "type": "u8", "size": 1, "addresses": { "default": "0xC1C6" } },
+  { "id": "fire", "type": "u8", "size": 1, "addresses": { "default": "0xC1CF" } },
+  { "id": "star", "type": "u16_le", "size": 2, "addresses": { "default": "0xC1DB" } },
+  { "id": "red", "type": "u8", "size": 1, "addresses": { "default": "0xC188" } },
+  { "id": "rec", "type": "bytes", "size": 200, "addresses": { "default": "0x040002AD" } }
+ ]
+}

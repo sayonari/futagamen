@@ -1,0 +1,122 @@
+{
+ "id": "BOMBER5",
+ "name": "Super Bomberman 5 Gold Cartridge (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "4590AE9D"
+ ],
+ "dataPoints": [
+  {
+   "id": "map",
+   "type": "bytes",
+   "size": 192,
+   "addresses": {
+    "default": "0x7E1052"
+   }
+  },
+  {
+   "id": "who",
+   "type": "bytes",
+   "size": 192,
+   "addresses": {
+    "default": "0x7E1152"
+   }
+  },
+  {
+   "id": "item",
+   "type": "bytes",
+   "size": 192,
+   "addresses": {
+    "default": "0x7E145A"
+   }
+  },
+  {
+   "id": "me",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0507"
+   }
+  },
+  {
+   "id": "px",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0567"
+   }
+  },
+  {
+   "id": "py",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E05C7"
+   }
+  },
+  {
+   "id": "spd",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E15EA"
+   }
+  },
+  {
+   "id": "pass",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E167A"
+   }
+  },
+  {
+   "id": "heart",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1662"
+   }
+  },
+  {
+   "id": "sick",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E176A"
+   }
+  },
+  {
+   "id": "fire",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E17CA"
+   }
+  },
+  {
+   "id": "life",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1D23"
+   }
+  },
+  {
+   "id": "bomb",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E4EBD"
+   }
+  },
+  {
+   "id": "abl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E4ED5"
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "id": "KirbyGb2DS",
+ "type": "theme",
+ "targetProfileId": "KIRBYGB2",
+ "targetConsole": "GB",
+ "screenTarget": "secondary",
+ "interval": 4,
+ "hideOverlay": true,
+ "meta": {
+  "name": "星のカービィ２ 2画面",
+  "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+  "version": "0.1.0",
+  "description": "ステージの全体図と扉のつながり，仲間としずくの場所，コピー能力の棚を2画面目に表示する",
+  "minAppVersion": 1
+ }
+}

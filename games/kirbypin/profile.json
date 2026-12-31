@@ -1,0 +1,18 @@
+{
+ "id": "KIRBYPIN",
+ "name": "Kirby's Pinball Land (J)",
+ "platform": "GB",
+ "gameIds": [
+  "8B44FB7D"
+ ],
+ "dataPoints": [
+  { "id": "scene", "type": "u8", "size": 1, "addresses": { "default": "0xFFBD" } },
+  { "id": "room", "type": "u8", "size": 1, "addresses": { "default": "0xFFCD" } },
+  { "id": "pit", "type": "u8", "size": 1, "addresses": { "default": "0xFFDD" } },
+  { "id": "table", "type": "u8", "size": 1, "addresses": { "default": "0xC0D0" } },
+  { "id": "ball", "type": "bytes", "size": 8, "addresses": { "default": "0xC47A" } },
+  { "id": "map", "type": "bytes", "size": 360, "addresses": { "default": "0xC0D6" } },
+  { "id": "sc", "type": "bytes", "size": 4, "addresses": { "default": "0xC0BD" } },
+  { "id": "left", "type": "u8", "size": 1, "addresses": { "default": "0xC0B0" } }
+ ]
+}

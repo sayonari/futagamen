@@ -1,0 +1,16 @@
+{
+ "id": "KirbyPinDS",
+ "type": "theme",
+ "targetProfileId": "KIRBYPIN",
+ "targetConsole": "GB",
+ "screenTarget": "secondary",
+ "interval": 4,
+ "hideOverlay": true,
+ "meta": {
+  "name": "カービィのピンボール 2画面",
+  "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+  "version": "0.1.0",
+  "description": "玉の道すじと，フリッパーに来るまでの秒数．落ちそうなら「はねる」",
+  "minAppVersion": 1
+ }
+}

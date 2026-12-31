@@ -1,0 +1,81 @@
+/* ご近所冒険隊：町まるごとの地図・部屋の全体図・会話の読みかえし・たたかいの相手の体力・カレンダー．見た目は子どもの絵日記．絵とデータは live.js が集める */
+(function () {
+  "use strict";
+  var RD = "#e8484c", BL = "#2f7fd8", YE = "#ffd23c", GR = "#3aa84a", INK = "#4a3428", OR = "#ff9438", TABS = ["ちかく", "まち", "おはなし", "なかま"];
+  var tab = +(DS.q.get("tab") || 0), msg = "", msgT = 0, back0 = 0, pan = null, cam = null, face = [0, 0];
+  function say(s, t) { msg = s; msgT = t || 45; }
+  // 場所の名前は，ゲームの中の看板と会話から．数は町の図の上の点
+  var PL = [[1376, 1130, "うち", 1], [1280, 60, "ようちえん", 1], [2304, 60, "神社", 1], [256, 1000, "デパート", 1], [288, 80, "ワタベ", 1], [240, 1980, "球技場", 1], [650, 1215, "駅前銀座", 1], [2368, 2360, "水族館", 1], [1408, 1352, "あきち", 1], [1376, 1625, "古本や", 0], [1465, 1660, "動物病院", 0], [1210, 640, "マンション", 1], [1782, 110, "ビル予定地", 0], [1950, 2430, "下水道", 0]];
+
+  function update(V, first) { GK.tick(V); if (first) return; if (V.x > 0 && (face[0] !== V.x || face[1] !== V.y)) face = [V.x, V.y]; }
+  GK.onTalk = function () { if (back0) back0++; };
+  function date(d) { var m = [30, 31, 30, 31, 31, 30, 31, 30, 31, 31, 28, 31], i = 0; while (d >= m[i % 12]) { d -= m[i % 12]; i++; } return { m: (3 + i) % 12 + 1, d: d + 1, len: m[i % 12] }; }
+  var WD = ["月", "火", "水", "木", "金", "土", "日"];
+  function money(V) { return (V.m2 >> 4) * 100000 + (V.m2 & 15) * 10000 + (V.m1 >> 4) * 1000 + (V.m1 & 15) * 100 + (V.m0 >> 4) * 10 + (V.m0 & 15); }
+
+  // ---- おたすけ：おやつ（歩いているときに，なかまの体力をいっぱいに） ----
+  function snack() { var V = DS.V, w = [], i; if (GK.mode(V) !== "walk" || GK.open) return say("おはなしが おわって あるいている ときにね"); for (i = 0; i < 3; i++) if (V["x" + i] > 0 && V["x" + i] < 10000 && V["h" + i] < V["x" + i]) w.push([0x7F5460 + 2 * i, V["x" + i] >> 8], [0x7F545F + 2 * i, V["x" + i] & 255]); if (!w.length) return say("みんな げんき いっぱい！"); DS.writes(w); say("おやつを たべて げんき いっぱい！"); DS.buzz(20); DK.kick("snack"); }
+
+  // ---- 部品：画用紙とクレヨン ----
+  function txt(s, x, y, z, c, a, max) { DK.fitx(s, x, y, z, c || INK, a || "left", max || 300, true); }
+  function paper() {
+    DK.put("bk", 0, 0, 320, 240, function (g, w, h) { var R = DK.rnd(8), i; g.fillStyle = "#8fd4f4"; g.fillRect(0, 0, w, h); function crayon(c, x0, y0, x1, y1, n) { g.strokeStyle = c; g.lineCap = "round"; for (i = 0; i < n; i++) { g.globalAlpha = 0.12 + R() * 0.2; g.lineWidth = 0.8 + R() * 1.8; var y = y0 + R() * (y1 - y0), x = x0 + R() * (x1 - x0) * 0.4; g.beginPath(); g.moveTo(x, y); g.lineTo(Math.min(x1, x + 30 + R() * 80), y + R() * 5 - 2.5); g.stroke(); } g.globalAlpha = 1; } crayon("#ffffff", 0, 0, w, 150, 260); crayon("#4aa8e0", 0, 0, w, 60, 130); g.fillStyle = "#8ed66a"; g.fillRect(0, 188, w, 52); crayon("#4fae3c", 0, 184, w, 240, 230); crayon("#d8f5a0", 0, 188, w, 240, 90); });
+  }
+  function board(x, y, w, h, line) { DK.put("bd" + [w, h, line], x - 5, y - 5, w + 10, h + 10, function (g) { g.translate(5, 5); var R = DK.rnd(w * 7 + h), i; g.fillStyle = "rgba(60,40,20,.28)"; DK.rr(g, 1.5, 3, w, h, 6); g.fill(); g.fillStyle = "#fffdf2"; DK.rr(g, 0, 0, w, h, 6); g.fill(); g.strokeStyle = line || BL; for (i = 0; i < 3; i++) { g.globalAlpha = 0.75; g.lineWidth = 1.5; DK.rr(g, R() * 1.2 - 0.6, R() * 1.2 - 0.6, w, h, 6); g.stroke(); } g.globalAlpha = 1; }); }
+  function head(V) {
+    var on = GK.mode(V) || V.x5 > 0 || V.x0 > 0, dt; board(5, 4, 310, 19, OR); if (msgT > 0) { DK.rr(DS.g, 7, 6, 306, 15, 5); DS.g.fillStyle = YE; DS.g.fill(); txt(msg, 160, 7.6, 10.5, "#7a3010", "center", 296); return; } if (!on || !V.x0) return txt("ご近所 冒険隊", 160, 7.4, 11, RD, "center", 290);
+    dt = date(V.day); txt(dt.m + "月 " + dt.d + "日", 13, 7, 12, INK, "left", 62); var wd = V.day % 7; DK.rr(DS.g, 78, 6.5, 26, 14, 7); DS.g.fillStyle = wd === 6 ? RD : wd === 5 ? BL : GR; DS.g.fill(); txt(WD[wd], 91, 8, 10.5, "#fff", "center", 22); hat(126, 14, 0.62); txt(V.h0 + "／" + V.x0, 138, 7.4, 11, V.h0 * 3 < V.x0 ? RD : INK, "left", 60); coin(240, 13.5); txt(money(V) + " 円", 307, 7, 12, INK, "right", 58);
+  }
+  function coin(x, y) { var g = DS.g; g.fillStyle = "#e0a020"; g.beginPath(); g.arc(x, y, 5.6, 0, 6.3); g.fill(); g.strokeStyle = "#8a5a10"; g.lineWidth = 1; g.stroke(); g.fillStyle = "#fff0b0"; g.beginPath(); g.arc(x, y, 1.8, 0, 6.3); g.fill(); }
+  function hat(x, y, z) { var g = DS.g; g.save(); g.translate(x, y); g.scale(z, z); g.strokeStyle = "#5a3a10"; g.lineWidth = 1.4; g.fillStyle = "#2a1c18"; g.beginPath(); g.arc(0, 3, 8, 0, 6.3); g.fill(); g.fillStyle = "#ffd8b0"; g.beginPath(); g.ellipse(0, 5, 6.4, 5.4, 0, 0, 6.3); g.fill(); g.stroke(); g.fillStyle = YE; g.beginPath(); g.arc(0, -1, 7.6, 3.14, 6.29); g.fill(); g.stroke(); g.beginPath(); g.ellipse(0, -0.6, 11, 2.4, 0, 0, 6.3); g.fill(); g.stroke(); g.fillStyle = "#3a2418"; g.beginPath(); g.arc(-2.4, 5, 1, 0, 6.3); g.arc(2.4, 5, 1, 0, 6.3); g.fill(); g.strokeStyle = "#d04030"; g.beginPath(); g.arc(0, 6.6, 1.8, 0.3, 2.8); g.stroke(); g.restore(); }
+  function clip(x, y, w, h) { var g = DS.g; g.save(); DK.rr(g, x, y, w, h, 5); g.clip(); }
+  function sign(s, x, y, z) { var w = DK.fitw(s, z) + z * 0.9, g = DS.g; g.fillStyle = "rgba(60,40,20,.35)"; DK.rr(g, x - w / 2 + 0.8, y + 1.2, w, z + 4, 3); g.fill(); g.fillStyle = "#fffdf2"; DK.rr(g, x - w / 2, y, w, z + 4, 3); g.fill(); g.strokeStyle = OR; g.lineWidth = 1.1; g.stroke(); txt(s, x, y + 1.6, z, INK, "center", w - 3); }
+  function here(x, y) { var g = DS.g, b = Math.abs(Math.sin(DS.tick / 5)) * 3; g.fillStyle = RD; g.strokeStyle = "#fff"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x, y - b); g.lineTo(x - 5, y - 8 - b); g.lineTo(x + 5, y - 8 - b); g.closePath(); g.stroke(); g.fill(); }
+
+  // ---- 1．ちかく ----
+  function drawNear(V) {
+    var g = DS.g, X = 6, Y = 29, W = 308, H = 178, Z = 0.75, t = GK.town(V), R = GK.room, x, y; paper(); head(V); if (GK.mode(V) === "fight") return fight(V, X, Y, W, H); board(X, Y, W, H, BL); if (GK.mode(V) !== "walk" && !(t && V.x > 0 && V.x0)) return wait(X, Y, W, H, V);
+    if (!t && !R) return wait(X, Y, W, H, V); var mw = t ? 2560 : R.w, mh = t ? 2560 : R.h, px = pan && t ? pan[0] : V.x, py = pan && t ? pan[1] : V.y - 12; if (!t) { var B = R.box, bw = B[2] - B[0] + 24, bh = B[3] - B[1] + 24; Z = Math.max(0.6, Math.min(1, Math.min(W / bw, H / bh))); }
+    var w = W / Z, h = H / Z, tx, ty; if (t) { tx = Math.max(0, Math.min(mw - w, px - w / 2)); ty = Math.max(0, Math.min(mh - h, py - h / 2)); } else { tx = bw <= w ? (B[0] + B[2] - w) / 2 : Math.max(B[0] - 12, Math.min(B[2] + 12 - w, px - w / 2)); ty = bh <= h ? (B[1] + B[3] - h) / 2 : Math.max(B[1] - 12, Math.min(B[3] + 12 - h, py - h / 2)); }
+    var k = t ? "t" : "r" + R.w; if (!cam || cam[2] !== k || Math.abs(cam[0] - tx) + Math.abs(cam[1] - ty) > 900) cam = [tx, ty, k]; cam[0] += (tx - cam[0]) * 0.35; cam[1] += (ty - cam[1]) * 0.35;
+    clip(X + 2, Y + 2, W - 4, H - 4); g.fillStyle = "#181418"; g.fillRect(X, Y, W, H); g.save(); g.translate(X, Y); g.scale(Z, Z); g.translate(-cam[0], -cam[1]); g.imageSmoothingEnabled = true; if ("imageSmoothingQuality" in g) g.imageSmoothingQuality = "high";
+    if (t) { for (y = Math.max(0, cam[1] >> 9); y <= Math.min(4, (cam[1] + h) >> 9); y++) for (x = Math.max(0, cam[0] >> 9); x <= Math.min(4, (cam[0] + w) >> 9); x++) { var c = GK.tile(x, y); if (c) g.drawImage(c, x * 512, y * 512, 512.6, 512.6); } } else g.drawImage(R.c, 0, 0); var sp = GK.spr; if (sp && !pan) g.drawImage(sp.c, sp.x, sp.y); g.restore();
+    if (t) PL.forEach(function (q) { var a = X + (q[0] - cam[0]) * Z, b = Y + (q[1] - cam[1]) * Z; if (a > X - 20 && a < X + W + 20 && b > Y - 6 && b < Y + H + 6) sign(q[2], a, b, 10); });
+    var a = X + (V.x - cam[0]) * Z, b = Y + (V.y - 27 - cam[1]) * Z; if (a > X && a < X + W && b > Y && b < Y + H + 30) here(a, b); g.restore();
+    if (pan) { DK.btn("home", 226, 186, 82, 17, "まなの ところへ", true, { on: YE, on2: OR, inkOn: "#6a2c08", z: 10 }); DS.hit("home", 214, 180, 100, 27); }
+  }
+  // ---- 2．まち ----
+  function drawTown(V) {
+    var g = DS.g, S = 181, X = 7, Y = 28, c; paper(); head(V); if (GK.mode(V) === "fight") return fight(V, 6, 29, 308, 178); board(X - 2, Y, S + 4, S, GR); c = GK.all(); clip(X, Y + 2, S, S - 4); if (c) { g.imageSmoothingEnabled = true; if ("imageSmoothingQuality" in g) g.imageSmoothingQuality = "high"; g.drawImage(c, X, Y, S, S); } var z = S / 2560; g.restore();
+    PL.forEach(function (q, i) { var a = X + q[0] * z, b = Y + (q[1] + 40) * z; g.fillStyle = "#fffdf2"; g.strokeStyle = RD; g.lineWidth = 1.2; g.beginPath(); g.arc(a, b, 4.2, 0, 6.3); g.fill(); g.stroke(); txt(String(i + 1), a, b - 3.6, 6.4, INK, "center", 8); }); if (GK.town(V) && V.x0) here(X + V.x * z, Y + V.y * z - 2); else if (V.x0 && face[2]) here(X + face[2][0] * z, Y + face[2][1] * z);
+    DS.hit("map", X, Y, S, S); board(196, 28, 119, 181, OR); PL.forEach(function (q, i) { var y = 32.5 + i * 12.4; g.fillStyle = RD; g.beginPath(); g.arc(206, y + 5, 4.8, 0, 6.3); g.fill(); txt(String(i + 1), 206, y + 1.3, 7, "#fff", "center", 9); txt(q[2], 215, y, 9.6, INK, "left", 94); DS.hit("pl:" + i, 197, y - 1, 117, 12.4); });
+  }
+  function wait(X, Y, W, H, V) { var g = DS.g; clip(X + 2, Y + 2, W - 4, H - 4); DK.put("wt", X + 2, Y + 2, W - 4, H - 4, function (g, w, h) { g.fillStyle = "#bfe8fb"; g.fillRect(0, 0, w, h); var R = DK.rnd(3), i; g.fillStyle = "#ffcf30"; g.beginPath(); g.arc(258, 34, 15, 0, 6.3); g.fill(); g.strokeStyle = "#ff9438"; g.lineWidth = 3; g.lineCap = "round"; for (i = 0; i < 10; i++) { var a = i * 0.628; g.beginPath(); g.moveTo(258 + Math.cos(a) * 20, 34 + Math.sin(a) * 20); g.lineTo(258 + Math.cos(a) * 27, 34 + Math.sin(a) * 27); g.stroke(); } g.fillStyle = "#8ed66a"; g.beginPath(); g.moveTo(0, 128); g.quadraticCurveTo(80, 104, 170, 128); g.quadraticCurveTo(240, 144, 304, 122); g.lineTo(304, h); g.lineTo(0, h); g.fill(); [[40, "#e8484c", "#fff2d0"], [104, "#2f7fd8", "#ffe9c0"], [214, "#ff9438", "#fff8e8"]].forEach(function (q) { g.fillStyle = q[2]; g.fillRect(q[0], 92, 42, 36); g.fillStyle = q[1]; g.beginPath(); g.moveTo(q[0] - 6, 93); g.lineTo(q[0] + 21, 70); g.lineTo(q[0] + 48, 93); g.fill(); g.fillStyle = "#8a5a30"; g.fillRect(q[0] + 25, 108, 11, 20); g.fillStyle = "#7cc8f0"; g.fillRect(q[0] + 6, 102, 12, 11); g.strokeStyle = "#5a3a20"; g.lineWidth = 1.2; g.strokeRect(q[0], 92, 42, 36); g.strokeRect(q[0] + 6, 102, 12, 11); }); for (i = 0; i < 26; i++) { var x = R() * w, y = 142 + R() * 26; g.fillStyle = ["#e8484c", "#ffd23c", "#ffffff"][i % 3]; g.beginPath(); g.arc(x, y, 2.2, 0, 6.3); g.fill(); g.fillStyle = "#3aa84a"; g.fillRect(x - 0.4, y + 2, 0.8, 5); } }); g.restore(); hat(172, 148, 1.5); txt(V.x0 ? "ちょっと まってね" : "町の 地図は お話が はじまると うごきます", 128, 46, 11, INK, "center", 226); txt("「まち」は いつでも 見られます", 128, 64, 10, BL, "center", 226); }
+
+  // ---- たたかい ----
+  function bar(x, y, w, h, v, m, c) { var g = DS.g, r = m > 0 ? Math.max(0, Math.min(1, v / m)) : 0; DK.rr(g, x, y, w, h, h / 2); g.fillStyle = "#e8dcc8"; g.fill(); if (r > 0) { DK.rr(g, x + 1, y + 1, Math.max(h - 2, (w - 2) * r), h - 2, h / 2 - 1); g.fillStyle = c || (r < 0.34 ? RD : r < 0.67 ? OR : GR); g.fill(); } DK.rr(g, x, y, w, h, h / 2); g.strokeStyle = INK; g.lineWidth = 1; g.stroke(); }
+  function fight(V, X, Y, W, H) {
+    var g = DS.g, i, n = 0, k = 0, f = GK.foe; board(X, Y, W, H, RD); clip(X + 3, Y + 3, W - 6, 100); g.imageSmoothingEnabled = false; if (f) g.drawImage(f, 0, 56, 256, 88, X + 3, Y + 3, W - 6, 104); else { g.fillStyle = "#5a8a78"; g.fillRect(X, Y, W, 104); } g.restore(); for (i = 5; i < 12; i++) if (V["x" + i] > 0) n++; var two = n > 3, bw = two ? 146 : 296, rh = two ? 17 : 23, bz = two ? 10 : 13; for (i = 5; i < 12; i++) { var m = V["x" + i], h = V["h" + i]; if (!(m > 0 && m < 60000)) continue; var x = X + 6 + (two ? k % 2 * 149 : 0), y = Y + 109 + (two ? k >> 1 : k) * rh; k++; if (y > Y + H - 14) continue; var out = !h || h > m; txt("あいて " + (i - 4), x, y, two ? 10 : 11.5, out ? "#b0a090" : INK, "left", 42); bar(x + 48, y + 1, bw - 104, bz, out ? 0 : h, m); txt(out ? "こらしめた" : h + "／" + m, x + bw - 2, y, two ? 10 : 12, out ? RD : INK, "right", 52); }
+  }
+
+  // ---- 3．おはなし ----
+  function drawTalk(V) {
+    var g = DS.g, T = GK.talk, i, y = 206, e = T.length - back0; paper(); head(V); board(6, 28, 308, 181, "#c878d8"); if (!T.length) { txt("読んだ お話が ここに たまります", 160, 104, 12, INK, "center", 280); txt("あとから ゆっくり 読みかえせます", 160, 124, 10, "#a050b8", "center", 280); return; }
+    clip(8, 30, 304, 177); g.imageSmoothingEnabled = true; for (i = e - 1; i >= 0 && y > 30; i--) { var q = T[i], h = q.h * 0.88; y -= h + 1; g.fillStyle = "#23203a"; DK.rr(g, 12, y, 228, h, 4); g.fill(); g.drawImage(q.c, 0, 0, 256, q.h, 13, y, 226, h); } g.restore();
+    DK.btn("up", 250, 44, 56, 42, "▲ まえ", false, { c: "#c878d8", c2: "#9848b0", ink: "#fff", z: 12 }); DK.btn("dn", 250, 98, 56, 42, "▼ つぎ", false, { c: "#c878d8", c2: "#9848b0", ink: "#fff", z: 12 }); DK.btn("new", 250, 160, 56, 30, "いちばん 下", back0 === 0, { c: "#b8a0c0", c2: "#907898", ink: "#fff", on: YE, on2: OR, inkOn: "#6a2c08", z: 10 }); DS.hit("up", 244, 36, 70, 56); DS.hit("dn", 244, 94, 70, 54); DS.hit("new", 244, 152, 70, 48); txt((e) + "／" + T.length, 278, 145, 9, "#a050b8", "center", 56);
+  }
+  // ---- 4．なかまとカレンダー ----
+  function drawTeam(V) {
+    var g = DS.g, i, y; paper(); head(V); board(6, 28, 150, 181, GR); txt("なかまの げんき", 81, 33, 11, GR, "center", 130); for (i = 0; i < 3; i++) { y = 50 + i * 37; var m = V["x" + i], h = V["h" + i], on = m > 0 && m < 10000; DK.rr(g, 12, y, 138, 33, 5); g.fillStyle = on ? "#eaf8dc" : "#f2ece0"; g.fill(); if (on) { hat(28, y + 17, i ? 0.85 : 1); txt(["せんとう", "2ばんめ", "3ばんめ"][i], 44, y + 4, 9.5, INK, "left", 44); txt(h + "／" + m, 145, y + 3.6, 11, INK, "right", 56); bar(44, y + 19, 101, 9, h, m); } else txt("だれも いないよ", 81, y + 11, 9.5, "#b0a090", "center", 120); }
+    var need = false; for (i = 0; i < 3; i++) if (V["x" + i] > 0 && V["h" + i] < V["x" + i]) need = true; DK.btn("snack", 14, 165, 134, 36, "おやつを たべる", need, { c: "#d8ccb8", c2: "#bcae98", ink: "#786850", on: YE, on2: OR, inkOn: "#6a2c08", z: 12.5 }); DS.hit("snack", 8, 160, 146, 48);
+    board(163, 28, 151, 181, OR); if (!V.x0) return txt("カレンダー", 238, 110, 13, INK, "center", 120); var dt = date(V.day), f = ((V.day - dt.d + 1) % 7 + 7) % 7, c; txt(dt.m + "月", 238, 32, 17, RD, "center", 100); for (i = 0; i < 7; i++) txt(WD[(i + 6) % 7], 176 + i * 20.6, 54, 10, i === 0 ? RD : i === 6 ? BL : INK, "center", 18); for (i = 1; i <= dt.len; i++) { c = (f + 1 + i - 1) % 7; var r = Math.floor(((f + 1) % 7 + i - 1) / 7), x = 176 + c * 20.6; y = 71 + r * 22; if (i === dt.d) { g.strokeStyle = RD; g.lineWidth = 2.2; g.beginPath(); g.arc(x, y + 5.6, 9.4 + DK.pulse(24) * 0.8, 0, 6.3); g.stroke(); } txt(String(i), x, y, 11, c === 0 ? RD : c === 6 ? BL : INK, "center", 18); }
+  }
+
+  DS.dbg = function () { var V = DS.V, R = GK.room; return { mode: GK.mode(V), town: GK.town(V), scr: V.scr, xy: [V.x, V.y], cam: [V.cx, V.cy], day: V.day, money: money(V), hp: [V.h0, V.x0, V.h1, V.x1], foe: [V.h5, V.x5, V.h6, V.x6], room: R && [R.w, R.h, R.box], talk: GK.talk.length, open: GK.open, spr: !!GK.spr }; };
+  DS.start({
+    font: { rows: [], daku: "none" }, assets: {}, init: function (V) { ["x", "y", "cx", "cy", "map", "bank", "scr", "day", "m0", "m1", "m2"].forEach(function (k) { if (!(k in V)) V[k] = 0; }); for (var i = 0; i < 12; i++) { if (!(("h" + i) in V)) V["h" + i] = 0; if (!(("x" + i) in V)) V["x" + i] = 0; } GK.all(); },
+    update: function (V, first) { update(V, first); if (GK.town(V) && V.x0) face[2] = [V.x, V.y]; },
+    draw: function (g, V) { if (msgT > 0) msgT--; [drawNear, drawTown, drawTalk, drawTeam][tab](V); DK.tabs(TABS, tab, { bg: "#6fbf4e", on: "#fff6d8", on2: YE, off: "#4a9ad8", off2: "#2f78b8", inkOn: "#7a3010", inkOff: "#ffffff", line: "#3a5a28", z: 12.5 }); },
+    tap: function (id, x, y) { if (!id) return; if (id.indexOf("tab:") === 0) { tab = +id.slice(4); pan = null; back0 = 0; } else if (id === "home") pan = null; else if (id === "snack") snack(); else if (id === "up") back0 = Math.min(Math.max(0, GK.talk.length - 1), back0 + 2); else if (id === "dn") back0 = Math.max(0, back0 - 2); else if (id === "new") back0 = 0; else if (id === "map" || id.indexOf("pl:") === 0) { var q = id === "map" ? [(x - 7) / 181 * 2560, (y - 28) / 181 * 2560] : PL[+id.slice(3)]; if (GK.town(DS.V)) { pan = [q[0], q[1]]; tab = 0; } else say("町に でると 大きく 見られます"); } }
+  });
+})();

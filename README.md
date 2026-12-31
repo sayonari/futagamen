@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md)
 
-**A Famicom / NES emulator for two-screen Android handhelds.** The game runs on the upper screen. The lower screen shows something made for that game: a map with your position, enemy HP, item switching by touch, records, and so on. The ROM is never modified; the lower screen reads and writes the memory of the running game.
+**An emulator for two-screen Android handhelds: Famicom / NES, Super Famicom / SNES and Game Boy (Color).** The game runs on the upper screen. The lower screen shows something made for that game: a map with your position, enemy HP, item switching by touch, records, and so on. The ROM is never modified; the lower screen reads and writes the memory of the running game.
 
 ![Kazemachi Keep: the game on the upper screen, a hand-drawn weather chart on the lower screen](images/kazemachi-play.png)
 
@@ -14,10 +14,10 @@
 
 ## What it does
 
-- **Dedicated lower screens for 126 games.** What each one offers differs a lot: some have full maps and touch controls, some only show a few numbers. Each game's page in the app lists its features and what is known to be missing.
+- **Dedicated lower screens for 217 games** (126 Famicom, 38 Super Famicom, 53 Game Boy). What each one offers differs a lot: some have full maps and touch controls, some only show a few numbers. Each game's page in the app lists its features and what is known to be missing.
 - **Six original games** made for two screens, ready to play without any ROM of your own: *Kazemachi Keep* (tower defense and shooting), *Naraku no Urakata* (stage action), *Horidashi* (digging and exploring), *Zanzo Drive* (side-scrolling shooter), *FamilyBird3* (flap and fly) and *Nanaboshi Session* (rhythm, with a keyboard you can touch).
 - **19 homebrew games by other authors**, included unchanged with clear permission. Three of them have a lower screen of their own. Each one shows its author and license. See [guests/CREDITS.md](guests/CREDITS.md).
-- **Any other `.nes` game** runs too. The general lower screen **draws a map from the places you have walked**, and has notes, a clock, buttons and a value finder. The map suits scrolling and room-by-room games; it is not useful for puzzle games, and some scenes with moving backgrounds do not come out well.
+- **Any other ROM** (`.nes`, `.sfc`, `.smc`, `.gb`, `.gbc`) runs too. For Famicom games, the general lower screen **draws a map from the places you have walked**, and has notes, a clock, buttons and a value finder. The map suits scrolling and room-by-room games; it is not useful for puzzle games, and some scenes with moving backgrounds do not come out well.
 - Save states, automatic resume, battery saves, fast forward, button mapping, square pixels or 4:3, Japanese and English.
 - The app has **no network permission**. Nothing is sent anywhere.
 
@@ -44,7 +44,7 @@ When you show a commercial game, please follow the rules of the company that own
 
 1. Download the APK from the Releases page and open it on your device. Android asks you to allow installing from that app; allow it once.
 2. Start Futagamen. The included games can be played right away.
-3. To add your own games, put the `.nes` files (or `.zip` files containing them) in any folder on the device or SD card and choose that folder in the app. File names do not matter; games are recognized by their contents (CRC32). **Dedicated lower screens were made for the Japanese (Famicom) versions, and 42 of them also work with the US version** (one revision of each; see the [list](https://sayonari.github.io/futagamen/en/games.html)). Other versions run with the general lower screen.
+3. To add your own games, put the `.nes`, `.sfc`, `.smc`, `.gb` or `.gbc` files (or `.zip` files containing them) in any folder on the device or SD card and choose that folder in the app. File names do not matter; games are recognized by their contents (CRC32). **Dedicated lower screens were made for the Japanese versions, and 42 Famicom games also work with the US version** (one revision of each; see the [list](https://sayonari.github.io/futagamen/en/games.html)). Other versions run with the general lower screen.
 4. While you are on the game list, the app prepares the maps and pictures one game at a time. Most take seconds; some take several minutes, and the longest took about 20 minutes on an emulator. You can play in the meantime with the general lower screen. Preparation pauses while you play and continues later.
 
 ## Devices
@@ -76,13 +76,13 @@ Buttons can be changed in Settings. A USB or Bluetooth keyboard also works: arro
 
 ## FAQ
 
-**My game is not recognized.** The dump is probably a different version or has been modified. Such files still run with the general lower screen. The expected CRC32 (without the 16-byte iNES header) is in `games/<id>/game.json`.
+**My game is not recognized.** The dump is probably a different version or has been modified. Such files still run with the general lower screen. The expected CRC32 (without the 16-byte iNES header, or the 512-byte copier header of some Super Famicom files) is in `games/<id>/game.json`.
 
 **Does the lower screen cheat?** Many only read. Some can write, for example to switch weapons by touch; those features do nothing until you use them.
 
 **Can I use my saves from another emulator?** Not yet.
 
-**Does it work as a RetroArch core?** No. It is a separate app built around a modified Mesen core.
+**Does it work as a RetroArch core?** No. It is a separate app built around modified Mesen, Supafaust and SameBoy cores.
 
 ## Build
 
@@ -93,6 +93,8 @@ python3 -m pip install -r requirements.txt
 export JAVA_HOME=/path/to/jdk
 export ANDROID_HOME=/path/to/android-sdk
 core/build_android.sh          # gets Mesen (fixed commit), applies core/mesen.patch, builds libmesen.so
+core/build_sfc.sh android      # Super Famicom (Supafaust)
+core/build_gb.sh android       # Game Boy (SameBoy)
 tools/apk.sh debug             # android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
@@ -101,7 +103,7 @@ If `python3.13` is not on your `PATH`, add `buildPython=/path/to/python3.13` to 
 To try lower screens on a Mac without a device:
 
 ```sh
-core/build_mac.sh
+core/build_mac.sh                     # Super Famicom: core/build_sfc.sh   Game Boy: core/build_gb.sh
 cp /path/to/your.nes roms/smb.nes     # roms/<id>.nes, see games/<id>/game.json
 python3 tools/make.py smb             # runs the steps, makes dist/themes/…
 python3 tools/play.py smb             # open http://localhost:8765/_play
@@ -114,9 +116,9 @@ A game is one folder: a table of memory addresses, a small JavaScript program th
 | Folder | Contents |
 |---|---|
 | `android/` | The app (Java, a little C++, HTML for its own screens) |
-| `web/` | The browser version. `core/build_web.sh`, then `python3 web/builder/tools/fetch_pyodide.py` and `python3 web/build.py` |
+| `web/` | The browser version. `core/build_web.sh` and `core/build_web2.sh`, then `python3 web/builder/tools/fetch_pyodide.py` and `python3 web/build.py` |
 | `guests/` | Games by other authors, unchanged, each with its own license |
-| `core/` | Script to fetch Mesen, and our changes to it |
+| `core/` | Scripts to fetch Mesen, Supafaust and SameBoy, and our changes to them |
 | `lib/ds.js` | The library every lower screen uses |
 | `games/<id>/` | One folder per supported game. `NOTES.md` (Japanese) records addresses and how each was checked |
 | `originals/` | The original games, with source |
@@ -126,11 +128,11 @@ A game is one folder: a table of memory addresses, a small JavaScript program th
 
 **Author: Ryota Nishimura, university faculty / さよなりω (Sayonari ω).** He planned the project, set the direction and made the decisions.
 
-**The work itself was done by AI.** Anthropic's Claude, running in Claude Code, did most of the design, code, memory-address research, lower screens, original games (pictures, music, text), tests and documents. OpenAI's Codex also took part: some of the lower screens, most of the English dictionaries of the lower screens, and reviews of the code. The emulator core is [Mesen](https://github.com/SourMesen/Mesen), written by people. Addresses were checked by running each game in an emulator and comparing the screen with the values, mostly with automatic tests; nobody has played every game to the end. What was not checked is marked in each `NOTES.md`. There will be mistakes left. If you find one, please open an issue.
+**The work itself was done by AI.** Anthropic's Claude, running in Claude Code, did most of the design, code, memory-address research, lower screens, original games (pictures, music, text), tests and documents. OpenAI's Codex also took part: some of the lower screens, most of the English dictionaries of the lower screens, and reviews of the code. The emulator cores are [Mesen](https://github.com/SourMesen/Mesen), [Supafaust](https://github.com/libretro/supafaust) and [SameBoy](https://github.com/LIJI32/SameBoy), written by people. Addresses were checked by running each game in an emulator and comparing the screen with the values, mostly with automatic tests; nobody has played every game to the end. What was not checked is marked in each `NOTES.md`. There will be mistakes left. If you find one, please open an issue.
 
 ## License
 
-Futagamen is free software under the **GNU General Public License, version 3 or later** ([LICENSE](LICENSE)). It contains a modified version of [Mesen](https://github.com/libretro/Mesen) (Copyright © 2014-2019 M. Bibaud, GPLv3). All components and notices are in [NOTICE](NOTICE); the full license texts are in [`licenses.txt`](android/app/src/main/assets/licenses.txt) and in the app under Settings.
+Futagamen is free software under the **GNU General Public License, version 3 or later** ([LICENSE](LICENSE)). It contains modified versions of [Mesen](https://github.com/libretro/Mesen) (Copyright © 2014-2019 M. Bibaud, GPLv3), [Supafaust](https://github.com/libretro/supafaust) (Copyright © 2015-2021 Mednafen Team, GPLv2 or later) and [SameBoy](https://github.com/LIJI32/SameBoy) (Copyright © 2015-2026 Lior Halphon, Expat License). All components and notices are in [NOTICE](NOTICE); the full license texts are in [`licenses.txt`](android/app/src/main/assets/licenses.txt) and in the app under Settings.
 
 `profile.json`, `theme.json` and the `updateData` entry point follow the file format of EmuLnk so that lower screens can be used there too. No EmuLnk code is included.
 
@@ -138,4 +140,4 @@ Futagamen is free software under the **GNU General Public License, version 3 or 
 
 **Futagamen is free, and will never ask for money.** The app itself is GPLv3. The games by other authors in `guests/` are separate works under their own licenses, shown in the app and in `guests/CREDITS.md`. **If you sell this app or any part of it, remove the games marked non-commercial (`"nc": true`) first**; see `guests/README.md`. If you are an author and want your game removed, please open an issue and we will take it out.
 
-This is an unofficial fan project. It is not affiliated with, or endorsed by, Nintendo, any game publisher, Anbernic, or the authors of Mesen or EmuLnk. Game titles and product names are trademarks of their owners and are used only to say what the software works with.
+This is an unofficial fan project. It is not affiliated with, or endorsed by, Nintendo, any game publisher, Anbernic, or the authors of Mesen, Supafaust, SameBoy or EmuLnk. Game titles and product names are trademarks of their owners and are used only to say what the software works with.

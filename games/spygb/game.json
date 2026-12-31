@@ -1,0 +1,27 @@
+{
+ "id": "spygb",
+ "system": "gb",
+ "title": "スパイvsスパイ",
+ "rom": "spygb.gbc",
+ "crc": "0E783117",
+ "profileId": "SPYGB",
+ "themeId": "SpygbDS",
+ "titleEn": "Spy vs. Spy",
+ "kana": "すぱいばーさすすぱい",
+ "kind": "act",
+ "writes": true,
+ "highlight": "建物の見取り図で，二人のスパイの居場所がいつも見える",
+ "highlightEn": "A floor plan that always shows where both spies are",
+ "features": [
+  "建物の見取り図．シロとクロが いま どの部屋にいるか",
+  "カバンと 4つの品を，いま だれが持っているか",
+  "品物の かくし場所のヒント（出さない・部屋だけ・何があるかまで）",
+  "のこり時間を ふやす"
+ ],
+ "featuresEn": [
+  "Floor plan with both spies' rooms, live",
+  "Who holds the briefcase and each of the four items",
+  "Hints for hidden items: off, room only, or the exact item",
+  "Add more time"
+ ]
+}

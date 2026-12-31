@@ -1,0 +1,18 @@
+{"id": "DRMARIOSFC", "name": "Dr. Mario (SFC, NP)", "platform": "SNES", "gameIds": ["63CE5132"], "dataPoints": [
+  {"id": "ph", "type": "u8", "size": 1, "addresses": {"default": "0x7E0305"}},
+  {"id": "sub", "type": "u8", "size": 1, "addresses": {"default": "0x7E0306"}},
+  {"id": "cap", "type": "u8", "size": 1, "addresses": {"default": "0x7E0317"}},
+  {"id": "ptr", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0318"}},
+  {"id": "next", "type": "u8", "size": 1, "addresses": {"default": "0x7E031B"}},
+  {"id": "x", "type": "u8", "size": 1, "addresses": {"default": "0x7E0326"}},
+  {"id": "y", "type": "u8", "size": 1, "addresses": {"default": "0x7E0327"}},
+  {"id": "lv", "type": "u8", "size": 1, "addresses": {"default": "0x7E0340"}},
+  {"id": "up", "type": "u8", "size": 1, "addresses": {"default": "0x7E0341"}},
+  {"id": "v1", "type": "u8", "size": 1, "addresses": {"default": "0x7E034D"}},
+  {"id": "v2", "type": "u8", "size": 1, "addresses": {"default": "0x7E034E"}},
+  {"id": "v3", "type": "u8", "size": 1, "addresses": {"default": "0x7E034F"}},
+  {"id": "vir", "type": "u8", "size": 1, "addresses": {"default": "0x7E03CE"}},
+  {"id": "men", "type": "u8", "size": 1, "addresses": {"default": "0x7E1E72"}},
+  {"id": "sp", "type": "u8", "size": 1, "addresses": {"default": "0x7E1E78"}},
+  {"id": "field", "type": "bytes", "size": 272, "addresses": {"default": "0x7E0110"}}
+]}

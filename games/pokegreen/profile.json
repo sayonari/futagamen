@@ -1,0 +1,29 @@
+{
+ "id": "POKEGREEN",
+ "name": "Pocket Monsters Green (JP)",
+ "platform": "GB",
+ "gameIds": [
+  "BAEACD2B"
+ ],
+ "dataPoints": [
+  { "id": "map", "type": "u8", "size": 1, "addresses": { "default": "0xD2DD" } },
+  { "id": "my", "type": "u8", "size": 1, "addresses": { "default": "0xD2E0" } },
+  { "id": "mx", "type": "u8", "size": 1, "addresses": { "default": "0xD2E1" } },
+  { "id": "lastmap", "type": "u8", "size": 1, "addresses": { "default": "0xD2E4" } },
+  { "id": "tset", "type": "u8", "size": 1, "addresses": { "default": "0xD2E6" } },
+  { "id": "mh", "type": "u8", "size": 1, "addresses": { "default": "0xD2E7" } },
+  { "id": "mw", "type": "u8", "size": 1, "addresses": { "default": "0xD2E8" } },
+  { "id": "btl", "type": "u8", "size": 1, "addresses": { "default": "0xD034" } },
+  { "id": "pcount", "type": "u8", "size": 1, "addresses": { "default": "0xD123" } },
+  { "id": "repel", "type": "u8", "size": 1, "addresses": { "default": "0xD0B8" } },
+  { "id": "badges", "type": "u8", "size": 1, "addresses": { "default": "0xD2D5" } },
+  { "id": "money0", "type": "u8", "size": 1, "addresses": { "default": "0xD2CB" } },
+  { "id": "money1", "type": "u8", "size": 1, "addresses": { "default": "0xD2CC" } },
+  { "id": "money2", "type": "u8", "size": 1, "addresses": { "default": "0xD2CD" } },
+  { "id": "bgp", "type": "u8", "size": 1, "addresses": { "default": "0xFF47" } },
+  { "id": "scx", "type": "u8", "size": 1, "addresses": { "default": "0xFF43" } },
+  { "id": "scy", "type": "u8", "size": 1, "addresses": { "default": "0xFF42" } },
+  { "id": "lcdc", "type": "u8", "size": 1, "addresses": { "default": "0xFF40" } },
+  { "id": "wy", "type": "u8", "size": 1, "addresses": { "default": "0xFF4A" } }
+ ]
+}

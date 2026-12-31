@@ -1,0 +1,28 @@
+{
+ "id": "DRMARIOGB",
+ "name": "Dr. Mario (GB)",
+ "platform": "GB",
+ "gameIds": [
+  "10C98DD1"
+ ],
+ "dataPoints": [
+  { "id": "ph", "type": "u8", "size": 1, "addresses": { "default": "0xFFE1" } },
+  { "id": "demo", "type": "u8", "size": 1, "addresses": { "default": "0xFFE4" } },
+  { "id": "two", "type": "u8", "size": 1, "addresses": { "default": "0xFFB1" } },
+  { "id": "pause", "type": "u8", "size": 1, "addresses": { "default": "0xFFAB" } },
+  { "id": "field", "type": "bytes", "size": 128, "addresses": { "default": "0xC800" } },
+  { "id": "y", "type": "u8", "size": 1, "addresses": { "default": "0xC201" } },
+  { "id": "x", "type": "u8", "size": 1, "addresses": { "default": "0xC202" } },
+  { "id": "cur", "type": "u8", "size": 1, "addresses": { "default": "0xC203" } },
+  { "id": "hide", "type": "u8", "size": 1, "addresses": { "default": "0xC200" } },
+  { "id": "next", "type": "u8", "size": 1, "addresses": { "default": "0xC213" } },
+  { "id": "after", "type": "u8", "size": 1, "addresses": { "default": "0xFFAF" } },
+  { "id": "n", "type": "u8", "size": 1, "addresses": { "default": "0xFFF3" } },
+  { "id": "v1", "type": "u8", "size": 1, "addresses": { "default": "0xFFD5" } },
+  { "id": "v2", "type": "u8", "size": 1, "addresses": { "default": "0xFFD6" } },
+  { "id": "v3", "type": "u8", "size": 1, "addresses": { "default": "0xFFD7" } },
+  { "id": "lv", "type": "u8", "size": 1, "addresses": { "default": "0xFFC2" } },
+  { "id": "sp", "type": "u8", "size": 1, "addresses": { "default": "0xFFAD" } },
+  { "id": "sc", "type": "bytes", "size": 3, "addresses": { "default": "0xC0A0" } }
+ ]
+}

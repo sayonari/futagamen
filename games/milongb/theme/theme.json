@@ -1,0 +1,16 @@
+{
+  "id": "MilonGbDS",
+  "type": "theme",
+  "targetProfileId": "MILONGB",
+  "targetConsole": "GB",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ミロンの迷宮組曲 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "部屋の全体図，かくれた物さがし，城のようす，どうぐ",
+    "minAppVersion": 1
+  }
+}

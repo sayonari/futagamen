@@ -1,0 +1,25 @@
+{
+ "id": "DQ3GB",
+ "name": "Dragon Quest III (JP, GBC)",
+ "platform": "GB",
+ "gameIds": [
+  "21078C16"
+ ],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0xCCB6" } },
+  { "id": "area", "type": "u8", "size": 1, "addresses": { "default": "0xCC78" } },
+  { "id": "floor", "type": "u8", "size": 1, "addresses": { "default": "0xCC7A" } },
+  { "id": "hy", "type": "u8", "size": 1, "addresses": { "default": "0xCC7C" } },
+  { "id": "hx", "type": "u8", "size": 1, "addresses": { "default": "0xCC7D" } },
+  { "id": "time", "type": "u8", "size": 1, "addresses": { "default": "0xCC14" } },
+  { "id": "pc", "type": "u8", "size": 1, "addresses": { "default": "0xC553" } },
+  { "id": "gold", "type": "u16_le", "size": 2, "addresses": { "default": "0xC4DC" } },
+  { "id": "gold2", "type": "u8", "size": 1, "addresses": { "default": "0xC4DE" } },
+  { "id": "ride", "type": "u8", "size": 1, "addresses": { "default": "0xC2C1" } },
+  { "id": "bz", "type": "u8", "size": 1, "addresses": { "default": "0xC2BF" } },
+  { "id": "ch", "type": "bytes", "size": 288, "addresses": { "default": "0xC55A" } },
+  { "id": "fl0", "type": "bytes", "size": 80, "addresses": { "default": "0xCBBB" } },
+  { "id": "foe", "type": "bytes", "size": 256, "addresses": { "default": "0x5003400" } },
+  { "id": "bp", "type": "bytes", "size": 128, "addresses": { "default": "0x5003380" } }
+ ]
+}

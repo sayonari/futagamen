@@ -1,0 +1,27 @@
+{
+ "id": "nubo",
+ "system": "gb",
+ "title": "ぬ～ぼ～",
+ "rom": "nubo.gb",
+ "crc": "8BBCC8BB",
+ "profileId": "NUBO",
+ "themeId": "NuboDS",
+ "titleEn": "Noobow",
+ "kana": "ぬーぼー",
+ "kind": "act",
+ "writes": true,
+ "highlight": "面の ぜんぶの図と，かわりに入れてくれる あいことば帳",
+ "highlightEn": "Whole-stage maps, and a password book that types for you",
+ "features": [
+  "いま見えていない所まで，本物の絵でつないだ 面の全体図",
+  "動かした物・しかけの いまの場所",
+  "ポーズで出る あいことばを 絵で記録し，自動で入れる",
+  "行った面を えらんで はじめる"
+ ],
+ "featuresEn": [
+  "Whole stages joined from the real screens",
+  "Where movable things and devices are right now",
+  "Passwords saved as pictures and typed in for you",
+  "Start from any stage you have visited"
+ ]
+}

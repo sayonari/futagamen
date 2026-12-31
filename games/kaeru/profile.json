@@ -1,0 +1,18 @@
+{
+ "id": "KAERU",
+ "name": "Kaeru no Tame ni Kane wa Naru (JP)",
+ "platform": "GB",
+ "gameIds": [
+  "C18CD57A"
+ ],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0xC427" } },
+  { "id": "st", "type": "bytes", "size": 28, "addresses": { "default": "0xCBC3" } },
+  { "id": "it", "type": "bytes", "size": 26, "addresses": { "default": "0xCBE3" } },
+  { "id": "fl", "type": "bytes", "size": 64, "addresses": { "default": "0xCBFD" } },
+  { "id": "ob", "type": "bytes", "size": 80, "addresses": { "default": "0xCC3D" } },
+  { "id": "cur", "type": "bytes", "size": 8, "addresses": { "default": "0xCAAA" } },
+  { "id": "bt", "type": "bytes", "size": 16, "addresses": { "default": "0xC680" } },
+  { "id": "lcd", "type": "u8", "size": 1, "addresses": { "default": "0xFF40" } }
+ ]
+}

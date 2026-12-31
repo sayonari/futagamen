@@ -1,0 +1,170 @@
+{
+ "id": "REDARREMER",
+ "name": "Gargoyle's Quest (JP)",
+ "platform": "GB",
+ "gameIds": [
+  "AE0122AA"
+ ],
+ "dataPoints": [
+  {
+   "id": "flag",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xDF07"
+   }
+  },
+  {
+   "id": "area",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xDF00"
+   }
+  },
+  {
+   "id": "map",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC39A"
+   }
+  },
+  {
+   "id": "wmax",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xDF11"
+   }
+  },
+  {
+   "id": "w",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xDF12"
+   }
+  },
+  {
+   "id": "jump",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xDF0E"
+   }
+  },
+  {
+   "id": "wing",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xDF13"
+   }
+  },
+  {
+   "id": "lmax",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xDF15"
+   }
+  },
+  {
+   "id": "fire",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xDF16"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xDF17"
+   }
+  },
+  {
+   "id": "soul",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xDF18"
+   }
+  },
+  {
+   "id": "pot",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xDF19"
+   }
+  },
+  {
+   "id": "y",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0xC203"
+   }
+  },
+  {
+   "id": "x",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0xC206"
+   }
+  },
+  {
+   "id": "hp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC20A"
+   }
+  },
+  {
+   "id": "oy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC211"
+   }
+  },
+  {
+   "id": "ox",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC212"
+   }
+  },
+  {
+   "id": "wy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xFF4A"
+   }
+  },
+  {
+   "id": "rm",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC39C"
+   }
+  },
+  {
+   "id": "bl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC39F"
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "id": "KoroKoroDS",
+ "type": "theme",
+ "targetProfileId": "KOROKORO",
+ "targetConsole": "GB",
+ "screenTarget": "secondary",
+ "interval": 4,
+ "hideOverlay": true,
+ "meta": {
+  "name": "コロコロカービィ 2画面",
+  "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+  "version": "0.1.0",
+  "description": "画面の 5 倍広い地図と，傾きの水平器",
+  "minAppVersion": 1
+ }
+}

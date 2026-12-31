@@ -1,0 +1,42 @@
+{
+ "id": "SFZ2",
+ "name": "Street Fighter Zero 2 (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "7455A7CF"
+ ],
+ "dataPoints": [
+  {
+   "id": "ra",
+   "type": "bytes",
+   "size": 208,
+   "addresses": {
+    "default": "0x7E0700"
+   }
+  },
+  {
+   "id": "rb",
+   "type": "bytes",
+   "size": 208,
+   "addresses": {
+    "default": "0x7E0980"
+   }
+  },
+  {
+   "id": "ac",
+   "type": "bytes",
+   "size": 48,
+   "addresses": {
+    "default": "0x7E0880"
+   }
+  },
+  {
+   "id": "time",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1B7D"
+   }
+  }
+ ]
+}

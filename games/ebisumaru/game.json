@@ -1,0 +1,29 @@
+{
+ "id": "ebisumaru",
+ "system": "sfc",
+ "title": "それゆけエビス丸 からくり迷路",
+ "rom": "ebisumaru.smc",
+ "crc": "885FB1B9",
+ "profileId": "EBISUMARU",
+ "themeId": "EbisumaruDS",
+ "titleEn": "Soreyuke Ebisumaru: Karakuri Meiro",
+ "kana": "それゆけえびすまるからくりめいろ",
+ "kind": "puz",
+ "writes": false,
+ "highlight": "からくり迷路の全体が見える．このまま歩くと どこへ行くか，どう回せばゴールに着くかは，押した時だけ",
+ "highlightEn": "See the whole trick maze; ask where he will end up, or how to turn the panels to reach the goal",
+ "features": [
+  "上の画面では入り切らない迷路の全体図．ゴール・宝箱・敵・穴のつながりも",
+  "このまま 歩くと？：何もしないとエビス丸がどこを通るか（押した時だけ）",
+  "ゴールへの 道：どのパネルを何回まわせばよいか（押した時だけ）",
+  "まちの全体の地図と，触った所までの道",
+  "面ごとの，いちばん多く残した時間"
+ ],
+ "featuresEn": [
+  "The whole maze with goal, treasure, foes and which holes are linked",
+  "If he walks on: the route he will take, only when you ask",
+  "Way to the goal: which panels to turn, and how many times",
+  "A map of the whole town, with the way to any place you tap",
+  "Most time left for every stage"
+ ]
+}

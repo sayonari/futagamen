@@ -1,0 +1,27 @@
+{
+ "id": "smw",
+ "system": "sfc",
+ "title": "スーパーマリオワールド",
+ "rom": "smw.smc",
+ "crc": "0EC0DDAC",
+ "profileId": "SMW",
+ "themeId": "SmwDS",
+ "titleEn": "Super Mario World",
+ "kana": "すーぱーまりおわーるど",
+ "kind": "act",
+ "writes": true,
+ "highlight": "コースの全体図と，アイテムの棚",
+ "highlightEn": "Whole-course map and an item shelf",
+ "features": [
+  "コースの全体図（ヨッシーコイン・中間・ゴールの印つき）",
+  "ストックの枠と入れかえられる，5つの棚",
+  "世界の地図と，見つけたゴールの数",
+  "コースごとの のこりタイムの記録"
+ ],
+ "featuresEn": [
+  "Whole-course map with Yoshi Coins, midway and goal",
+  "Five shelves you can swap with the item box",
+  "World map and exits found",
+  "Best time left for each course"
+ ]
+}

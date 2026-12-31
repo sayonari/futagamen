@@ -1,0 +1,29 @@
+{
+ "id": "bmgb2",
+ "system": "gb",
+ "title": "ビートマニアGB2 ガッチャミックス",
+ "rom": "bmgb2.gbc",
+ "crc": "59BEB372",
+ "profileId": "BMGBTWO",
+ "themeId": "BmgbtwoDS",
+ "titleEn": "Beatmania GB2 GatchaMix",
+ "kana": "びーとまにあじーびーつー",
+ "kind": "etc",
+ "writes": true,
+ "highlight": "上の画面より ずっと先の音符が見える．苦手なキーは おまかせ",
+ "highlightEn": "Read four bars ahead, and let the game play your weak keys",
+ "features": [
+  "上の画面に まだ出ていない音符を，4小節ぶん先まで見せる",
+  "曲の全体の山と，いまの正確さ・自分のいちばんとの差",
+  "1曲ぶんの譜面を1枚に．よく間違える小節に色が付く",
+  "曲ごとの いちばん良い正確さ・つながりを残す",
+  "むずかしいキーだけ ゲームにまかせて練習できる"
+ ],
+ "featuresEn": [
+  "See notes up to four bars ahead, long before the top screen",
+  "The shape of the whole song, live accuracy and your gap to your best",
+  "A full sheet of every song, coloured where you slip most",
+  "Keeps your best accuracy and combo for each song",
+  "Hand the hard keys to the game and practise the rest"
+ ]
+}

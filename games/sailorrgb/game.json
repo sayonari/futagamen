@@ -1,0 +1,29 @@
+{
+ "id": "sailorrgb",
+ "system": "gb",
+ "title": "美少女戦士セーラームーンR",
+ "rom": "sailorrgb.gb",
+ "crc": "EA759875",
+ "profileId": "SAILORRGB",
+ "themeId": "SailorRGbDS",
+ "titleEn": "Sailor Moon R (Game Boy)",
+ "kana": "びしょうじょせんしせーらーむーんあーる",
+ "kind": "act",
+ "writes": false,
+ "highlight": "町の全体図に，出入口の行き先と，そこにいる人の顔．「つぎは どこ？」を押すと，だれと話せばよいかまで案内する",
+ "highlightEn": "Town maps with a picture of every exit and the faces of who is there, plus a guide that tells you who to talk to next",
+ "features": [
+  "歩く場面の全体図．出入口の行き先の絵と，いまいる人の顔つき",
+  "「つぎは どこ？」で，話の進み具合に合わせて，つぎに行く所と相手を案内",
+  "たたかいの場面は，画面の外の足場まで見える地図．ボスは，あと何発か",
+  "カードの遊びの お手伝い：めくったカードをおぼえる，うえ・したの どちらが多いか",
+  "聞いた話を顔の絵つきで自動でメモ．ルナのパスワードも自動で書きとめる"
+ ],
+ "featuresEn": [
+  "Whole-area maps with pictures of where each exit leads and faces of the people there",
+  "A guide that follows the story and tells you where to go and who to talk to",
+  "Battle maps that show footholds beyond the screen, and shots left on the boss",
+  "Card game helper: remembers the cards you turned over and counts higher or lower",
+  "Conversations are saved with portraits, and Luna's passwords are written down for you"
+ ]
+}

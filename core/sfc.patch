@@ -1,0 +1,205 @@
+diff --git a/libretro.cpp b/libretro.cpp
+index f8bca7a..62d349a 100644
+--- a/libretro.cpp
++++ b/libretro.cpp
+@@ -8,6 +8,7 @@
+ #include "libretro.h"
+ 
+ using namespace Mednafen;
++namespace MDFN_IEN_SNES_FAUST { extern bool ds_sa1; }
+ //
+ //
+ //
+@@ -50,8 +51,7 @@ void Mednafen::MDFND_OutputInfo(const char* s)
+ {
+  if(cb.log)
+   cb.log(RETRO_LOG_INFO, "%s", s);
+- else
+-  fputs(s, stdout);
++
+ }
+ 
+ //
+@@ -183,7 +183,6 @@ static const char* get_option(const char* lr_name)
+  if(!rv.value)
+  {
+   rv.value = options_defaults[lr_name].c_str();
+-  fprintf(stderr, "RETRO_ENVIRONMENT_GET_VARIABLE for \"%s\" failed, using default of \"%s\".\n", lr_name, rv.value);
+  }
+ 
+  return rv.value;
+@@ -482,20 +481,39 @@ RETRO_API size_t retro_serialize_size(void)
+ 
+ RETRO_API bool retro_serialize(void* data, size_t size)
+ {
+- ExtMemStream ssms(data, size);
+- MDFNSS_SaveSM(&ssms, true);
++ memset(data, 0, size);
++ try { ExtMemStream ssms(data, size); MDFNSS_SaveSM(&ssms, true); } catch(std::exception& e) { return false; }
+  return true;
+ }
+ 
+ RETRO_API bool retro_unserialize(const void* data, size_t size)
+ {
+- ExtMemStream ssms(data, size);
+- MDFNSS_LoadSM(&ssms, true);
++ try { ExtMemStream ssms(data, size); MDFNSS_LoadSM(&ssms, true); } catch(std::exception& e) { return false; }
++ return true;
++}
++
++// futagamen: some old copier dumps store all upper 32KB halves of a HiROM image first ("interleaved"). Such an image has its
++// header at the LoROM position but says HiROM. Put the halves back in order.
++static bool Deinterleave(std::vector<uint8>& r)
++{
++ const size_t off = (r.size() % 1024 == 512) ? 512 : 0, n = r.size() - off;
++ if(n < 0x20000 || (n & 0xFFFF)) return false;
++ const uint8* h = &r[off + 0x7FC0];
++ if((h[0x15] & 0xEF) != 0x21 || ((h[0x1C] | h[0x1D] << 8) ^ (h[0x1E] | h[0x1F] << 8)) != 0xFFFF) return false;
++ if(!memcmp(h, "TREASURE HUNTER G", 17)) return false;	// a LoROM game whose header says HiROM
++ const std::vector<uint8> s(r.begin() + off, r.end()); const size_t banks = n >> 16;
++ for(size_t b = 0; b < banks; b++)
++ {
++  memcpy(&r[off + (b << 16) + 0x8000], &s[b << 15], 0x8000);
++  memcpy(&r[off + (b << 16)], &s[(banks + b) << 15], 0x8000);
++ }
+  return true;
+ }
+ 
+ MDFN_COLD RETRO_API bool retro_load_game(const retro_game_info* game)
+ {
++ std::vector<uint8> rom((const uint8*)game->data, (const uint8*)game->data + game->size);
++ Deinterleave(rom);
+  assert(game);
+  assert(game->data);
+  //
+@@ -691,7 +709,7 @@ MDFN_COLD RETRO_API bool retro_load_game(const retro_game_info* game)
+   pipe_option("supafaust_superfx_clock_rate", "snes_faust.superfx.clock_rate");
+   pipe_option_bool("supafaust_superfx_icache", "snes_faust.superfx.icache");
+ 
+-  MDFNI_SetSetting("snes_faust.renderer", "mt");
++ 
+   //
+   //
+   //
+@@ -700,9 +718,11 @@ MDFN_COLD RETRO_API bool retro_load_game(const retro_game_info* game)
+   if (game->path)
+    NVFS.get_file_path_components(game->path, &dir, &fbase, &ext);
+ 
+-  ExtMemStream gs(game->data, game->size);
++  ExtMemStream gs(rom.data(), rom.size());
+   GameFile gf({&NVFS, dir, &gs, MDFN_strazlower(ext.size() ? ext.substr(1) : ext), fbase, { &NVFS, dir, fbase }});
+-  cgi = MDFNI_LoadGame(&gf);
++  MDFN_IEN_SNES_FAUST::ds_sa1 = false;
++  try { cgi = MDFNI_LoadGame(&gf); } catch(std::exception& e) { MDFND_OutputNotice(MDFN_NOTICE_ERROR, e.what()); cgi = nullptr; return false; }
++  if(!cgi) return false;
+   //
+   //
+   for(size_t i = 0; i < ports_active; i++)
+diff --git a/mednafen/config.h b/mednafen/config.h
+index 720638d..e8dbc80 100644
+--- a/mednafen/config.h
++++ b/mednafen/config.h
+@@ -4,7 +4,7 @@
+ #define MDFN_SNES_FAUST_SKETCHYSPC700OPT 1
+ //#define MDFN_SNES_FAUST_SKETCHYPPUOPT 1
+ 
+-#if !defined(__SWITCH__) && !defined(HAVE_LIBNX)
++#if !defined(__SWITCH__) && !defined(HAVE_LIBNX) && !defined(__APPLE__)
+ #define HAVE_SEM_TIMEDWAIT 1
+ #endif
+ 
+diff --git a/mednafen/snes_faust/cart/sa1.cpp b/mednafen/snes_faust/cart/sa1.cpp
+index e94c460..9834e6e 100644
+--- a/mednafen/snes_faust/cart/sa1.cpp
++++ b/mednafen/snes_faust/cart/sa1.cpp
+@@ -1224,8 +1224,12 @@ static void StateAction(StateMem* sm, const unsigned load, const bool data_only)
+ }
+ 
+ 
++bool ds_sa1 = false;	// futagamen: true while an SA-1 cartridge is loaded
++uint8* CART_SA1_DSIRAM(void) { return ds_sa1 ? &IRAM[0] : nullptr; }
++
+ void CART_SA1_Init(const int32 master_clock)
+ {
++ ds_sa1 = true;
+  for(unsigned i = 0; i < 0x10; i++)
+  {
+   SA1VectorMask[i] = (i >= 0xA) ? 0x00 : 0xFF;
+diff --git a/mednafen/snes_faust/cart/sa1.h b/mednafen/snes_faust/cart/sa1.h
+index 908d56d..46d8f32 100644
+--- a/mednafen/snes_faust/cart/sa1.h
++++ b/mednafen/snes_faust/cart/sa1.h
+@@ -25,6 +25,8 @@
+ namespace MDFN_IEN_SNES_FAUST
+ {
+ 
++MDFN_HIDE extern bool ds_sa1;
++uint8* CART_SA1_DSIRAM(void) MDFN_COLD;
+ void CART_SA1_Init(const int32 master_clock) MDFN_COLD;
+ 
+ }
+diff --git a/mednafen/snes_faust/ppu.cpp b/mednafen/snes_faust/ppu.cpp
+index 9cbee1e..7683891 100644
+--- a/mednafen/snes_faust/ppu.cpp
++++ b/mednafen/snes_faust/ppu.cpp
+@@ -98,6 +98,11 @@ snes_event_handler PPU_GetLineIRQEventHandler(void)
+ //
+ //
+ //
++uint8 PPU_DSReg(uint32 off)
++{
++ WHATEVER(PPU_DSReg)(off);
++}
++
+ uint16 PPU_PeekVRAM(uint32 addr)
+ {
+  WHATEVER(PPU_PeekVRAM)(addr);
+diff --git a/mednafen/snes_faust/ppu_common.h b/mednafen/snes_faust/ppu_common.h
+index 00e070e..91446c1 100644
+--- a/mednafen/snes_faust/ppu_common.h
++++ b/mednafen/snes_faust/ppu_common.h
+@@ -12,6 +12,7 @@ void PPU_StartFrame(EmulateSpecStruct* espec);
+ //
+ //
+ uint16 PPU_PeekVRAM(uint32 addr) MDFN_COLD;
++uint8 PPU_DSReg(uint32 off) MDFN_COLD;
+ uint16 PPU_PeekCGRAM(uint32 addr) MDFN_COLD;
+ uint8 PPU_PeekOAM(uint32 addr) MDFN_COLD;
+ uint8 PPU_PeekOAMHI(uint32 addr) MDFN_COLD;
+diff --git a/mednafen/snes_faust/ppu_common.inc b/mednafen/snes_faust/ppu_common.inc
+index c81ffe3..b5198b0 100644
+--- a/mednafen/snes_faust/ppu_common.inc
++++ b/mednafen/snes_faust/ppu_common.inc
+@@ -1470,6 +1470,32 @@ static INLINE void Common_StateAction(StateMem* sm, const unsigned load, const b
+  }
+ }
+ 
++// futagamen: last written $2100-$213F values, plus 16-bit scroll values at 0x40 (BG1 H, BG1 V, BG2 H, ...)
++uint8 PPU_DSReg(uint32 off)
++{
++ if(off >= 0x40 && off < 0x50)
++ {
++  const uint32 n = off - 0x40;
++  const uint16 v = (n & 2) ? BGVOFS[n >> 2] : BGHOFS[n >> 2];
++  return v >> ((n & 1) << 3);
++ }
++ switch(off)
++ {
++  case 0x00: return INIDisp;
++  case 0x01: return OBSEL;
++  case 0x05: return BGMode;
++  case 0x06: return Mosaic;
++  case 0x07: case 0x08: case 0x09: case 0x0A: return BGSC[off - 7];
++  case 0x0B: case 0x0C: return BGNBA[off - 0x0B];
++  case 0x2C: return MSEnable;
++  case 0x2D: return SSEnable;
++  case 0x30: return CGWSEL;
++  case 0x31: return CGADSUB;
++  case 0x33: return ScreenMode;
++ }
++ return 0;
++}
++
+ uint16 PPU_PeekVRAM(uint32 addr)
+ {
+  return VRAM[addr & 0x7FFF];

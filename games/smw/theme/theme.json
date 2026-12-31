@@ -1,0 +1,2 @@
+{ "id": "SmwDS", "type": "theme", "targetProfileId": "SMW", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "スーパーマリオワールド 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "コースの全体図・アイテムの棚・世界の地図を2画面目に表示する", "minAppVersion": 1 } }

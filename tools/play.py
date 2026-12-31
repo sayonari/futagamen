@@ -1,11 +1,11 @@
 """Mac で2画面を試す：上にゲーム画面，下に2画面目を並べてブラウザで遊ぶ（音は出ない）．
   python3 tools/play.py <ゲームid> [--state 名前] [--port 8765]
     → http://localhost:8765/_play を開く．操作：矢印＝十字，X＝A，Z＝B，Enter＝START，Shift＝SELECT，
-       F2＝その場を保存，F4＝保存した所へ戻る，下画面はマウスでタッチ
+       F2＝その場を保存，F4＝保存した所へ戻る，下画面はマウスでタッチ．スーパーファミコンは S＝X，A＝Y，Q＝L，W＝R も使う
   python3 tools/play.py <ゲームid> --retroarch
     → RetroArch（ネットワークコマンド有効・ポート 55355）で遊んでいるゲームにつなぐ．http://localhost:8765/ が2画面目
 2画面目からの書き込み（/_write）は，コマの切れ目でまとめてゲームのメモリへ入れる．"""
-import http.server, io, json, os, pickle, socket, sys, threading, time
+import base64, http.server, io, json, os, pickle, socket, sys, threading, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gamelib
 from PIL import Image
@@ -16,19 +16,21 @@ PORT = int(args[args.index("--port") + 1]) if "--port" in args else 8765
 PTS = gamelib.points(G)
 PTSX = gamelib.points(G, ext=True)
 state, lock = {"_error": "起動中"}, threading.Lock()
-pad, jpeg, writes, cmd, auto = [0], [b""], [], [None], [0, 0]
+pad, jpeg, writes, cmd, auto = [0], [b""], [], [None], [0, 0]; asks = []      # asks＝[番地, 長さ, 済んだ合図, 答え]（DS.read）
 
 PLAY = """<!doctype html><meta charset="utf-8"><title>%s 2画面</title>
 <style>body{margin:0;background:#222;color:#ddd;font:13px sans-serif;display:flex;flex-direction:column;align-items:center;height:100vh}
-img{image-rendering:pixelated;height:48vh;aspect-ratio:256/240;background:#000}iframe{border:0;height:46vh;aspect-ratio:4/3;background:#000;margin-top:4px}p{margin:2px}</style>
+img{image-rendering:pixelated;height:48vh;aspect-ratio:ASPECT;background:#000}iframe{border:0;height:46vh;aspect-ratio:4/3;background:#000;margin-top:4px}p{margin:2px}</style>
 <img id="v" src="/_stream"><iframe id="f" src="/"></iframe>
-<p><a href="http://localhost:8760/" style="color:#8cf">← ゲーム一覧</a>　矢印＝十字　X＝A　Z＝B　Enter＝START　Shift＝SELECT　F2＝保存　F4＝戻る（ゲーム画面側をクリックしてから操作）</p>
-<script>var K={ArrowUp:4,ArrowDown:5,ArrowLeft:6,ArrowRight:7,x:8,X:8,z:0,Z:0,Enter:3,Shift:2},p=0;
+<p><a href="http://localhost:8760/" style="color:#8cf">← ゲーム一覧</a>　矢印＝十字　KEYHELP　Enter＝START　Shift＝SELECT　F2＝保存　F4＝戻る（ゲーム画面側をクリックしてから操作）</p>
+<script>var K={KEYSArrowUp:4,ArrowDown:5,ArrowLeft:6,ArrowRight:7,x:8,X:8,z:0,Z:0,Enter:3,Shift:2},p=0;
 function s(){fetch('/_input?pad='+p)}
 addEventListener('keydown',function(e){if(e.key=='F2'){fetch('/_cmd?c=save');e.preventDefault();return}if(e.key=='F4'){fetch('/_cmd?c=load');e.preventDefault();return}
 if(e.key in K){var n=p|1<<K[e.key];if(n!=p){p=n;s()}e.preventDefault()}});
 addEventListener('keyup',function(e){if(e.key in K){p&=~(1<<K[e.key]);s();e.preventDefault()}});
 addEventListener('blur',function(){p=0;s()});</script>""" % G["title"]
+SYS = G.get("system", "fc")
+PLAY = PLAY.replace("ASPECT", {"sfc": "256/224", "gb": "160/144"}.get(SYS, "256/240")).replace("KEYHELP", "X＝A　Z＝B　S＝X　A＝Y　Q＝L　W＝R" if SYS == "sfc" else "X＝A　Z＝B").replace("KEYS", "s:9,S:9,a:1,A:1,q:10,Q:10,w:11,W:11," if SYS == "sfc" else "")
 
 
 def core_loop():
@@ -40,11 +42,12 @@ def core_loop():
     nxt = time.time(); n = 0
     while True:
         with lock:
-            ws = writes[:]; del writes[:]
+            ws = writes[:]; del writes[:]; rd = asks[:]; del asks[:]
             c, cmd[0] = cmd[0], None
         for a, v in ws:
             if nes.ext: gamelib.write_all(nes, [(a, v)])
             elif a < 0x800: nes.poke(a, v)
+        for q in rd: q[3] = b"" if not nes.ext else nes.vpeek(q[0] & 0x3FFF, q[1]).tobytes() if SYS == "fc" and q[0] & 0x10000 else nes.peek(q[0], q[1]).tobytes(); q[2].set()
         if c == "save": pickle.dump(nes.save_state(), open(st, "wb"))
         if c == "load" and os.path.exists(st): nes.load_state(pickle.load(open(st, "rb")))
         nes.pad = pad[0] | (auto[0] if auto[1] > 0 else 0); auto[1] -= 1; nes.run(1); n += 1
@@ -92,6 +95,10 @@ class H(http.server.SimpleHTTPRequestHandler):
                 for item in p.split("=", 1)[1].split(","):
                     a, v = item.split(":"); writes.append((int(a, 16), int(v, 16)))
             self._ok()
+        elif p.startswith("/_peek?a="):
+            a, n = p[len("/_peek?a="):].split("&n="); q = [int(a, 16), min(int(n), 1 << 20), threading.Event(), b""]
+            with lock: asks.append(q)
+            q[2].wait(2); self._ok(base64.b64encode(q[3]))
         elif p.startswith("/_press?m="):
             m, f = p[len("/_press?m="):].split("&f="); auto[:] = [int(m), int(f)]; self._ok()
         elif p.startswith("/_input?pad="): pad[0] = int(p.split("=")[1]); self._ok()

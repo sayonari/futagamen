@@ -1,0 +1,27 @@
+{
+ "id": "rmw2",
+ "system": "gb",
+ "title": "ロックマンワールド2",
+ "rom": "rmw2.gb",
+ "crc": "C34D265E",
+ "profileId": "RMW2",
+ "themeId": "Rmw2DS",
+ "titleEn": "Rockman World 2",
+ "kana": "ろっくまんわーるど2",
+ "kind": "act",
+ "writes": true,
+ "highlight": "武器をさわって持ち替え．いまのボスに効く武器が「×3」と光る",
+ "highlightEn": "Touch a weapon to equip it, with what works on the boss lit up",
+ "features": [
+  "面の全体図を ボスの部屋まで（みちのり／ちかく）",
+  "E缶や 1UP の場所，E缶は下画面からも使える",
+  "13 種類の武器をさわって持ち替え．ボスに何倍効くか，あと何発かも分かる",
+  "パスワードの画面を自動で写して 4 つまで残す"
+ ],
+ "featuresEn": [
+  "Whole-stage maps all the way to the boss room",
+  "Where E-Tanks and 1UPs are; use an E-Tank from the lower screen",
+  "Touch any of the weapons to equip it, with damage and hits to go",
+  "Password screens are copied automatically (last 4)"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "SML",
+ "name": "Super Mario Land (V1.1)",
+ "platform": "GB",
+ "gameIds": [
+  "2C27EC70"
+ ],
+ "dataPoints": [
+  { "id": "st", "type": "u8", "size": 1, "addresses": { "default": "0xFFB3" } },
+  { "id": "lv", "type": "u8", "size": 1, "addresses": { "default": "0xFFE4" } },
+  { "id": "world", "type": "u8", "size": 1, "addresses": { "default": "0xFFB4" } },
+  { "id": "scr", "type": "u8", "size": 1, "addresses": { "default": "0xFFE5" } },
+  { "id": "col", "type": "u8", "size": 1, "addresses": { "default": "0xFFE6" } },
+  { "id": "vx", "type": "u8", "size": 1, "addresses": { "default": "0xFFE9" } },
+  { "id": "scx", "type": "u8", "size": 1, "addresses": { "default": "0xFFA4" } },
+  { "id": "x", "type": "u8", "size": 1, "addresses": { "default": "0xC202" } },
+  { "id": "y", "type": "u8", "size": 1, "addresses": { "default": "0xC201" } },
+  { "id": "pow", "type": "u8", "size": 1, "addresses": { "default": "0xFF99" } },
+  { "id": "ball", "type": "u8", "size": 1, "addresses": { "default": "0xFFB5" } },
+  { "id": "grow", "type": "u8", "size": 1, "addresses": { "default": "0xFFA6" } },
+  { "id": "star", "type": "u8", "size": 1, "addresses": { "default": "0xC0D3" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0xDA15" } },
+  { "id": "coin", "type": "u8", "size": 1, "addresses": { "default": "0xFFFA" } },
+  { "id": "sc0", "type": "u8", "size": 1, "addresses": { "default": "0xC0A0" } },
+  { "id": "sc1", "type": "u8", "size": 1, "addresses": { "default": "0xC0A1" } },
+  { "id": "sc2", "type": "u8", "size": 1, "addresses": { "default": "0xC0A2" } },
+  { "id": "wins", "type": "u8", "size": 1, "addresses": { "default": "0xFF9A" } }
+ ]
+}

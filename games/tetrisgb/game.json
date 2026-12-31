@@ -1,0 +1,25 @@
+{
+ "id": "tetrisgb",
+ "system": "gb",
+ "title": "テトリス（ゲームボーイ）",
+ "rom": "tetrisgb.gb",
+ "crc": "63F9407D",
+ "profileId": "TETRISGB",
+ "themeId": "TetrisGbDS",
+ "titleEn": "Tetris (Game Boy)",
+ "kana": "てとりす",
+ "kind": "puz",
+ "writes": true,
+ "highlight": "ホールドと 6 つ先までの さきよみ",
+ "highlightEn": "Hold, plus a six-piece look-ahead",
+ "features": [
+  "ホールド：落ちているブロックを しまって，あとで出す",
+  "先の並び．「さきよみ」を入れると 6 つ先まで見える",
+  "ゲームには残らない最高点を，タイプとレベルごとに残す"
+ ],
+ "featuresEn": [
+  "Hold the falling piece and bring it back later",
+  "See upcoming pieces, up to six ahead with Look on",
+  "Keeps the best scores the cartridge forgets, by type and level"
+ ]
+}

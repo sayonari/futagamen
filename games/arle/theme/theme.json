@@ -1,0 +1,2 @@
+{ "id": "ArleDS", "type": "theme", "targetProfileId": "ARLE", "targetConsole": "GB", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "アルルの冒険 まほうのジュエル 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "場所の全体図と出入り口の行き先，敵の体力と弱点，もんすたあ図鑑を2画面目に表示する", "minAppVersion": 1 } }

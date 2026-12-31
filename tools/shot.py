@@ -2,6 +2,8 @@
 使い方:
   shot.py <ゲームid> 出力.png 'tab=1' '{"hp":12}'            … 値を固定して1枚（mock）
   shot.py <ゲームid> 出力.png 'tab=0' '[{"v":{…}},{"tap":[160,100]},…]'  … 値とタッチを順に流す（script）
+  shot.py <ゲームid> 出力.png 'tab=0' --state 名前          … .cache/<id>/名前.st（explore.py --save で作る）を読みこんだ，本物のゲームの値で1枚．DS.read もそのゲームから答える
+                                                              （値の後ろにも付けられる：'tab=0' '{"lives":9}' --state 名前 … 本物の値に上書き）
 共通ライブラリ（lib/ds.js）を使うテーマでは，流している間にゲームのメモリへ書こうとした内容（番地,値）も表示する．"""
 import base64, http.server, json, os, re, subprocess, sys, threading, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -15,8 +17,13 @@ if(window.DS){if(DS.err)o.textContent+='ERR '+DS.err.replace(/\\n/g,' | ')+'\\n'
 o.textContent+='DATA'+document.getElementById('c').toDataURL()+'@@'},window.DS?150:1200)}else setTimeout(function(){w(n+1)},50)})(0)</script>"""
 
 
-def shot(gid, out, query="", data="{}", size="960,807"):
-    g = gamelib.game(gid); theme = g["theme_dist"]
+def shot(gid, out, query="", data="{}", size="960,807", state=None, frames=1):
+    g = gamelib.game(gid); theme = g["theme_dist"]; nes = None; lock = threading.Lock()
+    if state:
+        import pickle; from nesrun import Nes
+        nes = Nes(game=gid); nes.run(2); nes.load_state(pickle.load(open(os.path.join(g["cache"], state + ".st"), "rb"))); nes.run(frames); real = gamelib.read_all(nes, gamelib.points(g, ext=True))
+        if data.lstrip().startswith("["): data = json.dumps([{"v": real}] + json.loads(data))
+        else: real.update(json.loads(data)); data = json.dumps([{"v": real}, {"wait": 300}, {"v": real}])
     html = open(os.path.join(theme, "index.html"), encoding="utf-8").read()
     scripts = "".join('<script src="%s"></script>' % s for s in re.findall(r'<script src="([^"]+)"', html))
     page = PAGE.replace(b"SCRIPTS", scripts.encode())
@@ -26,6 +33,11 @@ def shot(gid, out, query="", data="{}", size="960,807"):
         def do_GET(self):
             if self.path.startswith("/_data"):
                 self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(data.encode())
+            elif self.path.startswith("/_peek?a="):
+                if not nes: self.send_error(404); return
+                a, n = self.path[len("/_peek?a="):].split("&n=")
+                with lock: b = base64.b64encode(nes.peek(int(a, 16), int(n)).tobytes())
+                self.send_response(200); self.end_headers(); self.wfile.write(b)
             elif self.path.startswith("/_shot"):
                 self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers(); self.wfile.write(page)
             else: super().do_GET()
@@ -53,6 +65,7 @@ def shot(gid, out, query="", data="{}", size="960,807"):
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]
-    r = shot(a[0], a[1], a[2] if len(a) > 2 else "", a[3] if len(a) > 3 else "{}", a[4] if len(a) > 4 else "960,807")
+    a = sys.argv[1:]; st = None
+    if "--state" in a: i = a.index("--state"); st = a[i + 1]; del a[i:i + 2]
+    r = shot(a[0], a[1], a[2] if len(a) > 2 else "", a[3] if len(a) > 3 else "{}", a[4] if len(a) > 4 else "960,807", st)
     if r and r["writes"]: print("書き込み:", " ".join("%04X=%02X" % (x, y) for x, y in r["writes"]))

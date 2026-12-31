@@ -1,0 +1,29 @@
+{
+ "id": "gokuparo",
+ "system": "sfc",
+ "title": "極上パロディウス",
+ "rom": "gokuparo.smc",
+ "crc": "04EE98ED",
+ "profileId": "GOKUPARO",
+ "themeId": "GokuparoDS",
+ "titleEn": "Gokujo Parodius",
+ "kana": "ごくじょうぱろでぃうす",
+ "kind": "stg",
+ "writes": true,
+ "highlight": "この先の敵が見える予報と，ベルの つぎの色・あと何発",
+ "highlightEn": "A forecast of what's coming, and exact bell colors",
+ "features": [
+  "画面の右の，まだ見えない敵が分かる予報．面のどこまで来たかも表示",
+  "ベルごとに，あと何発で何色になるか",
+  "カプセルとベルの，出る順番",
+  "ミスで なくした装備を もどす控えと，重なったベルの力をためる棚",
+  "会った敵の図鑑と，行った面から始めるスタート"
+ ],
+ "featuresEn": [
+  "A forecast of enemies beyond the right edge, plus stage progress",
+  "Shots left until each bell changes, and to which color",
+  "The order capsules and bells will drop",
+  "Get back gear lost to a miss, and a shelf for spare bell powers",
+  "A picture book of enemies met, and start from any stage reached"
+ ]
+}

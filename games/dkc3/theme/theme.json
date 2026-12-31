@@ -1,0 +1,2 @@
+{ "id": "Dkc3DS", "type": "theme", "targetProfileId": "DKC3", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "スーパードンキーコング3 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "コースの全体図と KONG の文字・ボーナス・DK コインの持ち主，湖めぐりの手帳，貸し金庫を2画面目に表示する", "minAppVersion": 1 } }

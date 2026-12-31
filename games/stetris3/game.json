@@ -1,0 +1,29 @@
+{
+ "id": "stetris3",
+ "system": "sfc",
+ "title": "スーパーテトリス3",
+ "rom": "stetris3.smc",
+ "crc": "329024C7",
+ "profileId": "STETRIS3",
+ "themeId": "Stetris3DS",
+ "titleEn": "Super Tetris 3",
+ "kana": "すーぱーてとりす3",
+ "kind": "puz",
+ "writes": true,
+ "highlight": "6 つの遊び方で使えるホールドと，落とす前の見通し",
+ "highlightEn": "Hold in every mode but Puzzle, plus a drop forecast",
+ "features": [
+  "ホールド：色（マジカリス）や爆弾（スパークリス）もいっしょに しまえる",
+  "さきよみ：つぎのブロックから 6 つ先まで見える",
+  "いま落とすと 何列そろうか，爆弾がいくつ点火するか",
+  "あと 1〜2 マスでそろう列の目印",
+  "6 つの遊び方ごとの最高点と，さいきんの勝負"
+ ],
+ "featuresEn": [
+  "Hold keeps the colour or bombs of the piece too",
+  "Look: see six pieces ahead",
+  "How many lines a drop clears and how many bombs it lights",
+  "Marks rows missing just one or two blocks",
+  "Best scores for all six modes and recent games"
+ ]
+}

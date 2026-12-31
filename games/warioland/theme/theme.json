@@ -1,0 +1,2 @@
+{ "id": "WarioLandDS", "type": "theme", "targetProfileId": "WARIOLAND", "targetConsole": "GB", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "ワリオランド 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "コースの全体図と扉のつながり，鍵と宝の場所，宝物の棚，ツボの棚を2画面目に表示する", "minAppVersion": 1 } }

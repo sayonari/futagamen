@@ -1,0 +1,40 @@
+{
+ "id": "ACTRAISER",
+ "name": "ActRaiser (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "BEE9B30C"
+ ],
+ "dataPoints": [
+  {"id": "area", "type": "u8", "size": 1, "addresses": {"default": "0x7E0018"}},
+  {"id": "room", "type": "u8", "size": 1, "addresses": {"default": "0x7E0019"}},
+  {"id": "next", "type": "u8", "size": 1, "addresses": {"default": "0x7E001A"}},
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x7E001C"}},
+  {"id": "hp", "type": "u8", "size": 1, "addresses": {"default": "0x7E001D"}},
+  {"id": "hpm", "type": "u8", "size": 1, "addresses": {"default": "0x7E001E"}},
+  {"id": "cx", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0022"}},
+  {"id": "cy", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0024"}},
+  {"id": "cx1", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0026"}},
+  {"id": "cy1", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0028"}},
+  {"id": "w", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E002E"}},
+  {"id": "h", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0030"}},
+  {"id": "w1", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0032"}},
+  {"id": "h1", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0034"}},
+  {"id": "bc", "type": "u8", "size": 1, "addresses": {"default": "0x7E00F2"}},
+  {"id": "bm", "type": "u8", "size": 1, "addresses": {"default": "0x7E00F3"}},
+  {"id": "lv", "type": "u8", "size": 1, "addresses": {"default": "0x7E0215"}},
+  {"id": "p0", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E021B"}},
+  {"id": "p1", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E021D"}},
+  {"id": "p2", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E021F"}},
+  {"id": "p3", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0221"}},
+  {"id": "p4", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0223"}},
+  {"id": "p5", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0225"}},
+  {"id": "sp", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0281"}},
+  {"id": "spm", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0283"}},
+  {"id": "ang", "type": "u8", "size": 1, "addresses": {"default": "0x7E0285"}},
+  {"id": "angm", "type": "u8", "size": 1, "addresses": {"default": "0x7E0286"}},
+  {"id": "town", "type": "u8", "size": 1, "addresses": {"default": "0x7E032F"}},
+  {"id": "x", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E08A2"}},
+  {"id": "y", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E08A4"}}
+ ]
+}

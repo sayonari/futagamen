@@ -1,0 +1,15 @@
+{"id": "PUYO2", "name": "Super Puyo Puyo 2 Remix (J)", "platform": "SNES", "gameIds": ["61F903F8"], "dataPoints": [
+  {"id": "scene", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0020"}},
+  {"id": "men", "type": "u8", "size": 1, "addresses": {"default": "0x7E0326"}},
+  {"id": "kind", "type": "u8", "size": 1, "addresses": {"default": "0x7E0312"}},
+  {"id": "end", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0320"}},
+  {"id": "loser", "type": "u8", "size": 1, "addresses": {"default": "0x7E0336"}},
+  {"id": "i1", "type": "u8", "size": 1, "addresses": {"default": "0x7E0264"}},
+  {"id": "i2", "type": "u8", "size": 1, "addresses": {"default": "0x7E0294"}},
+  {"id": "score", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E074A"}},
+  {"id": "score2", "type": "u8", "size": 1, "addresses": {"default": "0x7E074C"}},
+  {"id": "f1", "type": "bytes", "size": 144, "addresses": {"default": "0x7E1718"}},
+  {"id": "f2", "type": "bytes", "size": 144, "addresses": {"default": "0x7E1938"}},
+  {"id": "q", "type": "bytes", "size": 256, "addresses": {"default": "0x7E2C00"}},
+  {"id": "ob", "type": "bytes", "size": 2048, "addresses": {"default": "0x7E0700"}}
+]}

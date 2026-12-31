@@ -7,8 +7,8 @@ const DEFAULTS = { core: new URL("../core/mesen.js", HERE).href, pyodide: HERE +
 
 export class BuildError extends Error { constructor(message, code, log) { super(message); this.name = "BuildError"; this.code = code; this.log = log || ""; } }
 const TABLE = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ n >>> 1 : n >>> 1; return n >>> 0; });
-/** iNES の頭 16 バイトを除いた CRC32（大文字 16 進 8 桁．アプリと同じ数え方） */
-export function romCrc(rom) { let c = ~0; for (let i = 16; i < rom.length; i++) c = TABLE[(c ^ rom[i]) & 255] ^ c >>> 8; return (~c >>> 0).toString(16).toUpperCase().padStart(8, "0"); }
+/** CRC32（大文字 16 進 8 桁．アプリと同じ数え方）．ファミコンは iNES の頭 16 バイトを除く．ほかの機種は全部 */
+export function romCrc(rom, from = 16) { let c = ~0; for (let i = from; i < rom.length; i++) c = TABLE[(c ^ rom[i]) & 255] ^ c >>> 8; return (~c >>> 0).toString(16).toUpperCase().padStart(8, "0"); }
 
 export class Builder {
   constructor(opts = {}) { this.cfg = { ...DEFAULTS, ...opts }; for (const k of ["core", "pyodide", "scripts", "builds", "runner", "worker"]) this.cfg[k] = new URL(this.cfg[k], globalThis.document ? document.baseURI : HERE).href; this.chain = Promise.resolve(); this.worker = null; this.timer = 0; }
@@ -23,8 +23,8 @@ export class Builder {
   async _run(id, rom, onProgress, signal, resume) {
     const stop = () => new DOMException("素材づくりを中断しました", "AbortError"); if (signal?.aborted) throw stop();
     const g = (await this.list())[id]; if (!g) throw new BuildError("素材づくりの無いゲームです: " + id, "unknown");
-    rom = new Uint8Array(rom); const crc = romCrc(rom); if (crc !== g.crc) throw new BuildError("対応していない版の ROM です（" + crc + "）", "crc");
-    if (rom.length < 16 + rom[4] * 16384 + rom[5] * 8192) throw new BuildError("ROM の頭の部分（ヘッダー）が中身と合いません", "header");
+    rom = new Uint8Array(rom); const nes = (g.sys || "nes") === "nes", crc = romCrc(rom, nes ? 16 : 0); if (crc !== g.crc) throw new BuildError("対応していない版の ROM です（" + crc + "）", "crc");
+    if (nes && rom.length < 16 + rom[4] * 16384 + rom[5] * 8192) throw new BuildError("ROM の頭の部分（ヘッダー）が中身と合いません", "header");
     if (signal?.aborted) throw stop();
     clearTimeout(this.timer); const key = g.crc + "/" + g.build, w = this.worker ||= this._spawn();
     return new Promise((ok, ng) => {

@@ -1,0 +1,29 @@
+{
+ "id": "dq12gb",
+ "system": "gb",
+ "title": "ドラゴンクエストI・II",
+ "rom": "dq12gb.gb",
+ "crc": "A053B42E",
+ "profileId": "DQ12GB",
+ "themeId": "Dq12GbDS",
+ "titleEn": "Dragon Quest I & II",
+ "kana": "どらごんくえすと1・2",
+ "kind": "rpg",
+ "writes": true,
+ "highlight": "世界と全ダンジョンの本物の地図に，宝箱の中身と階段の行き先．戦いでは敵の HP",
+ "highlightEn": "Real maps of the world and every dungeon with chests and stairs, plus live enemy HP",
+ "features": [
+  "I と II のどちらを遊んでいるかを見分け，世界地図と町・洞くつ・塔 175 枚の地図を出す．宝箱の中身，足もとの物，階段の行き先つき",
+  "戦いでは，敵の HP と，あと何回くらいで倒せるか",
+  "いまいる所に出る まもの，落とす物，出る場所の分かる図鑑 122 体",
+  "たからの手帳：場所ごとの残りの数．さわるとその地図へ",
+  "仲間の強さ・そうび・じゅもん・次のレベルまで．弱い まものよけ も選べる"
+ ],
+ "featuresEn": [
+  "Knows whether you are playing I or II and shows 175 real maps with chest contents, hidden items and where stairs lead",
+  "In battle: every enemy's HP and about how many hits are left",
+  "Monsters that appear right here, and a 122-monster book with drops and locations",
+  "A treasure log per place; tap to open its map",
+  "Party stats, gear, spells and EXP to go, plus an optional repel for weak monsters"
+ ]
+}

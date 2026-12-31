@@ -1,0 +1,29 @@
+{
+ "id": "dkc3",
+ "system": "sfc",
+ "title": "スーパードンキーコング3",
+ "rom": "dkc3.smc",
+ "crc": "3CD20CDE",
+ "profileId": "DKC3",
+ "themeId": "Dkc3DS",
+ "titleEn": "Super Donkey Kong 3",
+ "kana": "すーぱーどんきーこんぐ3",
+ "kind": "act",
+ "writes": true,
+ "highlight": "コースの全体図に，ボーナスの入口・DK コインの持ち主・ワープのタル",
+ "highlightEn": "Whole-course maps with bonus barrels, the DK Coin and warps",
+ "features": [
+  "40 コースの全体図（折りたたんで全部／近くを大きく）",
+  "KONG の文字・ボーナス・DK コイン・ワープ・変身のタルの場所．取った物は図から消える",
+  "世界の地図では，乗っているコースに 何が あるかを 前もって見られる",
+  "セーブの中身から書きうつす 湖めぐりの手帳と，さいそくタイム",
+  "のこりの数と ベアコインを 預けておける 金庫"
+ ],
+ "featuresEn": [
+  "Whole maps of all 40 courses, folded or close up",
+  "Letters, bonuses, DK Coin, warps and animal barrels; items vanish once taken",
+  "On the world map, see what the course you stand on has",
+  "A journal copied from your save, plus best times",
+  "A safe for spare lives and Bear Coins"
+ ]
+}

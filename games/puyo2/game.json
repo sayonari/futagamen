@@ -1,0 +1,31 @@
+{
+ "id": "puyo2",
+ "system": "sfc",
+ "title": "すーぱーぷよぷよ通 リミックス",
+ "rom": "puyo2.smc",
+ "crc": "61F903F8",
+ "profileId": "PUYO2",
+ "themeId": "Puyo2DS",
+ "titleEn": "Super Puyo Puyo 2 Remix",
+ "kana": "すーぱーぷよぷよつうりみっくす",
+ "kind": "puz",
+ "writes": true,
+ "highlight": "いま落とすと何れんさか，ホールド，れんさの けいこ帳",
+ "highlightEn": "Chain forecast, Hold and a chain practice notebook",
+ "features": [
+  "落とす前に，何れんさになるか，どのぷよが何番目に消えるかが見える",
+  "ホールド：しまってある 1 組と，色を入れ替える",
+  "れんさ さがし：2 手さきまでで，いちばん長い れんさの置き場所（押した時だけ）",
+  "さきよみで 6 組先まで．相手の盤面と「ねらい」も",
+  "れんさの けいこ帳：自由に置いて ためせる．いまの盤面も写せる",
+  "いちばん長い れんさ，れんさの数，勝ち負けの記録"
+ ],
+ "featuresEn": [
+  "See how long a chain your drop starts and the order things pop",
+  "Hold: swap colours with a stored pair",
+  "Find chain: best spot within two moves, only when you ask",
+  "Look six pairs ahead, and watch the rival's threat",
+  "Practice notebook: build chains freely or copy your board",
+  "Best chain, chain counts, wins and losses"
+ ]
+}

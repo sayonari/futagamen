@@ -1,0 +1,27 @@
+{
+ "id": "jajamarugb",
+ "system": "gb",
+ "title": "おいらじゃじゃ丸！世界大冒険",
+ "rom": "jajamarugb.gb",
+ "crc": "2D08D27F",
+ "profileId": "JAJAMARUGB",
+ "themeId": "JajamaruGbDS",
+ "titleEn": "Maru's Mission (Game Boy)",
+ "kana": "おいらじゃじゃまるせかいだいぼうけん",
+ "kind": "act",
+ "writes": true,
+ "highlight": "場面の全体図と，ハートをためておける つぼ．おまもりがピンチを助けてくれる",
+ "highlightEn": "A map of the whole scene, and a jar that banks your hearts; a charm saves you in a pinch",
+ "features": [
+  "いまの場面の端から端までの図と，おわりまでの道のり",
+  "ハートを50ずつ つぼに ためておき，好きな時にもどす",
+  "おまもり：オンにすると，ハートが60以下になった時に つぼから50もどる",
+  "ボスの体力"
+ ],
+ "featuresEn": [
+  "The scene from end to end and how far is left",
+  "Bank hearts 50 at a time and take them back whenever you like",
+  "A charm that returns 50 hearts from the jar when you fall to 60 or less",
+  "Boss health"
+ ]
+}

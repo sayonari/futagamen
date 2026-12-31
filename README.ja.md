@@ -2,20 +2,20 @@
 
 [English](README.md)
 
-**2画面の Android 携帯機のためのファミコンエミュレータです．** 上の画面でゲームが動き，下の画面には，そのゲーム専用の画面が出ます．現在地つきの地図，敵の体力，タッチでの持ち物の入れかえ，記録などです．ROM は書き換えません．動いているゲームのメモリを読み書きして実現しています．
+**2画面の Android 携帯機のためのエミュレータです．ファミコン，スーパーファミコン，ゲームボーイ（カラーも）に対応しています．** 上の画面でゲームが動き，下の画面には，そのゲーム専用の画面が出ます．現在地つきの地図，敵の体力，タッチでの持ち物の入れかえ，記録などです．ROM は書き換えません．動いているゲームのメモリを読み書きして実現しています．
 
 ![『風待ちの砦』．上がゲーム，下が手描き風の気象図](images/kazemachi-play.png)
 
 *このページの絵は，アプリに入っている自作ゲーム『風待ちの砦』『奈落の裏方』のものです．*
 
-**[ホームページ](https://sayonari.github.io/futagamen/)**　**[ブラウザで遊ぶ](https://sayonari.github.io/futagamen/play/)**（Windows・Mac・Linux．何も入れずに，ゲームの窓と下画面の窓の2つに分けて遊べます）　**[APK をダウンロード](https://github.com/sayonari/futagamen/releases)**
+**[ホームページ](https://sayonari.github.io/futagamen/)**　**[ブラウザで遊ぶ](https://sayonari.github.io/futagamen/play/)**（Windows・Mac・Linux．何も入れずに，ゲームの窓と下画面の窓の2つに分けて遊べます．ファミコン，スーパーファミコン，ゲームボーイの全部が動きます）　**[APK をダウンロード](https://github.com/sayonari/futagamen/releases)**
 
 ## できること
 
-- **126 本のゲームに，専用の下画面があります．** 中身はゲームによって大きく違います．地図とタッチ操作がそろったものもあれば，数字がいくつか出るだけのものもあります．アプリの中の各ゲームの紹介に，できることと，まだできないことを書いてあります．
+- **217 本のゲームに，専用の下画面があります**（ファミコン 126，スーパーファミコン 38，ゲームボーイ 53）． 中身はゲームによって大きく違います．地図とタッチ操作がそろったものもあれば，数字がいくつか出るだけのものもあります．アプリの中の各ゲームの紹介に，できることと，まだできないことを書いてあります．
 - **2画面専用の自作ゲームを 6 本**入れてあります．ROM を用意しなくても，すぐ遊べます．『風待ちの砦』（防衛と射撃），『奈落の裏方』（舞台アクション），『ホリダシ』（掘って探す冒険），『ZANZO DRIVE』（横スクロールシューティング），『FamilyBird3』（羽ばたき），『七星セッション』（触って弾ける鍵盤つきの音楽ゲーム）．
 - **ほかの作者の同人ゲームを 19 本**，再配布の許しを確かめたうえで，変更なしで入れてあります．そのうち3本には専用の下画面を付けました．1本ごとに作者名と使用条件を表示します．[guests/CREDITS.md](guests/CREDITS.md)
-- **そのほかの `.nes`** も動きます．下には共通の画面が出て，**歩いた所がそのまま地図になります**．メモ，時計，ボタン，数値さがしもあります．地図は，スクロールするゲームや部屋を移るゲームに向きます．パズルには役立たず，背景が動く場面ではうまくできないことがあります．
+- **そのほかの ROM**（`.nes`，`.sfc`，`.smc`，`.gb`，`.gbc`）も動きます．ファミコンでは，下には共通の画面が出て，**歩いた所がそのまま地図になります**．メモ，時計，ボタン，数値さがしもあります．地図は，スクロールするゲームや部屋を移るゲームに向きます．パズルには役立たず，背景が動く場面ではうまくできないことがあります．
 - 途中保存，前回の続きから，電池保存，早送り，ボタンの割り当て，正方形の画素と 4:3 の切りかえ，日本語と英語．
 - **通信の権限を持ちません．** どこにも何も送りません．
 
@@ -42,7 +42,7 @@
 
 1. Releases のページから APK をダウンロードし，端末で開きます．「提供元不明のアプリ」の許可を求められたら，そのときだけ許可します．
 2. フタガメンを起動します．入っているゲームは，このまま遊べます．
-3. 自分の ROM を足すときは，`.nes`（または `.nes` の入った `.zip`）を端末か SD カードの好きなフォルダに入れ，アプリでそのフォルダを選びます．ファイル名は何でもかまいません．中身（CRC32）で見分けます．決まった版だけに対応しているゲームもあります．
+3. 自分の ROM を足すときは，`.nes`，`.sfc`，`.smc`，`.gb`，`.gbc`（または，それらの入った `.zip`）を端末か SD カードの好きなフォルダに入れ，アプリでそのフォルダを選びます．ファイル名は何でもかまいません．中身（CRC32）で見分けます．決まった版だけに対応しているゲームもあります．
 4. ゲームの一覧を開いている間に，地図や絵を 1 本ずつ作ります．多くは数秒，長いものは数分です（いちばん長いもので，仮想端末で約 20 分）．できるまでは共通の下画面で遊べます．遊んでいる間は止まり，一覧に戻ると続きから作ります．
 
 ## 対応機種
@@ -74,13 +74,13 @@ Android 11 以降，64 ビット ARM（`arm64-v8a`）．
 
 ## よくある質問
 
-**ゲームが見分けられない．** 版が違うか，中身が変わっている ROM です．その場合も共通の下画面で動きます．対応する CRC32（iNES の頭 16 バイトを除いたもの）は `games/<id>/game.json` にあります．
+**ゲームが見分けられない．** 版が違うか，中身が変わっている ROM です．その場合も共通の下画面で動きます．対応する CRC32（ファミコンは iNES の頭 16 バイト，スーパーファミコンは頭に付いた 512 バイトがあれば，それを除いたもの）は `games/<id>/game.json` にあります．
 
 **下画面でズルができるのですか．** 読むだけのものが多くあります．武器をタッチで替えるなど，書き込みをするものもありますが，使わなければ何も起きません．
 
 **ほかのエミュレータの保存データは使えますか．** まだ使えません．
 
-**RetroArch のコアとして使えますか．** 使えません．改造した Mesen を組み込んだ，独立したアプリです．
+**RetroArch のコアとして使えますか．** 使えません．改造した Mesen，Supafaust，SameBoy を組み込んだ，独立したアプリです．
 
 ## 組み立て方
 
@@ -91,6 +91,8 @@ python3 -m pip install -r requirements.txt
 export JAVA_HOME=/path/to/jdk
 export ANDROID_HOME=/path/to/android-sdk
 core/build_android.sh          # Mesen の決まった版を取得し，core/mesen.patch を当てて libmesen.so を作る
+core/build_sfc.sh android      # スーパーファミコン（Supafaust）
+core/build_gb.sh android       # ゲームボーイ（SameBoy）
 tools/apk.sh debug             # android/app/build/outputs/apk/debug/app-debug.apk ができる
 ```
 
@@ -99,7 +101,7 @@ tools/apk.sh debug             # android/app/build/outputs/apk/debug/app-debug.a
 端末なしで，Mac で下画面を試すには：
 
 ```sh
-core/build_mac.sh
+core/build_mac.sh                     # スーパーファミコンは core/build_sfc.sh，ゲームボーイは core/build_gb.sh
 cp /path/to/your.nes roms/smb.nes     # roms/<id>.nes という名前で置く（games/<id>/game.json を参照）
 python3 tools/make.py smb             # 素材づくりの手順を動かし，dist/themes/… を作る
 python3 tools/play.py smb             # http://localhost:8765/_play を開く
@@ -112,10 +114,10 @@ python3 tools/play.py smb             # http://localhost:8765/_play を開く
 | フォルダ | 中身 |
 |---|---|
 | `android/` | アプリ（Java，少しの C++，アプリ自身の画面の HTML） |
-| `web/` | ブラウザ版．`core/build_web.sh` のあと，`python3 web/builder/tools/fetch_pyodide.py` と `python3 web/build.py` |
+| `web/` | ブラウザ版．`core/build_web.sh` と `core/build_web2.sh` のあと，`python3 web/builder/tools/fetch_pyodide.py` と `python3 web/build.py` |
 | `guests/` | ほかの作者の作品．変更なしで，それぞれの使用条件つき |
-| `core/` | Mesen を取得するスクリプトと，Mesen への変更 |
-| `lib/ds.js` | すべての下画面が使う部品 |
+| `core/` | Mesen，Supafaust，SameBoy を取得するスクリプトと，それぞれへの変更 |
+| `lib/ds.js`，`lib/vram.js` | 下画面が使う部品．`vram.js` は，動いているゲームの絵をその場で写す部品 |
 | `games/<id>/` | 対応ゲームごとのフォルダ．`NOTES.md` に番地と，その確かめ方 |
 | `originals/` | 自作ゲーム（ソースつき） |
 | `tools/` | 組み立てと解析の道具 |
@@ -124,11 +126,11 @@ python3 tools/play.py smb             # http://localhost:8765/_play を開く
 
 **作者：大学教員 西村良太／さよなりω**．企画，方針，判断をしました．
 
-**実際の作業は AI がしました．** 設計，プログラム，番地の調査，下画面，自作ゲーム（絵・曲・文），試験，文書の大半は，Anthropic の Claude（Claude Code）が作りました．OpenAI の Codex も，一部の下画面，下画面の英語辞書の多く，プログラムの点検を受け持ちました．エミュレータの中身は，人の手で書かれた [Mesen](https://github.com/SourMesen/Mesen) です．番地は，エミュレータでゲームを動かし，画面と値を見比べて確かめました．多くは自動の試験で，全部のゲームを人が最後まで遊んだわけではありません．確かめていないことは，各 `NOTES.md` に「未検証」と書いてあります．まちがいが残っているはずです．見つけたら，Issue で教えてください．
+**実際の作業は AI がしました．** 設計，プログラム，番地の調査，下画面，自作ゲーム（絵・曲・文），試験，文書の大半は，Anthropic の Claude（Claude Code）が作りました．OpenAI の Codex も，一部の下画面，下画面の英語辞書の多く，プログラムの点検を受け持ちました．エミュレータの中身は，人の手で書かれた [Mesen](https://github.com/SourMesen/Mesen)，[Supafaust](https://github.com/libretro/supafaust)，[SameBoy](https://github.com/LIJI32/SameBoy) です．番地は，エミュレータでゲームを動かし，画面と値を見比べて確かめました．多くは自動の試験で，全部のゲームを人が最後まで遊んだわけではありません．確かめていないことは，各 `NOTES.md` に「未検証」と書いてあります．まちがいが残っているはずです．見つけたら，Issue で教えてください．
 
 ## ライセンス
 
-フタガメンは，**GNU 一般公衆利用許諾書（GPL）第3版，またはそれ以降の版**で公開するフリーソフトウェアです（[LICENSE](LICENSE)）．[Mesen](https://github.com/libretro/Mesen)（Copyright © 2014-2019 M. Bibaud，GPLv3）を改変したものを含みます．使っているものの一覧は [NOTICE](NOTICE)，全文は [`licenses.txt`](android/app/src/main/assets/licenses.txt) とアプリの設定画面にあります．
+フタガメンは，**GNU 一般公衆利用許諾書（GPL）第3版，またはそれ以降の版**で公開するフリーソフトウェアです（[LICENSE](LICENSE)）．[Mesen](https://github.com/libretro/Mesen)（Copyright © 2014-2019 M. Bibaud，GPLv3），[Supafaust](https://github.com/libretro/supafaust)（Copyright © 2015-2021 Mednafen Team，GPL 第2版以降），[SameBoy](https://github.com/LIJI32/SameBoy)（Copyright © 2015-2026 Lior Halphon，Expat License）を，それぞれ改変したものを含みます．使っているものの一覧は [NOTICE](NOTICE)，全文は [`licenses.txt`](android/app/src/main/assets/licenses.txt) とアプリの設定画面にあります．
 
 `profile.json`，`theme.json`，入口の `updateData` は，EmuLnk でも下画面を使えるように，EmuLnk のファイル形式に合わせてあります．EmuLnk のプログラムは含みません．
 
@@ -136,4 +138,4 @@ python3 tools/play.py smb             # http://localhost:8765/_play を開く
 
 **フタガメンは無料です．将来もお金を求めることはありません．** アプリ本体は GPLv3 です．`guests/` に入っているほかの作者の作品は，それぞれの使用条件による別の作品で，条件はアプリの中と `guests/CREDITS.md` に書いてあります．**このアプリやその一部を売る人は，非営利の条件が付いた作品（`"nc": true`）を必ず外してください**（外し方は `guests/README.md`）．収録された作品の作者の方で，外してほしいという場合は，Issue でお知らせください．すぐに外します．
 
-ファンによる非公式のソフトウェアです．任天堂，ゲーム会社各社，Anbernic，Mesen や EmuLnk の作者とは関係がなく，承認も受けていません．作品名・製品名は各社の商標で，何に対応しているかを示すためだけに使っています．
+ファンによる非公式のソフトウェアです．任天堂，ゲーム会社各社，Anbernic，Mesen，Supafaust，SameBoy，EmuLnk の作者とは関係がなく，承認も受けていません．作品名・製品名は各社の商標で，何に対応しているかを示すためだけに使っています．

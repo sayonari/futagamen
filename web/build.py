@@ -8,7 +8,7 @@ W = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(W); sys.path
 import gamelib, pack_app
 arg = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 OUT = os.path.abspath(arg("--out", os.path.join(R, ".cache", "web"))); SOURCE = arg("--source", "https://github.com/sayonari/futagamen"); LINK = '<script src="../../link.js"></script>'
-UI = ("ui.css", "ui.js", "text.js", "catalog.js", "any.html")
+UI = ("ui.css", "ui.js", "text.js", "catalog.js", "any.html", "sys.html")
 
 
 def rules():
@@ -26,7 +26,8 @@ def rules():
 
 def main():
     core = os.path.join(R, ".cache", "core", "web")
-    if not os.path.exists(os.path.join(core, "mesen.wasm")): sys.exit("先に core/build_web.sh を実行してください")
+    miss = [f for f in ("mesen.wasm", "sfc.wasm", "gb.wasm") if not os.path.exists(os.path.join(core, f))]
+    if miss: sys.exit("先に core/build_web.sh と core/build_web2.sh を実行してください（無い：%s）" % " ".join(miss))
     if os.path.exists(OUT):      # 前に書き出した物は消さず，名前を変えて残す（要らなくなったら手で捨てる）
         old = "%s-old-%s" % (OUT, time.strftime("%Y%m%d-%H%M%S")); os.rename(OUT, old); print("  前の版は残した：" + old)
     rl = rules(); os.makedirs(os.path.join(OUT, "packs")); st = {s["id"]: s for s in json.load(open(os.path.join(R, "docs", "status.json"), encoding="utf-8"))}
@@ -56,7 +57,7 @@ def main():
         gc = json.load(open(os.path.join(R, "games", gid, "game.json"), encoding="utf-8")).get("crc", "").upper()
         if gid in taken or gc in taken: continue      # 同梱した作品と同じ物は，2つ並べない
         e, g = pack_app.entry(os.path.join(R, "games", gid), gid, st.get(gid, {})); e["caveats"] = [c for c in e.get("caveats", []) if "NOTES.md" not in c and "app.js" not in c]
-        if "rom" in e: e["rom"] = gid + ".nes"
+        if "rom" in e: e["rom"] = gid + "." + e.get("system", "nes")
         ix.append(e); v = pack_app.variant(e, gid, OUT)
         if v: ix.append(v)
     src = {gid + t: "games/%s/theme/" % gid for gid in gamelib.games() for t in ("", "_us")}
@@ -74,7 +75,8 @@ def main():
     # 共通の部品
     os.makedirs(os.path.join(OUT, "ui")); a = os.path.join(R, "android", "app", "src", "main", "assets")
     for f in UI: shutil.copy(os.path.join(a, "ui", f), os.path.join(OUT, "ui"))
-    shutil.copy(os.path.join(R, "lib", "automap", "automap.js"), os.path.join(OUT, "ui")); p = os.path.join(OUT, "ui", "any.html"); s = open(p, encoding="utf-8").read(); open(p, "w", encoding="utf-8").write(re.sub(r"(<head[^>]*>)", r'\1<script src="../link.js"></script>', s, count=1))
+    shutil.copy(os.path.join(R, "lib", "automap", "automap.js"), os.path.join(OUT, "ui")); 
+    for f in ("any.html", "sys.html"): p = os.path.join(OUT, "ui", f); s = open(p, encoding="utf-8").read(); open(p, "w", encoding="utf-8").write(re.sub(r"(<head[^>]*>)", r'\1<script src="../link.js"></script>', s, count=1))
     shutil.copytree(core, os.path.join(OUT, "core"), ignore=shutil.ignore_patterns(".*")); open(os.path.join(OUT, "licenses.txt"), "w", encoding="utf-8").write(licenses(open(os.path.join(a, "licenses.txt"), encoding="utf-8").read()))
     builder(ix)
     # 自作ゲームの見出し絵（自分たちの絵なので入れてよい）
@@ -88,7 +90,11 @@ def main():
     ver = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:12]; p = os.path.join(OUT, "index.html"); s = open(p, encoding="utf-8").read().replace("@VER@", ver); open(p, "w", encoding="utf-8").write(s); files["index.html"] = hashlib.sha256(s.encode()).hexdigest()[:16]      # 画面にも版を書いておき，係の版と違えば読み直す
     first = [p for p in sorted(files) if "/" not in p or p.startswith(("ui/", "core/", "shots/", "roms/", "packs/index.json")) or any(p.startswith("packs/%s/" % g) for g in own)]
     s = open(os.path.join(W, "src", "sw.js"), encoding="utf-8").read().replace("@VER@", ver).replace("/*FILES*/{}", json.dumps(files, separators=(",", ":"), sort_keys=True)).replace("/*CORE*/[]", json.dumps(first, separators=(",", ":"))); open(os.path.join(OUT, "sw.js"), "w", encoding="utf-8").write(s)
-    ng = check(own, guests, rl); size = lambda q: sum(os.path.getsize(os.path.join(OUT, p)) for p in q) / 1e6
+    ng = []
+    for f in sorted(glob.glob(os.path.join(OUT, "*.js")) + glob.glob(os.path.join(OUT, "builder", "*.js"))):      # 文法の誤り
+        b = open(f, "rb").read(); r = subprocess.run(["node", "--check", "--input-type=" + ("module" if re.search(rb"^(import|export) ", b, re.M) else "commonjs"), "-"], input=b, capture_output=True)
+        if r.returncode: ng.append("文法の誤り：%s  %s" % (os.path.basename(f), r.stderr.decode().strip().split("\n")[-3:]))
+    ng += check(own, guests, rl); size = lambda q: sum(os.path.getsize(os.path.join(OUT, p)) for p in q) / 1e6
     print("書き出し %d 個，%.1f MB（はじめに読む分 %.1f MB，素材づくり %.1f MB）版 %s → %s\nゲーム %d 本（自作 %d）" % (len(files) + 1, size(files), size(first), size([p for p in files if p.startswith("builder/")]), ver, OUT, len(ix), len(own)))
     print("検査：" + ("合格" if not ng else "不合格 %d 件" % len(ng))); [print("  × " + x) for x in ng[:60]]; sys.exit(1 if ng else 0)
 
@@ -117,11 +123,11 @@ def licenses(s):
 Copyright (C) 2026 大学教員 西村良太／さよなりω（Ryota Nishimura / Sayonari ω）
 
 このソフトはフリーソフトウェアです．Free Software Foundation が発行した GNU 一般公衆利用許諾書（GPL）の第3版，またはそれ以降の版の条件で，再配布と改変ができます．無保証です．全文はこの文書の最後にあります．
-ソース一式（Mesen への改変を含む）： %s
+ソース一式（Mesen，Supafaust，SameBoy への改変を含む）： %s
 無料です．お金を求めることはありません．
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY. The full text is at the end of this document. It is free of charge.
-Complete source code, including the changes made to Mesen: %s
+Complete source code, including the changes made to Mesen, Supafaust and SameBoy: %s
 
 市販のゲームの ROM や，そこから取り出した絵・音・文字は入っていません．任天堂，そのほかのゲーム会社とは関係ありません．作品名・製品名は各社の商標です．
 No commercial game ROMs or assets taken from them are included. Not affiliated with Nintendo or any game publisher. Names are trademarks of their owners.
@@ -154,6 +160,7 @@ def check(own, guests, rl):
                         for name, pat in rl["PRIVATE"]:
                             m = re.search(pat, t); m and name != "鍵・合言葉" and ng.append("%s：%s の %s  %s" % (name, q, n, m[0][:50]))
                 continue
+            if len(b) >= 0x8000 and any("%08X" % zlib.crc32(x) in crcs for x in (b, b[512:])): ng.append("市販ソフトの ROM：" + q)
             if b[:4] == b"NES\x1a":
                 c = zlib.crc32(b[16:])
                 if q in ["roms/%s.nes" % g for g in guests]: pass
@@ -165,12 +172,12 @@ def check(own, guests, rl):
             if s is None:
                 if re.search(rb"/Users/|/home/[a-z]|nishimura", b, re.I): ng.append("手元の名前・パス：" + q)
                 continue
-            if q == "licenses.txt" or q == "core/mesen.js": s2 = "" if q == "licenses.txt" else re.sub(r"/home/web_user", "", s)
+            if q == "licenses.txt" or q in ("core/mesen.js", "core/sfc.js", "core/gb.js"): s2 = "" if q == "licenses.txt" else re.sub(r"/home/web_user", "", s)
             else: s2 = s.replace(SOURCE, "")
             if q == "packs/index.json": s2 = json.dumps([e for e in json.loads(s) if not e.get("guest")], ensure_ascii=False)      # ほかの作者の表示は，作者の書いたとおりに出す
             for name, pat in rl["PRIVATE"]:
-                if name == "メールアドレス" and q == "core/mesen.js" or name == "氏名・アカウント" and q in ("credits.js", "ui/text.js") or q.startswith("credits/"): continue      # 作者の表示は，そのための場所にだけ
-                for m in re.finditer(pat, s2):
+                if name == "メールアドレス" and q in ("core/mesen.js", "core/sfc.js", "core/gb.js") or name == "氏名・アカウント" and q in ("credits.js", "ui/text.js") or q.startswith("credits/"): continue      # 作者の表示は，そのための場所にだけ
+                for m in re.finditer(pat, s2.replace("はるな先生", "")):      # ゲームの登場人物
                     if name == "鍵・合言葉": continue
                     ng.append("%s：%s:%d  %s" % (name, q, s2.count("\n", 0, m.start()) + 1, m[0][:50])); break
             if not q.startswith(("builder/", "credits/")) and q != "licenses.txt":

@@ -1,0 +1,29 @@
+{
+ "id": "chrono",
+ "system": "sfc",
+ "title": "クロノ・トリガー",
+ "rom": "chrono.smc",
+ "crc": "F2CFCD04",
+ "profileId": "CHRONO",
+ "themeId": "ChronoDS",
+ "titleEn": "Chrono Trigger",
+ "kana": "くろのとりがー",
+ "kind": "rpg",
+ "writes": true,
+ "highlight": "場所の全体図と宝箱，敵の弱点，冒険の年表",
+ "highlightEn": "Room maps with chests, enemy weaknesses, a timeline of your journey",
+ "features": [
+  "いまの場所の全体図（まだあけていない宝箱と，かくれている敵の印つき）",
+  "戦っている敵の HP・弱点・落とす物と，敵の図鑑",
+  "連携技の表（だれが あと何番目の技を覚えればよいか）",
+  "手持ちのポーションで一度に手当て",
+  "時代ごとの冒険の年表"
+ ],
+ "featuresEn": [
+  "Whole-room map with unopened chests and hidden foes",
+  "Enemy HP, weaknesses and drops, plus a bestiary",
+  "Double and triple tech chart: who still needs which tech",
+  "Heal the party at once with the Tonics you carry",
+  "A timeline of your journey, era by era"
+ ]
+}

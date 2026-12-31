@@ -1,0 +1,9 @@
+window.DS_EN = {
+  "しんさつ": "Clinic", "もんだい": "Puzzles", "カルテ": "Charts", "ホールド": "Hold", "ここを タッチ！": "Tap here!", "つぎまで まってね": "Wait for next", "ひとり用の ゲーム中だけ": "1-player only", "つぎ": "Next", "その つぎ": "Then",
+  "ここに おとすと": "Drop here", "ウイルス #ひき！": "# virus!", "かけらを そうじ": "Tidy up", "# れんさ": "#-chain", "きえません": "No clear", "さきよみ（6つ先まで）": "Look 6 ahead", "のこりの ウイルス": "Viruses left", "ぜんめつ": "Gone", "あと1こ×#": "1 more ×#", "あと#こ×#": "# more ×#",
+  "このレベルの きろく": "Best here", "カプセル #こ": "# pills", "タイム #": "Time #", "まだ ありません": "None yet", "しょほうせん": "Prescribe", "あと": "Pills", "何こ": "left", "ポーズ中": "Paused", "おだいじに": "Take care", "ぜんめつ！": "All clear!", "まっています": "Waiting",
+  "レベル #　LOW　カプセル #": "Level #  LOW  Pill #", "レベル #　MED　カプセル #": "Level #  MED  Pill #", "レベル #　HI　カプセル #": "Level #  HI  Pill #", "レベル #　　カプセル #": "Level #  Pill #",
+  "ひとり用の ゲーム中に つかえます": "1-player games only", "ポーズ中は できません": "Not while paused", "つぎの カプセルまで まってね": "Wait for the next capsule", "いまは できません": "Not right now", "ちゃくち寸前は できません": "Too close to landing", "カプセルが おちている時に おしてね": "Press while a capsule falls", "おける所が ありません": "No room", "まるの所で ウイルス #ひき！": "Circle: clears # virus!", "まるの所に おくと，つぎで #ひき": "Circle: next clears #", "まるの所で おそうじ": "Circle: tidy up", "まるの所が おすすめ": "Circle: best spot", "6つ先まで 見せます": "Showing 6 ahead", "ゲームの ならびのまま": "Game's own order", "さいこう きろく！ {}": "New best! {}", "カプセル #こ　{}": "# pills  {}",
+  "おだい": "Goal", "カプセル #こで": "With # pills", "あと すこし": "So close", "なおりました": "Cured", "もういちど どうぞ": "Try again", "まわす": "Turn", "もどす": "Undo", "おとす": "Drop", "つぎの もんだい": "Next one", "やりなおす": "Retry", "ビンを さわって 列を えらぶ": "Tap the bottle to aim", "ゲームは うごきません": "Game is untouched", "むずかしさ": "Level", "#こで": "# pills", "とけた もんだい": "Solved", "第 # 問": "No. #", "まえ": "Prev",
+  "ゲームの さいこう点": "Game high score", "#こ": "#", "たいじ": "Cured", "クリア": "Clears", "#ひき": "#", "#回": "#"
+};

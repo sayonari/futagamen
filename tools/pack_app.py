@@ -17,25 +17,35 @@ def originals(top="originals"):
     return out
 
 
+def material(path):
+    """素材づくりの版に使う中身．tools/ の [multi] の印の間（スーパーファミコン・ゲームボーイの分）を除く＝ファミコンの素材を，機種を足しただけで作り直させない"""
+    return re.sub(rb"^[ \t]*# \[multi\].*?# \[/multi\]\n", b"", open(path, "rb").read(), flags=re.S | re.M)
+
+
 def entry(d, gid, st, original=False):
     g = json.load(open(os.path.join(d, "game.json"))); e = {"id": gid, "title": g["title"], "crc": [g["crc"].upper()] if g.get("crc") else [], "original": original}
     for k in ("highlight", "features", "caveats", "writes", "kana", "kind", "titleEn", "highlightEn", "featuresEn", "guest", "author", "creditJa", "creditEn", "warnJa", "warnEn", "nc", "map", "panelFeatures", "panelFeaturesEn"):
         if k in st: e[k] = st[k]
         elif k in g: e[k] = g[k]
+    if g.get("system", "fc") != "fc": e["system"] = g["system"]
     prof, th = os.path.join(d, "profile.json"), os.path.join(d, "theme")
     e["theme"] = os.path.exists(prof) and os.path.exists(os.path.join(th, "app.js"))
+    assert e["theme"] or not os.path.exists(os.path.join(th, "index.html")), gid + "：下画面の本体は theme/app.js という名前にする（ほかの名前だと，汎用の画面になってしまう）"
     if e["theme"]:
         p = json.load(open(prof)); e["crc"] = sorted(set(e["crc"]) | {c.upper() for c in p.get("gameIds", [])})
         e["points"] = [[q["id"], int(q["addresses"]["default"], 16), q["size"], q["type"]] for q in p["dataPoints"] + p.get("extPoints", [])]
         t = json.load(open(os.path.join(th, "theme.json"))) if os.path.exists(os.path.join(th, "theme.json")) else {}
         if "interval" in t: e["interval"] = t["interval"]
         dst = os.path.join(APP, "packs", gid); shutil.copytree(th, dst, ignore=shutil.ignore_patterns("__pycache__", "theme.json", ".DS_Store")); shutil.copy(os.path.join(R, "lib", "ds.js"), dst)
+        if 'src="vram.js"' in open(os.path.join(dst, "index.html"), encoding="utf-8").read(): shutil.copy(os.path.join(R, "lib", "vram.js"), dst)
     e["builds"] = e["theme"] and not original and os.path.exists(os.path.join(d, "build.py"))
     if e["builds"]:      # 素材づくりの版：そのゲームの素材を左右するものだけの指紋（変わったゲームだけ，端末で作り直す）
         import glob, hashlib
         h = hashlib.sha1(); fs = [f for f in sorted(glob.glob(os.path.join(d, "*.py")) + [os.path.join(d, "game.json")]) if not re.match(r"(shots|verify|test_|ext_test|e2e)", os.path.basename(f))]
         if re.search(r"app\.js|theme/|\.js", open(os.path.join(d, "build.py")).read()): fs += sorted(glob.glob(os.path.join(th, "*.js")))      # build がプログラム自体を組み立てるゲーム
-        for f in fs + [os.path.join(R, "tools", x) for x in ("nesrun.py", "gamelib.py", "build.py")]: h.update(open(f, "rb").read())
+        for f in fs: h.update(open(f, "rb").read())
+        for x in ("nesrun.py", "gamelib.py", "build.py"): h.update(material(os.path.join(R, "tools", x)))
+        if "system" in e: h.update(open(os.path.join(R, "tools", "retro.py"), "rb").read())
         e["build"] = h.hexdigest()[:12]
     if e["builds"]: e["steps"] = g.get("steps", []); e["frames"] = g.get("frames", 0); e["rom"] = g["rom"]; e["dist"] = "%s_%s" % (g["profileId"], g["themeId"])
     return e, g
@@ -89,7 +99,7 @@ def main():
     # 端末の中へ広げるスクリプト一式の指紋（1つでも変われば広げ直す．素材を作り直すかどうかは，ゲームごとの build で決まる）
     import glob, hashlib
     h = hashlib.sha1()
-    for p in sorted(glob.glob(os.path.join(R, "games", "*", "*.py")) + glob.glob(os.path.join(R, "games", "*", "*.json")) + glob.glob(os.path.join(R, "games", "*", "theme", "**", "*"), recursive=True) + [os.path.join(R, "lib", "ds.js")] + [os.path.join(R, "tools", x) for x in ("nesrun.py", "gamelib.py", "build.py", "usver.py")]):
+    for p in sorted(glob.glob(os.path.join(R, "games", "*", "*.py")) + glob.glob(os.path.join(R, "games", "*", "*.json")) + glob.glob(os.path.join(R, "games", "*", "theme", "**", "*"), recursive=True) + [os.path.join(R, "lib", "ds.js")] + [os.path.join(R, "tools", x) for x in ("nesrun.py", "retro.py", "gamelib.py", "build.py", "usver.py")]):
         if os.path.isfile(p): h.update(os.path.relpath(p, R).encode()); h.update(open(p, "rb").read())
     open(os.path.join(APP, "packs", "version.txt"), "w").write(h.hexdigest()[:12])
     check_crc(ix)

@@ -1,0 +1,16 @@
+{
+  "id": "Saga2DS",
+  "type": "theme",
+  "targetProfileId": "SAGA2",
+  "targetConsole": "GB",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "Sa・Ga2 秘宝伝説 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "本物の地図と宝箱，敵の HP と弱点，肉を食べた時の変身，どうぐの くら",
+    "minAppVersion": 1
+  }
+}

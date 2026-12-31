@@ -1,0 +1,2 @@
+{ "id": "DrMarioSfcDS", "type": "theme", "targetProfileId": "DRMARIOSFC", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "ドクターマリオ（スーパーファミコン） 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "ホールド・あと何こで消えるか・置いたらどうなるかの見通し・しょほうせん・カルテを2画面目に表示する", "minAppVersion": 1 } }

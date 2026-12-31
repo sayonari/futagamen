@@ -1,0 +1,8 @@
+window.DS_EN = {
+  "あそぶ": "Play", "つめれんさ": "Puzzles", "きろく": "Records", "ホールド": "Hold", "タッチで いれかえ": "Tap to swap", "つぎまで まってね": "Wait for next", "あそぶ時に つかえます": "In play only", "から": "Empty",
+  "いま おとすと": "Drop now", "# れんさ": "#-chain", "おじゃま #": "Send #", "けせます！": "It pops!", "ぜんぶ けせる！": "All clear!", "きえません": "No pop", "高さ # だん": "Height #", "れんさ さがし": "Find chain", "# れんさの 場所": "#-chain spot",
+  "つぎ": "Next", "さき": "More", "1組先まで": "1 ahead", "とことん": "Endless", "いまの とくてん": "Score now", "さいこう": "Best", "あいて": "Rival", "れんしゅう #": "Lesson #", "ステージ #": "Stage #", "ねらい": "Threat", "なし": "None", "#れんさ": "#-chain", "ふってくる": "Incoming", "# こ": "#",
+  "きゅうけい中": "Paused", "まっています": "Waiting", "あそんでいる時に つかえます": "Usable during play", "きゅうけい中は できません": "Not while paused", "つぎの ぷよまで まってね": "Wait for the next pair", "いまは できません": "Not right now", "ちゃくち寸前は できません": "Too close to landing", "さいこう きろく！ # れんさ": "New best! #-chain", "ぷよが おちている時に おしてね": "Press while a pair falls", "2手では きえません": "No pop in 2 moves", "ここで きえる！": "Pops right here!", "つぎの組で きえる！": "Next pair pops it!",
+  "おだい": "Goal", "2 組で": "With 2 pairs", "とけた もんだい": "Solved", "まだ とけていない": "Not solved yet", "もちぷよ": "Pairs", "ずみ": "Used", "まわす": "Turn", "もどす": "Undo", "おとす": "Drop", "むずかしさ": "Level", "もんだい": "Puzzle", "第 # 問": "No. #", "まえ": "Prev", "列を さわって えらぶ": "Tap a column", "ゲームは うごきません": "Game is untouched", "おみごと！": "Well done!", "あと すこし": "So close", "# れんさ できた": "Made a #-chain", "もういちど どうぞ": "Try again",
+  "いちばん長い れんさ": "Longest chain", "とことん さいこう": "Endless best", "れんさの 回数": "Chain counts", "たたかった あいて": "Rivals met", "れん#": "L#", "#勝#敗": "#W #L", "#秒": "#s"
+};

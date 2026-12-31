@@ -1,0 +1,27 @@
+{
+ "id": "spartangb",
+ "system": "gb",
+ "title": "スパルタンX",
+ "rom": "spartangb.gb",
+ "crc": "CA7B4229",
+ "profileId": "SPARTANGB",
+ "themeId": "SpartanGbDS",
+ "titleEn": "Kung-Fu Master (Game Boy)",
+ "kana": "すぱるたんえっくすげーむぼーい",
+ "kind": "act",
+ "writes": true,
+ "highlight": "面の端から端までの図と，ボスにあと何発か．行った面から始められる",
+ "highlightEn": "See the whole stage and how many hits the boss has left; start from any mission you reached",
+ "features": [
+  "面の端から端までの図と，ボスまでの道のり",
+  "ボスの体力を1発ずつの目もりで表示",
+  "わざ帳：ボスに当てたわざを，面ごとに数えて書きとめる",
+  "体力が40もどる肉まん（ボスを倒すと1つもらえる）と，行った面から始められる道場"
+ ],
+ "featuresEn": [
+  "The stage from end to end and how far the boss is",
+  "Boss health, one pip per hit",
+  "A move book that counts which moves landed on each boss",
+  "Meat buns that restore 40 health, one for each boss beaten, and a dojo to begin from any mission you reached"
+ ]
+}

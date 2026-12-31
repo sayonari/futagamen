@@ -1,0 +1,27 @@
+{
+ "id": "pokeyellow",
+ "system": "gb",
+ "title": "ポケットモンスター ピカチュウ",
+ "rom": "pokeyellow.gb",
+ "crc": "4EC85504",
+ "profileId": "POKEYELLOW",
+ "themeId": "PokeGbDS",
+ "titleEn": "Pokémon Yellow",
+ "kana": "ぽけっともんすたーぴかちゅう",
+ "kind": "rpg",
+ "writes": true,
+ "highlight": "落ちている物が分かる地図と，戦いの相性・捕まえやすさ",
+ "highlightEn": "Maps with items marked, plus live matchups and catch odds",
+ "features": [
+  "いまの場所の地図．落ちている物，まだ戦っていないトレーナー，草むらに出るポケモン",
+  "戦いの間は，わざごとの効き目・ダメージの目安・ボールごとの捕まえやすさ",
+  "手持ちの様子と，次に覚えるわざ・進化．並べかえもできる",
+  "ずかん：絵の一覧と，どこに出るか"
+ ],
+ "featuresEn": [
+  "Local map with items, trainers yet to be met and wild Pokémon",
+  "In battle: effectiveness and damage of each move, and catch odds for each ball",
+  "Your party with next moves and evolutions, and one-tap reordering",
+  "A picture Pokédex that says where each one lives"
+ ]
+}

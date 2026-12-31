@@ -1,0 +1,29 @@
+{
+ "id": "fzero",
+ "system": "sfc",
+ "title": "F-ZERO",
+ "rom": "fzero.smc",
+ "crc": "7681EFC1",
+ "profileId": "FZERO",
+ "themeId": "FzeroDS",
+ "titleEn": "F-ZERO",
+ "kana": "えふぜろ",
+ "kind": "spo",
+ "writes": true,
+ "highlight": "カーブを先に知らせるナビと，ベストラップのゴースト",
+ "highlightEn": "Navi that calls the corners, and a ghost of your best lap",
+ "features": [
+  "進む向きに回るナビ（本物のコースの絵）と，つぎのカーブの予告",
+  "ベストの周を走る ゴースト",
+  "まわりの車との秒差と，合格ラインまでの台数",
+  "15コースの記録と，好きなコースからのスタート",
+  "パワーを とっておく予備タンク"
+ ],
+ "featuresEn": [
+  "Heading-up navi with the real course and corner calls",
+  "A ghost of your best lap",
+  "Gaps to nearby cars and your safe-rank margin",
+  "Records for all 15 courses, and start from any of them",
+  "A reserve tank for power"
+ ]
+}

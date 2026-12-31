@@ -1,0 +1,20 @@
+window.DS_EN = {
+  "マップ": "Map", "ぶき": "Weapons", "ボス": "Bosses", "パスワード": "Password",
+  "ロックマンワールド": "Rockman World", "ロックマンワールド#": "Rockman World #", "面に 入ると いまの様子が 出ます": "Enter a stage to see your status", "ワイリーステージ #": "Wily Stage #", "{}の 地図": "Map: {}",
+  "みちのり": "Route", "ちかく": "Close", "この面に 置いてある アイテムは ありません": "No items are placed in this stage", "面の中で 見られます": "Available inside a stage",
+  "E缶 #": "E-Tank #", "ミニE缶 #": "Mini tank #", "1UP #": "1UP #2", "大ライフ #": "Big life #", "大エネルギー #": "Big energy #", "プレート #": "Plate #", "クリスタル #": "Crystal #", "大Pチップ #": "Big P-chip #",
+  "面の中で さわってね": "Touch this inside a stage", "まだ 持っていません": "You don't have it yet", "いま つかっている 武器です": "Already equipped", "いまは かえられません": "Can't switch right now", "{}！": "{}!",
+  "E缶が ありません": "No E-Tanks", "体力は まんたんです": "Energy is already full", "いまは つかえません": "Can't use it right now", "もう一度 さわると E缶を つかいます": "Touch again to use an E-Tank", "E缶で かいふく！": "Refilled with an E-Tank!", "つかう？": "Use it?", "E缶 ×#": "Tank ×#",
+  "まだ": "Not yet", "から": "Empty", "きかない": "No use", "のこり #": "# left", "いまの武器で あと #発": "# more hits", "いまの武器は ききません": "This weapon won't hurt it", "面の中で さわると その武器に 持ちかえます": "Inside a stage, touch a weapon to equip it", "「×」は この面の ボスに よく効く 武器": "× marks what works well on this boss", "さわると その武器に 持ちかえます": "Touch a weapon to equip it",
+  "ボスを さわると 効く武器が 出ます": "Touch a boss to see what works on it", "{}に 効く 武器": "Good against {}", "やられた #回": "Lost #", "バスターで #発": "Buster: #", "×#・#発": "×#1, #2 hits", "とくに よく効く 武器は ありません": "No weapon works especially well",
+  "パスワードを ひかえました": "Password saved", "ひかえ": "Saved", "いちばん 新しい": "Newest", "#つ まえ": "# earlier", "{}・ボス #/#": "{} · Boss #/#", "―": "-",
+  "パスワードの 画面が 出たら\nここに 自動で 写します．\n次に 遊ぶとき 見ながら\n入れられます．": "When the password screen appears, it is copied here automatically. Read it off next time you play.",
+  "ロックバスター": "Rock Buster", "ローリングカッター": "Rolling Cutter", "サンダービーム": "Thunder Beam", "アイススラッシャー": "Ice Slasher", "ファイヤーストーム": "Fire Storm", "キャリー": "Carry", "アトミックファイヤー": "Atomic Fire", "タイムストッパー": "Time Stopper", "クイックブーメラン": "Quick Boomerang", "バブルリード": "Bubble Lead", "ミラーバスター": "Mirror Buster",
+  "ラッシュコイル": "Rush Coil", "ラッシュマリン": "Rush Marine", "ラッシュジェット": "Rush Jet", "タップスピン": "Top Spin", "エアーシューター": "Air Shooter", "リーフシールド": "Leaf Shield", "メタルブレード": "Metal Blade", "クラッシュボム": "Crash Bomb", "ニードルキャノン": "Needle Cannon", "ハードナックル": "Hard Knuckle", "マグネットミサイル": "Magnet Missile", "サクガーン": "Sakugarne",
+  "スパークショック": "Spark Shock", "ジェミニレーザー": "Gemini Laser", "サーチスネーク": "Search Snake", "シャドーブレード": "Shadow Blade", "スクリュークラッシャー": "Screw Crusher", "ダイブミサイル": "Dive Missile", "スカルバリア": "Skull Barrier", "ドリルボム": "Drill Bomb", "ダストクラッシャー": "Dust Crusher",
+  "レインフラッシュ": "Rain Flush", "フラッシュストッパー": "Flash Stopper", "ファラオショット": "Pharaoh Shot", "リングブーメラン": "Ring Boomerang", "ビート": "Beat", "バラードクラッカー": "Ballade Cracker", "クリスタルアイ": "Crystal Eye", "ナパームボム": "Napalm Bomb", "パワーストーン": "Power Stone", "チャージキック": "Charge Kick",
+  "ロックンアーム": "Rock'n Arm", "グラブバスター": "Grab Buster", "バブルボム": "Bubble Bomb", "フォトンミサイル": "Photon Missile", "ソルトウォーター": "Salt Water", "タンゴ": "Tango", "スパークチェイサー": "Spark Chaser", "エレクトリックショック": "Electric Shock", "ブラックホール": "Black Hole", "ブレイクダッシュ": "Break Dash", "ディープディガー": "Deep Digger",
+  "カットマン": "Cut Man", "アイスマン": "Ice Man", "エレキマン": "Elec Man", "ファイヤーマン": "Fire Man", "ハードマン": "Hard Man", "タップマン": "Top Man", "マグネットマン": "Magnet Man", "ニードルマン": "Needle Man", "クラッシュマン": "Clash Man", "メタルマン": "Metal Man", "ウッドマン": "Wood Man", "エアーマン": "Air Man",
+  "スパークマン": "Spark Man", "ジェミニマン": "Gemini Man", "スネークマン": "Snake Man", "シャドーマン": "Shadow Man", "ダイブマン": "Dive Man", "スカルマン": "Skull Man", "ドリルマン": "Drill Man", "ダストマン": "Dust Man", "トードマン": "Toad Man", "ブライトマン": "Bright Man", "ファラオマン": "Pharaoh Man", "リングマン": "Ring Man", "クリスタルマン": "Crystal Man", "ナパームマン": "Napalm Man", "ストーンマン": "Stone Man", "チャージマン": "Charge Man", "バラード": "Ballade",
+  "マーキュリー": "Mercury", "ビーナス": "Venus", "マーズ": "Mars", "ネプチューン": "Neptune", "ジュピター": "Jupiter", "サターン": "Saturn", "プルート": "Pluto", "ウラノス": "Uranus"
+};

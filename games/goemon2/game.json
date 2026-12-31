@@ -1,0 +1,29 @@
+{
+ "id": "goemon2",
+ "system": "sfc",
+ "title": "がんばれゴエモン2 奇天烈将軍マッギネス",
+ "rom": "goemon2.smc",
+ "crc": "CA4C0219",
+ "profileId": "GOEMON2",
+ "themeId": "Goemon2DS",
+ "titleEn": "Ganbare Goemon 2",
+ "kana": "がんばれごえもん2 きてれつしょうぐんまっぎねす",
+ "kind": "act",
+ "writes": true,
+ "highlight": "道中と町の全体図，行き先の下見，インパクト戦の計器",
+ "highlightEn": "Stage and town maps, a look ahead, and Impact battle gauges",
+ "features": [
+  "道中の全体図（たる・福助・つぼ・ゴールの印，ゴールまでの道のり）",
+  "町の全体図と，町じゅうの店の品物とねだん",
+  "日本地図の上で，行き先の店や物を下見",
+  "インパクト戦の相手の残り体力と，お助けの油さし",
+  "道中ごとの はやがけ番付と，おかねをためる へそくり壺"
+ ],
+ "featuresEn": [
+  "Whole stage maps with barrels, restart points and the goal",
+  "Town maps with every shop's goods and prices",
+  "A look at what is ahead from the world map",
+  "Foe health in Impact battles, and an oil refill",
+  "Best time for each stage, and a jar to save money"
+ ]
+}

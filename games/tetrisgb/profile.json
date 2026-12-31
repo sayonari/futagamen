@@ -1,0 +1,28 @@
+{
+ "id": "TETRISGB",
+ "name": "Tetris (GB, V1.0)",
+ "platform": "GB",
+ "gameIds": [
+  "63F9407D"
+ ],
+ "dataPoints": [
+  { "id": "st", "type": "u8", "size": 1, "addresses": { "default": "0xFFE1" } },
+  { "id": "lock", "type": "u8", "size": 1, "addresses": { "default": "0xFF98" } },
+  { "id": "y", "type": "u8", "size": 1, "addresses": { "default": "0xC201" } },
+  { "id": "x", "type": "u8", "size": 1, "addresses": { "default": "0xC202" } },
+  { "id": "cur", "type": "u8", "size": 1, "addresses": { "default": "0xC203" } },
+  { "id": "next", "type": "u8", "size": 1, "addresses": { "default": "0xC213" } },
+  { "id": "after", "type": "u8", "size": 1, "addresses": { "default": "0xFFAE" } },
+  { "id": "hide", "type": "u8", "size": 1, "addresses": { "default": "0xC210" } },
+  { "id": "pause", "type": "u8", "size": 1, "addresses": { "default": "0xFFAB" } },
+  { "id": "two", "type": "u8", "size": 1, "addresses": { "default": "0xFFC5" } },
+  { "id": "type", "type": "u8", "size": 1, "addresses": { "default": "0xFFC0" } },
+  { "id": "lv", "type": "u8", "size": 1, "addresses": { "default": "0xFFA9" } },
+  { "id": "ln0", "type": "u8", "size": 1, "addresses": { "default": "0xFF9E" } },
+  { "id": "ln1", "type": "u8", "size": 1, "addresses": { "default": "0xFF9F" } },
+  { "id": "sc0", "type": "u8", "size": 1, "addresses": { "default": "0xC0A0" } },
+  { "id": "sc1", "type": "u8", "size": 1, "addresses": { "default": "0xC0A1" } },
+  { "id": "sc2", "type": "u8", "size": 1, "addresses": { "default": "0xC0A2" } },
+  { "id": "field", "type": "bytes", "size": 576, "addresses": { "default": "0xC800" } }
+ ]
+}

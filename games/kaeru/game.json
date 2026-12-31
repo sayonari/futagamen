@@ -1,0 +1,29 @@
+{
+ "id": "kaeru",
+ "system": "gb",
+ "title": "カエルの為に鐘は鳴る",
+ "rom": "kaeru.gb",
+ "crc": "C18CD57A",
+ "profileId": "KAERU",
+ "themeId": "KaeruDS",
+ "titleEn": "For the Frog the Bell Tolls",
+ "kana": "かえるのためにかねはなる",
+ "kind": "adv",
+ "writes": true,
+ "highlight": "戦う前に，いまの強さで勝てるかと残るハートが分かる．島も城も1枚につながった色つきの全体図に，宝箱の中身",
+ "highlightEn": "See before you touch a foe whether you would win and how many hearts remain, plus the whole island and castle as one colored map with chest contents",
+ "features": [
+  "たたかい：部屋のテキごとに，勝てるか，残るハート，勝つにはあと何が要るか．戦いの最中は，このまま行けばどうなるか",
+  "ちず：外の世界，大きな城，町，どうくつを，つながった1枚の地図に．ちかく・ひろく・ぜんたいの3とおり",
+  "たから：宝箱78この中身と，場所ごとの残り．さわるとその地図へ",
+  "テキのずかん：出会ったテキの絵が集まり，いまの強さで勝てるかを色で見せる",
+  "ハートのビン：あまったハートをためておける"
+ ],
+ "featuresEn": [
+  "Fight: for every foe in the room, whether you win, hearts left and what you still need; during a fight, how it will end",
+  "Map: the outside world, the great castle, towns and caves, each joined into one picture with three zoom levels",
+  "Chests: what is inside 78 chests and how many are left per place; tap to open that map",
+  "Foe book: pictures of the foes you have met, colored by whether you can beat them now",
+  "Heart jar: put spare hearts aside for later"
+ ]
+}

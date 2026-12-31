@@ -1,0 +1,29 @@
+{
+ "id": "goemon1",
+ "system": "sfc",
+ "title": "がんばれゴエモン ゆき姫救出絵巻",
+ "rom": "goemon1.smc",
+ "crc": "ADDE8D79",
+ "profileId": "GOEMON1",
+ "themeId": "Goemon1DS",
+ "titleEn": "Ganbare Goemon (The Legend of the Mystical Ninja)",
+ "kana": "がんばれごえもん ゆきひめきゅうしゅつえまき",
+ "kind": "act",
+ "writes": true,
+ "highlight": "町の全体図と店の品書き，迷路の地図，つづきの言葉の自動の控え",
+ "highlightEn": "Town maps with shop prices, a maze map and automatic passwords",
+ "features": [
+  "町と道中の全体図（店・宿・先へ進む所の印つき）",
+  "町のよろずやと めしやの品物とねだん",
+  "ひみつの迷路の地図と，品物の場所",
+  "旅日記・終わりのことばを自動で控えて，書きいれる",
+  "おかねをあずけておける千両箱"
+ ],
+ "featuresEn": [
+  "Whole maps of towns and roads, with shops and exits marked",
+  "What every shop in town sells, and for how much",
+  "A map of the secret 3D maze and its treasures",
+  "Passwords copied automatically and typed in for you",
+  "A chest to keep your money safe"
+ ]
+}

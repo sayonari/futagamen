@@ -1,0 +1,26 @@
+{
+ "id": "SAGA2",
+ "name": "Sa.Ga2 Hihou Densetsu (JP)",
+ "platform": "GB",
+ "gameIds": [
+  "18055BB9"
+ ],
+ "dataPoints": [
+  { "id": "map", "type": "u16_le", "size": 2, "addresses": { "default": "0xC44B" } },
+  { "id": "pos", "type": "bytes", "size": 4, "addresses": { "default": "0xC42C" } },
+  { "id": "dir", "type": "u8", "size": 1, "addresses": { "default": "0xC436" } },
+  { "id": "ev", "type": "u16_le", "size": 2, "addresses": { "default": "0xC442" } },
+  { "id": "win", "type": "u8", "size": 1, "addresses": { "default": "0xFF40" } },
+  { "id": "ch", "type": "bytes", "size": 160, "addresses": { "default": "0xC200" } },
+  { "id": "order", "type": "u8", "size": 1, "addresses": { "default": "0xC2A0" } },
+  { "id": "gold", "type": "bytes", "size": 3, "addresses": { "default": "0xC2A2" } },
+  { "id": "inv", "type": "bytes", "size": 32, "addresses": { "default": "0xC2B9" } },
+  { "id": "magi", "type": "bytes", "size": 29, "addresses": { "default": "0xC2D9" } },
+  { "id": "flag", "type": "bytes", "size": 16, "addresses": { "default": "0xC2F6" } },
+  { "id": "box", "type": "bytes", "size": 16, "addresses": { "default": "0xC306" } },
+  { "id": "b0", "type": "bytes", "size": 12, "addresses": { "default": "0xD000" } },
+  { "id": "f0", "type": "bytes", "size": 136, "addresses": { "default": "0xD500" } },
+  { "id": "f1", "type": "bytes", "size": 136, "addresses": { "default": "0xD600" } },
+  { "id": "f2", "type": "bytes", "size": 136, "addresses": { "default": "0xD700" } }
+ ]
+}

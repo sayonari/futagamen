@@ -1,0 +1,31 @@
+{
+ "id": "puyogb",
+ "system": "gb",
+ "title": "ぷよぷよ（ゲームボーイ）",
+ "rom": "puyogb.gb",
+ "crc": "9E372D13",
+ "profileId": "PUYOGB",
+ "themeId": "PuyoGbDS",
+ "titleEn": "Puyo Puyo (Game Boy)",
+ "kana": "ぷよぷよ",
+ "kind": "puz",
+ "writes": true,
+ "highlight": "いま落とすと何れんさか，ホールド，つめれんさ 110 問",
+ "highlightEn": "Chain forecast, Hold and 110 chain puzzles",
+ "features": [
+  "落とす前に，何れんさになるか，おじゃまを何個送れるか，どのぷよが何番目に消えるかが見える",
+  "ホールド：しまってある 1 組と，色を入れ替える（とことんでも使える）",
+  "れんさ さがし：2 手さきまでで，いちばん長い れんさの置き場所（押した時だけ）",
+  "つめれんさ：2 組で 2〜5 れんさを起こす，自作の問題集 110 問",
+  "さきよみで 6 組先まで．相手の盤面と「ねらい」も",
+  "相手ごとの勝ち負けと最短の時間を，顔の一覧で残す"
+ ],
+ "featuresEn": [
+  "See the chain length, nuisance sent and popping order before you drop",
+  "Hold: swap colours with a stored pair, also in Endless",
+  "Find chain: best spot within two moves, only when you ask",
+  "110 original puzzles: make a 2 to 5 chain with two pairs",
+  "Look six pairs ahead, and watch the rival's threat",
+  "A gallery of rivals with wins, losses and best times"
+ ]
+}

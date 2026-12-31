@@ -1,0 +1,20 @@
+{"id": "YCOOKIE", "name": "Yoshi's Cookie (J)", "platform": "SNES", "gameIds": ["1E1AA75F"], "dataPoints": [
+  {"id": "scene", "type": "u8", "size": 1, "addresses": {"default": "0x7E0044"}},
+  {"id": "demo", "type": "u8", "size": 1, "addresses": {"default": "0x7E0131"}},
+  {"id": "live", "type": "u8", "size": 1, "addresses": {"default": "0x7E0142"}},
+  {"id": "round", "type": "u8", "size": 1, "addresses": {"default": "0x7E013C"}},
+  {"id": "stage", "type": "u8", "size": 1, "addresses": {"default": "0x7E013E"}},
+  {"id": "blk", "type": "bytes", "size": 104, "addresses": {"default": "0x7E0300"}},
+  {"id": "cx", "type": "u8", "size": 1, "addresses": {"default": "0x7E0373"}},
+  {"id": "cy", "type": "u8", "size": 1, "addresses": {"default": "0x7E0374"}},
+  {"id": "over", "type": "u8", "size": 1, "addresses": {"default": "0x7E0378"}},
+  {"id": "idle", "type": "u8", "size": 1, "addresses": {"default": "0x7E037A"}},
+  {"id": "ic", "type": "u8", "size": 1, "addresses": {"default": "0x7E036E"}},
+  {"id": "ir", "type": "u8", "size": 1, "addresses": {"default": "0x7E0370"}},
+  {"id": "score", "type": "bytes", "size": 3, "addresses": {"default": "0x7E03F8"}},
+  {"id": "sum", "type": "bytes", "size": 20, "addresses": {"default": "0x7E054C"}},
+  {"id": "left", "type": "u8", "size": 1, "addresses": {"default": "0x7E093B"}},
+  {"id": "ten", "type": "u8", "size": 1, "addresses": {"default": "0x7E093D"}},
+  {"id": "cnt", "type": "u8", "size": 1, "addresses": {"default": "0x7E0984"}},
+  {"id": "pass", "type": "bytes", "size": 7, "addresses": {"default": "0x7E119E"}}
+]}

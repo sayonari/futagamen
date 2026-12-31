@@ -1,0 +1,25 @@
+{
+ "id": "kirbysdx",
+ "system": "sfc",
+ "title": "星のカービィ スーパーデラックス",
+ "rom": "kirbysdx.smc",
+ "crc": "151BD470",
+ "profileId": "KIRBYSDX",
+ "themeId": "KirbySdxDS",
+ "titleEn": "Kirby Super Star",
+ "kana": "ほしのかーびぃすーぱーでらっくす",
+ "kind": "act",
+ "writes": true,
+ "highlight": "部屋の全体図と，コピー能力の棚",
+ "highlightEn": "Whole-room maps and a shelf of Copy Abilities",
+ "features": [
+  "部屋の全体図（こわせるブロックや とびらも そのまま）",
+  "コピーした能力がたまる カードの棚．つぎの とびらで その能力に なれる",
+  "能力ごとの 技の表"
+ ],
+ "featuresEn": [
+  "Whole-room maps, breakable blocks and doors included",
+  "Ability cards you earn; use one at the next door",
+  "Move lists for each ability"
+ ]
+}

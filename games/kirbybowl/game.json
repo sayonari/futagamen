@@ -1,0 +1,27 @@
+{
+ "id": "kirbybowl",
+ "system": "sfc",
+ "title": "カービィボウル",
+ "rom": "kirbybowl.smc",
+ "crc": "2A24FC9B",
+ "profileId": "KBOWL",
+ "themeId": "KbowlDS",
+ "titleEn": "Kirby Bowl",
+ "kana": "かーびぃぼうる",
+ "kind": "spo",
+ "writes": true,
+ "highlight": "コース全体の見とり図と，的までの向き",
+ "highlightEn": "A whole-course view and the angle to every target",
+ "features": [
+  "ひと回り見わたして作る，コース全体の見とり図",
+  "いまの ねらいの線と，的までの角度と きょり",
+  "真上から見た 向きの円",
+  "ホールごとの 最少打数と 絵，トマトの棚"
+ ],
+ "featuresEn": [
+  "Look around once to build a picture of the whole course",
+  "Your aiming line, with angle and distance to each target",
+  "A top-down direction dial",
+  "Fewest shots and a picture for each hole, plus a tomato shelf"
+ ]
+}

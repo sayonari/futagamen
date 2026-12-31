@@ -1,0 +1,2 @@
+{ "id": "PokeGbDS", "type": "theme", "targetProfileId": "POKEGREEN", "targetConsole": "GB", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "ポケットモンスター 緑 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "地図・戦いの相性・出るポケモン・手持ち・ずかんを2画面目に表示する", "minAppVersion": 1 } }

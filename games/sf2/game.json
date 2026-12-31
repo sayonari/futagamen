@@ -1,0 +1,29 @@
+{
+ "id": "sf2",
+ "system": "sfc",
+ "title": "ストリートファイターII",
+ "rom": "sf2.smc",
+ "crc": "5556C5C9",
+ "profileId": "SF2",
+ "themeId": "Sf2DS",
+ "titleEn": "Street Fighter II",
+ "kana": "すとりーとふぁいたーつー",
+ "kind": "fgt",
+ "writes": true,
+ "highlight": "当たり判定が目で見える試合の図と，いつでも開ける道場",
+ "highlightEn": "See the real hitboxes live, plus a dojo you can open any time",
+ "features": [
+  "攻撃の当たる所・やられる所・体の大きさを，本物の絵に重ねて表示",
+  "ピヨリの たまり方，正確な体力，れんぞく技の数とダメージ",
+  "8人の必殺技の出し方．入力が進むと矢印が光り，ための残りも分かる",
+  "けいこ：相手を止める，体力と時間を戻す，つぎの一発でピヨる，コンピューターのお手本",
+  "相手ごとの勝ち負けと，れんぞく技の番付"
+ ],
+ "featuresEn": [
+  "Attack, hurt and body boxes drawn over the real sprites",
+  "Dizzy meters, exact health, combo counter and damage",
+  "Commands for all 8 fighters; arrows light up as you enter them, with charge meters",
+  "Dojo: freeze the rival, refill health and time, one-hit dizzy, or let the computer demonstrate",
+  "Win-loss record per opponent and a combo ranking"
+ ]
+}

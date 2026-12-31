@@ -1,0 +1,27 @@
+{
+ "id": "kirby3",
+ "system": "sfc",
+ "title": "星のカービィ3",
+ "rom": "kirby3.smc",
+ "crc": "43373AEE",
+ "profileId": "KIRBY3",
+ "themeId": "Kirby3DS",
+ "titleEn": "Kirby's Dream Land 3",
+ "kana": "ほしのかーびぃ3",
+ "kind": "act",
+ "writes": true,
+ "highlight": "部屋の全体図に，とびらと「もらえる能力」の印",
+ "highlightEn": "Room maps showing doors and which enemies give abilities",
+ "features": [
+  "部屋の全体図（とびら・星・アイテムの場所）",
+  "コピーできる敵の場所と，その能力",
+  "コピーした能力を ためておける 8枚のカード",
+  "おねがいする人の 絵日記（ハートスターの印つき）"
+ ],
+ "featuresEn": [
+  "Whole-room maps with doors, stars and items",
+  "Which enemies give which ability",
+  "Eight ability cards you can save and use",
+  "A picture diary of requests and Heart Stars"
+ ]
+}

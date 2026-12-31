@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>カセット手帳</title>
+<!-- スーパーファミコン・ゲームボーイの共通の下画面．ROM の見出しから分かること，時計，手で数える欄だけを出す．ゲームの絵・文字・音は使わない．
+     ブラウザで開くと見本の値で動く：sys.html?demo=sfc，sys.html?demo=gb（&lang=en） -->
+<style>
+:root{--ink:#1d2b3a;--paper:#f4efe2;--card:#fffdf6;--line:#d8cfb8;--mute:#5c6670;--red:#e4572e;--u:min(calc(100vw/960),calc(100vh/720))}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:500 calc(24*var(--u))/1.35 sans-serif;touch-action:none}
+main{position:absolute;left:50%;top:50%;width:calc(960*var(--u));height:calc(720*var(--u));transform:translate(-50%,-50%);padding:calc(24*var(--u));display:grid;gap:calc(18*var(--u));grid-template:auto 1fr auto/1.15fr 1fr}
+header{grid-column:1/3;border-bottom:calc(4*var(--u)) solid var(--ink);padding-bottom:calc(12*var(--u))}
+header p{color:var(--red);font-weight:700;font-size:calc(22*var(--u))}
+h1{font-size:calc(36*var(--u));line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{background:var(--card);border:calc(3*var(--u)) solid var(--ink);padding:calc(14*var(--u)) calc(18*var(--u));min-height:0;overflow:hidden}
+dl{display:grid;grid-template-columns:auto 1fr;gap:calc(8*var(--u)) calc(20*var(--u))}dt{color:var(--mute)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+#clock{font:800 calc(78*var(--u))/1.1 monospace;letter-spacing:-.04em}
+button{min-height:calc(60*var(--u));min-width:calc(60*var(--u));border:calc(3*var(--u)) solid var(--ink);background:var(--card);color:var(--ink);font:700 calc(24*var(--u)) sans-serif;padding:0 calc(16*var(--u))}
+button:active{background:var(--red);color:#fff}
+.n{display:flex;align-items:center;gap:calc(10*var(--u));margin-top:calc(10*var(--u))}.n span{width:calc(40*var(--u));font-weight:700}.n b{flex:1;text-align:center;font:800 calc(38*var(--u)) monospace}
+footer{grid-column:1/3;color:var(--mute);font-size:calc(21*var(--u))}
+</style></head><body><main>
+<header><p id="sys"></p><h1 id="name"></h1></header>
+<section class="card"><dl id="facts"></dl></section>
+<section class="card"><div id="clock">0:00:00</div><button id="go"></button> <button id="zero"></button><div id="count"></div></section>
+<footer id="foot"></footer>
+</main><script>
+"use strict";
+const Q = new URLSearchParams(location.search), L = window.emulink || {}, $ = (x) => document.getElementById(x);
+const JA = (Q.get("lang") || (L.lang ? L.lang() : navigator.language) || "ja").startsWith("ja"), t = (ja, en) => JA ? ja : en;
+const DEMO = { sfc: { sys: "sfc", name: "見本のカセット", title: "SAMPLE CARTRIDGE", crc: "00000000", mapper: "LoROM", romKB: 1024, ramKB: 8, region: "jp", chip: "", checksum: true }, gb: { sys: "gb", name: "見本のカセット", title: "SAMPLE", crc: "00000000", color: "both", mapper: "$1B", romKB: 512, ramKB: 32, region: "jp", checksum: true } };
+let I = {}; try { I = L.info ? JSON.parse(L.info()) : DEMO[Q.get("demo")] || DEMO.sfc; } catch (e) {}
+const SFC = I.sys === "sfc", id = Q.get("id") || "demo", FPS = SFC ? (I.region === "pal" ? 50.007 : 60.0988) : 59.7275;      // 1秒のコマ数（本体の規格の値）
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem("sys_" + id + "_" + k)) ?? d; } catch (e) { return d; } }, save = (k, v) => { try { localStorage.setItem("sys_" + id + "_" + k, JSON.stringify(v)); } catch (e) {} };
+const size = (k) => !k ? t("なし", "None") : k >= 1024 ? k / 1024 + " MB" : k + " KB";
+
+document.documentElement.lang = JA ? "ja" : "en";
+$("sys").textContent = SFC ? t("スーパーファミコン", "Super Famicom / SNES") : I.color === "no" ? t("ゲームボーイ", "Game Boy") : t("ゲームボーイカラー", "Game Boy Color");
+$("name").textContent = I.name || "";
+const rows = [[t("内部の名前", "Internal title"), I.title || "—"]];
+if (!SFC) rows.push([t("カラー", "Colour"), { only: t("カラー専用", "Colour only"), both: t("白黒・カラー両対応", "Both"), no: t("白黒", "Monochrome") }[I.color] || "—"]);
+rows.push([t("ROM の大きさ", "ROM size"), size(I.romKB)], [t("保存用メモリ", "Save memory"), size(I.ramKB)], [t("つくり", "Mapping"), I.mapper || "—"]);
+if (SFC) rows.push([t("追加チップ", "Extra chip"), I.chip || t("なし", "None")]);
+rows.push([t("地域", "Region"), { jp: t("日本", "Japan"), pal: t("欧州など（50Hz）", "PAL (50 Hz)"), other: t("日本以外", "Outside Japan") }[I.region] || "—"],
+  [t("検算", "Checksum"), I.checksum === true ? t("合っている", "OK") : I.checksum === false ? t("合わない（改造版・開発版のことも）", "Mismatch (may be modified)") : t("調べられない", "Unknown")], ["CRC32", I.crc || "—"]);
+for (const [a, b] of rows) { const x = document.createElement("dt"), y = document.createElement("dd"); x.textContent = a; y.textContent = b; $("facts").append(x, y); }
+$("foot").textContent = (I.soon ? t("このゲームの専用の画面を準備しています．できるまでは，この画面で遊べます．", "This game’s own screen is being prepared. Until then, you can play with this one.") : t("このゲームの専用の画面は，まだありません．", "No dedicated screen for this game yet.")) + (SFC || I.web ? "" : t(" R で早送り．", " Hold R to fast-forward."));
+
+// 時計：ゲームのコマ数で測るので，中断中は止まる
+let frame = null, count = 0, run = false;
+function clock() { const s = Math.floor(count / FPS); $("clock").textContent = Math.floor(s / 3600) + ":" + String(Math.floor(s / 60) % 60).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); $("go").textContent = run ? t("止める", "Stop") : t("計る", "Start"); }
+$("zero").textContent = t("ゼロ", "Zero"); $("go").onclick = () => { run = !run; clock(); }; $("zero").onclick = () => { count = 0; clock(); };
+window.updateData = (b64) => { try { const f = JSON.parse(atob(b64)).values._frame; if (run && frame !== null && f > frame) count += f - frame; frame = f; clock(); } catch (e) {} };
+
+// 手で数える欄（残り人数，鍵，倒した数など，好きに使う）
+const N = load("n", [0, 0, 0]);
+N.forEach((_, i) => {
+  const d = document.createElement("div"), s = document.createElement("span"), b = document.createElement("b"), mk = (x, v) => { const e = document.createElement("button"); e.textContent = x; e.onclick = () => { N[i] = Math.max(0, Math.min(999, N[i] + v)); b.textContent = N[i]; save("n", N); if (L.buzz) L.buzz(8); }; return e; };
+  d.className = "n"; s.textContent = "ABC"[i]; b.textContent = N[i]; d.append(s, mk("−", -1), b, mk("＋", 1)); $("count").append(d);
+});
+clock();
+if (!L.info) { let f = 0; setInterval(() => updateData(btoa(JSON.stringify({ values: { _frame: f += 6 } }))), 100); }      // 見本
+</script></body></html>

@@ -1,0 +1,2 @@
+{ "id": "EbisumaruDS", "type": "theme", "targetProfileId": "EBISUMARU", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "それゆけエビス丸 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "からくり迷路の全体図，このまま歩くと どこへ行くか，ゴールへの道すじ，まちの地図を2画面目に表示する", "minAppVersion": 1 } }

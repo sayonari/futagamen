@@ -1,0 +1,27 @@
+{
+ "id": "korokoro",
+ "system": "gb",
+ "title": "コロコロカービィ",
+ "rom": "korokoro.gbc",
+ "crc": "C0FACE3D",
+ "profileId": "KOROKORO",
+ "themeId": "KoroKoroDS",
+ "titleEn": "Kirby Tilt 'n' Tumble",
+ "kana": "ころころかーびぃ",
+ "kind": "act",
+ "writes": false,
+ "highlight": "画面の 5 倍広い地図と，傾きの水平器",
+ "highlightEn": "A map five times wider than the screen, plus a tilt level",
+ "features": [
+  "いまの場所の全体図と，画面の 5 倍ほど広い まわりの図を，本物の地面の絵で",
+  "星・しかけ・敵の置いてある場所．絵は，出会った時に地図へうつる",
+  "傾きの水平器と，いま転がっている向き・速さの矢印",
+  "のこっている物の数と，いちばん近い物の方向・きょり"
+ ],
+ "featuresEn": [
+  "The whole area plus a view about five times the screen, drawn with the real ground",
+  "Where stars, gadgets and enemies sit; their pictures appear once you meet them",
+  "A bubble-level style tilt gauge and an arrow for direction and speed",
+  "What is left in the area, with direction and distance to the nearest"
+ ]
+}

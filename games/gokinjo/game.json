@@ -1,0 +1,33 @@
+{
+ "id": "gokinjo",
+ "system": "sfc",
+ "title": "ご近所冒険隊",
+ "rom": "gokinjo.smc",
+ "crc": "E8A3E8C2",
+ "profileId": "GOKINJO",
+ "themeId": "GokinjoDS",
+ "titleEn": "Gokinjo Boukentai",
+ "kana": "ごきんじょぼうけんたい",
+ "kind": "rpg",
+ "writes": true,
+ "highlight": "町まるごと1枚の おさんぽ地図と，会話の読みかえし",
+ "highlightEn": "One big map of the whole town, and a replay of every chat",
+ "features": [
+  "町の全部を1枚にした地図と，まわりの大きな地図",
+  "家や洞くつの中も，部屋の全体図",
+  "読んだ会話を さかのぼって読みかえせる おはなし帳",
+  "たたかいの相手の 絵と，のこりの体力",
+  "カレンダーと おこづかい，なかまを元気にする おやつ"
+ ],
+ "featuresEn": [
+  "The whole town on one map, plus a large close-up",
+  "Full floor plans inside houses and caves",
+  "A story book that keeps the conversations you have read",
+  "Enemy portraits with the health they have left",
+  "Calendar, pocket money and a snack that perks up your friends"
+ ],
+ "steps": [
+  "capture_town.py"
+ ],
+ "frames": 27549
+}

@@ -15,6 +15,9 @@ def build(gid, quiet=False):
     shutil.rmtree(theme, ignore_errors=True)
     shutil.copytree(os.path.join(g["dir"], "theme"), theme)
     shutil.copy(os.path.join(gamelib.ROOT, "lib", "ds.js"), theme)
+    # [multi] スーパーファミコン・ゲームボーイの絵の部品（index.html で読んでいるテーマだけ）
+    if 'src="vram.js"' in open(os.path.join(theme, "index.html"), encoding="utf-8").read(): shutil.copy(os.path.join(gamelib.ROOT, "lib", "vram.js"), theme)
+    # [/multi]
     os.makedirs(os.path.join(theme, "assets"), exist_ok=True)
     prof = os.path.join(gamelib.ROOT, "dist", "profiles")
     os.makedirs(prof, exist_ok=True)

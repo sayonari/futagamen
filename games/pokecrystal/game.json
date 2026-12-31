@@ -1,0 +1,27 @@
+{
+ "id": "pokecrystal",
+ "system": "gb",
+ "title": "ポケットモンスター クリスタル",
+ "rom": "pokecrystal.gbc",
+ "crc": "270C4ECC",
+ "profileId": "POKECRYSTAL",
+ "themeId": "PokeGbDS",
+ "titleEn": "Pokémon Crystal",
+ "kana": "ぽけっともんすたーくりすたる",
+ "kind": "rpg",
+ "writes": true,
+ "highlight": "時間帯で変わる 出るポケモンと，きのみ・落ちている物の地図",
+ "highlightEn": "Wild Pokémon by time of day, plus a map of berries and items",
+ "features": [
+  "いまの場所の地図．落ちている物，隠れた物，きのみの木（きょう取ったかどうかも）",
+  "戦いの間は，わざごとの効き目・ダメージの目安・ボールごとの捕まえやすさ",
+  "草むら・つり・木の頭突きで出るポケモンを，朝・昼・夜ごとに",
+  "手持ちの様子と並べかえ．ずかん 251 体の絵と，出る場所"
+ ],
+ "featuresEn": [
+  "Local map with items, hidden items and berry trees, including today's picks",
+  "In battle: effectiveness and damage of each move, and catch odds for each ball",
+  "Wild Pokémon in grass, by rod or by headbutt, for morning, day and night",
+  "Party details with reordering, and a 251-entry picture Pokédex with locations"
+ ]
+}

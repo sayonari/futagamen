@@ -1,0 +1,39 @@
+{
+ "id": "YOSHIISLAND",
+ "name": "Yoshi's Island (J) 1.2",
+ "platform": "SNES",
+ "gameIds": [
+  "F1063FAD"
+ ],
+ "dataPoints": [
+  {"id": "mode", "type": "u8", "size": 1, "addresses": {"default": "0x7E0118"}},
+  {"id": "level", "type": "u8", "size": 1, "addresses": {"default": "0x7E021A"}},
+  {"id": "page", "type": "u8", "size": 1, "addresses": {"default": "0x7E0150"}},
+  {"id": "x", "type": "u16_le", "size": 2, "addresses": {"default": "0x70008C"}},
+  {"id": "y", "type": "u16_le", "size": 2, "addresses": {"default": "0x700090"}},
+  {"id": "air", "type": "u16_le", "size": 2, "addresses": {"default": "0x7000C0"}},
+  {"id": "pst", "type": "u16_le", "size": 2, "addresses": {"default": "0x7000AC"}},
+  {"id": "form", "type": "u16_le", "size": 2, "addresses": {"default": "0x7000AE"}},
+  {"id": "frz1", "type": "u16_le", "size": 2, "addresses": {"default": "0x7001AE"}},
+  {"id": "frz2", "type": "u16_le", "size": 2, "addresses": {"default": "0x7001B0"}},
+  {"id": "onback", "type": "u16_le", "size": 2, "addresses": {"default": "0x7001B2"}},
+  {"id": "msg", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0D0F"}},
+  {"id": "pause", "type": "u8", "size": 1, "addresses": {"default": "0x7E0B10"}},
+  {"id": "cx", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0039"}},
+  {"id": "cy", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E003B"}},
+  {"id": "coins", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E037B"}},
+  {"id": "lives", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0379"}},
+  {"id": "red", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E03B4"}},
+  {"id": "star", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E03B6"}},
+  {"id": "flower", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E03B8"}},
+  {"id": "sprlo", "type": "u16_le", "size": 2, "addresses": {"default": "0x702600"}},
+  {"id": "sprhi", "type": "u8", "size": 1, "addresses": {"default": "0x702602"}},
+  {"id": "eggs", "type": "u16_le", "size": 2, "addresses": {"default": "0x701DF6"}},
+  {"id": "e0", "type": "u16_le", "size": 2, "addresses": {"default": "0x701DF8"}},
+  {"id": "e1", "type": "u16_le", "size": 2, "addresses": {"default": "0x701DFA"}},
+  {"id": "e2", "type": "u16_le", "size": 2, "addresses": {"default": "0x701DFC"}},
+  {"id": "e3", "type": "u16_le", "size": 2, "addresses": {"default": "0x701DFE"}},
+  {"id": "e4", "type": "u16_le", "size": 2, "addresses": {"default": "0x701E00"}},
+  {"id": "e5", "type": "u16_le", "size": 2, "addresses": {"default": "0x701E02"}}
+ ]
+}

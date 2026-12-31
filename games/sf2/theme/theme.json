@@ -1,0 +1,2 @@
+{ "id": "Sf2DS", "type": "theme", "targetProfileId": "SF2", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 3, "hideOverlay": true,
+  "meta": { "name": "ストリートファイターII 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "当たり判定・ピヨリの たまり方・技の出し方と入力の履歴・けいこ場・戦績を2画面目に表示する", "minAppVersion": 1 } }

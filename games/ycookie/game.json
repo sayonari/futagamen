@@ -1,0 +1,27 @@
+{
+ "id": "ycookie",
+ "system": "sfc",
+ "title": "ヨッシーのクッキー",
+ "rom": "ycookie.smc",
+ "crc": "1E1AA75F",
+ "profileId": "YCOOKIE",
+ "themeId": "YCookieDS",
+ "titleEn": "Yoshi's Cookie",
+ "kana": "よっしーのくっきー",
+ "kind": "puz",
+ "writes": true,
+ "highlight": "パズルで 1 手もどせる．困った時だけ「ひらめき」が次の 1 手を矢印で教える",
+ "highlightEn": "Undo a move in Puzzle mode, and ask for a hint arrow only when you are stuck",
+ "features": [
+  "ひとつ もどす・さいしょから：パズルで動かした手を，手数ごと元に戻す",
+  "ひらめき：次の 1 手を矢印で示す（押した時だけ）．アクションでは，いちばん早くそろう線",
+  "あと 1 枚・2 枚でそろう行と列の印，これから来るクッキーの行と列",
+  "パズル 100 面のクリアの印とパスワード帳，得点や消した枚数の記録"
+ ],
+ "featuresEn": [
+  "Undo or start over: take back puzzle moves, move count included",
+  "Hint: an arrow for the next move, only when you ask",
+  "Marks for lines one or two cookies short, and the row and column on the way",
+  "A chart of all 100 puzzles with your passwords, plus score and cookie records"
+ ]
+}

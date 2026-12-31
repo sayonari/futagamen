@@ -1,0 +1,40 @@
+{
+ "id": "GOEMON2",
+ "name": "Ganbare Goemon 2 - Kiteretsu Shogun McGuinness (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "CA4C0219"
+ ],
+ "dataPoints": [
+  { "id": "st", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0084" } },
+  { "id": "node", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0092" } },
+  { "id": "room", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0098" } },
+  { "id": "kind", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E009A" } },
+  { "id": "time", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E00AE" } },
+  { "id": "area", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E00D2" } },
+  { "id": "ee", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E00EE" } },
+  { "id": "px", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E040A" } },
+  { "id": "py", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E040E" } },
+  { "id": "px2", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E04CA" } },
+  { "id": "py2", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E04CE" } },
+  { "id": "hp", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0446" } },
+  { "id": "gold", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0474" } },
+  { "id": "helm", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0478" } },
+  { "id": "arm", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E047A" } },
+  { "id": "oni", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E047C" } },
+  { "id": "pass_", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E04B8" } },
+  { "id": "lives", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0498" } },
+  { "id": "cx", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1702" } },
+  { "id": "cy", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1712" } },
+  { "id": "rw", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1786" } },
+  { "id": "rh", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1788" } },
+  { "id": "lp", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E179A" } },
+  { "id": "ehp", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0E16" } },
+  { "id": "en", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0486" } },
+  { "id": "kin", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1B44" } },
+  { "id": "bom", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1B4A" } },
+  { "id": "who", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0418" } },
+  { "id": "lpb", "type": "u8", "size": 1, "addresses": { "default": "0x7E179C" } },
+  { "id": "bright", "type": "u8", "size": 1, "addresses": { "default": "0x6000000" } }
+ ]
+}

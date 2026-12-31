@@ -1,0 +1,16 @@
+{
+  "id": "DorakunDS",
+  "type": "theme",
+  "targetProfileId": "DORAKUN",
+  "targetConsole": "GB",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ぼくドラキュラくん 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "いまいる場所の全体図，わざの本，パスワードの こんだて表",
+    "minAppVersion": 1
+  }
+}

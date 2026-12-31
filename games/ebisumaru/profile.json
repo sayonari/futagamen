@@ -1,0 +1,17 @@
+{"id": "EBISUMARU", "name": "Soreyuke Ebisumaru Karakuri Meiro (J)", "platform": "SNES", "gameIds": ["885FB1B9"], "dataPoints": [
+  {"id": "scene", "type": "u8", "size": 1, "addresses": {"default": "0x7E005A"}},
+  {"id": "world", "type": "u8", "size": 1, "addresses": {"default": "0x7E005C"}},
+  {"id": "stage", "type": "u8", "size": 1, "addresses": {"default": "0x7E005E"}},
+  {"id": "gate", "type": "u8", "size": 1, "addresses": {"default": "0x7E0062"}},
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x7E0080"}},
+  {"id": "money", "type": "bytes", "size": 2, "addresses": {"default": "0x7E0084"}},
+  {"id": "time", "type": "u8", "size": 1, "addresses": {"default": "0x7E00B0"}},
+  {"id": "px", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E03F8"}},
+  {"id": "py", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E03FC"}},
+  {"id": "cy", "type": "u8", "size": 1, "addresses": {"default": "0x7E0432"}},
+  {"id": "cx", "type": "u8", "size": 1, "addresses": {"default": "0x7E0433"}},
+  {"id": "curx", "type": "u8", "size": 1, "addresses": {"default": "0x7E053C"}},
+  {"id": "cury", "type": "u8", "size": 1, "addresses": {"default": "0x7E053E"}},
+  {"id": "obj", "type": "bytes", "size": 4096, "addresses": {"default": "0x7E03E0"}},
+  {"id": "bd", "type": "bytes", "size": 1024, "addresses": {"default": "0x7E6000"}}
+]}

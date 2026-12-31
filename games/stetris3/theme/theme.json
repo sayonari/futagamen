@@ -1,0 +1,2 @@
+{ "id": "Stetris3DS", "type": "theme", "targetProfileId": "STETRIS3", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "スーパーテトリス3 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "ホールド・先の並び・おとす前の見通し・遊び方ごとの記録を2画面目に表示する", "minAppVersion": 1 } }

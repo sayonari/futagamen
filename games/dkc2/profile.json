@@ -1,0 +1,22 @@
+{"id": "DKC2", "name": "Super Donkey Kong 2 (J)", "platform": "SNES", "gameIds": ["BB156736"], "dataPoints": [
+  {"id": "lv", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E00D3"}},
+  {"id": "tb", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E17B4"}},
+  {"id": "lx", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0AFC"}},
+  {"id": "ly", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0AFE"}},
+  {"id": "ty", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0AB4"}},
+  {"id": "cx", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E17BA"}},
+  {"id": "cy", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E17C0"}},
+  {"id": "k0", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0DE2"}},
+  {"id": "lead", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0593"}},
+  {"id": "x1", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0DE8"}},
+  {"id": "y1", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0DEC"}},
+  {"id": "x2", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0E46"}},
+  {"id": "y2", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0E4A"}},
+  {"id": "ban", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E08BC"}},
+  {"id": "lives", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E08BE"}},
+  {"id": "coin", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E08CA"}},
+  {"id": "krem", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E08CC"}},
+  {"id": "dk", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E08CE"}},
+  {"id": "kong", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0902"}},
+  {"id": "fc", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E002A"}}
+]}

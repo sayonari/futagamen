@@ -1,0 +1,2 @@
+{ "id": "ChomakaiDS", "type": "theme", "targetProfileId": "CHOMAKAI", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "超魔界村 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "面の全体図・かくれた宝箱の気配・武器の蔵・行った所から始めるしおりを2画面目に表示する", "minAppVersion": 1 } }

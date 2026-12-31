@@ -1,0 +1,31 @@
+{
+ "id": "actraiser",
+ "system": "sfc",
+ "title": "アクトレイザー",
+ "rom": "actraiser.smc",
+ "crc": "BEE9B30C",
+ "profileId": "ACTRAISER",
+ "themeId": "ActraiserDS",
+ "titleEn": "ActRaiser",
+ "kana": "あくとれいざー",
+ "kind": "act",
+ "writes": true,
+ "highlight": "戦いの場面の全体図に，残りの敵と光る像",
+ "highlightEn": "Full battle maps with every foe and orb",
+ "features": [
+  "本物の絵で組んだ 戦いの場面の全体図",
+  "残りの敵と 光る像の場所",
+  "ボスの体力",
+  "町の全景と エンジェルの居場所",
+  "6つの町の人口と うつりかわり",
+  "体力・SP・エンジェルの回復"
+ ],
+ "featuresEn": [
+  "Battle maps built from the real art",
+  "Every remaining foe and orb",
+  "Boss health",
+  "A full view of your town and the angel",
+  "Population of all six towns over time",
+  "Refills for HP, SP and the angel"
+ ]
+}

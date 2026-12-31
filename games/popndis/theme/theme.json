@@ -1,0 +1,2 @@
+{ "id": "PopndisDS", "type": "theme", "targetProfileId": "POPNDIS", "targetConsole": "GB", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "ポップンミュージックGB ディズニーチューンズ 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "先の音符・曲ごとの譜面と成績・ボタンごとのおやすみを2画面目に表示する", "minAppVersion": 1 } }

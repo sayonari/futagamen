@@ -1,0 +1,25 @@
+{
+ "id": "dorakun",
+ "system": "gb",
+ "title": "悪魔城すぺしゃる ぼくドラキュラくん",
+ "rom": "dorakun.gb",
+ "crc": "E8335398",
+ "profileId": "DORAKUN",
+ "themeId": "DorakunDS",
+ "titleEn": "Kid Dracula",
+ "kana": "あくまじょうすぺしゃるぼくどらきゅらくん",
+ "kind": "act",
+ "writes": false,
+ "highlight": "部屋がどうつながるか分かる本物の全体図と，たどり着いた面のパスワードを自動で書きとめる こんだて表",
+ "highlightEn": "Real full-area maps, and a dinner menu that writes down the password of each stage you reach",
+ "features": [
+  "いまいる場所の全体図を，ゲームの絵でそのまま．画面の外の足場や はしご も見える",
+  "こんだて表：パスワード（料理の名前）を，たどり着いた面から自動で書きとめる",
+  "わざの本：いま使えるわざと，SELECTを あと何回押すと選べるか"
+ ],
+ "featuresEn": [
+  "The whole area you are in, drawn with the game's own art, including ladders and footholds beyond the screen",
+  "A dinner menu that notes the password (a dish name) for every stage you reach",
+  "A move book: what you can use now and how many SELECT presses away each one is"
+ ]
+}

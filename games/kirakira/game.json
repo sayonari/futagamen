@@ -1,0 +1,27 @@
+{
+ "id": "kirakira",
+ "system": "sfc",
+ "title": "カービィのきらきらきっず",
+ "rom": "kirakira.smc",
+ "crc": "035265BF",
+ "profileId": "KIRAKIRA",
+ "themeId": "KirakiraDS",
+ "titleEn": "Kirby's Star Stacker",
+ "kana": "かーびぃのきらきらきっず",
+ "kind": "puz",
+ "writes": true,
+ "highlight": "落とす前に，★がいくつ集まるかが見える．ほしさがしと ホールドも",
+ "highlightEn": "See how many stars a drop collects, plus Star Finder and Hold",
+ "features": [
+  "いま落とすと★がいくつ，何れんさで集まるかの見通し",
+  "ほしさがし：つぎの組まで考えた，おすすめの置き場所（押した時だけ）",
+  "ホールド：しまってある組と入れ替える",
+  "チャレンジとタイムアタックの★の最高，クリアしたラウンドの数，れんさの記録"
+ ],
+ "featuresEn": [
+  "Stars and chains your drop will make, before it lands",
+  "Star Finder: a good spot, only when you ask",
+  "Hold: swap with a stored pair",
+  "Best stars in Challenge and Time Attack, rounds cleared and chains"
+ ]
+}

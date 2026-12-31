@@ -1,0 +1,25 @@
+{
+ "id": "vscol",
+ "system": "sfc",
+ "title": "VS コレクション",
+ "rom": "vscol.smc",
+ "crc": "A9FCFD53",
+ "profileId": "VSCOL",
+ "themeId": "VscolDS",
+ "titleEn": "VS Collection",
+ "kana": "ぶいえすこれくしょん",
+ "kind": "etc",
+ "writes": false,
+ "highlight": "レースのコース全体図に，4人の いまの場所",
+ "highlightEn": "The full race course with all four racers on it",
+ "features": [
+  "本物の絵の コース全体図と 1P のまわりの拡大図",
+  "4つのゲームの 操作と 勝ち方の早見",
+  "1P〜4P の 勝ち星の表（たまごと たっくは自動で数える）"
+ ],
+ "featuresEn": [
+  "The whole course in real art, plus a close-up of 1P",
+  "Quick guide to controls and winning for all four games",
+  "A win table for 1P to 4P, counted for you in two of the games"
+ ]
+}

@@ -1,0 +1,2 @@
+{ "id": "GokinjoDS", "type": "theme", "targetProfileId": "GOKINJO", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "ご近所冒険隊 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "町まるごとの地図・会話の読みかえし・たたかいの相手の体力・カレンダーを2画面目に表示する", "minAppVersion": 1 } }

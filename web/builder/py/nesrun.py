@@ -12,7 +12,8 @@ import nescore as K
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CORE = "web"
-BUTTONS = {"b": 0, "y": 1, "select": 2, "start": 3, "up": 4, "down": 5, "left": 6, "right": 7, "a": 8, "x": 9}
+BUTTONS = {"b": 0, "y": 1, "select": 2, "start": 3, "up": 4, "down": 5, "left": 6, "right": 7, "a": 8, "x": 9, "l": 10, "r": 11}
+Variable = AUDIOB_CB = object      # tools/retro.py が名前だけ読む
 
 
 def _at(a): return a.__array_interface__["data"][0]
@@ -35,10 +36,24 @@ class _Lib:
     retro_get_memory_size = staticmethod(lambda kind: K.memSize(kind))
 
 
+def _connect(retro):
+    """tools/retro.py のクラスのうち，コアに触る所だけをブラウザのコアへつなぐ"""
+    def init(self, rom=None, core=None, game=None): self.sys = type(self).sys; Nes._start(self, rom, core, game); self.sound = None
+    def peek(self, addr, n=1): return self._block(K.peek32, addr, n)
+    def poke(self, addr, value): return K.poke32(int(addr), int(value))
+    def nothing(self): pass
+    R = retro.Retro; R.__init__ = init; R.peek = peek; R.poke = R.wpoke = poke; R._cart = lambda self: K.memSize(0); retro.Gb._before_init = nothing
+
+
 class Nes:
     _made = False
 
     def __init__(self, rom=None, core=CORE, game="keru"):
+        import retro; c = retro.pick(game, rom)      # スーパーファミコン・ゲームボーイ（tools/retro.py）なら，そのクラスに変わる
+        if c: _connect(retro); self.__class__ = c; c.__init__(self, rom, core, game); return
+        self._start(rom, core, game)
+
+    def _start(self, rom, core, game):
         if Nes._made: raise RuntimeError("Nes() は1プロセスに1つだけ作れます")      # 1つの手順に1つ．手順ごとにコアもモジュールも作り直す
         Nes._made = True
         self.rom = rom or default_rom(game); self.lib = _Lib(); self.pixfmt = 1; self.ext = True; self.pad = 0; self.frames = 0
@@ -47,7 +62,7 @@ class Nes:
         a = np.frombuffer(self.romdata, np.uint8)
         # ファイル名はセーブステートの頭に書かれる．rockman4・6 は状態の中を決まった位置で読むので，Mac・Android と同じ名前で渡すこと
         if not K.load(_at(a), len(a), os.path.basename(self.rom)): raise RuntimeError("retro_load_game に失敗")
-        if type(self)._on_env is not Nes._on_env:      # コアが知らせるメモリ配置（命令 36）を受け取るスクリプト（smb3，kirby，waiwai）向け
+        if K.sys == "nes" and type(self)._on_env is not Nes._on_env:      # コアが知らせるメモリ配置（命令 36）を受け取るスクリプト（smb3，kirby，waiwai）向け
             import webctypes; self._on_env(36, webctypes.memory_map())
 
     def _on_env(self, cmd, data): return False
@@ -56,7 +71,7 @@ class Nes:
     @property
     def frame(self):
         """いまの画面（240x256x3 の numpy）"""
-        if self._fr is None and self._drawn: _frame(_FRP); self._fr = _FR.copy()
+        if self._fr is None and self._drawn: _frame(_FRP); h = min(K.rawH(), 240) if K.sys == "sfc" else 0; self._fr = (_FR[(240 - h) // 2:(240 + h) // 2] if h else _FR[:144, :160] if K.sys == "gb" else _FR).copy()
         return self._fr
 
     # --- 操作 ---

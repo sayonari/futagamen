@@ -1,0 +1,18 @@
+{
+ "id": "ARLE",
+ "name": "Arle no Bouken: Mahou no Jewel",
+ "platform": "GB",
+ "gameIds": ["8EE043EA"],
+ "dataPoints": [
+  { "id": "b0", "type": "u8", "size": 1, "addresses": { "default": "0x5001062" } },
+  { "id": "b1", "type": "u8", "size": 1, "addresses": { "default": "0x5001063" } },
+  { "id": "mp", "type": "u8", "size": 1, "addresses": { "default": "0x0400050D" } },
+  { "id": "rx", "type": "u8", "size": 1, "addresses": { "default": "0x0400050E" } },
+  { "id": "ry", "type": "u8", "size": 1, "addresses": { "default": "0x0400050F" } },
+  { "id": "tx", "type": "u8", "size": 1, "addresses": { "default": "0x0400082F" } },
+  { "id": "ty", "type": "u8", "size": 1, "addresses": { "default": "0x04000830" } },
+  { "id": "px", "type": "u8", "size": 1, "addresses": { "default": "0x0400082B" } },
+  { "id": "py", "type": "u8", "size": 1, "addresses": { "default": "0x0400082C" } },
+  { "id": "wy", "type": "u8", "size": 1, "addresses": { "default": "0xFF4A" } }
+ ]
+}

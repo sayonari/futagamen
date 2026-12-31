@@ -1,0 +1,2 @@
+{ "id": "GokuparoDS", "type": "theme", "targetProfileId": "GOKUPARO", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "極上パロディウス 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "この先に出てくる敵の予報・ベルの色とあと何発・装備の控え・敵の図鑑を2画面目に表示する", "minAppVersion": 1 } }

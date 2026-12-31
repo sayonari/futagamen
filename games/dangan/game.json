@@ -1,0 +1,29 @@
+{
+ "id": "dangan",
+ "system": "gb",
+ "title": "弾丸GB",
+ "rom": "dangan.gb",
+ "crc": "5359D6DB",
+ "profileId": "DANGAN",
+ "themeId": "DanganDS",
+ "titleEn": "Dangan GB",
+ "kana": "だんがん",
+ "kind": "stg",
+ "writes": true,
+ "highlight": "当たる弾が赤く光る，自機のまわりの拡大レンズ",
+ "highlightEn": "A lens around your ship where bullets that will hit glow red",
+ "features": [
+  "自機のまわりを大きく見せ，当たる弾・そばを通る弾を色分け",
+  "すこし先まで計算した いちばん安全な場所の 輪",
+  "ボスの体力と段階，かすりの数",
+  "面ごとの最速・ミス・命中率",
+  "面えらびと，ボム・自機の おぎない"
+ ],
+ "featuresEn": [
+  "Magnified view with bullets coloured by danger",
+  "A ring marking the safest spot just ahead",
+  "Boss health and phases, plus a graze counter",
+  "Best time, misses and accuracy per stage",
+  "Stage select, and refills for bombs and ships"
+ ]
+}

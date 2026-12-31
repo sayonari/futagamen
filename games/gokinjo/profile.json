@@ -1,0 +1,290 @@
+{
+ "id": "GOKINJO",
+ "name": "Gokinjo Boukentai (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "E8A3E8C2"
+ ],
+ "dataPoints": [
+  {
+   "id": "x",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F6957"
+   }
+  },
+  {
+   "id": "y",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F6959"
+   }
+  },
+  {
+   "id": "cx",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F6973"
+   }
+  },
+  {
+   "id": "cy",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F6975"
+   }
+  },
+  {
+   "id": "map",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F697B"
+   }
+  },
+  {
+   "id": "bank",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7F697D"
+   }
+  },
+  {
+   "id": "scr",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x06000008"
+   }
+  },
+  {
+   "id": "day",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F4AB2"
+   }
+  },
+  {
+   "id": "m0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7FDCE5"
+   }
+  },
+  {
+   "id": "m1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7FDCE6"
+   }
+  },
+  {
+   "id": "m2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7FDCE7"
+   }
+  },
+  {
+   "id": "h0",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F545F"
+   }
+  },
+  {
+   "id": "h1",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5461"
+   }
+  },
+  {
+   "id": "h2",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5463"
+   }
+  },
+  {
+   "id": "h3",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5465"
+   }
+  },
+  {
+   "id": "h4",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5467"
+   }
+  },
+  {
+   "id": "h5",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5469"
+   }
+  },
+  {
+   "id": "h6",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F546B"
+   }
+  },
+  {
+   "id": "h7",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F546D"
+   }
+  },
+  {
+   "id": "h8",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F546F"
+   }
+  },
+  {
+   "id": "h9",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5471"
+   }
+  },
+  {
+   "id": "h10",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5473"
+   }
+  },
+  {
+   "id": "h11",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5475"
+   }
+  },
+  {
+   "id": "x0",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5477"
+   }
+  },
+  {
+   "id": "x1",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5479"
+   }
+  },
+  {
+   "id": "x2",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F547B"
+   }
+  },
+  {
+   "id": "x3",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F547D"
+   }
+  },
+  {
+   "id": "x4",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F547F"
+   }
+  },
+  {
+   "id": "x5",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5481"
+   }
+  },
+  {
+   "id": "x6",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5483"
+   }
+  },
+  {
+   "id": "x7",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5485"
+   }
+  },
+  {
+   "id": "x8",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5487"
+   }
+  },
+  {
+   "id": "x9",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F5489"
+   }
+  },
+  {
+   "id": "x10",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F548B"
+   }
+  },
+  {
+   "id": "x11",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7F548D"
+   }
+  }
+ ]
+}

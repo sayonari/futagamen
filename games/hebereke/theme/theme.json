@@ -1,0 +1,2 @@
+{ "id": "HeberekeDS", "type": "theme", "targetProfileId": "HEBEREKE", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "すごいへべれけ 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "みんなの体力・8人のわざの出し方・けいこ・勝ち負けの記録を2画面目に表示する", "minAppVersion": 1 } }

@@ -1,0 +1,14 @@
+{
+ "id": "PENGUINWARS",
+ "name": "Penguin Wars VS (GB)",
+ "platform": "GB",
+ "gameIds": [
+  "C169606D"
+ ],
+ "dataPoints": [
+  { "id": "map", "type": "bytes", "size": 576, "addresses": { "default": "0x1001800" } },
+  { "id": "me", "type": "bytes", "size": 8, "addresses": { "default": "0xD010" } },
+  { "id": "foe", "type": "bytes", "size": 8, "addresses": { "default": "0xD020" } },
+  { "id": "balls", "type": "bytes", "size": 160, "addresses": { "default": "0xD100" } }
+ ]
+}

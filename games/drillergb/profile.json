@@ -1,0 +1,26 @@
+{
+ "id": "DRILLERGB",
+ "name": "Mr. Driller (GBC)",
+ "platform": "GB",
+ "gameIds": [
+  "773729AF"
+ ],
+ "dataPoints": [
+  { "id": "scene", "type": "u8", "size": 1, "addresses": { "default": "0xFF8B" } },
+  { "id": "pause", "type": "u8", "size": 1, "addresses": { "default": "0xFF9F" } },
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0xC847" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0xC683" } },
+  { "id": "sc", "type": "bytes", "size": 3, "addresses": { "default": "0xC680" } },
+  { "id": "air", "type": "u8", "size": 1, "addresses": { "default": "0xC686" } },
+  { "id": "dep", "type": "u8", "size": 1, "addresses": { "default": "0xC68B" } },
+  { "id": "lv", "type": "u8", "size": 1, "addresses": { "default": "0xC68F" } },
+  { "id": "xb", "type": "u8", "size": 1, "addresses": { "default": "0xC699" } },
+  { "id": "tm", "type": "bytes", "size": 3, "addresses": { "default": "0xC69C" } },
+  { "id": "px", "type": "u8", "size": 1, "addresses": { "default": "0xC604" } },
+  { "id": "py", "type": "bytes", "size": 2, "addresses": { "default": "0xC607" } },
+  { "id": "dir", "type": "u8", "size": 1, "addresses": { "default": "0xC619" } },
+  { "id": "anim", "type": "u8", "size": 1, "addresses": { "default": "0xC618" } },
+  { "id": "cells", "type": "bytes", "size": 1792, "addresses": { "default": "0x5001000" } },
+  { "id": "oam", "type": "bytes", "size": 8, "addresses": { "default": "0xC000" } }
+ ]
+}

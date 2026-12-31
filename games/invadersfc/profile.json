@@ -1,0 +1,130 @@
+{
+ "id": "INVADERSFC",
+ "name": "Space Invaders (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "07FAFCD0"
+ ],
+ "dataPoints": [
+  {
+   "id": "on",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0381"
+   }
+  },
+  {
+   "id": "al",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1A39"
+   }
+  },
+  {
+   "id": "cnt",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1A95"
+   }
+  },
+  {
+   "id": "dir",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1A99"
+   }
+  },
+  {
+   "id": "ready",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1A85"
+   }
+  },
+  {
+   "id": "ufo",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1A89"
+   }
+  },
+  {
+   "id": "hit",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1A8D"
+   }
+  },
+  {
+   "id": "ux",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1AA1"
+   }
+  },
+  {
+   "id": "ut",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1A9D"
+   }
+  },
+  {
+   "id": "low",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0450"
+   }
+  },
+  {
+   "id": "ay",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E03E5"
+   }
+  },
+  {
+   "id": "score",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E1AB3"
+   }
+  },
+  {
+   "id": "ships",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0395"
+   }
+  },
+  {
+   "id": "px",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E0393"
+   }
+  },
+  {
+   "id": "who",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E1160"
+   }
+  }
+ ]
+}

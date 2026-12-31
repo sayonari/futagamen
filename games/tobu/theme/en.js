@@ -1,0 +1,6 @@
+window.DS_EN = {
+  "この先": "Ahead", "きろく": "Records", "おたすけ": "Help", "ここから下が 上の画面": "The top screen starts here", "敵は この先 どこに いる？": "Who is waiting above?", "空に とび出すと，上の画面より": "Take to the sky and enemies far", "ずっと 上の 敵が ここに 出ます": "above the top screen appear here", "この道の 先は だれにも 分からない": "No one knows what lies ahead here", "ゴール！": "GOAL!", "つぎ": "Next",
+  "ゴールまで": "To goal", "のこり時間": "Time", "ダッシュ": "Dashes", "いま ゴールしたら": "Finish now for", "たおした #": "KOs #", "いちばん 上の ランク！": "Top rank!", "Sまで あと #点": "# more for S", "Aまで あと #点": "# more for A", "Bまで あと #点": "# more for B",
+  "ハイスコア（カートリッジの 記録）": "High scores (from the cartridge)", "まだ ありません": "Empty", "ランクの 点": "Rank scores", "点の 決まりかた": "Scoring", "早さ：(# − 秒) × #": "Speed: (# - sec) x #", "＋ たおした 数 × #": "+ KOs x #", "下ダッシュで ふむと たおせる": "Dash down onto enemies",
+  "噴射を 満タンに": "Fill the boost", "B ボタンで 空を とぶ 力": "Hold B to fly", "ダッシュを #回に": "Restore # dashes", "A ＋ 十字ボタンの ダッシュ": "A + direction to dash", "時間を いっぱいに": "Fill the clock", "のこり時間を #秒に": "Back to # seconds", "使っても ゲームの ハイスコアには のこります．れんしゅうに どうぞ": "Scores still count in the game, so keep it for practice", "空を とんでいる ときに さわってね": "Tap this while flying", "噴射が 満タン！": "Boost filled!", "ダッシュ #回！": "# dashes!", "時間が いっぱい！": "Clock filled!"
+};

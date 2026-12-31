@@ -1,0 +1,122 @@
+{
+ "id": "DORAKUN",
+ "name": "Kid Dracula (JP)",
+ "platform": "GB",
+ "gameIds": [
+  "E8335398"
+ ],
+ "dataPoints": [
+  {
+   "id": "sc",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC9C0"
+   }
+  },
+  {
+   "id": "sub",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC9C1"
+   }
+  },
+  {
+   "id": "st",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC8C1"
+   }
+  },
+  {
+   "id": "rm",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC8C2"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC8C3"
+   }
+  },
+  {
+   "id": "max",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC8C4"
+   }
+  },
+  {
+   "id": "c0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC8C6"
+   }
+  },
+  {
+   "id": "c1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC8C7"
+   }
+  },
+  {
+   "id": "hp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC8C8"
+   }
+  },
+  {
+   "id": "wp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xC8CB"
+   }
+  },
+  {
+   "id": "cx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xCAC5"
+   }
+  },
+  {
+   "id": "sx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xCAC6"
+   }
+  },
+  {
+   "id": "cy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xCACC"
+   }
+  },
+  {
+   "id": "sy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xCACD"
+   }
+  }
+ ]
+}

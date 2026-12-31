@@ -3,10 +3,10 @@
 Copyright (C) 2026 西村良太／さよなりω (Ryota Nishimura / Sayonari)
 
 このアプリはフリーソフトウェアです．Free Software Foundation が発行した GNU 一般公衆利用許諾書（GPL）の第3版，またはそれ以降の版の条件で，再配布と改変ができます．無保証です．全文はこの文書の最後にあります．
-ソース一式（Mesen への改変を含む）は，このアプリの配布ページから手に入ります．
+ソース一式（Mesen・Supafaust・SameBoy への改変を含む）は，このアプリの配布ページから手に入ります．
 
 This app is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY. The full text is at the end of this document.
-The complete source code, including the changes made to Mesen, is available from the page where this app is distributed.
+The complete source code, including the changes made to Mesen, Supafaust and SameBoy, is available from the page where this app is distributed.
 
 ゲームの ROM や，市販のゲームから取り出した絵・音・文字は入っていません．任天堂，そのほかのゲーム会社，携帯機の会社とは関係ありません．作品名・製品名は各社の商標です．
 No commercial game ROMs or assets taken from commercial games are included. Not affiliated with Nintendo, any game publisher or any handheld maker. Names are trademarks of their owners.
@@ -48,6 +48,8 @@ No commercial game ROMs or assets taken from commercial games are included. Not 
 34. Mozilla Public License 2.0
 35. GNU Lesser General Public License version 2.1
 36. GNU General Public License version 3
+37. Supafaust (Mednafen snes_faust, libretro version)
+38. SameBoy
 
 
 ========================================================================
@@ -4237,3 +4239,42 @@ may consider it more useful to permit linking proprietary applications with
 the library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.  But first, please read
 <https://www.gnu.org/licenses/why-not-lgpl.html>.
+
+
+========================================================================
+Supafaust (Mednafen snes_faust, libretro version)
+========================================================================
+Super Famicom / SNES emulation core (libcore_sfc.so).
+Copyright (C) 2015-2021 Mednafen Team
+https://github.com/libretro/supafaust  (commit 642d1d1b6684aa7e306a02a89885f3f5456a5157)
+License: GNU General Public License, version 2 or (at your option) any later version, as stated in each source file. This app uses it under version 3. Full text: section "GNU General Public License version 3" above.
+MODIFIED for this app (December 2026): core/sfc_ext.cpp adds functions that read and write the memory of the running game between frames; core/sfc.patch fixes building on macOS, reports errors instead of stopping, puts "interleaved" dumps back in order, and exposes the picture registers. It needs no firmware files: the DSP-1 and the sound boot program are re-implemented in the source.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+========================================================================
+SameBoy
+========================================================================
+Game Boy / Game Boy Color emulation core (libcore_gb.so), including SameBoy's own open source boot ROMs, built from source.
+https://github.com/LIJI32/SameBoy  (v1.0.5, commit ea667ad79aa28409f034b1fd6da7304e1844750d)
+MODIFIED for this app (December 2026): core/gb_ext.c adds functions that read and write the memory of the running game between frames; core/gb.patch adds D-pad control for tilt cartridges and makes the save state size exact.
+Expat License (the iOS and HexFiend directories, which have other terms, are not used)
+
+Copyright (c) 2015-2026 Lior Halphon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

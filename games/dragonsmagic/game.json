@@ -1,0 +1,29 @@
+{
+ "id": "dragonsmagic",
+ "system": "sfc",
+ "title": "ドラゴンズマジック",
+ "rom": "dragonsmagic.smc",
+ "crc": "0CF53835",
+ "profileId": "DRAGONSMAGIC",
+ "themeId": "DragonsmagicDS",
+ "titleEn": "Dragon's Magic",
+ "kana": "どらごんずまじっく",
+ "kind": "act",
+ "writes": true,
+ "highlight": "面の全体図と，2つある出口の行き先が分かる",
+ "highlightEn": "Full room maps showing where each exit leads",
+ "features": [
+  "本物の絵で組んだ 面の全体図と まわりの地形",
+  "出口の向きと 行き先，かくれた ぬけ道",
+  "割る前から 中身の分かる 玉",
+  "城の見取り図から，行った面を えらんで始める",
+  "体力・時間の おぎないと 武器の 持ちかえ"
+ ],
+ "featuresEn": [
+  "Whole-room maps built from the real art",
+  "Exit directions, destinations and hidden exits",
+  "See what each orb holds before you break it",
+  "Start from any visited room on the castle plan",
+  "Refill energy, add time, swap weapons"
+ ]
+}

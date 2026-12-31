@@ -12,6 +12,32 @@ export function isNes(b) {
   const prg = (hi << 8 | lo) * 16384; return prg > 0 && b.length - 16 >= Math.min(prg, 16384);
 }
 
+/** ファイル名が，扱える ROM の物か */
+export const ROMX = /\.(nes|sfc|smc|gbc?)$/i;
+/** スーパーファミコン・ゲームボーイの ROM を，見出しの中身で確かめる（RomKind.java と同じ）．{sys, body, crc, title, facts}．認められなければ null */
+export function romKind(name, b) {
+  if (isNes(b)) return { sys: "nes", body: b, crc: romCrc(b) };
+  const k = /\.(sfc|smc)$/i.test(name) ? sfcKind(b) : /\.gbc?$/i.test(name) ? gbKind(b) : null; return k && { ...k, crc: hex8(crc32(k.body)) };
+}
+const u16 = (b, i) => b[i] | b[i + 1] << 8, sum = (b, i, n) => { let s = 0; for (; i < n; i++) s += b[i]; return s; };
+function gbKind(b) {
+  if (b.length < 0x8000 || b.length > MAX_ROM) return null; let x = 0; for (let i = 0x134; i <= 0x14C; i++) x = x - b[i] - 1 & 255; if (x !== b[0x14D]) return null;      // 見出しの検算値．実機もここが違うと起動しない
+  const size = b[0x148]; if (size > 8 || b.length < 0x8000 << size) return null; const color = b[0x143], end = color & 0x80 ? 0x143 : 0x144; let t = ""; for (let i = 0x134; i < end && b[i]; i++) t += b[i] >= 0x20 && b[i] < 0x7F ? String.fromCharCode(b[i]) : " ";
+  return { sys: "gb", body: b, title: t.trim(), facts: { color: color === 0xC0 ? "only" : color & 0x80 ? "both" : "no", romKB: 32 << size, ramKB: [0, 2, 8, 32, 128, 64][b[0x149]] || 0, mapper: "$" + b[0x147].toString(16).toUpperCase().padStart(2, "0"), region: b[0x14A] === 0 ? "jp" : "other", checksum: (sum(b, 0, b.length) - b[0x14E] - b[0x14F] & 0xFFFF) === (b[0x14E] << 8 | b[0x14F]) } };
+}
+const AT = [0x7FC0, 0xFFC0, 0x40FFC0], MAPS = ["LoROM", "HiROM", "ExHiROM"], CHIP = ["DSP", "Super FX", "OBC1", "SA-1", "S-DD1", "S-RTC"];
+function sfcScore(b, h, k) {      // 見出しらしさ．起動の番地が ROM を指していなければ -1
+  if (u16(b, h + 0x3C) < 0x8000) return -1; let s = 0; const m = b[h + 0x15], low = m & 15, z = b[h + 0x17]; if ((u16(b, h + 0x1C) ^ u16(b, h + 0x1E)) === 0xFFFF) s += 4;
+  if ((m & 0xE0) === 0x20 && [[0, 2, 3], [1, 10], [5]][k].includes(low)) s += 3; if (z >= 5 && z <= 13) s++; for (let i = h; i < h + 21; i++) if (b[i] < 0x20 || b[i] === 0x7F) return s; return s + 1;
+}
+function sfcKind(f) {
+  const off = f.length % 1024 === 512 ? 512 : 0, n = f.length - off; if (n < 0x8000 || n > MAX_ROM) return null; const b = off ? f.slice(off) : f; let best = -1, score = 4;      // 頭の 512 バイトは，コピー機の見出し
+  AT.forEach((h, i) => { const s = h + 0x40 > n ? -1 : sfcScore(b, h, i); if (s > score) { score = s; best = i; } }); if (best < 0) return null;
+  const h = AT[best], ram = b[h + 0x18], reg = b[h + 0x19], ty = b[h + 0x16]; let t = ""; for (let i = h; i < h + 21; i++) { const c = b[i]; t += c >= 0x20 && c < 0x7F ? String.fromCharCode(c) : c >= 0xA1 && c <= 0xDF ? String.fromCharCode(0xFF61 + c - 0xA1) : " "; }
+  const facts = { mapper: best === 0 && (b[h + 0x15] & 15) === 1 ? "HiROM" : MAPS[best], romKB: n / 1024 | 0, ramKB: ram === 0 || ram > 9 ? 0 : 1 << ram, region: reg === 0 ? "jp" : reg >= 2 && reg <= 12 ? "pal" : "other", chip: (ty & 15) >= 3 ? CHIP[ty >> 4] || "?" : "" };
+  const p = 2 ** Math.floor(Math.log2(n)), r = n - p; if (!r || p % r === 0) facts.checksum = (sum(b, 0, p) + (r ? sum(b, p, n) * (p / r) : 0) & 0xFFFF) === u16(b, h + 0x1E); return { sys: "sfc", body: b, title: t.trim(), facts };
+}
+
 // ---- IndexedDB．名前は同じ出どころのほかのページと重ならないようにする ----
 let db = null; const mem = { kv: new Map(), roms: new Map(), data: new Map() };      // db が使えないとき（一部のプライベート窓）は，窓を閉じるまでの間だけ覚える
 export let durable = true;
@@ -56,14 +82,14 @@ async function inflate(b, max) {
   for (;;) { const { done, value } = await r.read(); if (done) break; n += value.length; if (n > max) { r.cancel().catch(() => {}); throw new Error("too large"); } a.push(value); }
   const o = new Uint8Array(n); n = 0; for (const x of a) { o.set(x, n); n += x.length; } return o;
 }
-/** ZIP の中の .nes を取り出す．数・1つの大きさ・全部の量に上限を付ける */
+/** ZIP の中の ROM を取り出す．数・1つの大きさ・全部の量に上限を付ける */
 export async function unzip(buf) {
   const d = new DataView(buf.buffer, buf.byteOffset, buf.byteLength), out = []; let e = buf.length - 22, total = 0; for (; e >= 0 && e > buf.length - 66000; e--) if (d.getUint32(e, true) === 0x06054B50) break;
   if (e < 0 || d.getUint32(e, true) !== 0x06054B50) throw new Error("not a zip"); let p = d.getUint32(e + 16, true);
   for (let i = Math.min(2000, d.getUint16(e + 10, true)); i--;) {
     if (p + 46 > buf.length || d.getUint32(p, true) !== 0x02014B50) break; const fl = d.getUint16(p + 8, true), how = d.getUint16(p + 10, true), cs = d.getUint32(p + 20, true), us = d.getUint32(p + 24, true), nl = d.getUint16(p + 28, true), at = d.getUint32(p + 42, true), raw = buf.subarray(p + 46, p + 46 + nl);
     p += 46 + nl + d.getUint16(p + 30, true) + d.getUint16(p + 32, true); let name; try { name = new TextDecoder("utf-8", { fatal: true }).decode(raw); } catch (x) { name = new TextDecoder("shift_jis").decode(raw); }
-    if (!/\.nes$/i.test(name) || fl & 1 || us > MAX_ROM || at + 30 > buf.length || d.getUint32(at, true) !== 0x04034B50) continue; if ((total += us) > 256 << 20) break;
+    if (!ROMX.test(name) || fl & 1 || us > MAX_ROM || at + 30 > buf.length || d.getUint32(at, true) !== 0x04034B50) continue; if ((total += us) > 256 << 20) break;
     const s = at + 30 + d.getUint16(at + 26, true) + d.getUint16(at + 28, true), c = buf.subarray(s, s + cs); if (how !== 0 && how !== 8) continue; if (how === 8 && typeof DecompressionStream === "undefined") throw new Error("nozip");
     try { out.push([name.split("/").pop(), how ? await inflate(c, MAX_ROM) : c.slice()]); } catch (x) { console.warn("zip", name, x); }
   } return out;

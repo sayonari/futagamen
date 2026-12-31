@@ -1,0 +1,16 @@
+{
+ "id": "PenguinWarsDS",
+ "type": "theme",
+ "targetProfileId": "PENGUINWARS",
+ "targetConsole": "GB",
+ "screenTarget": "secondary",
+ "interval": 4,
+ "hideOverlay": true,
+ "meta": {
+  "name": "ぺんぎんくんWARS VS. 2画面",
+  "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+  "version": "0.1.0",
+  "description": "まっすぐ上から見たコート．玉が来る列と あと何秒かが分かる",
+  "minAppVersion": 1
+ }
+}

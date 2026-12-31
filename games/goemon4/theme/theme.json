@@ -1,0 +1,2 @@
+{ "id": "Goemon4DS", "type": "theme", "targetProfileId": "GOEMON4", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "がんばれゴエモン きらきら道中 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "惑星の全体図・行き先の下見・ねこ手帳・お茶を2画面目に表示する", "minAppVersion": 1 } }

@@ -1,0 +1,16 @@
+{
+  "id": "KaeruDS",
+  "type": "theme",
+  "targetProfileId": "KAERU",
+  "targetConsole": "GB",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "カエルの為に鐘は鳴る 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "つながった全体図と宝箱，いまの強さで勝てるかの見込み，たから帳",
+    "minAppVersion": 1
+  }
+}

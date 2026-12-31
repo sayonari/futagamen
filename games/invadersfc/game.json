@@ -1,0 +1,29 @@
+{
+ "id": "invadersfc",
+ "system": "sfc",
+ "title": "スペースインベーダー",
+ "rom": "invadersfc.smc",
+ "crc": "07FAFCD0",
+ "profileId": "INVADERSFC",
+ "themeId": "InvaderSfcDS",
+ "titleEn": "Space Invaders",
+ "kana": "すぺーすいんべーだー",
+ "kind": "stg",
+ "writes": true,
+ "highlight": "UFOの 300点が，あと何発めの弾かが分かる",
+ "highlightEn": "See exactly which shot will earn the 300-point UFO",
+ "features": [
+  "つぎの弾がUFOに当たると何点か．15発ひと回りの点の帯",
+  "UFOが出るまでの時間と，どちらから来るか",
+  "のこりの敵の並びと，取れる点，侵略までの近さ",
+  "命中率，300点の回数，最近の成績",
+  "UFOをいま呼ぶ・砲台をふやす（使った時は記録に入れない）"
+ ],
+ "featuresEn": [
+  "What your next shot is worth on a UFO, across the 15-shot cycle",
+  "Countdown to the next UFO and which side it comes from",
+  "Aliens left, points left and how close they are to landing",
+  "Accuracy, number of 300s and recent scores",
+  "Call a UFO now or add a cannon (those games are not recorded)"
+ ]
+}

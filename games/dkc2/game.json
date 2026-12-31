@@ -1,0 +1,27 @@
+{
+ "id": "dkc2",
+ "system": "sfc",
+ "title": "スーパードンキーコング2",
+ "rom": "dkc2.smc",
+ "crc": "BB156736",
+ "profileId": "DKC2",
+ "themeId": "Dkc2DS",
+ "titleEn": "Super Donkey Kong 2",
+ "kana": "すーぱーどんきーこんぐ2",
+ "kind": "act",
+ "writes": true,
+ "highlight": "コースの海図と，KONG の文字・DK コイン・ボーナスの入口",
+ "highlightEn": "Course charts with letters, the DK Coin and bonus barrels",
+ "features": [
+  "コースの全体図（船も 沼も 遊園地も）",
+  "KONG の文字・DK コイン・ボーナスとワープの入口の場所",
+  "コースごとに 見つけた物と さいそくタイム",
+  "のこりの数と バナナコインを 預けておける 宝ばこ"
+ ],
+ "featuresEn": [
+  "Whole-course charts, from the ship to the theme park",
+  "Where the letters, DK Coin, bonus and warp barrels are",
+  "What you found and best time for each course",
+  "Treasure chests to store lives and Banana Coins"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "goemon3",
+ "system": "sfc",
+ "title": "がんばれゴエモン3 獅子重禄兵衛のからくり卍固め",
+ "rom": "goemon3.smc",
+ "crc": "7E5929E8",
+ "profileId": "GOEMON3",
+ "themeId": "Goemon3DS",
+ "titleEn": "Ganbare Goemon 3",
+ "kana": "がんばれごえもん3 ししじゅうろくべえのからくりまんじがため",
+ "kind": "adv",
+ "writes": true,
+ "highlight": "町・野山・からくり屋敷の全体図と，行った所の絵図帳",
+ "highlightEn": "Whole maps of towns, fields and castles, and an album of places you've been",
+ "features": [
+  "町と野山の全体図（店・宿・占い・てんそうの場所つき）",
+  "からくり屋敷の部屋の全体図と，戸口や品の場所",
+  "行った所の絵図がたまる絵図帳",
+  "屋内から，前に入った町の戸口へ出られる",
+  "暗号プレートの帳面と，招き猫の貯金箱"
+ ],
+ "featuresEn": [
+  "Whole maps of towns and fields, with shops, inns and more",
+  "Room maps inside castles, with doors and items",
+  "An album of maps of every place you have visited",
+  "From indoors, step out at a door you used before",
+  "Plate checklist and a lucky-cat money box"
+ ],
+ "caveats": [
+  "遠くの町の戸口へ出る機能は，話の進み方に影響しないかを最後までは確かめていません．使う前に保存してください"
+ ],
+ "caveatsEn": [
+  "Travelling to a far town from the lower screen has not been checked through the whole story. Save before you use it."
+ ]
+}

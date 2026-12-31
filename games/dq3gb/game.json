@@ -1,0 +1,31 @@
+{
+ "id": "dq3gb",
+ "system": "gb",
+ "title": "ドラゴンクエストIII そして伝説へ…（ゲームボーイ版）",
+ "rom": "dq3gb.gbc",
+ "crc": "21078C16",
+ "profileId": "DQ3GB",
+ "themeId": "Dq3GbDS",
+ "titleEn": "Dragon Quest III (Game Boy Color)",
+ "kana": "どらごんくえすと3げーむぼーい",
+ "kind": "rpg",
+ "writes": false,
+ "highlight": "2つの世界と 328 枚の本物の地図．宝箱もツボもタンスも中身つき，すごろくの盤は全体が見える",
+ "highlightEn": "328 real maps over both worlds, with every chest, pot and drawer listed, and whole board-game boards at a glance",
+ "features": [
+  "上と下の世界地図と，町・洞くつ・塔 328 枚の地図．階段の行き先，宝箱・ツボ・タンス・足もとの物の中身つき．取ると印が消える",
+  "すごろくの盤は全体図で，自分のいるマスが分かる",
+  "戦いでは，敵 1 体ずつの HP と，あと何回くらいで倒せるか",
+  "いまいる所に出る まもの と，落とす物・出る場所の分かる図鑑 156 体",
+  "たからの手帳：場所ごとの残りの数．さわるとその地図へ",
+  "仲間 4 人の強さ・せいかく・そうび・じゅもん・次のレベルまで"
+ ],
+ "featuresEn": [
+  "Both world maps plus 328 maps of towns, caves and towers, showing where stairs lead and what every chest, pot, drawer and floor spot holds; marks vanish once taken",
+  "Whole board-game boards with your square on them",
+  "In battle: every enemy's HP and about how many hits are left",
+  "Monsters that appear right here, and a 156-monster book with drops and locations",
+  "A treasure log per place; tap to open its map",
+  "All four party members with personality, gear, spells and EXP to go"
+ ]
+}

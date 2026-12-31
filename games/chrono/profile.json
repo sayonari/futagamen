@@ -1,0 +1,14 @@
+{"id": "CHRONO", "name": "Chrono Trigger (J)", "platform": "SNES", "gameIds": ["F2CFCD04"], "dataPoints": [
+  {"id": "loc", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0100"}},
+  {"id": "px", "type": "u8", "size": 1, "addresses": {"default": "0x7E0102"}},
+  {"id": "py", "type": "u8", "size": 1, "addresses": {"default": "0x7E0103"}},
+  {"id": "ret", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0105"}},
+  {"id": "btl", "type": "u8", "size": 1, "addresses": {"default": "0x7E0117"}},
+  {"id": "bgsc", "type": "u8", "size": 1, "addresses": {"default": "0x6000008"}},
+  {"id": "bright", "type": "u8", "size": 1, "addresses": {"default": "0x6000000"}},
+  {"id": "p0", "type": "u8", "size": 1, "addresses": {"default": "0x7E2980"}},
+  {"id": "p1", "type": "u8", "size": 1, "addresses": {"default": "0x7E2981"}},
+  {"id": "p2", "type": "u8", "size": 1, "addresses": {"default": "0x7E2982"}},
+  {"id": "gold", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E2C53"}},
+  {"id": "goldh", "type": "u8", "size": 1, "addresses": {"default": "0x7E2C55"}}
+ ]}

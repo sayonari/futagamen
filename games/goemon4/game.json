@@ -1,0 +1,29 @@
+{
+ "id": "goemon4",
+ "system": "sfc",
+ "title": "がんばれゴエモン きらきら道中",
+ "rom": "goemon4.smc",
+ "crc": "BB9D8E56",
+ "profileId": "GOEMON4",
+ "themeId": "Goemon4DS",
+ "titleEn": "Ganbare Goemon: Kirakira Douchuu",
+ "kana": "がんばれごえもん きらきらどうちゅう",
+ "kind": "act",
+ "writes": true,
+ "highlight": "5つの惑星の全体図と，金・銀・銅のねこ 15ぴきの 手帳",
+ "highlightEn": "Maps of five planets, and a notebook of all 15 lucky cats",
+ "features": [
+  "道中・城・町の全体図（つぼ・小判・福助・ねこ・先への口，店の札）",
+  "惑星の絵地図の上で，行き先にある物と店の下見",
+  "金・銀・銅のねこ 15ぴきの 手帳．いる所のだいたいの場所つき",
+  "いちばん近い ねこの方角を さすコンパス",
+  "宿に泊まると つぎ足される，体力を もどす お茶"
+ ],
+ "featuresEn": [
+  "Whole maps of stages, castles and towns, with jars, coins, cats and shops",
+  "A look at what is ahead from the planet map",
+  "A notebook of all 15 cats, with a rough idea of where each one sits",
+  "A compass that points to the nearest cat",
+  "Tea that brings your health back, refilled at inns"
+ ]
+}

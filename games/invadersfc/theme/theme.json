@@ -1,0 +1,2 @@
+{ "id": "InvaderSfcDS", "type": "theme", "targetProfileId": "INVADERSFC", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "スペースインベーダー 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "UFOの点の順番と出る時間・のこりの敵・命中率の記録を2画面目に表示する", "minAppVersion": 1 } }

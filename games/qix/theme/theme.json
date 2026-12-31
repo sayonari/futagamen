@@ -1,0 +1,16 @@
+{
+ "id": "QixDS",
+ "type": "theme",
+ "targetProfileId": "QIXGB",
+ "targetConsole": "GB",
+ "screenTarget": "secondary",
+ "interval": 4,
+ "hideOverlay": true,
+ "meta": {
+  "name": "クイックス 2画面",
+  "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+  "version": "0.1.0",
+  "description": "線を引く前に，何％ 取れるかが見える",
+  "minAppVersion": 1
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "nekotako",
+ "system": "sfc",
+ "title": "ねこタコ",
+ "rom": "nekotako.smc",
+ "crc": "170936B8",
+ "profileId": "NEKOTAKO",
+ "themeId": "NekotakoDS",
+ "titleEn": "Nekotako",
+ "kana": "ねこたこ",
+ "kind": "act",
+ "writes": true,
+ "highlight": "フィールド全体の図で，魚をくわえたネコの居場所が分かる",
+ "highlightEn": "A full field map shows where the cats took your fish",
+ "features": [
+  "フィールド全体の図．ネコ・落ちた魚・船・のこりのコイン",
+  "いちばん近い 魚の 向きと 遠さ",
+  "フィールドごとの いちばん早い記録と，その全体図",
+  "船へ もどる・時間を ふやす・ネコを ねむらせる"
+ ],
+ "featuresEn": [
+  "The whole field: cats, dropped fish, your ship and coins left",
+  "Direction and distance to the nearest fish",
+  "Fastest clear for each field, kept with a picture of it",
+  "Return to the ship, add time or put the cats to sleep"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "chomakai",
+ "system": "sfc",
+ "title": "超魔界村",
+ "rom": "chomakai.smc",
+ "crc": "CF8A8DBA",
+ "profileId": "CHOMAKAI",
+ "themeId": "ChomakaiDS",
+ "titleEn": "Super Ghouls'n Ghosts",
+ "kana": "ちょうまかいむら",
+ "kind": "act",
+ "writes": true,
+ "highlight": "面の全体図と，かくれた宝箱の気配",
+ "highlightEn": "Full stage maps and a sense for hidden chests",
+ "features": [
+  "本物の絵で組んだ 面の全体図と まわりの地形",
+  "かくれた宝箱の気配と，見たいときだけの場所",
+  "手にした武器に 持ちかえられる 蔵",
+  "鎧の着なおし",
+  "行った所（なかばも）から始める しおり"
+ ],
+ "featuresEn": [
+  "Stage maps built from the real art",
+  "Hints of hidden chests, with spots only if you ask",
+  "A vault to swap between weapons you have held",
+  "Put your armor back on",
+  "Bookmarks to start from any place you reached"
+ ]
+}

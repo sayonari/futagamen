@@ -1,0 +1,25 @@
+{
+ "id": "sml2dx",
+ "system": "gb",
+ "title": "スーパーマリオランド2 DX（色つき改造版）",
+ "rom": "sml2dx.gb",
+ "crc": "480D830E",
+ "profileId": "SML2DX",
+ "themeId": "Sml2DxDS",
+ "titleEn": "Super Mario Land 2 DX (color hack)",
+ "kana": "すーぱーまりおらんど2でらっくす",
+ "kind": "act",
+ "writes": true,
+ "highlight": "改造版の色そのままの，32 コースの全体図．見えないブロックの場所も分かる",
+ "highlightEn": "Maps of all 32 courses in this hack's own colors, even showing invisible blocks",
+ "features": [
+  "コースの全体図．見えないブロック，残っているコインと「？」の数",
+  "フラワー・ニンジン・キノコ・マリオの数を リュックにしまって，好きな時に使える",
+  "歩いたコースの絵がたまる アルバム（32 コース）"
+ ],
+ "featuresEn": [
+  "Whole-course map with invisible blocks, plus coins and ? blocks left",
+  "Pack Flowers, Carrots, Mushrooms and lives, then use them any time",
+  "An album that fills with pictures of the 32 courses you visit"
+ ]
+}

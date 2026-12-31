@@ -1,0 +1,33 @@
+{
+ "id": "pop",
+ "system": "sfc",
+ "title": "プリンス・オブ・ペルシャ",
+ "rom": "pop.smc",
+ "crc": "CFC71E89",
+ "profileId": "POPSFC",
+ "themeId": "PopDS",
+ "titleEn": "Prince of Persia",
+ "kana": "ぷりんすおぶぺるしゃ",
+ "kind": "act",
+ "writes": true,
+ "highlight": "全20面の全体図．どのスイッチが どの扉を あけるかも分かる",
+ "highlightEn": "Full maps of all 20 levels, showing which plate opens which gate",
+ "features": [
+  "本物の絵の全体図と，いまいる所のまわり",
+  "スイッチと扉を結ぶ線．扉の あき具合も そのまま動く",
+  "薬の種類（回復・毒・ふしぎな効き目）と，見たいときだけの わな",
+  "合い言葉が いつでも見える．行った面から始める しおり",
+  "のこり時間と，敵の体力"
+ ],
+ "featuresEn": [
+  "Whole-level maps in the real art, plus a live close-up",
+  "Lines from plates to gates, with gates moving in real time",
+  "What each potion does, and traps only if you ask",
+  "Your password always on view, and bookmarks to restart from levels reached",
+  "Time left and enemy health"
+ ],
+ "steps": [
+  "capture_rooms.py"
+ ],
+ "frames": 34546
+}

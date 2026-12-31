@@ -1,0 +1,2 @@
+{ "id": "Goemon2DS", "type": "theme", "targetProfileId": "GOEMON2", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "がんばれゴエモン2 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "道中と町の全体図・行き先の下見・品書き・インパクト戦の計器を2画面目に表示する", "minAppVersion": 1 } }

@@ -1,0 +1,2 @@
+{ "id": "VscolDS", "type": "theme", "targetProfileId": "VSCOL", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "VS コレクション 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "レースのコース全体図と全員の位置，遊び方，4人の勝ち星を2画面目に表示する", "minAppVersion": 1 } }

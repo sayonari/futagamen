@@ -1,0 +1,31 @@
+{
+ "id": "saga2",
+ "system": "gb",
+ "title": "Sa・Ga2 秘宝伝説",
+ "rom": "saga2.gb",
+ "crc": "18055BB9",
+ "profileId": "SAGA2",
+ "themeId": "Saga2DS",
+ "titleEn": "Final Fantasy Legend II",
+ "kana": "さが2ひほうでんせつ",
+ "kind": "rpg",
+ "writes": true,
+ "highlight": "にくを食べたら何に変わるかが，食べる前に分かる．本物の絵の全体図 200 枚あまりに宝箱と階段の行き先，戦いでは敵の HP と弱点",
+ "highlightEn": "Know what a monster turns into before it eats the meat, with 200+ full maps, chests, exits, and enemy HP and weaknesses in battle",
+ "features": [
+  "にく：なかまの魔物が，いまいる所や戦っている相手の肉を食べたら何に変わるか．なりたい魔物から，要る肉をさがすこともできる",
+  "世界・町・洞くつの全体図．宝箱の中身，階段の行き先，出る魔物．さわると行き先の地図もめくれる",
+  "戦いでは，敵1体ずつの HP，弱点と強い所，わざ",
+  "なかまの持ち物とわざの残り回数．へってくると赤くなる",
+  "秘宝の数と，世界ごとの宝箱の残り．魔物の図鑑",
+  "くら：もちものを 32 こまであずけて，いつでも取り出せる"
+ ],
+ "featuresEn": [
+  "Meat: see what your monster becomes from the meat found here or from the foes you are fighting, or pick a monster and find which meat leads to it",
+  "Full maps of worlds, towns and dungeons with chest contents, where stairs lead and what appears; tap an exit to open that map",
+  "In battle: HP of every enemy, weaknesses, strengths and skills",
+  "Uses left for every item and skill, turning red when low",
+  "Magi count, chests left per world, and a monster book",
+  "Vault: store up to 32 bag items and take them out any time"
+ ]
+}

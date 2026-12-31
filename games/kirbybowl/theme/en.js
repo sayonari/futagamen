@@ -1,0 +1,8 @@
+window.DS_EN = {
+  "コース": "Course", "ねらい": "Aim", "きろく": "Records", "カービィボウル": "Kirby Bowl", "ホール #": "Hole #", "# 打目": "Shot #", "てき あと #": "Targets: #", "カップを ねらおう！": "Go for the cup!", "カップイン！": "In the cup!",
+  "ホールに 出ると 見とり図が できていくよ": "The course view builds up as you play", "図を じゅんび しています…": "Getting the view ready…", "ちかく": "Close", "ぜんたい": "Whole", "コースを 見わたす": "Look around", "見わたすのを やめる": "Stop looking", "コースを 見わたすよ…": "Looking around…", "見わたし おわり！": "All done!", "見わたすのを やめた": "Stopped", "玉が 止まってから さわってね": "Wait until Kirby stops", "ホールの中で さわってね": "Tap during a hole", "ホールの中で 玉が 止まってから さわってね": "Tap while Kirby is waiting on a hole",
+  "カップに まっすぐ！": "Lined up with the cup!", "てき#に まっすぐ！": "Lined up with #!", "カップまで 左へ #度": "Cup: # deg left", "カップまで 右へ #度": "Cup: # deg right", "てき#まで 左へ #度": "Target #1: #2 deg left", "てき#まで 右へ #度": "Target #1: #2 deg right", "穴": "C",
+  "ホールの中で 向きが 出ます": "Directions appear on a hole", "的の 向き": "Directions", "まっすぐ！": "Lined up!", "左 #度": "L # deg", "右 #度": "R # deg", "#マス": "# sq", "# マス": "# sq", "さっきの 一打": "Last shot",
+  "カップインすると，ホールの絵と 打数が ならびます": "Finish a hole to keep its picture and score", "#打": "#", "# / #　さわると つぎ": "# / #  Tap for next", "ホールインワン！": "Hole in one!", "#打で カップイン！ しんきろく！": "In with #! New best!", "#打で カップイン！（最少 #打）": "In with #1! (best #2)",
+  "トマトの たな": "Tomato shelf", "しまう": "Store", "もどす": "Take", "さいごの 1つは しまえないよ": "Keep your last one!", "たなが いっぱい！": "The shelf is full!", "たなは からっぽだよ": "The shelf is empty", "トマトは もう いっぱい": "You have plenty", "トマトを 1つ しまった！": "Stored a tomato!", "トマトを 1つ もどした！": "Took a tomato!"
+};

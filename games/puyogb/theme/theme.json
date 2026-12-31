@@ -1,0 +1,16 @@
+{
+ "id": "PuyoGbDS",
+ "type": "theme",
+ "targetProfileId": "PUYOGB",
+ "targetConsole": "GB",
+ "screenTarget": "secondary",
+ "interval": 4,
+ "hideOverlay": true,
+ "meta": {
+  "name": "ぷよぷよ（ゲームボーイ） 2画面",
+  "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+  "version": "0.1.0",
+  "description": "いま落とすと何れんさか，ホールド，つめれんさ 110 問",
+  "minAppVersion": 1
+ }
+}

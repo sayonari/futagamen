@@ -159,7 +159,7 @@ function picked(now){var g=view[sel];bar();if(!g)return;clearTimeout(tellT);var 
 function bar(){var hk='<p class="hk"><span><kbd>SELECT</kbd>'+T('hintSelect')+'</span><span><kbd>L</kbd><kbd>R</kbd>'+T('hintLR')+'</span></p>';var g=view[sel],b=$('#bar');if(!g){b.innerHTML='<div class="chip" style="background:var(--ground2)"></div><div class="nm"><h1>'+T('appName')+'</h1><p>'+T('tagline')+'</p></div>';return}
   b.setAttribute('style',colorVars(g));
   var can=g._res;
-  b.innerHTML='<div class="chip" style="background:var(--c)"></div><div class="nm"><h1>'+esc(g._title)+'</h1><p class="mt">'+T(g._kind)+(g.played?'・'+fPlayed(g.played):'')+(g.last?'・'+fDate(g.last):'')+'</p>'+hk+'</div>'+
+  b.innerHTML='<div class="chip" style="background:var(--c)"></div><div class="nm"><h1>'+esc(g._title)+'</h1><p class="mt">'+(g.sys==='sfc'?T('sfc')+'・':g.sys==='gb'?T('gb')+'・':'')+T(g._kind)+(g.played?'・'+fPlayed(g.played):'')+(g.last?'・'+fDate(g.last):'')+'</p>'+hk+'</div>'+
    '<button class="bt fv" data-f data-o="fav"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M2 2h'+(g.fav?'13l9 9':'22')+'v'+(g.fav?13:22)+'H2z" fill="'+(g.fav?g._c.c:'none')+'" stroke="currentColor" stroke-width="3"/>'+(g.fav?'<path d="M15 2v9h9z" fill="currentColor"/>':'')+'</svg>'+T('fav')+'</button>'+
    (g.hasRom?(can?'<button class="bt" data-f data-o="launch">'+T('launch')+'<kbd>START</kbd></button><button class="bt go" data-f data-o="resume">'+T('resume')+'<kbd>A</kbd></button>':'<button class="bt go" data-f data-o="launch">'+T('play')+'<kbd>A</kbd></button>'):
     '<button class="bt go" data-f data-o="rom">'+T('needRom')+'<kbd>A</kbd></button>')}

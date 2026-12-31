@@ -1,0 +1,29 @@
+{
+ "id": "drmariosfc",
+ "system": "sfc",
+ "title": "ドクターマリオ",
+ "rom": "drmariosfc.smc",
+ "crc": "63CE5132",
+ "profileId": "DRMARIOSFC",
+ "themeId": "DrMarioSfcDS",
+ "titleEn": "Dr. Mario",
+ "kana": "どくたーまりお",
+ "kind": "puz",
+ "writes": true,
+ "highlight": "ウイルスごとの「あと何こ」と，おすすめの置き場所を示す しょほうせん",
+ "highlightEn": "How many more each virus needs, and a prescription for where to drop",
+ "features": [
+  "いま落とすと何が消えるか，ウイルスが何びき消えるかの見通し",
+  "ウイルスごとに，あと何こで消えるかの数字",
+  "しょほうせん：いまと つぎの 2 手から，おすすめの置き場所を示す（押した時だけ）",
+  "ホールド：しまってあるカプセルと，色を入れ替える",
+  "カルテ：レベルと速さごとの，いちばん少ないカプセル数と時間"
+ ],
+ "featuresEn": [
+  "See what your drop clears before it lands",
+  "A small number on each virus: how many more it needs",
+  "Prescription: a tip for this capsule, only when you ask",
+  "Hold: swap colours with a stored capsule",
+  "Charts: fewest capsules and best time per level and speed"
+ ]
+}

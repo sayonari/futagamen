@@ -1,0 +1,27 @@
+{
+ "id": "smk",
+ "system": "sfc",
+ "title": "スーパーマリオカート",
+ "rom": "smk.smc",
+ "crc": "C8002453",
+ "profileId": "SMARIOKART",
+ "themeId": "SmkDS",
+ "titleEn": "Super Mario Kart",
+ "kana": "すーぱーまりおかーと",
+ "kind": "spo",
+ "writes": true,
+ "highlight": "進む向きに回るナビと，全員との秒差",
+ "highlightEn": "Heading-up navi with live gaps to every kart",
+ "features": [
+  "進む向きが いつも上になるナビ（本物のコースの絵）",
+  "全員との秒差と，ベストラップとの差",
+  "周ごとの時間と，20コースのベスト記録",
+  "アイテムをひとつ しまえるポケット"
+ ],
+ "featuresEn": [
+  "Heading-up navigation drawn with the real course",
+  "Live gaps to every kart and to your best lap",
+  "Lap times and best records for all 20 courses",
+  "A pocket that keeps one item"
+ ]
+}

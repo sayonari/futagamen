@@ -1,0 +1,19 @@
+{"id": "DKC", "name": "Super Donkey Kong (J)", "platform": "SNES", "gameIds": ["50F2D1BC"], "dataPoints": [
+  {"id": "lv", "type": "u8", "size": 1, "addresses": {"default": "0x7E003E"}},
+  {"id": "rt", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E1B21"}},
+  {"id": "lo", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E1B35"}},
+  {"id": "hi", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E1B37"}},
+  {"id": "cx", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E1A74"}},
+  {"id": "cy", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E1A62"}},
+  {"id": "x1", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0B2D"}},
+  {"id": "y1", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0BD5"}},
+  {"id": "x2", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0B2F"}},
+  {"id": "y2", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0BD7"}},
+  {"id": "act", "type": "u8", "size": 1, "addresses": {"default": "0x7E057F"}},
+  {"id": "b0", "type": "u8", "size": 1, "addresses": {"default": "0x7E052B"}},
+  {"id": "b1", "type": "u8", "size": 1, "addresses": {"default": "0x7E052C"}},
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x7E0585"}},
+  {"id": "kong", "type": "u8", "size": 1, "addresses": {"default": "0x7E058F"}},
+  {"id": "fc", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0046"}},
+  {"id": "sc", "type": "u8", "size": 1, "addresses": {"default": "0x6000007"}}
+ ]}

@@ -1,0 +1,9 @@
+window.DS_EN = {
+  "めいろ": "Maze", "まち": "Town", "てちょう": "Notebook", "ゴール": "GOAL", "砲": "C", "押": "B", "扇": "F", "回": "8", "このまま 歩くと？": "If he walks on?", "ゴールへの 道": "Way to the goal", "とじる": "Close", "のこり #": "Time #", "たからの へや": "Gold room", "しょうぶ": "Duel", "からくり": "Tricks",
+  "このまま ゴールに つきます！": "He'll reach the goal!", "ぐるぐる 回って しまいます": "He'll go round and round", "この先は 道が ありません": "The path runs out", "黄色のパネルを 数字の回数だけ 回す": "Turn yellow panels as many times as shown", "点線の橋を かけてから 黄色のパネルを 数字の回数だけ 回す": "Open the dotted bridge, then turn yellow panels", "このまま ゴールへ！": "Straight to the goal!", "点線の橋を かけてから このまま ゴールへ！": "Open the dotted bridge and walk on!", "いまは 道が つながっていません": "No way there right now",
+  "歩くだけでは 着けません．近くの 大砲まで": "Can't walk there. Way to the nearest cannon", "歩くだけでは 着けません．近くの おうぎまで": "Can't walk there. Way to the nearest fan",
+  "迷路の中で おしてね": "Press it inside a maze", "ゴール！ のこり #": "Goal! Time left #", "いまは まちに います": "You are in town", "からくり迷路の みとり図": "Plan of the trick maze", "門に はいると 迷路が ここに 出ます": "Enter a gate to see its maze", "迷路に はいると ここに 出ます": "Mazes appear here",
+  "まちに 出ると 地図が できます": "The map is drawn when you are in town", "ぜんたい": "Whole", "ちかく": "Near", "行きたい所に さわると 道が 出ます": "Tap a place to see the way", "おみせ": "Shop", "スロット": "Slots", "サイコロ": "Dice", "あみだくじ": "Lottery", "ふなのり": "Boatman", "パスワード": "Password", "だれかの家": "House", "#つめの 門": "Gate #",
+  "おみせ（まだ 行けません）": "Shop (not yet)", "スロット（まだ 行けません）": "Slots (not yet)", "サイコロ（まだ 行けません）": "Dice (not yet)", "あみだくじ（まだ 行けません）": "Lottery (not yet)", "ふなのり（まだ 行けません）": "Boatman (not yet)", "パスワード（まだ 行けません）": "Password (not yet)", "だれかの家（まだ 行けません）": "House (not yet)", "#つめの 門（まだ 行けません）": "Gate # (not yet)",
+  "のこり時間の さいこう": "Most time left", "ゴールした": "Goals", "#回": "#", "こえた 門": "Gates", "おかね": "Money", "#両": "# ryo", "道を みた": "Ways seen"
+};

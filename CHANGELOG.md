@@ -1,5 +1,14 @@
 # Changelog / 変更履歴
 
+## 0.4.0 (2026-12-31)
+
+- **Super Famicom / SNES and Game Boy / Game Boy Color!** Futagamen is no longer Famicom only. 91 games have their own lower screen: 38 for Super Famicom (*Super Mario World*, *Yoshi's Island*, *Super Donkey Kong 1–3*, *Chrono Trigger*, *Star Fox*, *Street Fighter II* and more) and 53 for Game Boy (*Pokémon Red* to *Crystal*, *Kirby's Dream Land*, *Mega Man World 1–5*, *Super Mario Land* and more). Other games on these systems run with a simple common screen. All were matched to the Japanese versions. / **スーパーファミコンと，ゲームボーイ・ゲームボーイカラーに対応！** 専用の下画面があるゲームは，スーパーファミコン 38 本（『スーパーマリオワールド』『ヨッシーアイランド』『スーパードンキーコング』1〜3，『クロノ・トリガー』『スターフォックス』『ストリートファイターII』ほか），ゲームボーイ 53 本（『ポケットモンスター』赤〜クリスタル，『星のカービィ』『ロックマンワールド』1〜5，『スーパーマリオランド』ほか）の，合わせて 91 本です．そのほかのゲームも，かんたんな共通の下画面で動きます．専用の下画面は，日本版のゲームに合わせてあります．
+- **The browser version runs all three, too.** `.sfc`, `.smc`, `.gb`, `.gbc` and `.zip` files containing them can be added, and the shelf can be sorted by system. X, Y, L and R work on the keyboard, gamepads and touch screens. / **ブラウザ版も，3機種すべてに対応．** `.sfc`，`.smc`，`.gb`，`.gbc` と，それらの入った `.zip` を足せます．棚は機種で絞り込めます．X・Y・L・R は，キーボード，パッド，画面のボタンで使えます．
+- **No commercial game data is included. Please bring files made from cartridges you own.** / **市販ソフトのゲームデータは入っていません．自分で持っているソフトから，各自で用意してください．**
+- Browser version: starting a game right after returning to the shelf could open the common lower screen instead of the game's own. Fixed. / ブラウザ版：棚に戻ってすぐゲームを始めると，専用の下画面ではなく共通の下画面になることがあったのを直しました．
+- *Dragon Quest*: an empty battle screen could appear on the lower screen during the title. Fixed. / 『ドラゴンクエスト』：題名の画面で，下に空の戦闘画面が出ることがあったのを直しました．
+- Runs on Supafaust (Super Famicom) and SameBoy (Game Boy), in addition to Mesen. Super Famicom games using some rare chips (such as DSP-3, DSP-4, OBC1, SPC7110 and ST010) do not run. / ゲームを動かす部分は，Mesen に加えて，Supafaust（スーパーファミコン）と SameBoy（ゲームボーイ）を使っています．めずらしい追加チップ（DSP-3，DSP-4，OBC1，SPC7110，ST010 など）を使うスーパーファミコンのゲームは動きません．
+
 ## 0.3.2 (2026-12-31)
 
 - **Dragon Quest I–IV: a new “Fun” page, made for streams.** A bingo card that marks itself as you play, challenges drawn by roulette, a diary that writes your adventure down, and a one-page summary for the end of the day. You can also hide places you have not been to, monster data and your password. (A password shown by the game itself on the upper screen cannot be hidden.) / **『ドラゴンクエスト』I〜IV に，配信で盛り上がる「宴」のページ．** 遊ぶと自動で印がつくビンゴ，ルーレットで決まるお題，自動で書かれる冒険の日誌，その日のまとめ．まだ行っていない所，敵の情報，じゅもんを伏せる切り替えもあります（上の画面にゲームが出すじゅもんは隠せません）．

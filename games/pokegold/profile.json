@@ -1,0 +1,24 @@
+{
+ "id": "POKEGOLD",
+ "name": "Pocket Monsters Gold (JP)",
+ "platform": "GB",
+ "gameIds": [
+  "524478D4"
+ ],
+ "dataPoints": [
+  { "id": "mg", "type": "u8", "size": 1, "addresses": { "default": "0x50019C6" } },
+  { "id": "mn", "type": "u8", "size": 1, "addresses": { "default": "0x50019C7" } },
+  { "id": "my", "type": "u8", "size": 1, "addresses": { "default": "0x50019C8" } },
+  { "id": "mx", "type": "u8", "size": 1, "addresses": { "default": "0x50019C9" } },
+  { "id": "btl", "type": "u8", "size": 1, "addresses": { "default": "0x5001108" } },
+  { "id": "pcount", "type": "u8", "size": 1, "addresses": { "default": "0x50019E8" } },
+  { "id": "repel", "type": "u8", "size": 1, "addresses": { "default": "0x50019B1" } },
+  { "id": "badges", "type": "u8", "size": 1, "addresses": { "default": "0x500156F" } },
+  { "id": "badges2", "type": "u8", "size": 1, "addresses": { "default": "0x5001570" } },
+  { "id": "tod", "type": "u8", "size": 1, "addresses": { "default": "0x5001149" } },
+  { "id": "scx", "type": "u8", "size": 1, "addresses": { "default": "0xFF43" } },
+  { "id": "scy", "type": "u8", "size": 1, "addresses": { "default": "0xFF42" } },
+  { "id": "lcdc", "type": "u8", "size": 1, "addresses": { "default": "0xFF40" } },
+  { "id": "wy", "type": "u8", "size": 1, "addresses": { "default": "0xFF4A" } }
+ ]
+}

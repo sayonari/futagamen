@@ -1,0 +1,29 @@
+{
+ "id": "tobu",
+ "system": "gb",
+ "title": "Tobu Tobu Girl",
+ "rom": "tobu.gb",
+ "crc": "ED12BE6C",
+ "profileId": "TOBU",
+ "themeId": "TobuDS",
+ "titleEn": "Tobu Tobu Girl",
+ "kana": "とぶとぶがーる",
+ "kind": "act",
+ "writes": true,
+ "highlight": "上の画面より ずっと上にいる敵が，先に見える",
+ "highlightEn": "See enemies long before they reach the top screen",
+ "features": [
+  "この先に出てくる敵・とげ・時計を，上の画面に出る前に見せる",
+  "ゴールまでの高さと，前にやられた所",
+  "いま ゴールしたら何点・どのランクかを その場で計算",
+  "面ごとの記録とランクの点",
+  "噴射・ダッシュ・時間の補給"
+ ],
+ "featuresEn": [
+  "Upcoming enemies, spikes and clocks before they appear",
+  "Height to the goal and where you last fell",
+  "Live score and rank if you finished right now",
+  "Records and rank targets for each stage",
+  "Refill boost, dashes or time"
+ ]
+}

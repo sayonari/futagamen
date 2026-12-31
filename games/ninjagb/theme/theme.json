@@ -1,0 +1,16 @@
+{
+  "id": "NinjaGbDS",
+  "type": "theme",
+  "targetProfileId": "NINJAGB",
+  "targetConsole": "GB",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "忍者龍剣伝GB 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "場面の全体図，忍具のふくろ，歩いた場面の絵巻",
+    "minAppVersion": 1
+  }
+}

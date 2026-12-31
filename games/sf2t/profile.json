@@ -1,0 +1,66 @@
+{
+ "id": "SF2T",
+ "name": "Street Fighter 2 Turbo (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "364087E5"
+ ],
+ "dataPoints": [
+  {
+   "id": "a",
+   "type": "bytes",
+   "size": 96,
+   "addresses": {
+    "default": "0x7E0500"
+   }
+  },
+  {
+   "id": "am",
+   "type": "bytes",
+   "size": 128,
+   "addresses": {
+    "default": "0x7E0580"
+   }
+  },
+  {
+   "id": "ac",
+   "type": "bytes",
+   "size": 48,
+   "addresses": {
+    "default": "0x7E0680"
+   }
+  },
+  {
+   "id": "b",
+   "type": "bytes",
+   "size": 96,
+   "addresses": {
+    "default": "0x7E0700"
+   }
+  },
+  {
+   "id": "bm",
+   "type": "bytes",
+   "size": 128,
+   "addresses": {
+    "default": "0x7E0780"
+   }
+  },
+  {
+   "id": "bc",
+   "type": "bytes",
+   "size": 48,
+   "addresses": {
+    "default": "0x7E0880"
+   }
+  },
+  {
+   "id": "time",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x7E18F3"
+   }
+  }
+ ]
+}

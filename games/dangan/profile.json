@@ -1,0 +1,33 @@
+{
+ "id": "DANGAN",
+ "name": "Dangan GB",
+ "platform": "GB",
+ "gameIds": ["5359D6DB"],
+ "dataPoints": [
+  { "id": "st", "type": "u8", "size": 1, "addresses": { "default": "0xD52E" } },
+  { "id": "sc", "type": "u8", "size": 1, "addresses": { "default": "0xD537" } },
+  { "id": "sd", "type": "u8", "size": 1, "addresses": { "default": "0xD538" } },
+  { "id": "lc", "type": "u8", "size": 1, "addresses": { "default": "0xFF40" } },
+  { "id": "sx", "type": "u8", "size": 1, "addresses": { "default": "0x3000001" } },
+  { "id": "sy", "type": "u8", "size": 1, "addresses": { "default": "0x3000000" } },
+  { "id": "li", "type": "u8", "size": 1, "addresses": { "default": "0xD539" } },
+  { "id": "bo", "type": "u8", "size": 1, "addresses": { "default": "0xD53A" } },
+  { "id": "hp", "type": "u8", "size": 1, "addresses": { "default": "0xFFA2" } },
+  { "id": "ph", "type": "u8", "size": 1, "addresses": { "default": "0xFFA1" } },
+  { "id": "t2", "type": "u8", "size": 1, "addresses": { "default": "0xD526" } },
+  { "id": "t1", "type": "u8", "size": 1, "addresses": { "default": "0xD527" } },
+  { "id": "t0", "type": "u8", "size": 1, "addresses": { "default": "0xD528" } },
+  { "id": "sh", "type": "u16_le", "size": 2, "addresses": { "default": "0xD513" } },
+  { "id": "ht", "type": "u16_le", "size": 2, "addresses": { "default": "0xD515" } },
+  { "id": "ms", "type": "u8", "size": 1, "addresses": { "default": "0xD529" } },
+  { "id": "s0", "type": "u8", "size": 1, "addresses": { "default": "0xD500" } },
+  { "id": "s1", "type": "u8", "size": 1, "addresses": { "default": "0xD501" } },
+  { "id": "s2", "type": "u8", "size": 1, "addresses": { "default": "0xD502" } },
+  { "id": "s3", "type": "u8", "size": 1, "addresses": { "default": "0xD503" } },
+  { "id": "s4", "type": "u8", "size": 1, "addresses": { "default": "0xD504" } },
+  { "id": "s5", "type": "u8", "size": 1, "addresses": { "default": "0xD505" } },
+  { "id": "s6", "type": "u8", "size": 1, "addresses": { "default": "0xD506" } },
+  { "id": "o8", "type": "u8", "size": 1, "addresses": { "default": "0x3000021" } },
+  { "id": "sel", "type": "u8", "size": 1, "addresses": { "default": "0xD543" } }
+ ]
+}

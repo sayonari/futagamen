@@ -1,0 +1,2 @@
+{ "id": "FzeroDS", "type": "theme", "targetProfileId": "FZERO", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "F-ZERO 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "進む向きに回るナビとカーブの予告・ベストラップのゴースト・全15コースの記録を2画面目に表示する", "minAppVersion": 1 } }

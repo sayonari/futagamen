@@ -1,0 +1,29 @@
+{
+ "id": "arle",
+ "system": "gb",
+ "title": "アルルの冒険 まほうのジュエル",
+ "rom": "arle.gbc",
+ "crc": "8EE043EA",
+ "profileId": "ARLE",
+ "themeId": "ArleDS",
+ "titleEn": "Arle no Bouken: Mahou no Jewel",
+ "kana": "あるるのぼうけんまほうのじゅえる",
+ "kind": "rpg",
+ "writes": true,
+ "highlight": "出入り口の行き先まで分かる，本物の絵の全体図",
+ "highlightEn": "Full maps in real art, with where every doorway leads",
+ "features": [
+  "本物の絵の全体図と，出入り口の行き先のぞき見",
+  "たたかいで 相手の体力・弱い属性・効くとくぎ",
+  "カード 6 枚の くわしい札",
+  "絵つきの もんすたあ図鑑 256 体",
+  "みんなの 体力と MP を 満タンに"
+ ],
+ "featuresEn": [
+  "Whole maps, and a peek at where doorways lead",
+  "Foes' HP, weak elements and your best skills",
+  "Detailed cards for your party",
+  "Illustrated book of 256 monsters",
+  "Heal the whole party in battle"
+ ]
+}

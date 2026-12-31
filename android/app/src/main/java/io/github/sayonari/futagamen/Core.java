@@ -1,10 +1,11 @@
 package io.github.sayonari.futagamen;
 
-/** 内蔵エミュ（cpp/frontend.cpp）への口．番地に PPU を足すと PPU 側（絵・画面の並び・色） */
+/** 内蔵エミュ（cpp/frontend.cpp）への口．番地の書き方は機種ごと（docs/ADD_GAME.md）．ファミコンは PPU を足すと PPU 側（絵・画面の並び・色） */
 final class Core {
     static { System.loadLibrary("futagamen"); }
     static final int PPU = 0x10000;
-    static native boolean load(int session, String romPath, String saveDir);
+    /** lib＝使うコア（Library.coreLib）．自動地図の口があるのは libmesen.so だけ */
+    static native boolean load(int session, String romPath, String saveDir, String lib);
     static native void unload();
     static native void setPaused(boolean p);
     static native void setSurface(android.view.Surface s, int look);
@@ -24,6 +25,7 @@ final class Core {
     static native boolean loadState(byte[] b);
     static native boolean saveBatteries();
     static native void flushInput();
+    /** いまの画面．横 160 の絵（ゲームボーイ）なら長さが 160×144 になる */
     static native int[] frame();
     static native void automapOn(String file);
     static native byte[] automap(boolean full);

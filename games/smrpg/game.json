@@ -1,0 +1,29 @@
+{
+ "id": "smrpg",
+ "system": "sfc",
+ "title": "スーパーマリオRPG",
+ "rom": "smrpg.smc",
+ "crc": "5527071E",
+ "profileId": "SMRPG",
+ "themeId": "SmrpgDS",
+ "titleEn": "Super Mario RPG",
+ "kana": "すーぱーまりおあーるぴーじー",
+ "kind": "rpg",
+ "writes": true,
+ "highlight": "部屋の地図と，かくれた宝箱",
+ "highlightEn": "Area map and hidden treasure boxes",
+ "features": [
+  "いまいる部屋の全体図と，宝箱（かくれた箱は見るかどうかを選べる）",
+  "敵の絵・名前・HP・弱点・効かない攻撃",
+  "仲間のHPと，次のレベルまで，装備，にもつ",
+  "たたかった敵が集まるモンスターずかん",
+  "ひとやすみ（HPとFPをまんたんに）"
+ ],
+ "featuresEn": [
+  "Map of the current area with treasure boxes (revealing hidden ones is optional)",
+  "Enemy picture, name, HP, weak points and immunities",
+  "Party HP, experience to the next level, equipment and items",
+  "Monster book of the enemies you have fought",
+  "A rest button that fills HP and FP"
+ ]
+}

@@ -1,0 +1,2 @@
+{ "id": "PopDS", "type": "theme", "targetProfileId": "POPSFC", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "プリンス・オブ・ペルシャ 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "全部の面の全体図・スイッチと扉のつながり・薬の種類・合い言葉と しおりを2画面目に表示する", "minAppVersion": 1 } }

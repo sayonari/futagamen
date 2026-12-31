@@ -1,0 +1,16 @@
+{
+  "id": "SpartanGbDS",
+  "type": "theme",
+  "targetProfileId": "SPARTANGB",
+  "targetConsole": "GB",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "スパルタンX 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "面の全体図，わざ帳，点心，ミッションえらび",
+    "minAppVersion": 1
+  }
+}

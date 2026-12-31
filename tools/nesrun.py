@@ -24,6 +24,9 @@ CORE = os.environ.get("DS_CORE_PATH") or (DS_CORE if os.path.exists(DS_CORE) els
 
 BUTTONS = {"b": 0, "y": 1, "select": 2, "start": 3, "up": 4, "down": 5, "left": 6, "right": 7, "a": 8, "x": 9}
 
+# [multi] スーパーファミコンの L・R
+BUTTONS.update(l=10, r=11)
+# [/multi]
 
 class GameInfo(C.Structure):
     _fields_ = [("path", C.c_char_p), ("data", C.c_void_p), ("size", C.c_size_t), ("meta", C.c_char_p)]
@@ -51,6 +54,15 @@ class Nes:
     _made = False
 
     def __init__(self, rom=None, core=CORE, game="keru"):
+        # [multi] スーパーファミコン・ゲームボーイ（tools/retro.py）なら，そのクラスに変わる
+        import retro; c = retro.pick(game, rom)
+        if c: self.__class__ = c; c.__init__(self, rom, core, game); return
+        self._start(rom, core, game)
+
+    def _before_init(self): pass
+
+    def _start(self, rom, core, game):
+        # [/multi]
         # コアは1プロセスに1つだけ（2つ作ると状態が混ざる）．別のゲームを動かすときは別プロセスで
         if Nes._made:
             raise RuntimeError("Nes() は1プロセスに1つだけ作れます")
@@ -97,6 +109,9 @@ class Nes:
         L.retro_init.restype = None
         L.retro_run.restype = None
         L.retro_set_environment(self._env)
+        # [multi]
+        self._before_init()
+        # [/multi]
         L.retro_init()  # Mesen は init の後でないと映像コールバックを受け取れない
         L.retro_set_video_refresh(self._video)
         L.retro_set_audio_sample(self._audio)

@@ -1,11 +1,13 @@
-// ゲームを動かす係（Worker）．コア（Mesen，WebAssembly）はここだけが触る．GPLv3
+// ゲームを動かす係（Worker）．コア（ファミコン＝Mesen，スーパーファミコン＝Supafaust，ゲームボーイ＝SameBoy．どれも WebAssembly）はここだけが触る．GPLv3
 //   ・進む速さは時計を基準に，音のたまり具合で微調整する（android/app/src/main/cpp/frontend.cpp と同じ考え）
 //   ・下画面からの書き込みはためて，コマの頭でまとめて入れる
 //   ・下画面・音とは MessagePort で直接つながる（親の窓が隠れて遅くなっても影響を受けない）
 "use strict";
-importScripts("core/mesen.js");
-const ready = createMesen({ locateFile: (f) => "core/" + f }).then((m) => { M = m; m.FS.mkdir("/save"); m.FS.mkdir("/rom"); pathP = m.stringToNewUTF8("/rom/game.nes"); buf = m._malloc(BUF); postMessage({ t: "ready" }); });
-const BUF = 0x10000; let M = null, pathP = 0, buf = 0;
+const CORES = { nes: ["mesen", "createMesen"], sfc: ["sfc", "createSfc"], gb: ["gb", "createGb"] }, BUF = 0x20000; let M = null, pathP = 0, buf = 0, sys = "", NES = true;
+/** 機種のコアを用意する．1つの Worker は1本のゲームにだけ使うので，入れかわるのは，はじめに用意したファミコンのコアを手放すときだけ */
+//   （printErr：SameBoy は，外の起動 ROM を探してから，中に入っている物を使う．その知らせは出さない）
+async function use(k) { if (sys === k) return; const [f, n] = CORES[k]; importScripts("core/" + f + ".js"); M = null; const m = await self[n]({ locateFile: (x) => "core/" + x, printErr: (x) => { if (!/^Could not open boot ROM/.test(x)) console.warn(x); } }); m.FS.mkdir("/save"); m.FS.mkdir("/rom"); pathP = m.stringToNewUTF8("/rom/game." + k); buf = m._malloc(BUF); M = m; sys = k; NES = k === "nes"; }
+const ready = use("nes").then(() => postMessage({ t: "ready" }));
 let loaded = false, running = false, fast = false, frames = 0, fps = 60.0988, rate = 48000, busy = 0;
 let pads = [0, 0], touch = 0, autoMask = 0, autoLeft = 0, writes = [];
 let points = [], interval = 6, first = true, sentAt = 0, subs = [], mapOn = false;
@@ -18,7 +20,7 @@ const now = () => performance.now();
 // ---- 小道具 ----
 const CT = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ c >>> 1 : c >>> 1; t[i] = c; } return t; })();
 const crc = (b) => { let c = -1; for (let i = 0; i < b.length; i++) c = CT[(c ^ b[i]) & 255] ^ c >>> 8; return (c ^ -1) >>> 0; };
-function peek(addr, len) { (addr & 0x10000 ? M._retro_ds_vpeek : M._retro_ds_peek)(addr & 0xFFFF, buf, len); return M.HEAPU8.slice(buf, buf + len); }
+function peek(addr, len) { if (len > BUF) len = BUF; if (!NES) { M._retro_ds_peek32(addr >>> 0, buf, len); return M.HEAPU8.slice(buf, buf + len); } (addr & 0x10000 ? M._retro_ds_vpeek : M._retro_ds_peek)(addr & 0xFFFF, buf, len); return M.HEAPU8.slice(buf, buf + len); }
 function bytes(p) { return M.HEAPU8.slice(p, p + M._w_out_len()); }
 const pic = () => { const p = M._w_frame(); return M.HEAPU8.slice(p, p + 256 * 240 * 4); };
 function saveState() { const n = M._retro_serialize_size(), p = M._malloc(n), ok = M._retro_serialize(p, n), b = ok ? M.HEAPU8.slice(p, p + n) : null; M._free(p); return b; }
@@ -26,7 +28,7 @@ function loadState(b) { if (!b || b.length < 64) return false; const p = M._mall
 function flush() { writes = []; autoMask = autoLeft = 0; }
 /** 変わった電池保存だけを返す */
 function batteries(all) {
-  const o = {}; let n = 0; if (!loaded || !M._retro_ds_save_batteries()) return null;
+  const o = {}; let n = 0; if (!loaded || !(NES ? M._retro_ds_save_batteries() : M._w_save_batteries())) return null;
   for (const f of M.FS.readdir("/save")) { if (!f.startsWith("game.") || f.endsWith(".tmp")) continue; const b = M.FS.readFile("/save/" + f), s = crc(b); if (all || batSum[f] !== s) { batSum[f] = s; o[f] = b; n++; } }
   return n ? o : null;
 }
@@ -34,7 +36,7 @@ function mapSave(force) { if (!mapOn) return null; const p = M._w_map_save(), n 
 
 // ---- 1コマ ----
 function step() {
-  const t0 = now(), W = writes; if (W.length) { writes = []; wrote += W.length; for (const w of W) (w[0] & 0x10000 ? M._retro_ds_vpoke : M._retro_ds_poke)(w[0] & 0xFFFF, w[1] & 255); }
+  const t0 = now(), W = writes; if (W.length) { writes = []; wrote += W.length; for (const w of W) if (!NES) M._retro_ds_poke32(w[0] >>> 0, w[1] & 255); else (w[0] & 0x10000 ? M._retro_ds_vpoke : M._retro_ds_poke)(w[0] & 0xFFFF, w[1] & 255); }
   M._w_pad(0, pads[0] | touch | (autoLeft > 0 ? autoMask : 0)); M._w_pad(1, pads[1]);
   M._w_run(1, 0); if (autoLeft > 0) autoLeft--; frames++;
   const n = M._w_audio_len();
@@ -87,6 +89,7 @@ function fromPanel(d) {
   else if (d.press) { autoMask = d.press[0] | 0; autoLeft = Math.max(1, Math.min(600, d.press[1] | 0)); }
   else if (d.pad !== undefined) touch = d.pad | 0;
   else if (d.subs) subs = d.subs.filter((s) => s[1] > 0 && s[1] <= 0x4000).slice(0, 16);
+  else if (d.rd) { const b = loaded ? peek(d.rd[1], Math.max(1, d.rd[2] | 0)) : new Uint8Array(0); panel.postMessage({ rd: d.rd[0], b }, [b.buffer]); }      // 大きなまとまりを1回だけ読む（ds.js の DS.read）
   else if (d.am !== undefined) { if (!loaded) return; const p = M._w_map_poll(d.am ? 1 : 0); const b = mapOn ? bytes(p) : new Uint8Array(0); panel.postMessage({ am: b, full: !!d.am }, [b.buffer]); }
   else if (d.do && mapOn) M._w_map_do(d.do[0] | 0, d.do[1] | 0);
 }
@@ -95,12 +98,12 @@ function setPanel(p) { if (panel) { panel.onmessage = null; panel.close(); } pan
 // ---- 親の窓から ----
 const DO = {
   async load(m) {
-    await ready; for (const f of M.FS.readdir("/save")) if (f[0] !== ".") M.FS.unlink("/save/" + f);
+    await ready; await use(m.sys || "nes"); for (const f of M.FS.readdir("/save")) if (f[0] !== ".") M.FS.unlink("/save/" + f);
     batSum = {}; for (const f in m.files) { M.FS.writeFile("/save/" + f, m.files[f]); batSum[f] = crc(m.files[f]); }
-    M.FS.writeFile("/rom/game.nes", m.rom); const p = M._malloc(m.rom.length); M.HEAPU8.set(m.rom, p);
+    M.FS.writeFile("/rom/game." + sys, m.rom); const p = M._malloc(m.rom.length); M.HEAPU8.set(m.rom, p);
     loaded = !!M._w_load(pathP, p, m.rom.length, 1); if (!loaded) return { ok: false }; fps = M._w_fps() || fps; rate = M._w_rate() || rate;
     points = m.points || []; interval = m.interval || 6; frames = 0; first = true; flush(); mapOn = false; mapSum = 0;
-    if (m.automap) { M._w_map_on(); mapOn = true; if (m.map) { const q = M._malloc(m.map.length); M.HEAPU8.set(m.map, q); if (M._w_map_load(q, m.map.length)) mapSum = crc(m.map); M._free(q); } }
+    if (m.automap && NES) { M._w_map_on(); mapOn = true; if (m.map) { const q = M._malloc(m.map.length); M.HEAPU8.set(m.map, q); if (M._w_map_load(q, m.map.length)) mapSum = crc(m.map); M._free(q); } }
     let stateOk = null; if (m.state) stateOk = loadState(m.state); return { ok: true, fps, rate, stateOk };
   },
   run(m) { setRun(m.on); return {}; },
@@ -114,6 +117,6 @@ const DO = {
   reset() { flush(); M._retro_reset(); if (mapOn) M._w_map_jumped(); first = true; return {}; },
   shot() { return { px: pic() }; },
   peek(m) { return { data: peek(m.a, m.n) }; },
-  mapOn(m) { if (!mapOn && loaded) { M._w_map_on(); mapOn = true; if (m.map) { const q = M._malloc(m.map.length); M.HEAPU8.set(m.map, q); M._w_map_load(q, m.map.length); M._free(q); } } return {}; },
+  mapOn(m) { if (!mapOn && loaded && NES) { M._w_map_on(); mapOn = true; if (m.map) { const q = M._malloc(m.map.length); M.HEAPU8.set(m.map, q); M._w_map_load(q, m.map.length); M._free(q); } } return {}; },
 };
 onmessage = async (e) => { const m = e.data; try { const r = await DO[m.t](m); if (m.rq) postMessage({ rq: m.rq, r: r || {} }); } catch (x) { if (m.rq) postMessage({ rq: m.rq, r: { ok: false, err: String(x && x.stack || x) } }); else postMessage({ t: "crash", e: String(x && x.stack || x) }); } };

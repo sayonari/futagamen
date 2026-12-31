@@ -1,0 +1,27 @@
+{
+ "id": "penguin",
+ "system": "gb",
+ "title": "ぺんぎんくんWARS VS.",
+ "rom": "penguin.gb",
+ "crc": "C169606D",
+ "profileId": "PENGUINWARS",
+ "themeId": "PenguinWarsDS",
+ "titleEn": "Penguin Wars",
+ "kana": "ぺんぎんくんうぉーずばーさす",
+ "kind": "spo",
+ "writes": false,
+ "highlight": "まっすぐ上から見たコート．玉が来る列と あと何秒かが分かる",
+ "highlightEn": "A true top-down court showing each ball's lane and time to impact",
+ "features": [
+  "ななめの画面では分かりにくい玉の列を，まっすぐ上から見せる",
+  "転がってくる玉が，自分に当たる列なら赤で知らせる．あと何秒で着くかも",
+  "自分の側と相手の側の玉の数を，いつも大きく",
+  "相手ごとの とったセット・落としたセットと，いちばん早い勝ち"
+ ],
+ "featuresEn": [
+  "A straight-down view of the lanes the slanted screen hides",
+  "Incoming balls turn red when they are in your lane, with seconds to impact",
+  "Ball counts for both sides, always in large numbers",
+  "Sets won and lost against each rival, plus your quickest win"
+ ]
+}

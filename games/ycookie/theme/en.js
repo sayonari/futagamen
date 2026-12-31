@@ -1,0 +1,9 @@
+window.DS_EN = {
+  "あそぶ": "Play", "パズル": "Puzzle", "きろく": "Records", "ひらめき": "Hint", "とじる": "Close", "ひとつ もどす": "Undo a move", "さいしょから": "Start over", "のこりの 手数": "Moves left", "ラウンド": "Round", "メニュー": "Menu", "スコア": "Score", "さいこう #": "Best #", "あつめた かず": "Cleared",
+  "ゲーム中に おしてね": "Use it during a game", "クッキーが 止まってから おしてね": "Wait until the cookies stop", "つぎの クッキーを まとう": "Wait for more cookies", "手数が のこっていません": "No moves left", "見つかりません．もどすと 手が あるかも": "None found. Try undoing a move", "この面は 答えが 見つかっていません": "No answer known for this one", "パズルの時に つかえます": "Works in Puzzle mode", "手数が なくなると もどせません": "Can't undo with no moves left", "もどす手が ありません": "Nothing to undo", "さいしょの 形に もどしました": "Back to the start", "ひとつ もどしました": "One move undone", "やきあがり！": "All baked!", "じぶんの力で やきあがり！": "Baked all on your own!",
+  "下から#だんめを 右へ": "Row # from the bottom: right", "下から#だんめを 左へ": "Row # from the bottom: left", "左から#れつめを 上へ": "Column # from the left: up", "左から#れつめを 下へ": "Column # from the left: down",
+  "下から#だんめを 右へ（あと#2手）": "Row # up: right (#2 to go)", "下から#だんめを 左へ（あと#2手）": "Row # up: left (#2 to go)", "左から#れつめを 上へ（あと#2手）": "Column #: up (#2 to go)", "左から#れつめを 下へ（あと#2手）": "Column #: down (#2 to go)",
+  "おしい！ もういちど！": "So close! Try again!", "おつかれさま！": "Good game!", "VS は うえの画面で どうぞ": "Enjoy VS on the top screen", "じゅんび中": "Getting ready", "お店は じゅんび中": "The bakery is getting ready", "ゲームが はじまると ならびます": "Cookies appear when you play",
+  "クッキー #まい": "# cookies", "やけた まい数": "Baked", "じぶんの力 #": "On my own #", "パスワード帳": "Passwords", "クリアの時に 出たもの": "Shown when you cleared it", "まだ ありません": "None yet", "クッキーに さわると": "Tap a cookie to", "パスワードが 見られます": "see its password", "#回": "#",
+  "さいこう スコア": "Best score", "いちばん すすんだ面": "Farthest stage", "これまでに そろえた クッキー": "Cookies cleared so far", "ぜんぶで": "In all", "#まい": "#", "あそんだ": "Played"
+};

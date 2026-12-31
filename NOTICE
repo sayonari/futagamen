@@ -44,6 +44,27 @@ Parts of Mesen that end up in the app:
                                 NesCartDB and Nestopia UE's database
 
 ------------------------------------------------------------------------------
+Modified version of Supafaust (Super Famicom / SNES)
+------------------------------------------------------------------------------
+  Copyright (C) 2015-2021 Mednafen Team, GPL version 2 or later
+  (used here under version 3)
+  https://github.com/libretro/supafaust
+  commit 642d1d1b6684aa7e306a02a89885f3f5456a5157
+Changes, made in December 2026: core/sfc_ext.cpp and core/sfc.patch.
+core/fetch_sfc.sh gets the original source and applies them.
+
+------------------------------------------------------------------------------
+Modified version of SameBoy (Game Boy / Game Boy Color)
+------------------------------------------------------------------------------
+  Copyright (C) 2015-2026 Lior Halphon, Expat License
+  https://github.com/LIJI32/SameBoy
+  v1.0.5, commit ea667ad79aa28409f034b1fd6da7304e1844750d
+Changes, made in December 2026: core/gb_ext.c and core/gb.patch.
+core/fetch_gb.sh gets the original source and applies them.
+SameBoy's own open source boot ROMs are built from source; no boot ROM made by
+Nintendo is included.
+
+------------------------------------------------------------------------------
 Added when the app is built (not stored in this repository)
 ------------------------------------------------------------------------------
   Chaquopy 17.2.0               (C) 2017-2025 Chaquo Ltd and contributors, MIT

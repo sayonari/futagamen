@@ -1,0 +1,7 @@
+window.DS_EN = {
+  "あそぶ": "Play", "きろく": "Records", "ホールド": "Hold", "ここを タッチ！": "Tap here!", "つぎまで まってね": "Wait for next", "ゲーム中に つかえるよ": "Use it in a game", "つぎ": "Next", "ここに おとすと": "If dropped here", "あつまる": "stars", "なかまが きえる": "Friends clear", "# れんさ！": "#-chain!", "# れんさ": "#-chain", "きえないよ": "Nothing clears",
+  "チャレンジ": "Challenge", "ラウンドクリア": "Round Clear", "おはなし": "Story", "あそんだ": "Played", "おうえん してるよ！": "You can do it!", "タイムアタック": "Time Attack", "この遊びの さいこう ★#　つづけて ★#": "Best here ★#   In a row ★#", "同じ なかまで ★を はさもう！": "Put stars between two friends!", "ほしさがし（おすすめの 場所）": "Star Finder (a good spot)", "ほしさがし：とじる": "Star Finder: close",
+  "あそびかたの せつめい中": "How to play", "おつかれさま！": "Good game!", "はじまるのを まってるよ": "Waiting to start", "ひとりで 遊んでいる時に つかえます": "Use it in a 1-player game", "つぎの くみまで まってね": "Wait for the next pair", "いまは できません": "Not right now", "ちゃくち寸前は できません": "Too close to landing", "このくみは しまえません": "Can't hold this pair", "くみが おちている時に おしてね": "Press while a pair is falling", "おける所が ありません": "No place to put it",
+  "まるの所で ★#こ！": "Circles: ★#!", "まるの所で ★#こ，#れんさ！": "Circles: ★#, #-chain!", "まるの所で おかたづけ": "Circles tidy up", "まるの所に おくと，つぎが たのしみ": "Circles set up the next pair", "まるの所が おすすめ": "Try the circles", "つづけて ★#こ！ さいこう きろく": "★# in a row! New best",
+  "さいこう きろく": "Best stars", "デデデの HP": "Dedede's HP", "ラウンド クリア！": "Round clear!", "#回": "#", "とくいわざ": "Best moves", "つづけて あつめた ★": "Stars in a row", "いちばん長い れんさ": "Longest chain", "これまでに あつめた ★": "Stars collected so far"
+};

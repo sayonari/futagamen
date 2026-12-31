@@ -1,0 +1,2 @@
+{ "id": "SmcolDS", "type": "theme", "targetProfileId": "SMCOL", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "スーパーマリオコレクション 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "収録4作を見分けて，コースの全体図・アイテムの棚・記録を2画面目に表示する", "minAppVersion": 1 } }

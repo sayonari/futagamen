@@ -1,0 +1,37 @@
+{
+ "id": "MILONGB",
+ "name": "ミロンの迷宮組曲",
+ "platform": "GB",
+ "gameIds": [
+  "F188C94C"
+ ],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0xC0A0" } },
+  { "id": "room", "type": "u8", "size": 1, "addresses": { "default": "0xDF8C" } },
+  { "id": "cx", "type": "u8", "size": 1, "addresses": { "default": "0xD487" } },
+  { "id": "cxh", "type": "u8", "size": 1, "addresses": { "default": "0xD488" } },
+  { "id": "cy", "type": "u8", "size": 1, "addresses": { "default": "0xD489" } },
+  { "id": "cyh", "type": "u8", "size": 1, "addresses": { "default": "0xD48A" } },
+  { "id": "px", "type": "u8", "size": 1, "addresses": { "default": "0xD493" } },
+  { "id": "py", "type": "u8", "size": 1, "addresses": { "default": "0xD494" } },
+  { "id": "hp", "type": "u8", "size": 1, "addresses": { "default": "0xDF91" } },
+  { "id": "max", "type": "u8", "size": 1, "addresses": { "default": "0xDF92" } },
+  { "id": "money", "type": "u8", "size": 1, "addresses": { "default": "0xDF8D" } },
+  { "id": "coins", "type": "u8", "size": 1, "addresses": { "default": "0xDF8E" } },
+  { "id": "key", "type": "u8", "size": 1, "addresses": { "default": "0xD736" } },
+  { "id": "boss", "type": "u8", "size": 1, "addresses": { "default": "0xD44F" } },
+  { "id": "bhp", "type": "u8", "size": 1, "addresses": { "default": "0xC824" } },
+  { "id": "shop", "type": "u8", "size": 1, "addresses": { "default": "0xFFF5" } },
+  { "id": "it0", "type": "u8", "size": 1, "addresses": { "default": "0xDF56" } },
+  { "id": "it1", "type": "u8", "size": 1, "addresses": { "default": "0xDF57" } },
+  { "id": "bee0", "type": "u8", "size": 1, "addresses": { "default": "0xDF83" } },
+  { "id": "bee1", "type": "u8", "size": 1, "addresses": { "default": "0xDF84" } },
+  { "id": "hon0", "type": "u8", "size": 1, "addresses": { "default": "0xDF86" } },
+  { "id": "hon1", "type": "u8", "size": 1, "addresses": { "default": "0xDF87" } },
+  { "id": "mus", "type": "u8", "size": 1, "addresses": { "default": "0xDF89" } },
+  { "id": "cry", "type": "u8", "size": 1, "addresses": { "default": "0xDF8A" } },
+  { "id": "keys", "type": "u8", "size": 1, "addresses": { "default": "0xDF8B" } },
+  { "id": "w", "type": "u8", "size": 1, "addresses": { "default": "0xD482" } },
+  { "id": "h", "type": "u8", "size": 1, "addresses": { "default": "0xD483" } }
+ ]
+}

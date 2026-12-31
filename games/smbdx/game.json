@@ -1,0 +1,29 @@
+{
+ "id": "smbdx",
+ "system": "gb",
+ "title": "スーパーマリオブラザーズDX",
+ "rom": "smbdx.gbc",
+ "crc": "866B1212",
+ "profileId": "SMBDX",
+ "themeId": "SmbDxDS",
+ "titleEn": "Super Mario Bros. Deluxe",
+ "kana": "すーぱーまりおぶらざーずでらっくす",
+ "kind": "act",
+ "writes": true,
+ "highlight": "コースの全体図に，ブロックの中身・かくしブロック・入れる土管．チャレンジでは赤コインとタマゴの場所まで",
+ "highlightEn": "The whole course with block contents, hidden blocks and usable pipes, plus red coins and eggs in Challenge",
+ "features": [
+  "コース全体の地図：いまの画面の先と上まで見える．取った物やこわしたブロックは，地図からも消える",
+  "キノコ・スター・1UP・ツル・コイン10枚のブロックと，見えないブロックに印．印は消すこともできる",
+  "チャレンジでは，赤コインとタマゴが あと何マス右か左か",
+  "たな：いまの力をしまって，好きな時に使う（キノコ・ファイアフラワー・スター）",
+  "チャレンジ32コースのメダル表．さわると最高得点と，めざす得点"
+ ],
+ "featuresEn": [
+  "A full course map that shows what lies ahead and above; taken items and broken blocks vanish from it",
+  "Marks on Mushroom, Star, 1-Up, vine and 10-coin blocks and on invisible blocks (you can switch them off)",
+  "In Challenge, how many blocks left or right the red coins and the egg are",
+  "A shelf: store your power-up and use it when you like (Mushroom, Fire Flower, Star)",
+  "A medal table for all 32 Challenge courses with best and goal scores"
+ ]
+}

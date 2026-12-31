@@ -1,0 +1,27 @@
+{
+ "id": "NINJAGB",
+ "name": "忍者龍剣伝GB",
+ "platform": "GB",
+ "gameIds": [
+  "D2BE3397"
+ ],
+ "dataPoints": [
+  { "id": "md", "type": "u8", "size": 1, "addresses": { "default": "0xC001" } },
+  { "id": "st", "type": "u8", "size": 1, "addresses": { "default": "0xC002" } },
+  { "id": "sec", "type": "u8", "size": 1, "addresses": { "default": "0xC070" } },
+  { "id": "hp", "type": "u8", "size": 1, "addresses": { "default": "0xC09B" } },
+  { "id": "nin", "type": "u8", "size": 1, "addresses": { "default": "0xC093" } },
+  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0xC09C" } },
+  { "id": "cont", "type": "u8", "size": 1, "addresses": { "default": "0xC09D" } },
+  { "id": "cx", "type": "u8", "size": 1, "addresses": { "default": "0xFFEC" } },
+  { "id": "cxf", "type": "u8", "size": 1, "addresses": { "default": "0xFFED" } },
+  { "id": "cy", "type": "u8", "size": 1, "addresses": { "default": "0xFFEE" } },
+  { "id": "cyf", "type": "u8", "size": 1, "addresses": { "default": "0xFFEF" } },
+  { "id": "px", "type": "u8", "size": 1, "addresses": { "default": "0xFFC8" } },
+  { "id": "pxf", "type": "u8", "size": 1, "addresses": { "default": "0xFFC9" } },
+  { "id": "py", "type": "u8", "size": 1, "addresses": { "default": "0xFFCA" } },
+  { "id": "bk", "type": "u8", "size": 1, "addresses": { "default": "0xC400" } },
+  { "id": "bhp", "type": "u8", "size": 1, "addresses": { "default": "0xC411" } },
+  { "id": "pause", "type": "u8", "size": 1, "addresses": { "default": "0xC790" } }
+ ]
+}

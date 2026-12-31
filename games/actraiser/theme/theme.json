@@ -1,0 +1,2 @@
+{ "id": "ActraiserDS", "type": "theme", "targetProfileId": "ACTRAISER", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "アクトレイザー 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "戦いの場面は全体図と敵・像・ボスの体力，町づくりの場面は町の全景と人口を2画面目に表示する", "minAppVersion": 1 } }

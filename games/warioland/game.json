@@ -1,0 +1,27 @@
+{
+ "id": "warioland",
+ "system": "gb",
+ "title": "スーパーマリオランド3 ワリオランド",
+ "rom": "warioland.gb",
+ "crc": "40BE3889",
+ "profileId": "WARIOLAND",
+ "themeId": "WarioLandDS",
+ "titleEn": "Wario Land: Super Mario Land 3",
+ "kana": "すーぱーまりおらんど3わりおらんど",
+ "kind": "act",
+ "writes": true,
+ "highlight": "全 40 コースの全体図．カギと宝の部屋，扉のつながりが分かる",
+ "highlightEn": "Maps of all 40 courses with keys, treasure rooms and linked doors",
+ "features": [
+  "コースの全体図．同じ番号の扉どうしがつながる．カギ，宝の部屋，ゴール，箱の中身も",
+  "15 の宝物の棚．まだの宝は影で見え，さわると場所が分かる",
+  "いまの力（ブル・ジェット・ドラゴン・ニンニク）をツボにしまって，好きな時に使える",
+  "40 コースのクリアの表"
+ ],
+ "featuresEn": [
+  "Whole-course maps with numbered door pairs, keys, treasure rooms, goals and box contents",
+  "A shelf for all 15 treasures; touch a shadow to see where it is",
+  "Store Bull, Jet, Dragon or Garlic power in a pot and use it any time",
+  "A clear chart for all 40 courses"
+ ]
+}

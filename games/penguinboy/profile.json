@@ -1,0 +1,19 @@
+{
+ "id": "PENGUINBOY",
+ "name": "Amazing Penguin (GB)",
+ "platform": "GB",
+ "gameIds": [
+  "54913227"
+ ],
+ "dataPoints": [
+  { "id": "lcd", "type": "u8", "size": 1, "addresses": { "default": "0xFF40" } },
+  { "id": "wy", "type": "u8", "size": 1, "addresses": { "default": "0xFF4A" } },
+  { "id": "map", "type": "bytes", "size": 512, "addresses": { "default": "0x1001800" } },
+  { "id": "hud", "type": "bytes", "size": 64, "addresses": { "default": "0x1001C00" } },
+  { "id": "rm", "type": "bytes", "size": 7, "addresses": { "default": "0x1001D45" } },
+  { "id": "dots", "type": "bytes", "size": 129, "addresses": { "default": "0xC52E" } },
+  { "id": "cnt", "type": "bytes", "size": 41, "addresses": { "default": "0xC68C" } },
+  { "id": "pan", "type": "bytes", "size": 60, "addresses": { "default": "0xC578" } },
+  { "id": "oam", "type": "bytes", "size": 160, "addresses": { "default": "0x3000000" } }
+ ]
+}

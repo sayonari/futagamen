@@ -1,0 +1,25 @@
+{
+ "id": "STARFOX",
+ "name": "Star Fox (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "41A60B3F"
+ ],
+ "dataPoints": [
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x7E16EE"}},
+  {"id": "bomb", "type": "u8", "size": 1, "addresses": {"default": "0x7E15AF"}},
+  {"id": "t0", "type": "u8", "size": 1, "addresses": {"default": "0x7E18A2"}},
+  {"id": "t1", "type": "u8", "size": 1, "addresses": {"default": "0x7E18A3"}},
+  {"id": "t2", "type": "u8", "size": 1, "addresses": {"default": "0x7E18A4"}},
+  {"id": "kills", "type": "u8", "size": 1, "addresses": {"default": "0x7E14DB"}},
+  {"id": "cleared", "type": "u8", "size": 1, "addresses": {"default": "0x7E16D8"}},
+  {"id": "route", "type": "u8", "size": 1, "addresses": {"default": "0x7E1FFF"}},
+  {"id": "main", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E1705"}},
+  {"id": "bank", "type": "u8", "size": 1, "addresses": {"default": "0x7E1707"}},
+  {"id": "boost", "type": "u8", "size": 1, "addresses": {"default": "0x40001BC"}},
+  {"id": "bmax", "type": "u16_le", "size": 2, "addresses": {"default": "0x400019A"}},
+  {"id": "bcur", "type": "u16_le", "size": 2, "addresses": {"default": "0x400019C"}},
+  {"id": "z", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0346"}},
+  {"id": "sh", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E033A"}}
+ ]
+}

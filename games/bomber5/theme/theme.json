@@ -1,0 +1,2 @@
+{ "id": "Bomber5DS", "type": "theme", "targetProfileId": "BOMBER5", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "スーパーボンバーマン5 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "火の届く範囲・かくれたアイテム（押した時だけ）・装備の控え・アイテム図鑑を2画面目に表示する", "minAppVersion": 1 } }

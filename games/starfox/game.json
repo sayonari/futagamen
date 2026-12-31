@@ -1,0 +1,31 @@
+{
+ "id": "starfox",
+ "system": "sfc",
+ "title": "スターフォックス",
+ "rom": "starfox.smc",
+ "crc": "41A60B3F",
+ "profileId": "STARFOX",
+ "themeId": "StarfoxDS",
+ "titleEn": "Star Fox",
+ "kana": "すたーふぉっくす",
+ "kind": "stg",
+ "writes": true,
+ "highlight": "本物の立体の形で映す 立体レーダー",
+ "highlightEn": "A hologram radar drawn with the real 3D models",
+ "features": [
+  "敵・建物・なかまを 本物の立体の形で映すレーダー",
+  "ボスの こわせる所ごとの体力",
+  "左右のつばさと なかまのシールド",
+  "ボスまでの道のりと，航路ごとの記録",
+  "会った敵を回して見る 立体図鑑",
+  "修理・ボム・手当て"
+ ],
+ "featuresEn": [
+  "Radar with the real 3D models of foes, buildings and allies",
+  "Health of each boss part",
+  "Wing damage and teammate shields",
+  "Distance to the boss and records for each route",
+  "A rotating 3D model gallery of foes you meet",
+  "Repairs, bombs and healing"
+ ]
+}

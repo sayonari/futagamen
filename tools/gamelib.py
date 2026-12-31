@@ -22,6 +22,10 @@ def game(gid):
 
 
 def rom_bytes(g):
+    # [multi]
+    if g.get("system", "fc") != "fc":
+        import retro; return retro.rom_bytes(g)
+    # [/multi]
     rom = open(g["rom_path"], "rb").read()
     crc = "%08X" % zlib.crc32(rom[16:])
     assert crc == g["crc"].upper(), "想定と違う ROM です（CRC32 %s，想定 %s）" % (crc, g["crc"])
@@ -74,6 +78,10 @@ def decode(pts, read):
 
 def read_all(nes, pts):
     """改造版コアの Nes から，本体 RAM・カートリッジ RAM・PPU をまたいで値の辞書を作る（下画面に渡すのと同じ形）"""
+    # [multi]
+    if getattr(nes, "sys", "fc") != "fc":
+        v = decode(pts, lambda a, n: nes.peek(a, n).tobytes()); v["_ext"] = 1; return v
+    # [/multi]
     v = decode(pts, lambda a, n: (nes.vpeek(a & 0x3FFF, n) if a & 0x10000 else nes.peek(a, n)).tobytes())
     v["_ext"] = 1
     return v
@@ -81,6 +89,11 @@ def read_all(nes, pts):
 
 def write_all(nes, writes):
     """下画面が出した書き込み [[番地, 値], …] をまとめてゲームに入れる"""
+    # [multi]
+    if getattr(nes, "sys", "fc") != "fc":
+        for a, x in writes: nes.poke(a, x)
+        return
+    # [/multi]
     for a, x in writes:
         if a & 0x10000: nes.vpoke(a & 0x3FFF, x)
         else: nes.wpoke(a, x)
