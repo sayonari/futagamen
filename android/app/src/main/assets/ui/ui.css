@@ -30,8 +30,13 @@ u{text-decoration:none}.tcy{text-combine-upright:all}.up{text-orientation:uprigh
 .sp .tx i{white-space:nowrap;overflow:hidden;margin-right:3px;font-weight:500}
 .sp .tx .w{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .sp.fv .tx{top:27px}
-.sp .ki{position:absolute;left:23px;bottom:11px}
-.sp .dot{position:absolute;left:30px;bottom:40px;width:10px;height:10px;border-radius:50%;background:currentColor}
+.sp .ki{position:absolute;left:24px;bottom:29px}.sp.wr .ki{left:15px}
+.sp .dot{position:absolute;left:43px;bottom:35px;width:10px;height:10px;border-radius:50%;background:currentColor}
+/* 機種の札：FC＝白，SFC＝墨，GB＝灰 */
+.sy{display:inline-block;font:700 14px/20px Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-align:center;background:var(--paper);color:var(--ink);min-width:44px;padding:0 6px}
+.sy.sfc{background:var(--ink);color:var(--paper)}.sy.gb{background:#A9B7BD}
+.sp .sy{position:absolute;left:5px;right:0;bottom:4px;padding:0;min-width:0}
+.sp.no .sy{left:7px;right:2px;box-shadow:0 -1px 0 var(--ground2)}
 .sp .ear{display:none;position:absolute;right:0;top:0;width:24px;height:24px;background:linear-gradient(45deg,var(--l) 50%,var(--e,var(--ground)) 50%)}
 .sp.fv .ear{display:block}
 .sp.no{background:var(--paper);color:var(--mute);box-shadow:inset 0 0 0 2px var(--c)}

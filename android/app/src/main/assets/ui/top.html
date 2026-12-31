@@ -70,7 +70,7 @@ function sheet(g,anim){
   var s=el('<section class="sheet'+(anim?' anim':'')+'" style="'+colorVars(g)+';--dt:'+dt+'"><canvas width="1200" height="720"></canvas>'+
    '<div class="back"><div class="v"><b style="font-size:'+a+'px">'+vert(p[0])+'</b>'+(p[1]?'<i style="font-size:'+b+'px">'+vert(p[1])+'</i>':'')+'</div>'+kindIcon(g._kind,44)+'</div>'+
    '<div class="pic'+(SET.aspect==='tv'?' tv':'')+'"><canvas width="512" height="480"></canvas><div class="crt"></div></div><dl class="stat">'+st+'</dl>'+
-   '<div class="note'+(many?' many':'')+'"><div class="in"><div class="kindt">'+T(g._kind)+(g.original?' / '+T('original'):g.guest?' / '+T('guest'):'')+'</div><h1>'+esc(g._hl||g._title)+'</h1>'+
+   '<div class="note'+(many?' many':'')+'"><div class="in"><div class="kindt">'+T(sysOf(g))+' / '+T(g._kind)+(g.original?' / '+T('original'):g.guest?' / '+T('guest'):'')+'</div><h1>'+esc(g._hl||g._title)+'</h1>'+
    (g._fe.length?'<h2>'+T(g.guest?'about':'can')+'</h2><ul>'+g._fe.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>':!g.theme?'<h2>'+T('noTheme')+'</h2>':'')+
    (g._pf.length?'<h2>'+T('can')+'</h2><ul>'+g._pf.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>':'')+
    (g._cv.length?'<div class="cant"><h2>'+T('cant')+'</h2><ul>'+g._cv.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul></div>':'')+

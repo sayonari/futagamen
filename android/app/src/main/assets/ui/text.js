@@ -6,7 +6,7 @@ tagline:['いつものゲームに，もう一枚．','One more sheet for the ga
 // 絞り込み
 f_all:['すべて','All'],f_recent:['さいきん','Recent'],f_fav:['おきにいり','Favorites'],f_touch:['タッチ操作','Touch'],f_original:['すぐ遊べる','Ready to play'],f_norom:['ROMがまだ','No ROM'],
 search:['さがす','Search'],sort:['ならべる','Sort'],settings:['設定','Settings'],
-s_kana:['五十音の順','By name'],s_recent:['さいきん遊んだ順','Recently played'],s_played:['長く遊んだ順','Most played'],s_kind:['種類ごと','By kind'],
+s_kana:['五十音の順','By name'],s_recent:['さいきん遊んだ順','Recently played'],s_played:['長く遊んだ順','Most played'],s_kind:['種類ごと','By kind'],s_sys:['機種ごと','By system'],
 // 種類
 act:['アクション','Action'],stg:['シューティング','Shooter'],puz:['パズル','Puzzle'],rpg:['ロールプレイング','Role-playing'],adv:['アドベンチャー','Adventure'],spo:['スポーツ','Sports'],fgt:['格闘','Fighting'],etc:['そのほか','Other'],
 act_:['アク','ACT'],stg_:['撃つ','STG'],puz_:['解く','PUZ'],rpg_:['旅','RPG'],adv_:['読む','ADV'],spo_:['競う','SPT'],fgt_:['闘う','FGT'],etc_:['他','ETC'],
@@ -33,7 +33,7 @@ showAll:['すべてを見る','Show all'],
 searchHint:['題名を，かなで入れてください','Type part of a title'],found:['{n}本','{n} found'],none:['見つかりません','No match'],del:['1字けす','Delete'],clear:['全部けす','Clear'],toAbc:['ABC 123','ABC 123'],toKana:['かな','かな'],
 // ROM の案内
 romT:['自分の ROM を入れる','Add your own ROM'],romFor:['「{t}」の ROM が見つかっていません','The ROM for “{t}” was not found'],
-sfc:['スーパーファミコン','Super Famicom / SNES'],gb:['ゲームボーイ','Game Boy'],
+nes:['ファミコン','Famicom / NES'],sfc:['スーパーファミコン','Super Famicom / SNES'],gb:['ゲームボーイ','Game Boy'],
 rom1:['自分で持っているソフトから ROM ファイルを用意する','Prepare a ROM file from a cartridge you own'],rom1s:['拡張子は .nes（スーパーファミコンは .sfc .smc，ゲームボーイは .gb .gbc）です．このアプリに ROM は入っていません．','The file ends in .nes (.sfc or .smc for Super Famicom, .gb or .gbc for Game Boy). No ROMs are included. Dedicated screens are matched to Japanese and many US versions.'],
 rom2:['端末か SD カードのフォルダに入れる','Copy it to a folder on the device or SD card'],rom2s:['フォルダはどこでもかまいません．ファイル名もそのままで使えます．','Any folder will do, and any file name is fine.'],
 rom3:['そのフォルダを，このアプリで選ぶ','Choose that folder in this app'],rom3s:['中身を調べて，対応するゲームを自動で見分けます．','The app checks the files and recognizes supported games.'],

@@ -171,6 +171,9 @@ static std::mutex g_audioM;
 static std::atomic<bool> g_audioOn{false};
 static double g_rate = 48000, g_fps = 60.0988;
 static std::atomic<int> g_underrun{0};
+static std::atomic<int> g_need{0};               // 鳴らし始めるまでに，ためておく量
+static std::atomic<uint32_t> g_heard{0}, g_silent{0}; static std::atomic<int> g_peak{0};      // 試験用：鳴らした量，ためるのを待って黙っていた量，いちばん大きな音
+static bool g_primed = false;                    // ためおわって，鳴らしている（音の係だけが触る．開く前は g_audioM の中）
 static std::atomic<int> g_vol{256};
 static int16_t g_lastL = 0, g_lastR = 0;
 
@@ -187,8 +190,11 @@ static aaudio_data_callback_result_t audio_cb(AAudioStream*, void*, void* out, i
     int16_t* o = (int16_t*)out;
     uint32_t r = g_rd.load(std::memory_order_relaxed), w = g_wr.load(std::memory_order_acquire);
     int i = 0;
-    for (; i < n && r != w; i++, r++) { g_lastL = o[i * 2] = g_ring[(r & (RING - 1)) * 2]; g_lastR = o[i * 2 + 1] = g_ring[(r & (RING - 1)) * 2 + 1]; }
-    if (i < n && !g_paused) g_underrun++;
+    // 空のまま鳴らし始めると，目標までたまるのに数秒かかり，その間ずっと切れやすい．始めと切れたあとは，ためてから鳴らす
+    if (!g_primed && (int)(w - r) >= g_need) g_primed = true;
+    for (; g_primed && i < n && r != w; i++, r++) { g_lastL = o[i * 2] = g_ring[(r & (RING - 1)) * 2]; g_lastR = o[i * 2 + 1] = g_ring[(r & (RING - 1)) * 2 + 1]; }
+    { int pk = 0; for (int k = 0; k < i * 2; k++) pk = std::max(pk, std::abs((int)o[k])); if (pk > g_peak) g_peak = pk; g_heard += i; if (!g_paused) g_silent += n - i; }
+    if (i < n && g_primed) { g_primed = false; if (!g_paused && !g_fast && !g_mute) g_underrun++; }
     for (; i < n; i++) { g_lastL = g_lastL * 63 / 64; g_lastR = g_lastR * 63 / 64; o[i * 2] = g_lastL; o[i * 2 + 1] = g_lastR; }   // 足りないときはプツッと鳴らないよう静かに 0 へ
     g_rd.store(r, std::memory_order_release);
     return AAUDIO_CALLBACK_RESULT_CONTINUE;
@@ -198,7 +204,7 @@ static void audio_err(AAudioStream*, void*, aaudio_result_t) { g_audioLost = tru
 static void audio_close_locked() { g_audioOn = false; if (g_audio) { AAudioStream_requestStop(g_audio); AAudioStream_close(g_audio); g_audio = nullptr; } }
 static void audio_close() { std::lock_guard<std::mutex> l(g_audioM); audio_close_locked(); }
 static void audio_open() {
-    std::lock_guard<std::mutex> l(g_audioM); audio_close_locked(); g_audioLost = false; g_rd = 0; g_wr = 0;
+    std::lock_guard<std::mutex> l(g_audioM); audio_close_locked(); g_audioLost = false; g_rd = 0; g_wr = 0; g_primed = false; g_need = (int)(g_rate * 0.04);
     AAudioStreamBuilder* b;
     if (AAudio_createStreamBuilder(&b) != AAUDIO_OK) return;
     AAudioStreamBuilder_setFormat(b, AAUDIO_FORMAT_PCM_I16);
@@ -385,6 +391,7 @@ J(void, unload)(JNIEnv*, jclass) {
 }
 J(jint, frames)(JNIEnv*, jclass) { return (jint)g_frames.load(); }
 J(jint, underruns)(JNIEnv*, jclass) { return g_underrun.load(); }
+J(jintArray, sound)(JNIEnv* e, jclass) { jint v[3] = {(jint)g_heard.load(), (jint)g_silent.load(), g_peak.exchange(0)}; jintArray a = e->NewIntArray(3); e->SetIntArrayRegion(a, 0, 3, v); return a; }
 J(jint, busyUs)(JNIEnv*, jclass) { return g_busyUs.load(); }
 J(jint, drawn)(JNIEnv*, jclass) { return (jint)g_drawn.load(); }
 // [番地, 長さ, 番地, 長さ, …] をまとめて同じコマの値で読む．番地に 0x10000 を足すと PPU 側

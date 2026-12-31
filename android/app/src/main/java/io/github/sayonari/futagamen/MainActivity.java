@@ -170,7 +170,7 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
         });
     }
     private void begin(Library.Game g) {
-        builder.enable(false); cur = g; mode = PLAY; clearInput(); lib.sp.edit().putLong("last." + g.id, System.currentTimeMillis()).apply(); playStart = lastSave = SystemClock.elapsedRealtime();
+        builder.enable(false); cur = g; mode = PLAY; clearInput(); lib.sp.edit().putLong("last." + g.id, System.currentTimeMillis()).apply(); lastSave = SystemClock.elapsedRealtime(); playStart = 0; clock(resumed);
         openPanel(); show(); game.requestLayout(); volume(); if (resumed) Core.setPaused(false); ui.removeCallbacks(shot); ui.postDelayed(shot, 12000);
     }
     private boolean ja() { String l = set("lang", "auto"); return l.equals("auto") ? Locale.getDefault().getLanguage().equals("ja") : l.equals("ja"); }
@@ -195,10 +195,16 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
         if (!lib.ready(cur)) { String mf = new File(lib.stateDir(cur), "automap.bin").getPath(); io.execute(() -> Core.automapOn(mf)); }      // 専用の下画面が無いゲームは，歩いた所を地図にする
         ranges = r; first = true; sentFrame = -1; newPanel(panel.getContext()); panel.go(lib.ready(cur) ? "t/" + cur.id + "/index.html" : "ui/any.html?id=" + cur.id + ("none".equals(cur.info.optString("map")) ? "&map=none" : ""));
     }
+    /** 遊んだ時間を数える．ゲームが動いている間だけ（「ひとやすみ」や画面を消している間は入れない）．playStart の 0 は止まっている印 */
+    private void clock(boolean run) {
+        long now = SystemClock.elapsedRealtime(), s = playStart == 0 ? 0 : (now - playStart) / 1000;
+        if (cur != null && s > 0) lib.sp.edit().putLong("played." + cur.id, lib.sp.getLong("played." + cur.id, 0) + s).apply();
+        playStart = !run ? 0 : playStart == 0 ? now : playStart + s * 1000;
+    }
     /** 状態（続き用）と電池保存．止めてから呼ぶ．読み出しも書き込みも裏の係が順番どおりに行う（直前の「読みこみ」と前後しないように） */
     private Future<?> autosave() {
         Library.Game g = cur; if (g == null) return null;
-        long now = SystemClock.elapsedRealtime(); lib.sp.edit().putLong("played." + g.id, lib.sp.getLong("played." + g.id, 0) + (now - playStart) / 1000).apply(); playStart = lastSave = now;
+        clock(false); lastSave = SystemClock.elapsedRealtime();
         return io.submit(() -> {
             byte[] s = Core.saveState(); int[] px = Core.frame(); boolean ok = saveAll();
             if (s != null && lib.putState(g, 0, s)) lib.putShot(new File(lib.stateDir(g), "s0.png"), px); else ok = false;
@@ -214,14 +220,14 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
 
     private void refreshList() { listCache = lib.listJson(); }
     private void pauseMenu(boolean open) {
-        if (cur == null) return; mode = open ? PAUSE : PLAY; Core.setPaused(open || !resumed); clearInput();
+        if (cur == null) return; mode = open ? PAUSE : PLAY; Core.setPaused(open || !resumed); clock(!open && resumed); clearInput();
         if (open) { menuWeb.go("ui/pause.html"); } show();
     }
     private void quit() { stop(); mode = MENU; menuWeb.go("ui/menu.html"); show(); builder.enable(resumed); }
     private void back() { if (mode == PLAY) pauseMenu(true); else if (mode == PAUSE) pauseMenu(false); else toMenu("key", "\"back\""); }
 
     @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) hideBars(getWindow()); }
-    @Override protected void onResume() { super.onResume(); resumed = true; hideBars(getWindow()); if (mode == MENU) builder.enable(true); if (mode == PLAY) { playStart = SystemClock.elapsedRealtime(); Core.setPaused(false); } }
+    @Override protected void onResume() { super.onResume(); resumed = true; hideBars(getWindow()); if (mode == MENU) builder.enable(true); if (mode == PLAY) { clock(true); Core.setPaused(false); } }
     @Override protected void onPause() { resumed = false; builder.enable(false); clearInput(); if (cur != null) { Core.setPaused(true); Future<?> f = autosave(); if (f != null) try { f.get(1500, TimeUnit.MILLISECONDS); } catch (Exception ignored) {} } super.onPause(); }      // ここを過ぎると，いつ終わらされてもおかしくないので少しだけ待つ
     @Override protected void onDestroy() { dead = true; dm.unregisterDisplayListener(this); im.unregisterInputDeviceListener(pads); ui.removeCallbacksAndMessages(null); if (pres != null) { pres.setOnDismissListener(null); pres.dismiss(); }
         if (cur != null) { Core.setPaused(true); cur = null; session++; io.execute(Core::unload); } for (Web w : new Web[]{topWeb, menuWeb, panel}) if (w != null) { if (w.getParent() != null) ((ViewGroup) w.getParent()).removeView(w); w.destroy(); } super.onDestroy(); }
@@ -359,7 +365,7 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
             case "pad": Core.press(session, Integer.parseInt(a[1]), Integer.parseInt(a[2])); break;
             case "roms": io.execute(() -> { lib.scanDir(getExternalFilesDir("roms")); ui.post(() -> { lib.reload(); refreshList(); toMenu("list", "{}"); builder.enable(mode == MENU && resumed); }); }); break;
             case "menu": back(); break; case "quit": if (cur != null) quit(); break; case "js": panel.js(c.substring(3)); break;
-            case "state": Log.i("futagamen", "STATE mode=" + mode + " id=" + (cur == null ? "-" : cur.id) + " frames=" + Core.frames() + " drawn=" + Core.drawn() + " busyUs=" + Core.busyUs() + " mapUs=" + Core.automapUs() + " t=" + SystemClock.elapsedRealtime() + " underruns=" + Core.underruns() + " displays=" + dm.getDisplays().length + " panel=" + panel.getWidth() + "x" + panel.getHeight() + " game=" + game.getWidth() + "x" + game.getHeight()); break;
+            case "state": Log.i("futagamen", "STATE mode=" + mode + " id=" + (cur == null ? "-" : cur.id) + " frames=" + Core.frames() + " drawn=" + Core.drawn() + " busyUs=" + Core.busyUs() + " mapUs=" + Core.automapUs() + " t=" + SystemClock.elapsedRealtime() + " underruns=" + Core.underruns() + " sound=" + java.util.Arrays.toString(Core.sound()).replace(" ", "") + " displays=" + dm.getDisplays().length + " panel=" + panel.getWidth() + "x" + panel.getHeight() + " game=" + game.getWidth() + "x" + game.getHeight()); break;
         }
     }
 }

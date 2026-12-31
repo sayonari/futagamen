@@ -16,7 +16,7 @@ final class Core {
     static native void setVolume(int percent);
     static native void reset();
     static native int frames();
-    static native int underruns();
+    static native int underruns(); static native int[] sound();
     static native int busyUs();
     static native int drawn();
     static native byte[] peek(int[] ranges);

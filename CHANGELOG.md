@@ -1,5 +1,12 @@
 # Changelog / 変更履歴
 
+## 0.4.1 (2027-01-01)
+
+- **A label on every spine shows its system:** FC (NES), SFC (SNES) or GB. The Android app can also sort the shelf by system. The browser version and the website catalog have the labels, too. / **棚の背に，機種の札（FC・SFC・GB）を付けました．** Android 版は「ならべる」で機種ごとにも並べられます．ブラウザ版の棚と，ホームページの図鑑にも付けました．
+- Android: the app name on the home screen was a test name, “フタガメン SFC/GB Lab”, in 0.4.0. It is “Futagamen” again. / Android 版：0.4.0 では，ホーム画面のアプリ名が試験用の「フタガメン SFC/GB Lab」になっていました．「フタガメン」に戻しました．
+- Android: the sound could break up for a few seconds after starting or resuming a game. Fixed. / Android 版：ゲームを始めた直後や，再開した直後の数秒間，音が短く途切れることがあったのを直しました．
+- Android: time spent paused was counted as play time. Fixed (time already counted is left as it is). / Android 版：「ひとやすみ」の間も遊んだ時間に入っていたのを直しました（これまでの時間は，そのまま残ります）．
+
 ## 0.4.0 (2026-12-31)
 
 - **Super Famicom / SNES and Game Boy / Game Boy Color!** Futagamen is no longer Famicom only. 91 games have their own lower screen: 38 for Super Famicom (*Super Mario World*, *Yoshi's Island*, *Super Donkey Kong 1–3*, *Chrono Trigger*, *Star Fox*, *Street Fighter II* and more) and 53 for Game Boy (*Pokémon Red* to *Crystal*, *Kirby's Dream Land*, *Mega Man World 1–5*, *Super Mario Land* and more). Other games on these systems run with a simple common screen. All were matched to the Japanese versions. / **スーパーファミコンと，ゲームボーイ・ゲームボーイカラーに対応！** 専用の下画面があるゲームは，スーパーファミコン 38 本（『スーパーマリオワールド』『ヨッシーアイランド』『スーパードンキーコング』1〜3，『クロノ・トリガー』『スターフォックス』『ストリートファイターII』ほか），ゲームボーイ 53 本（『ポケットモンスター』赤〜クリスタル，『星のカービィ』『ロックマンワールド』1〜5，『スーパーマリオランド』ほか）の，合わせて 91 本です．そのほかのゲームも，かんたんな共通の下画面で動きます．専用の下画面は，日本版のゲームに合わせてあります．

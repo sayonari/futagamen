@@ -93,15 +93,19 @@ var KIND={act:'<path d="M4 3v18l9-9z"/><path d="M11 3v18l9-9z" opacity=".55"/>',
 puz:'<path d="M3 3h9v9H3zM12 12h9v9h-9z"/><path d="M3 12h9v9z" opacity=".55"/><path d="M12 3h9v9z" opacity=".55"/>',rpg:'<path d="M12 2 4 7v7l8 8z"/><path d="m12 2 8 5v7l-8 8z" opacity=".55"/>',
 adv:'<path d="M2 5l10 3v13L2 18z"/><path d="M22 5 12 8v13l10-3z" opacity=".55"/>',spo:'<path d="M4 2h3v20H4z"/><path d="M8 3h13l-6 5z"/><path d="M8 13h13l-6-5z" opacity=".55"/><path d="M8 3v10l7-5z" opacity=".8"/>',
 fgt:'<path d="M2 4v16l9-8z"/><path d="M22 4v16l-9-8z" opacity=".55"/>',etc:'<path d="M3 3h18L3 21z"/><path d="M21 3v18H3z" opacity=".55"/>'};
+/* 機種の札：背のいちばん下に貼る */
+var SYSTAG={nes:['FC','NES'],sfc:['SFC','SNES'],gb:['GB','GB']};
+function sysOf(g){return SYSTAG[g.sys]?g.sys:'nes'}
+function sysTag(g){var s=sysOf(g);return '<span class="sy '+s+'">'+SYSTAG[s][en()?1:0]+'</span>'}
 function kindIcon(k,s){return '<svg class="ki" viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="currentColor">'+(KIND[k]||KIND.etc)+'</svg>'}
 
 /* 背（棚の一本） */
-function spineInner(g,h){var p=g._p,H=h-62,two=p[1]!=='',a,b='';
-  if(g.fav)H-=14;if(g.writes)H-=9;a=vfit(p[0],H,!CJK.test(p[0])?25:two?25:31,two?13:15);var w='';
+function spineInner(g,h){var p=g._p,H=h-70,two=p[1]!=='',a,b='';
+  if(g.fav)H-=14;a=vfit(p[0],H,!CJK.test(p[0])?25:two?25:31,two?13:15);var w='';
   if(two){var s=vfit(p[1],H,16,14);var sw=vlen(p[1])*s>H;if(sw)a=Math.min(a,22);b='<i'+(sw?' class="w"':'')+' style="font-size:'+s+'px">'+vert(p[1])+'</i>'}
   else if(vlen(p[0])*a>H-2){a=CJK.test(p[0])?20:18;w=' class="w"'} // 長い1本ものは2行に折る
-  return '<div class="tx" style="height:'+H+'px"><b'+w+' style="font-size:'+a+'px">'+vert(p[0])+'</b>'+b+'</div>'+(g.writes?'<span class="dot"></span>':'')+kindIcon(g._kind,24)+'<span class="ear"></span>'}
-function spineClass(g){return 'sp'+(g.hasRom?'':' no')+(g.fav?' fv':'')}
+  return '<div class="tx" style="height:'+H+'px"><b'+w+' style="font-size:'+a+'px">'+vert(p[0])+'</b>'+b+'</div>'+(g.writes?'<span class="dot"></span>':'')+kindIcon(g._kind,22)+sysTag(g)+'<span class="ear"></span>'}
+function spineClass(g){return 'sp'+(g.hasRom?'':' no')+(g.fav?' fv':'')+(g.writes?' wr':'')}
 
 /* ---- id から作る折り紙の模様．tone：'art'（絵の代わり）／'bg'（背景の地） ---- */
 function art(cv,g,tone){var x=cv.getContext('2d'),W=cv.width,H=cv.height,k=g._c,r=fnv(g.id+'/fold'),
