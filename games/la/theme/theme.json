@@ -1,0 +1,2 @@
+{ "id": "LaDS", "type": "theme", "targetProfileId": "LAGB", "targetConsole": "GB", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "夢をみる島 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "島の地図・迷宮・道具の持ちかえ・わらしべ・ヒントを2画面目に表示する", "minAppVersion": 1 } }

@@ -4,9 +4,5 @@
  "rom": "ninjaryu1.nes",
  "crc": "D7CB398F",
  "profileId": "NINJARYU1",
- "themeId": "NinjaRyu1DS",
- "steps": [
-  "capture_items.py"
- ],
- "frames": 14680
+ "themeId": "NinjaRyu1DS"
 }

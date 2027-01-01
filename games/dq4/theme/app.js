@@ -216,19 +216,22 @@
   var KN = { "しろ": "castle", "まち": "town", "とう": "tower", "どうくつ": "cave", "ほこら": "hokora" }, MY = 42;
   function lead(V) { var a = DS.ext && playing(V) ? party(V) : []; return a.length && !a[0].guest ? "p" + a[0].id : "none"; }
   // 伏せている名前の組（作り置きの絵の名前に足す）
-  function lore() { var k = UT.spoil() ? "h" : ""; if (k) D.places.forEach(function (p) { k += UT.hides("m" + p.m) ? 0 : 1; }); return k; }
-  function kindAt(m) { return (D.places.filter(function (p) { return p.m === m; })[0] || {}).k; }
+  function lore() { var k = UT.spoil() ? "h" : ""; if (k) PL.forEach(function (p) { k += UT.hides("m" + p.m) ? 0 : 1; }); return k; }
+  // 別の世界（$65＝1 ゴットサイドの島，3 地底）．PL は いま見せている世界の場所
+  var OW = D.other || {}, PL = D.places, ONAME = {}, WK = ""; Object.keys(OW).forEach(function (w) { var a = new Uint8Array(4096), b = "", i; try { b = atob(OW[w].ids); } catch (e) {} for (i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); OW[w].a = a; OW[w].pl.forEach(function (p) { ONAME[p.m] = p.s; }); });
+  function allPlaces() { return Object.keys(OW).reduce(function (a, w) { return a.concat(OW[w].pl); }, D.places); }
+  function kindAt(m) { return (allPlaces().filter(function (p) { return p.m === m; })[0] || {}).k; }
   function deep(m) { var k = kindAt(m); return !MAPN[m] && k !== "しろ" && k !== "まち" && k !== "ほこら"; }
   function atlas(im, key, w, sk, fn) {
-    return K.tex("atlas" + key + sk + lore(), w, w, function (g) {
+    return K.tex("atlas" + WK + key + sk + lore(), w, w, function (g) {
       var o = DS.g; if (im && im.width) g.drawImage(im, 0, 0, w, w); if (TINT[sk]) { g.globalCompositeOperation = "multiply"; g.fillStyle = TINT[sk]; g.fillRect(0, 0, w, w); g.globalCompositeOperation = "source-over"; }
       DS.g = g; try { fn(g); } finally { DS.g = o; }
     });
   }
   function tinted(sk, fn) { var c = [C.label, C.halo]; if (sk === "night") { C.label = "#fff6cc"; C.halo = "rgba(10,16,52,.92)"; } try { return fn(); } finally { C.label = c[0]; C.halo = c[1]; } }
   function icons(u, sk, big) {
-    var g = DS.g, list = [], done = {}; D.places.forEach(function (p) {
-      var n = KN[p.k], hid = UT.hides("m" + p.m), nm = hid ? "" : MAPN[p.m] || "", key = p.x + "," + p.y; if (!n && !MAPN[p.m] || done[key]) return; done[key] = 1; var cs = n === "castle", x = (p.x + (cs ? 1 : 0.5)) * u, y = (p.y + (cs ? 0 : 0.5)) * u, z = K.size(n || "town"), s = (big ? cs ? 14 : 12 : cs ? 9.6 : 7.6) / Math.max(1, z[0], z[1]);
+    var g = DS.g, list = [], done = {}; PL.forEach(function (p) {
+      var n = KN[p.k], hid = UT.hides("m" + p.m), nm = hid ? "" : MAPN[p.m] || p.s || "", key = p.x + "," + p.y; if (!n && !MAPN[p.m] || done[key]) return; done[key] = 1; var cs = n === "castle", x = (p.x + (cs ? 1 : 0.5)) * u, y = (p.y + (cs ? 0 : 0.5)) * u, z = K.size(n || "town"), s = (big ? cs ? 14 : 12 : cs ? 9.6 : 7.6) / Math.max(1, z[0], z[1]);
       if (sk === "night" && (n === "town" || cs)) { var r = big ? 15 : 10; g.fillStyle = K.rad(g, x, y, 1, r, ["rgba(255,214,110,.95)", "rgba(255,170,60,0)"]); g.fillRect(x - r, y - r, r * 2, r * 2); }
       K.sticker(n || "town", x, y, s, { edge: big ? 1.3 : 1, color: sk === "night" ? "#0c1238" : "#3c1c08", flat: true }); list.push({ x: x, y: y, s: nm || (big && !hid ? p.k : ""), dup: !nm, r: big ? 6.5 : 4.6, must: !!nm && (cs || n === "town"), z: big ? nm ? 10 : 8 : 8.4 });
     }); return list;
@@ -264,13 +267,33 @@
     var g = DS.g; g.fillStyle = K.grad(g, 0, 0, 0, 42, [C.cover, C.cover2]); g.fillRect(0, 0, W, 42); g.fillStyle = C.gold; g.fillRect(0, 41, W, 0.9); K.card(4, 3, 312, 34, { c: C.paper, c2: C.paper2, r: 4, key: "hd" + C.key }); if (!loc) { B.serif("‥‥", 14, 12, 14, C.sub, "left", 60); return; }
     skyBox(V, 262, 5, 50, 30); if (phase >= 0) B.serif(PHASE_N[phase], 256, 13, 13, C.ink, "right", 60); B.serif(loc === "world" ? "せかいちず" : MAPN[V.map] || "まち・どうくつ など", 12, 8, 13, C.red, "left", 130); K.fitx("よこ", 12, 24, 9, C.sub, "left", 20); K.num(loc === "world" ? V.wx : sgn(V.px), 56, 24, 1, C.ink, { al: "right" }); K.fitx("たて", 66, 24, 9, C.sub, "left", 20); K.num(loc === "world" ? V.wy : sgn(V.py), 110, 24, 1, C.ink, { al: "right" });
   }
-  // 別の世界（$65≠0：地底，天空への道など，地上とは別の世界地図）：絵は撮っていないので，地上の地図に重ねずに位置だけを出す
+  // 別の世界（$65≠0）：地上とは別の地図．1 と 3 は本物の地図，ほか（地図が無い番号）は位置だけを出す
   function drawOther(V) {
-    var g = DS.g, x = 214, w = 102, a = DS.ext && playing(V) ? walkers(V) : []; B.cover(); B.frame(6, 6, 200, 200);
-    K.put("other", 6, 6, 200, 200, function (g) { g.fillStyle = K.rad(g, 100, 100, 20, 150, ["#2c3c5c", "#101830"]); g.fillRect(0, 0, 200, 200); });
-    B.serif("別の世界", 106, 60, 18, "#ffe9b0", "center", 180); K.fitx("ここは 地上の地図には のっていません", 106, 92, 10.5, "#dfe6f4", "center", 180); K.fitx("いまの位置　よこ " + V.wx + "　たて " + V.wy, 106, 112, 11, "#ffd860", "center", 180, true);
-    B.page(x, 3, w, 206, "side", 11); if (a.length) B.column(a, x + 6, 10, w - 12, 31.5); if (DS.ext && playing(V)) { B.rule(x + 6, 178, w - 12); K.num("G", x + 7, 180.6, 1, C.sub); K.num(gold(V), x + w - 7, 180.6, 1, "#8a6000", { al: "right" }); }
-    if (loc !== "world" && showWorld) B.plate("here", x + 6, 191, w - 12, 15.4, "いまの 場所へ");
+    var g = DS.g, x = 214, w = 102, a = DS.ext && playing(V) ? walkers(V) : [], O = OW[V.wld], im = DS.img["other" + V.wld], up = V.wld === 1, sk = up ? sky() : "day", name = up ? "ゴットサイドの島" : O ? "地底の世界" : "別の世界", away = loc !== "world", px = V.wx, py = V.wy, mh = 195 - MY, i;
+    if (O && zoom !== 2) {
+      PL = O.pl; WK = "o" + V.wld; try {
+        if (zoom === 1) {
+          var s = 1000 / 3, u = s / 64, tx = tinted(sk, function () { return atlas(im, "l", s, sk, function () { B.labels(icons(u, sk, true), 0, 0, s, s); }); }), ox = Math.round(Math.max(0, Math.min(s - W, (px + 0.5) * u - W / 2)) * 3) / 3, oy = Math.round(Math.max(0, Math.min(s - mh, (py + 0.5) * u - mh / 2)) * 3) / 3;
+          B.box(0, MY, W, mh, function () { g.drawImage(tx, -ox, MY - oy, s, s); B.hero((px + 0.5) * u - ox, MY + (py + 0.5) * u - oy, 1, lead(V)); });
+        } else {
+          var x0 = 152 - px * 16, y0 = MY + 72 - py * 16, tl = DS.img.tiles; B.box(0, MY, W, mh, function () {
+            for (var y = py - 5; y <= py + 6; y++) for (var q = px - 10; q <= px + 11; q++) { var id = y < 0 || y > 63 || up && (q < 0 || q > 63) ? O.a[0] : O.a[y * 64 + (q & 63)]; if (id === 255) { g.fillStyle = "#000"; g.fillRect(x0 + q * 16, y0 + y * 16, 16, 16); } else if (tl && tl.naturalWidth) g.drawImage(tl, (id & 15) * 16, (id >> 4) * 16, 16, 16, x0 + q * 16, y0 + y * 16, 16, 16); }
+            if (TINT[sk]) { g.globalCompositeOperation = "multiply"; g.fillStyle = TINT[sk]; g.fillRect(0, MY, W, mh); g.globalCompositeOperation = "source-over"; }
+            var done = {}; O.pl.forEach(function (p) { if (UT.hides("m" + p.m) || done[p.m]) return; done[p.m] = 1; var qx = x0 + p.x * 16, qy = y0 + p.y * 16; if (qx < -40 || qx > W + 8 || qy < MY - 20 || qy + 31 > 195) return; B.sign(p.s || p.k, qx + 8, qy + 17, 10); });
+            B.hero(x0 + px * 16 + 8, y0 + py * 16 + 13, 1.333, lead(V));
+          });
+        }
+      } finally { PL = D.places; WK = ""; }
+      DS.hit("zoom", 0, MY, W, mh); foot(name, (away ? [["here", "いまの 場所へ", 84]] : []).concat([["zoom", zoom === 1 ? "ちかくを 見る" : "せかいを 見る", 88]])); strip(V); return;
+    }
+    B.cover(); B.frame(6, 6, 200, 200);
+    if (O) { PL = O.pl; WK = "o" + V.wld; try { g.drawImage(tinted(sk, function () { return atlas(im, "s", 200, sk, function () { B.labels(icons(200 / 64, sk, true), 0, 0, 200, 200); }); }), 6, 6, 200, 200); } finally { PL = D.places; WK = ""; } if (px < 64 && py < 64) B.hero(6 + (px + 0.5) * 200 / 64, 6 + (py + 0.5) * 200 / 64, 1, lead(V)); DS.hit("zoom", 6, 6, 200, 200); }
+    else {
+      K.put("other", 6, 6, 200, 200, function (g) { g.fillStyle = K.rad(g, 100, 100, 20, 150, ["#2c3c5c", "#101830"]); g.fillRect(0, 0, 200, 200); });
+      B.serif("別の世界", 106, 60, 18, "#ffe9b0", "center", 180); K.fitx("ここは 地上の地図には のっていません", 106, 92, 10.5, "#dfe6f4", "center", 180); K.fitx("いまの位置　よこ " + V.wx + "　たて " + V.wy, 106, 112, 11, "#ffd860", "center", 180, true);
+    }
+    B.page(x, 3, w, 206, "side", 11); B.serif(name, x + w / 2, 8, 12, C.red, "center", w - 10); if (a.length) B.column(a, x + 6, 28, w - 12, 31.5); if (DS.ext && playing(V)) { B.rule(x + 6, 178, w - 12); K.num("G", x + 7, 180.6, 1, C.sub); K.num(gold(V), x + w - 7, 180.6, 1, "#8a6000", { al: "right" }); }
+    if (away && showWorld) B.plate("here", x + 6, 191, w - 12, 15.4, "いまの 場所へ"); else if (O) B.plate("zoom", x + 6, 191, w - 12, 15.4, "ひろげて 見る");
   }
   function drawWorld(V) {
     if (V.wld) { drawOther(V); return; }
@@ -300,7 +323,7 @@
   }
   // 町・洞窟の中（ext）：本物の地図．タッチで ちかく（1 マス 16 画素）⇔ ぜんたい
   var inZoom = +(DS.q.get("in") || 0);
-  function placeName(V) { return MAPN[V.map] || (D.places.filter(function (p) { return p.m === V.map; })[0] || {}).k || "この場所の地図"; }
+  function placeName(V) { return MAPN[V.map] || ONAME[V.map] || kindAt(V.map) || "この場所の地図"; }
   function drawInside(V) {
     var g = DS.g, L = Live.get(), mh = 195 - MY, px = sgn(V.px), py = sgn(V.py); B.cover();
     if (UT.spoil() && deep(V.map)) UT.lid(30, MY + 10, 260, 134, "この 地図は ふせてあります"); else if (L) {
@@ -420,7 +443,7 @@
 
   DS.dbg = function () { return { loc: loc, battle: battle, save: save, phase: phase, party: DS.ext && DS.V.chars ? everyone(DS.V) : null, live: Live.get() ? [Live.get().w, Live.get().h] : null }; };
   DS.start({
-    assets: { font: "assets/font.png", tiles: "assets/tiles.png", atlas: "assets/atlas.png", atlasL: "assets/atlas_l.png", art: "assets/art.png" },
+    assets: { font: "assets/font.png", tiles: "assets/tiles.png", atlas: "assets/atlas.png", atlasL: "assets/atlas_l.png", other1: "assets/atlas_o1.png", other3: "assets/atlas_o3.png", art: "assets/art.png" },
     font: { rows: ROWS,
             daku: "above", dakuIdx: 0x6A, handakuIdx: 0x69,
             alias: { "リ": "り", "ヘ": "へ", "ウ": "う", "?": "？", "!": "！", ":": "：", "　": " ", "…": "‥", ".": "．" } },

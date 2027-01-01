@@ -1,16 +1,12 @@
-"""忍者龍剣伝の素材：フォント（数字・英大文字．CHR-ROM の 4096 番タイルから）と忍術の絵（ゲーム画面から切り出したもの）．
-先に python3 games/ninjaryu1/capture_items.py で .cache/ninjaryu1/items.png を作っておく．"""
-import os, shutil
+"""忍者龍剣伝の素材を，手元の ROM の表から作る（撮影はしない）．中身は njrom.py，人物と物の部品の並びは sprites.json（数字だけ．絵は入っていない）"""
+import json, os, sys
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gamelib
-
-FONT = 4096      # 数字 0〜9 が +0，「-」が +$18，英大文字 A〜Z が +$A0，「.」が +$BA（どれも色番号 2 が字の形）
+for m in ("njrom",): sys.modules.pop(m, None)
+from njrom import assets
 
 
 def build(g, theme, rom):
-    t = gamelib.chr_tiles(rom); blank = np.zeros((8, 8), np.uint8)
-    row0 = [t[FONT + i] for i in range(10)] + [t[FONT + 0x18], t[FONT + 0xBA]] + [blank] * 4
-    gamelib.font_png(row0 + [t[FONT + 0xA0 + i] for i in range(26)], os.path.join(theme, "assets", "font.png"), plane=2)
-    src = os.path.join(g["cache"], "items.png")
-    assert os.path.exists(src), "素材がありません．python3 games/%s/capture_items.py を実行してください" % g["id"]
-    shutil.copy(src, os.path.join(theme, "assets", "items.png"))
+    a = os.path.join(theme, "assets"); os.makedirs(a, exist_ok=True)
+    assets(g["id"], gamelib.prg(rom), np.stack(gamelib.chr_tiles(rom)), json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sprites.json"))), a)

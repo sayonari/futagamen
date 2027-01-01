@@ -11,7 +11,9 @@ import gamelib
 from nesrun import BUTTONS
 GID = "rockman4"; PRG = gamelib.prg(gamelib.rom_bytes(gamelib.game(GID)))
 ORDER = [0, 12, 4, 9, 11, 8, 10, 7, 13, 1, 3, 2, 5, 6]
-def cell(w): n = ORDER.index(w); return (int(4 + (n % 5) * 62.5) + 30, 32 + (n // 5) * 42 + 20)
+def cell(w):
+    """view.js の武器の札の真ん中"""
+    o = [0, 12, 4, 9, 11, 8, 10, 7, 13, 1, 3, 2, 5, 6]; n = o.index(w); c = 5 if len(o) > 12 else 4; k = -(-len(o) // c); cw = (316 - (c - 1) * 3) / c; ch = (110 - (k - 1) * 3) / k; return (int(2 + n % c * (cw + 3) + cw / 2), int(102 + n // c * (ch + 3) + ch / 2))
 def chrall(nes): return nes.vpeek(0, 0x2000).tobytes()
 def spal(nes):
     """スプライト用の色．リングマン面は3組目の色をゲームがいつも動かしているので，その組を除く"""

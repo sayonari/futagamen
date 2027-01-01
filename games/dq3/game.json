@@ -8,7 +8,9 @@
  "steps": [
   "capture_tiles.py 10",
   "explore_places.py",
+  "capture_under.py",
+  "explore_places.py under",
   "capture_mons.py"
  ],
- "frames": 144800
+ "frames": 183838
 }

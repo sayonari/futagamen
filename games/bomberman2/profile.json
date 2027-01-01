@@ -2,51 +2,403 @@
  "id": "BOMBERMAN2",
  "name": "Bomber Man II (Japan)",
  "platform": "NES",
- "gameIds": ["0C401790"],
+ "gameIds": [
+  "0C401790"
+ ],
  "dataPoints": [
-  {"id": "area", "type": "u8", "size": 1, "addresses": {"default": "0x003D"}},
-  {"id": "stage", "type": "u8", "size": 1, "addresses": {"default": "0x003E"}},
-  {"id": "play", "type": "u8", "size": 1, "addresses": {"default": "0x0031"}},
-  {"id": "alive", "type": "u8", "size": 1, "addresses": {"default": "0x008E"}},
-  {"id": "wide", "type": "u8", "size": 1, "addresses": {"default": "0x04E1"}},
-  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x04E5"}},
-  {"id": "t2", "type": "u8", "size": 1, "addresses": {"default": "0x055B"}},
-  {"id": "t1", "type": "u8", "size": 1, "addresses": {"default": "0x055A"}},
-  {"id": "t0", "type": "u8", "size": 1, "addresses": {"default": "0x0559"}},
-  {"id": "fire", "type": "u8", "size": 1, "addresses": {"default": "0x0085"}},
-  {"id": "bombs", "type": "u8", "size": 1, "addresses": {"default": "0x0082"}},
-  {"id": "wallp", "type": "u8", "size": 1, "addresses": {"default": "0x009F"}},
-  {"id": "bombp", "type": "u8", "size": 1, "addresses": {"default": "0x00A0"}},
-  {"id": "remote", "type": "u8", "size": 1, "addresses": {"default": "0x00A1"}},
-  {"id": "cx", "type": "u8", "size": 1, "addresses": {"default": "0x008F"}},
-  {"id": "cy", "type": "u8", "size": 1, "addresses": {"default": "0x0090"}},
-  {"id": "ix", "type": "u8", "size": 1, "addresses": {"default": "0x0508"}},
-  {"id": "iy", "type": "u8", "size": 1, "addresses": {"default": "0x0517"}},
-  {"id": "ea", "type": "u8", "size": 1, "addresses": {"default": "0x04AA"}},
-  {"id": "ex", "type": "u8", "size": 1, "addresses": {"default": "0x04AB"}},
-  {"id": "ey", "type": "u8", "size": 1, "addresses": {"default": "0x04AC"}},
-  {"id": "s0", "type": "u8", "size": 1, "addresses": {"default": "0x03D0"}},
-  {"id": "s1", "type": "u8", "size": 1, "addresses": {"default": "0x03D1"}},
-  {"id": "s2", "type": "u8", "size": 1, "addresses": {"default": "0x03D2"}},
-  {"id": "s3", "type": "u8", "size": 1, "addresses": {"default": "0x03D3"}},
-  {"id": "s4", "type": "u8", "size": 1, "addresses": {"default": "0x03D4"}},
-  {"id": "s5", "type": "u8", "size": 1, "addresses": {"default": "0x03D5"}},
-  {"id": "s6", "type": "u8", "size": 1, "addresses": {"default": "0x03D6"}},
-  {"id": "s7", "type": "u8", "size": 1, "addresses": {"default": "0x03D7"}},
-  {"id": "pw0", "type": "u8", "size": 1, "addresses": {"default": "0x0538"}},
-  {"id": "pw1", "type": "u8", "size": 1, "addresses": {"default": "0x0539"}},
-  {"id": "pw2", "type": "u8", "size": 1, "addresses": {"default": "0x053A"}},
-  {"id": "pw3", "type": "u8", "size": 1, "addresses": {"default": "0x053B"}},
-  {"id": "pw4", "type": "u8", "size": 1, "addresses": {"default": "0x053C"}},
-  {"id": "pw5", "type": "u8", "size": 1, "addresses": {"default": "0x053D"}},
-  {"id": "pw6", "type": "u8", "size": 1, "addresses": {"default": "0x053E"}},
-  {"id": "pw7", "type": "u8", "size": 1, "addresses": {"default": "0x053F"}},
-  {"id": "attr", "type": "bytes", "size": 128, "addresses": {"default": "0x0420"}}
+  {
+   "id": "area",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003D"
+   }
+  },
+  {
+   "id": "stage",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003E"
+   }
+  },
+  {
+   "id": "play",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0031"
+   }
+  },
+  {
+   "id": "alive",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x008E"
+   }
+  },
+  {
+   "id": "wide",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x04E1"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x04E5"
+   }
+  },
+  {
+   "id": "t2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x055B"
+   }
+  },
+  {
+   "id": "t1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x055A"
+   }
+  },
+  {
+   "id": "t0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0559"
+   }
+  },
+  {
+   "id": "fire",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0085"
+   }
+  },
+  {
+   "id": "bombs",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0082"
+   }
+  },
+  {
+   "id": "wallp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x009F"
+   }
+  },
+  {
+   "id": "bombp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A0"
+   }
+  },
+  {
+   "id": "remote",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A1"
+   }
+  },
+  {
+   "id": "cx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x008F"
+   }
+  },
+  {
+   "id": "cy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0090"
+   }
+  },
+  {
+   "id": "ix",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0508"
+   }
+  },
+  {
+   "id": "iy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0517"
+   }
+  },
+  {
+   "id": "ea",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x04AA"
+   }
+  },
+  {
+   "id": "ex",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x04AB"
+   }
+  },
+  {
+   "id": "ey",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x04AC"
+   }
+  },
+  {
+   "id": "s0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03D0"
+   }
+  },
+  {
+   "id": "s1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03D1"
+   }
+  },
+  {
+   "id": "s2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03D2"
+   }
+  },
+  {
+   "id": "s3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03D3"
+   }
+  },
+  {
+   "id": "s4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03D4"
+   }
+  },
+  {
+   "id": "s5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03D5"
+   }
+  },
+  {
+   "id": "s6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03D6"
+   }
+  },
+  {
+   "id": "s7",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03D7"
+   }
+  },
+  {
+   "id": "pw0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0538"
+   }
+  },
+  {
+   "id": "pw1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0539"
+   }
+  },
+  {
+   "id": "pw2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x053A"
+   }
+  },
+  {
+   "id": "pw3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x053B"
+   }
+  },
+  {
+   "id": "pw4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x053C"
+   }
+  },
+  {
+   "id": "pw5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x053D"
+   }
+  },
+  {
+   "id": "pw6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x053E"
+   }
+  },
+  {
+   "id": "pw7",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x053F"
+   }
+  },
+  {
+   "id": "attr",
+   "type": "bytes",
+   "size": 128,
+   "addresses": {
+    "default": "0x0420"
+   }
+  }
  ],
  "extPoints": [
-  {"id": "board", "type": "bytes", "size": 352, "addresses": {"default": "0x6314"}},
-  {"id": "enemies", "type": "bytes", "size": 10, "addresses": {"default": "0x6250"}},
-  {"id": "moveSpeed", "type": "u8", "size": 1, "addresses": {"default": "0x00A5"}},
-  {"id": "enemyTypes", "type": "bytes", "size": 10, "addresses": {"default": "0x625A"}}
+  {
+   "id": "board",
+   "type": "bytes",
+   "size": 352,
+   "addresses": {
+    "default": "0x6314"
+   }
+  },
+  {
+   "id": "enemies",
+   "type": "bytes",
+   "size": 10,
+   "addresses": {
+    "default": "0x6250"
+   }
+  },
+  {
+   "id": "moveSpeed",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A5"
+   }
+  },
+  {
+   "id": "enemyTypes",
+   "type": "bytes",
+   "size": 10,
+   "addresses": {
+    "default": "0x625A"
+   }
+  },
+  {
+   "id": "kind",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x04E3"
+   }
+  },
+  {
+   "id": "ticket",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00A6"
+   }
+  },
+  {
+   "id": "pxl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0091"
+   }
+  },
+  {
+   "id": "pxh",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0092"
+   }
+  },
+  {
+   "id": "pyl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0093"
+   }
+  },
+  {
+   "id": "epos",
+   "type": "bytes",
+   "size": 30,
+   "addresses": {
+    "default": "0x6264"
+   }
+  },
+  {
+   "id": "bomb",
+   "type": "bytes",
+   "size": 120,
+   "addresses": {
+    "default": "0x6000"
+   }
+  }
  ]
 }

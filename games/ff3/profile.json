@@ -1,0 +1,28 @@
+{"id": "FF3", "name": "Final Fantasy III (Japan)", "platform": "NES", "gameIds": ["57E220D0"],
+ "dataPoints": [
+  {"id": "nmi", "type": "u8", "size": 1, "addresses": {"default": "0x0101"}},
+  {"id": "irq", "type": "u8", "size": 1, "addresses": {"default": "0x0104"}},
+  {"id": "kind", "type": "u8", "size": 1, "addresses": {"default": "0x002D"}},
+  {"id": "win", "type": "u8", "size": 1, "addresses": {"default": "0x0037"}},
+  {"id": "wx", "type": "u8", "size": 1, "addresses": {"default": "0x0027"}},
+  {"id": "wy", "type": "u8", "size": 1, "addresses": {"default": "0x0028"}},
+  {"id": "nx", "type": "u8", "size": 1, "addresses": {"default": "0x0029"}},
+  {"id": "ny", "type": "u8", "size": 1, "addresses": {"default": "0x002A"}},
+  {"id": "ride", "type": "u8", "size": 1, "addresses": {"default": "0x0042"}},
+  {"id": "map", "type": "u8", "size": 1, "addresses": {"default": "0x0048"}},
+  {"id": "world", "type": "u8", "size": 1, "addresses": {"default": "0x0078"}},
+  {"id": "face", "type": "u8", "size": 1, "addresses": {"default": "0x0033"}},
+  {"id": "fill", "type": "u8", "size": 1, "addresses": {"default": "0x004C"}}
+ ],
+ "extPoints": [
+  {"id": "sw", "type": "bytes", "size": 16, "addresses": {"default": "0x6020"}},
+  {"id": "tsw", "type": "bytes", "size": 64, "addresses": {"default": "0x6040"}},
+  {"id": "cp", "type": "bytes", "size": 1, "addresses": {"default": "0x601B"}},
+  {"id": "gil", "type": "bytes", "size": 3, "addresses": {"default": "0x601C"}},
+  {"id": "p1", "type": "bytes", "size": 256, "addresses": {"default": "0x6100"}},
+  {"id": "p2", "type": "bytes", "size": 256, "addresses": {"default": "0x6200"}},
+  {"id": "mon", "type": "bytes", "size": 512, "addresses": {"default": "0x7675"}},
+  {"id": "mty", "type": "bytes", "size": 8, "addresses": {"default": "0x7DA7"}},
+  {"id": "mid", "type": "bytes", "size": 4, "addresses": {"default": "0x7D6B"}},
+  {"id": "gilbox", "type": "bytes", "size": 1, "addresses": {"default": "0x0049"}}
+ ]}

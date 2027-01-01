@@ -12,7 +12,7 @@ for _ in range(2000):
  n.run(1)
 assert n.ram[0x31]==1 and n.ram[0x8e]==1, '1-1の起動に失敗'
 n.run(30);s=n.save_state()
-p=subprocess.Popen(['node',str(ROOT/'tools/harness.js'),g['theme_dist']],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True);assert p.stdout.readline().strip()=='ready'
+p=subprocess.Popen(['node',str(ROOT/'games/bomberman2/harness.js'),g['theme_dist']],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True);assert p.stdout.readline().strip()=='ready'
 pts=gamelib.points(g,ext=True)
 def ask(v=None):
  v=v or gamelib.read_all(n,pts);p.stdin.write(json.dumps({'v':v})+'\n');p.stdin.flush();o=json.loads(p.stdout.readline());assert not o['err'],o['err'];assert not o['w'];return o['dbg']

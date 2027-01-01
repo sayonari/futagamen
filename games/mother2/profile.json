@@ -1,0 +1,9 @@
+{"id": "MOTHER2", "name": "Mother 2 (J)", "platform": "SNES", "gameIds": ["2019FABE"], "dataPoints": [
+  {"id": "lead", "type": "u8", "size": 1, "addresses": {"default": "0x7E9B20"}},
+  {"id": "x", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E9B28"}},
+  {"id": "y", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E9B2C"}},
+  {"id": "btl", "type": "u8", "size": 1, "addresses": {"default": "0x7E993B"}},
+  {"id": "spd", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E991F"}},
+  {"id": "spdi", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E9921"}},
+  {"id": "mode", "type": "u8", "size": 1, "addresses": {"default": "0x6000005"}}
+ ]}

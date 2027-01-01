@@ -1,0 +1,29 @@
+{
+ "id": "ff5",
+ "system": "sfc",
+ "title": "ファイナルファンタジーV",
+ "rom": "ff5.smc",
+ "crc": "C1BC267D",
+ "profileId": "FF5",
+ "themeId": "Ff5DS",
+ "titleEn": "Final Fantasy V",
+ "kana": "ふぁいなるふぁんたじー5",
+ "kind": "rpg",
+ "writes": false,
+ "highlight": "ジョブとアビリティの覚え具合，青魔法の覚え方，敵のレベルと弱点",
+ "highlightEn": "Job and ability progress, where to learn blue magic, enemy levels and weaknesses",
+ "features": [
+  "3つの世界と，町・洞窟の全体図（まだ取っていない宝箱は 出す・隠すを選べる）",
+  "仲間ごとの 22 のジョブの覚え具合と，次のアビリティまでの ABP",
+  "戦っている敵の レベル・HP・弱点・ぬすめる物",
+  "30 の青魔法を だれから覚えるか（戦いの中でも 知らせる）",
+  "次の目当てを3段階で（見るときだけ開く）と，あとで行けなくなる所の宝"
+ ],
+ "featuresEn": [
+  "Maps of all three worlds, towns and caves (unopened chests can be shown or hidden)",
+  "Progress in all 22 jobs for each hero, and the ABP to the next ability",
+  "Level, HP, weaknesses and items to steal for each enemy",
+  "Who teaches each of the 30 blue spells, with an alert in battle",
+  "The next goal in three levels of hints, plus treasure you could miss"
+ ]
+}

@@ -11,7 +11,9 @@ import gamelib
 from nesrun import BUTTONS
 GID = "rockman6"; PRG = gamelib.prg(gamelib.rom_bytes(gamelib.game(GID)))
 CH = [tables.choice(PRG, k) for k in range(N)]; PAGE = [tables.expect_chr(PRG, k) for k in range(N)]; PCS = tables.pause_pcs(PRG)
-def cell(k): return (int(4 + (k % 5) * 62.5) + 30, 32 + (k // 5) * 42 + 20)
+def cell(w):
+    """view.js の武器の札の真ん中"""
+    o = list(range(12)); n = o.index(w); c = 5 if len(o) > 12 else 4; k = -(-len(o) // c); cw = (316 - (c - 1) * 3) / c; ch = (110 - (k - 1) * 3) / k; return (int(2 + n % c * (cw + 3) + cw / 2), int(102 + n // c * (ch + 3) + ch / 2))
 def chrall(nes): return nes.vpeek(0, 0x2000).tobytes()
 def spal(nes): return nes.vpeek(0x3F10, 16).tobytes()
 def pc(r): return int(r[0x413]) << 8 | int(r[0x42A])

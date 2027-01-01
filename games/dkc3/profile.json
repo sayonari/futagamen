@@ -1,4 +1,4 @@
-{"id": "DKC3", "name": "Super Donkey Kong 3 (J)", "platform": "SNES", "gameIds": ["3CD20CDE"], "dataPoints": [
+{"id": "DKC3", "name": "Super Donkey Kong 3 (J)", "platform": "SNES", "gameIds": ["3CD20CDE", "0F712928"], "dataPoints": [
   {"id": "c0", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E00C0"}},
   {"id": "fc", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E00C2"}},
   {"id": "ty", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0470"}},

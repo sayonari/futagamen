@@ -11,8 +11,11 @@ C=Path('.cache/smbusa'); G=gamelib.game('smbusa'); P=gamelib.points(G,ext=True)
 PROFILE=json.load(open('games/smbusa/profile.json'))
 LEVEL=int(next(p for p in PROFILE['dataPoints'] if p['id']=='level')['addresses']['default'],0)
 n=boot(); selection=n.save_state(); states={}; abilities={}; frames=[]; count=0
-h=subprocess.Popen(['node','tools/harness.js',G['theme_dist']],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+h=subprocess.Popen(['node','games/smbusa/harness.js',G['theme_dist']],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 assert h.stdout.readline().strip()=='ready'
+VERT=lambda: not n.ram[0xEC] and n.ram[0x6F3]==1      # 縦の区画では 4 人が 2×2 に並ぶ
+TX=lambda c: (120+([0,3,2,1].index(c)&1)*100+48) if VERT() else 2+[0,3,2,1].index(c)*79.4+38
+TY=lambda c: (53+([0,3,2,1].index(c)>>1)*48+22) if VERT() else 161
 def send(m):
  h.stdin.write(json.dumps(m)+'\n'); h.stdin.flush(); r=json.loads(h.stdout.readline()); assert not r['err'],r; return r
 try:
@@ -44,7 +47,7 @@ try:
    base=n.save_state()
    for dst in range(4):
     n.load_state(base);n.run(1);v=gamelib.read_all(n,P);send({'v':v})
-    r=send({'tap':[200,39+[0,3,2,1].index(dst)*31]})
+    r=send({'tap':[TX(dst),TY(dst)]})
     if dst==src: assert not r['w'];continue
     assert r['w'],(scene,src,dst,v)
     before=n.ram.copy();gamelib.write_all(n,r['w']);n.run(1)
@@ -62,14 +65,14 @@ try:
  # タイトル・選択・被弾・死亡・遷移・旧環境では書かない．
  n.load_state(states[0]);n.run(1);v=gamelib.read_all(n,P)
  for change in [{'_ext':0},{'render':65},{'state':7},{'state':8},{'hurt':10},{'exit':2},{'door':1},{'subspace':1},{'star':1},{'started':0}]:
-  send({'v':dict(v,**change)});assert not send({'tap':[200,70]})['w'],change
+  send({'v':dict(v,**change)});assert not send({'tap':[TX(3),TY(3)]})['w'],change
  # 地上からのジャンプは通常選択したキャラの軌道と一致する．
  for dst in range(4):
   tracks=[]
   for swapped in [False,True]:
    n.load_state(states[0 if swapped else dst]);n.run(1)
    if swapped:
-    send({'v':gamelib.read_all(n,P)});r=send({'tap':[200,39+[0,3,2,1].index(dst)*31]});gamelib.write_all(n,r['w'])
+    send({'v':gamelib.read_all(n,P)});r=send({'tap':[TX(dst),TY(dst)]});gamelib.write_all(n,r['w'])
    y=[];n.hold('a')
    for i in range(40):n.run(1);y.append(int(n.ram[0x28]))
    n.pad=0;tracks.append(y)

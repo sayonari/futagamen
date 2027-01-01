@@ -9,8 +9,8 @@
   "meta": {
     "name": "コナミ ワイワイワールド 2画面",
     "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
-    "version": "0.1.0",
-    "description": "仲間をタッチで交代・全員の体力・持ち物・ステージの進み具合・記録を2画面目に表示する",
+    "version": "0.2.0",
+    "description": "部屋の地図と行き先の道あんない，仲間8人の体力とタッチ交代，6つの世界の仲間・武器・カギ，記録",
     "minAppVersion": 1
   }
 }

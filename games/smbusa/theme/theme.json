@@ -9,8 +9,8 @@
   "meta": {
     "name": "スーパーマリオUSA 2画面",
     "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
-    "version": "0.1.0",
-    "description": "4人の特徴・ライフ・さくらんぼ・クリア記録を2画面目に表示する",
+    "version": "0.3.0",
+    "description": "コースの地図とゴールまでの道，キノコ・薬・カギの場所，敵，4人のタッチ交代と性能，記録",
     "minAppVersion": 1
   }
 }

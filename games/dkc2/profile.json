@@ -1,4 +1,4 @@
-{"id": "DKC2", "name": "Super Donkey Kong 2 (J)", "platform": "SNES", "gameIds": ["BB156736"], "dataPoints": [
+{"id": "DKC2", "name": "Super Donkey Kong 2 (J)", "platform": "SNES", "gameIds": ["BB156736", "A0BE8E71"], "dataPoints": [
   {"id": "lv", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E00D3"}},
   {"id": "tb", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E17B4"}},
   {"id": "lx", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0AFC"}},

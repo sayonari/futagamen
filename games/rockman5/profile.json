@@ -6,6 +6,9 @@
   "FDDF2135"
  ],
  "dataPoints": [
+  { "id": "pscr", "type": "u8", "size": 1, "addresses": { "default": "0x0348" } },
+  { "id": "px", "type": "u8", "size": 1, "addresses": { "default": "0x0330" } },
+  { "id": "py", "type": "u8", "size": 1, "addresses": { "default": "0x0378" } },
   { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x0026" } },
   { "id": "lgauge", "type": "u8", "size": 1, "addresses": { "default": "0x002D" } },
   { "id": "bgauge", "type": "u8", "size": 1, "addresses": { "default": "0x002F" } },

@@ -1,0 +1,2 @@
+{ "id": "Metroid2DS", "type": "theme", "targetProfileId": "METROID2", "targetConsole": "GB", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "メトロイドII 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "惑星の地図・メトロイドの追跡・装備・ヒントを2画面目に表示する", "minAppVersion": 1 } }

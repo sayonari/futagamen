@@ -1,37 +1,31 @@
-{
- "id": "GRADIUS",
- "name": "Gradius (Japan) (ArchiMENdes Hen)",
- "platform": "NES",
- "gameIds": [
-  "DE395EFD"
- ],
+
+  {"id": "GRADIUS", "name": "Gradius (Japan) (ArchiMENdes Hen)", "platform": "NES", "gameIds": ["DE395EFD"], 
  "dataPoints": [
-  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x0000" } },
-  { "id": "pstate", "type": "u8", "size": 1, "addresses": { "default": "0x0100" } },
-  { "id": "player", "type": "u8", "size": 1, "addresses": { "default": "0x0018" } },
-  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x0020" } },
-  { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0x0019" } },
-  { "id": "loop", "type": "u8", "size": 1, "addresses": { "default": "0x001A" } },
-  { "id": "phase", "type": "u8", "size": 1, "addresses": { "default": "0x001B" } },
-  { "id": "posh", "type": "u8", "size": 1, "addresses": { "default": "0x003F" } },
-  { "id": "posl", "type": "u8", "size": 1, "addresses": { "default": "0x003E" } },
-  { "id": "gauge", "type": "u8", "size": 1, "addresses": { "default": "0x0042" } },
-  { "id": "speed", "type": "u8", "size": 1, "addresses": { "default": "0x0040" } },
-  { "id": "missile", "type": "u8", "size": 1, "addresses": { "default": "0x0041" } },
-  { "id": "weapon", "type": "u8", "size": 1, "addresses": { "default": "0x0044" } },
-  { "id": "option", "type": "u8", "size": 1, "addresses": { "default": "0x0045" } },
-  { "id": "shield", "type": "u8", "size": 1, "addresses": { "default": "0x0046" } },
-  { "id": "sc0", "type": "u8", "size": 1, "addresses": { "default": "0x07E4" } },
-  { "id": "sc1", "type": "u8", "size": 1, "addresses": { "default": "0x07E5" } },
-  { "id": "sc2", "type": "u8", "size": 1, "addresses": { "default": "0x07E6" } },
-  { "id": "hi0", "type": "u8", "size": 1, "addresses": { "default": "0x07E0" } },
-  { "id": "hi1", "type": "u8", "size": 1, "addresses": { "default": "0x07E1" } },
-  { "id": "hi2", "type": "u8", "size": 1, "addresses": { "default": "0x07E2" } }
- ],
- "credits": [
-  {
-   "name": "自前の実測と逆アセンブル（games/gradius/NOTES.md）",
-   "reason": "メモリ番地"
-  }
- ]
-}
+  {"id": "mode", "type": "u8", "size": 1, "addresses": {"default": "0x0000"}}, 
+  {"id": "pstate", "type": "u8", "size": 1, "addresses": {"default": "0x0100"}}, 
+  {"id": "player", "type": "u8", "size": 1, "addresses": {"default": "0x0018"}}, 
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x0020"}}, 
+  {"id": "stage", "type": "u8", "size": 1, "addresses": {"default": "0x0019"}}, 
+  {"id": "loop", "type": "u8", "size": 1, "addresses": {"default": "0x001A"}}, 
+  {"id": "phase", "type": "u8", "size": 1, "addresses": {"default": "0x001B"}}, 
+  {"id": "posh", "type": "u8", "size": 1, "addresses": {"default": "0x003F"}}, 
+  {"id": "posl", "type": "u8", "size": 1, "addresses": {"default": "0x003E"}}, 
+  {"id": "gauge", "type": "u8", "size": 1, "addresses": {"default": "0x0042"}}, 
+  {"id": "speed", "type": "u8", "size": 1, "addresses": {"default": "0x0040"}}, 
+  {"id": "missile", "type": "u8", "size": 1, "addresses": {"default": "0x0041"}}, 
+  {"id": "weapon", "type": "u8", "size": 1, "addresses": {"default": "0x0044"}}, 
+  {"id": "option", "type": "u8", "size": 1, "addresses": {"default": "0x0045"}}, 
+  {"id": "shield", "type": "u8", "size": 1, "addresses": {"default": "0x0046"}}, 
+  {"id": "sc0", "type": "u8", "size": 1, "addresses": {"default": "0x07E4"}}, 
+  {"id": "sc1", "type": "u8", "size": 1, "addresses": {"default": "0x07E5"}}, 
+  {"id": "sc2", "type": "u8", "size": 1, "addresses": {"default": "0x07E6"}}, 
+  {"id": "hi0", "type": "u8", "size": 1, "addresses": {"default": "0x07E0"}}, 
+  {"id": "hi1", "type": "u8", "size": 1, "addresses": {"default": "0x07E1"}}, 
+  {"id": "hi2", "type": "u8", "size": 1, "addresses": {"default": "0x07E2"}}, 
+  {"id": "shx", "type": "u8", "size": 1, "addresses": {"default": "0x0360"}}, 
+  {"id": "shy", "type": "u8", "size": 1, "addresses": {"default": "0x0320"}}], 
+ "credits": [{"name": "自前の実測と逆アセンブル（games/gradius/NOTES.md）", "reason": "メモリ番地"}], 
+ "extPoints": [
+  {"id": "ot", "type": "bytes", "size": 10, "addresses": {"default": "0x030C"}}, 
+  {"id": "oy", "type": "bytes", "size": 10, "addresses": {"default": "0x032C"}}, 
+  {"id": "ox", "type": "bytes", "size": 10, "addresses": {"default": "0x036C"}}]}

@@ -21,7 +21,13 @@
   { "id": "art", "type": "u8", "size": 1, "addresses": { "default": "0x007D" } },
   { "id": "sc0", "type": "u8", "size": 1, "addresses": { "default": "0x00A1" } },
   { "id": "sc1", "type": "u8", "size": 1, "addresses": { "default": "0x00A2" } },
-  { "id": "sc2", "type": "u8", "size": 1, "addresses": { "default": "0x00A3" } }
+  { "id": "sc2", "type": "u8", "size": 1, "addresses": { "default": "0x00A3" } },
+  { "id": "caml", "type": "u8", "size": 1, "addresses": { "default": "0x003A" } },
+  { "id": "camh", "type": "u8", "size": 1, "addresses": { "default": "0x003B" } },
+  { "id": "px", "type": "u8", "size": 1, "addresses": { "default": "0x0550" } },
+  { "id": "py", "type": "u8", "size": 1, "addresses": { "default": "0x0580" } },
+  { "id": "bx", "type": "u8", "size": 1, "addresses": { "default": "0x0567" } },
+  { "id": "by", "type": "u8", "size": 1, "addresses": { "default": "0x0597" } }
  ],
  "credits": [
   {

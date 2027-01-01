@@ -1,0 +1,18 @@
+{
+ "id": "LADX",
+ "name": "Zelda no Densetsu - Yume o Miru Shima DX (JP)",
+ "platform": "GB",
+ "gameIds": [
+  "BD8A1041"
+ ],
+ "dataPoints": [
+  { "id": "st", "type": "bytes", "size": 768, "addresses": { "default": "0x5001800" } },
+  { "id": "sv", "type": "bytes", "size": 256, "addresses": { "default": "0x5001B00" } },
+  { "id": "cd", "type": "bytes", "size": 38, "addresses": { "default": "0x5001DDA" } },
+  { "id": "hr", "type": "bytes", "size": 112, "addresses": { "default": "0xFF90" } },
+  { "id": "c1", "type": "bytes", "size": 160, "addresses": { "default": "0xC100" } },
+  { "id": "dc", "type": "u8", "size": 1, "addresses": { "default": "0x5001600" } },
+  { "id": "tn", "type": "u8", "size": 1, "addresses": { "default": "0x5001C0F" } },
+  { "id": "dc1", "type": "u8", "size": 1, "addresses": { "default": "0x5001C90" } }
+ ]
+}

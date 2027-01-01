@@ -27,8 +27,8 @@ class Link:
             if self.nes.frames % 6 == 0:
                 r = self.nes.ram; self.ask({"v": gamelib.decode(pts, lambda a, n: r[a:a + n])})
     def tap(self, x, y): self.ask({"tap": [x, y]})
-    def cell(self, i): self.tap(4 + (i - 1) * 52 + 26, 28 + 30)
-    def stock(self): self.tap(260, 115)
+    def cell(self, i): self.tap(2 + (i - 1) * 53 + 25, 152)
+    def stock(self): self.tap(193, 198)
     def close(self): self.node.stdin.close(); self.node.wait()
 
 

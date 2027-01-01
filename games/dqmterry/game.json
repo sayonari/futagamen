@@ -1,0 +1,31 @@
+{
+ "id": "dqmterry",
+ "system": "gb",
+ "title": "ドラゴンクエストモンスターズ テリーのワンダーランド",
+ "rom": "dqmterry.gbc",
+ "crc": "4702C4F1",
+ "profileId": "DQMTERRY",
+ "themeId": "DqmTerryDS",
+ "titleEn": "Dragon Quest Monsters: Terry's Wonderland",
+ "kana": "どらごんくえすともんすたーずてりーのわんだーらんど",
+ "kind": "rpg",
+ "writes": false,
+ "highlight": "戦いながら「いま倒すと仲間になる割合」が見え，肉をあげるとどこまで上がるかも分かる．手持ちどうしの配合の結果も，生まれる前に全部見える",
+ "highlightEn": "See the exact chance that a monster will join you while you fight, and how far each meat raises it. Every breeding result from your own monsters is shown before you commit",
+ "features": [
+  "戦いでは，敵 1 体ずつの HP・弱点と，仲間になる割合．4 種の肉をあげた時の割合も",
+  "はいごう：2 匹を選ぶと，生まれるまもの・＋の数・上限レベル・特技が分かる．いまのなかまでできる物の一覧も",
+  "なかま：強さ・育ちやすさ・弱点と，これから覚える特技に足りない力",
+  "とびら：32 のとびらの階ごとのまものと，仲間になりやすさ，ぬし",
+  "ずかん：215 種の作り方・会える所・弱点．手持ちでできる組み合わせは金色",
+  "V1.0 と V1.1 の両方で動く"
+ ],
+ "featuresEn": [
+  "In battle: each foe's HP, weak points and joining odds, plus the odds after each of the four meats",
+  "Breed: pick two monsters to see the child, its plus value, level cap and skills, or list everything your monsters can make",
+  "Allies: stats, growth, weak points, and what is still missing for the next skills",
+  "Gates: monsters on every floor of all 32 gates, how easily they join, and the bosses",
+  "Dex: recipes, places and weak points of 215 monsters; pairs you own glow gold",
+  "Works with both V1.0 and V1.1"
+ ]
+}

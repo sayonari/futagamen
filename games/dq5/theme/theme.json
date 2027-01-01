@@ -1,0 +1,16 @@
+{
+  "id": "Dq5DS",
+  "type": "theme",
+  "targetProfileId": "DQ5",
+  "targetConsole": "SNES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ドラゴンクエストV 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "世界地図と町・洞くつの全体図，宝の中身，敵の HP と効く呪文・仲間になりやすさ，覚える技，次に行く所のヒント",
+    "minAppVersion": 1
+  }
+}

@@ -1,0 +1,98 @@
+{
+ "id": "SAGA1",
+ "name": "Makai Toushi SaGa (JP)",
+ "platform": "GB",
+ "gameIds": [
+  "1953820F"
+ ],
+ "dataPoints": [
+  {
+   "id": "main",
+   "type": "bytes",
+   "size": 208,
+   "addresses": {
+    "default": "0xCC00"
+   }
+  },
+  {
+   "id": "b0",
+   "type": "bytes",
+   "size": 128,
+   "addresses": {
+    "default": "0xD000"
+   }
+  },
+  {
+   "id": "e0",
+   "type": "bytes",
+   "size": 128,
+   "addresses": {
+    "default": "0xD080"
+   }
+  },
+  {
+   "id": "e1",
+   "type": "bytes",
+   "size": 128,
+   "addresses": {
+    "default": "0xD100"
+   }
+  },
+  {
+   "id": "e2",
+   "type": "bytes",
+   "size": 128,
+   "addresses": {
+    "default": "0xD180"
+   }
+  },
+  {
+   "id": "e3",
+   "type": "bytes",
+   "size": 128,
+   "addresses": {
+    "default": "0xD200"
+   }
+  },
+  {
+   "id": "e4",
+   "type": "bytes",
+   "size": 128,
+   "addresses": {
+    "default": "0xD280"
+   }
+  },
+  {
+   "id": "e5",
+   "type": "bytes",
+   "size": 128,
+   "addresses": {
+    "default": "0xD300"
+   }
+  },
+  {
+   "id": "e6",
+   "type": "bytes",
+   "size": 128,
+   "addresses": {
+    "default": "0xD380"
+   }
+  },
+  {
+   "id": "foe",
+   "type": "bytes",
+   "size": 6,
+   "addresses": {
+    "default": "0xD3E9"
+   }
+  },
+  {
+   "id": "lcd",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0xFF40"
+   }
+  }
+ ]
+}

@@ -22,9 +22,12 @@ def material(path):
     return re.sub(rb"^[ \t]*# \[multi\].*?# \[/multi\]\n", b"", open(path, "rb").read(), flags=re.S | re.M)
 
 
+CAV = json.load(open(os.path.join(R, "docs", "caveats.json"), encoding="utf-8"))      # 「まだできないこと」．game.json に書くと素材の作り直しが起きるので，文だけを分けてある
+
+
 def entry(d, gid, st, original=False):
-    g = json.load(open(os.path.join(d, "game.json"))); e = {"id": gid, "title": g["title"], "crc": [g["crc"].upper()] if g.get("crc") else [], "original": original}
-    for k in ("highlight", "features", "caveats", "writes", "kana", "kind", "titleEn", "highlightEn", "featuresEn", "guest", "author", "creditJa", "creditEn", "warnJa", "warnEn", "nc", "map", "panelFeatures", "panelFeaturesEn"):
+    g = {**CAV.get(gid, {}), **json.load(open(os.path.join(d, "game.json")))}; e = {"id": gid, "title": g["title"], "crc": [g["crc"].upper()] if g.get("crc") else [], "original": original}
+    for k in ("highlight", "features", "caveats", "caveatsEn", "writes", "kana", "kind", "titleEn", "highlightEn", "featuresEn", "guest", "author", "creditJa", "creditEn", "warnJa", "warnEn", "nc", "map", "panelFeatures", "panelFeaturesEn"):
         if k in st: e[k] = st[k]
         elif k in g: e[k] = g[k]
     if g.get("system", "fc") != "fc": e["system"] = g["system"]
@@ -32,7 +35,7 @@ def entry(d, gid, st, original=False):
     e["theme"] = os.path.exists(prof) and os.path.exists(os.path.join(th, "app.js"))
     assert e["theme"] or not os.path.exists(os.path.join(th, "index.html")), gid + "：下画面の本体は theme/app.js という名前にする（ほかの名前だと，汎用の画面になってしまう）"
     if e["theme"]:
-        p = json.load(open(prof)); e["crc"] = sorted(set(e["crc"]) | {c.upper() for c in p.get("gameIds", [])})
+        p = json.load(open(prof)); e["crc"] += sorted({c.upper() for c in p.get("gameIds", [])} - set(e["crc"]))      # 先頭は game.json の ROM（2つの指紋の ROM を両方持っている人には，こちらを使う）
         e["points"] = [[q["id"], int(q["addresses"]["default"], 16), q["size"], q["type"]] for q in p["dataPoints"] + p.get("extPoints", [])]
         t = json.load(open(os.path.join(th, "theme.json"))) if os.path.exists(os.path.join(th, "theme.json")) else {}
         if "interval" in t: e["interval"] = t["interval"]
@@ -43,7 +46,7 @@ def entry(d, gid, st, original=False):
         import glob, hashlib
         h = hashlib.sha1(); fs = [f for f in sorted(glob.glob(os.path.join(d, "*.py")) + [os.path.join(d, "game.json")]) if not re.match(r"(shots|verify|test_|ext_test|e2e)", os.path.basename(f))]
         if re.search(r"app\.js|theme/|\.js", open(os.path.join(d, "build.py")).read()): fs += sorted(glob.glob(os.path.join(th, "*.js")))      # build がプログラム自体を組み立てるゲーム
-        for f in fs: h.update(open(f, "rb").read())
+        for f in fs: h.update(material(f))
         for x in ("nesrun.py", "gamelib.py", "build.py"): h.update(material(os.path.join(R, "tools", x)))
         if "system" in e: h.update(open(os.path.join(R, "tools", "retro.py"), "rb").read())
         e["build"] = h.hexdigest()[:12]
@@ -52,18 +55,23 @@ def entry(d, gid, st, original=False):
 
 
 
-def variant(e, gid, out):
-    """海外版の ROM 用の1本を，日本版の組み立て済みの1本 e から作る（下画面のプログラムは同じ物の写し．頭に版の印を付ける）．us.json が無ければ None"""
+def variants(e, gid, out):
+    """同じ本の別の版（米国版＝us.json，日本版の 1.0・Rev 1 など＝alt.json）の ROM 用の1本ずつを，基準の版の組み立て済みの1本 e から作る（下画面のプログラムは同じ物の写し．頭に版の印を付ける）"""
     import hashlib
-    d = os.path.join(R, "games", gid); us = usver.load(os.path.join(R, "games"), gid)
-    if not us or not e["theme"]: return None
-    v = json.loads(json.dumps(e)); vid = "%s_%s" % (gid, us["tag"]); p = usver.profile(json.load(open(os.path.join(d, "profile.json"), encoding="utf-8")), us)
-    v.update(id=vid, base=gid, tag=us["tag"], crc=[us["crc"]], title=e["title"] + "（米国版）", titleEn=us["titleEn"] + " (US)", points=[[q["id"], int(q["addresses"]["default"], 16), q["size"], q["type"]] for q in p["dataPoints"] + p.get("extPoints", [])])
-    for k in ("caveats", "caveatsEn"):
-        if us.get(k): v[k] = us[k] + v.get(k, [])
-    if e.get("builds"): v["build"] = hashlib.sha1((e["build"] + json.dumps(us, sort_keys=True) + open(os.path.join(R, "tools", "usver.py"), encoding="utf-8").read()).encode()).hexdigest()[:12]
-    dst = os.path.join(out, "packs", vid); shutil.copytree(os.path.join(out, "packs", gid), dst); q = os.path.join(dst, "ds.js"); s = open(q, encoding="utf-8").read(); open(q, "w", encoding="utf-8").write(usver.DS_HEAD % us["tag"] + s)
-    return v
+    d = os.path.join(R, "games", gid); games = os.path.join(R, "games"); out_ = []; top, alts = usver.versions(games, gid)
+    if not e["theme"]: return []
+    src = re.sub(r", tag=(US|tag)(?=\))", "", material(os.path.join(R, "tools", "usver.py")).decode())      # 米国版の素材の版を，usver.py に別の版の部品を足す前と同じに保つ
+    if alts: e["vers"] = [[x["label"], x["labelEn"]] for x in [top] + alts]      # 動く版の名前（紹介の画面に出す）
+    for us in [x for x in (usver.load(games, gid), *alts) if x]:
+        assert re.fullmatch(r"[a-z0-9]+", us["tag"]), gid; v = json.loads(json.dumps(e)); vid = "%s_%s" % (gid, us["tag"]); p = usver.profile(json.load(open(os.path.join(d, "profile.json"), encoding="utf-8")), us); alt = us in alts
+        v.update(id=vid, base=gid, tag=us["tag"], crc=[us["crc"]], title=us.get("title") or e["title"] + "（%s）" % (us["label"] if alt else "米国版"), titleEn=(us.get("titleEn") or e.get("titleEn", "") and "%s (%s)" % (e["titleEn"], us["labelEn"])) if alt else us["titleEn"] + " (US)", points=[[q["id"], int(q["addresses"]["default"], 16), q["size"], q["type"]] for q in p["dataPoints"] + p.get("extPoints", [])])
+        if alt: v["ver"] = [us["label"], us["labelEn"]]
+        else: v.pop("vers", None)
+        for k in ("caveats", "caveatsEn"):
+            if us.get(k): v[k] = us[k] + v.get(k, [])
+        if e.get("builds"): v["build"] = hashlib.sha1((e["build"] + json.dumps(us, sort_keys=True) + src).encode()).hexdigest()[:12]
+        dst = os.path.join(out, "packs", vid); shutil.copytree(os.path.join(out, "packs", gid), dst); q = os.path.join(dst, "ds.js"); s = open(q, encoding="utf-8").read(); open(q, "w", encoding="utf-8").write(usver.DS_HEAD % us["tag"] + s); out_.append(v)
+    return out_
 
 
 def check_crc(ix):
@@ -95,8 +103,7 @@ def main():
             x = open(os.path.join(p, f), encoding="utf-8").read(); more.append("\n---- %s ----\n" % f + ("（GNU GPL version 3．全文は，このページの上のほうにあります / full text: see above）\n" if re.search(r"GNU GENERAL PUBLIC LICENSE\s+Version 3", x[:400]) else x))
     open(os.path.join(APP, "guests.txt"), "w", encoding="utf-8").write("".join(more))
     for gid in gamelib.games():
-        e, g = entry(os.path.join(R, "games", gid), gid, st.get(gid, {})); ix.append(e); v = variant(e, gid, APP)
-        if v: ix.append(v)
+        e, g = entry(os.path.join(R, "games", gid), gid, st.get(gid, {})); ix.append(e); ix += variants(e, gid, APP)
     # 端末の中へ広げるスクリプト一式の指紋（1つでも変われば広げ直す．素材を作り直すかどうかは，ゲームごとの build で決まる）
     import glob, hashlib
     h = hashlib.sha1()

@@ -16,7 +16,9 @@ PRG = gamelib.prg(gamelib.rom_bytes(gamelib.game(GID)))
 PCS = set(tables.pause_pcs(PRG))
 
 
-def cell(k): return (int(4 + (k % 5) * 62.5) + 30, 32 + (k // 5) * 42 + 20)
+def cell(w):
+    """view.js の武器の札の真ん中"""
+    o = list(range(12)); n = o.index(w); c = 5 if len(o) > 12 else 4; k = -(-len(o) // c); cw = (316 - (c - 1) * 3) / c; ch = (110 - (k - 1) * 3) / k; return (int(2 + n % c * (cw + 3) + cw / 2), int(102 + n // c * (ch + 3) + ch / 2))
 
 
 def cur(r): return 9 + int(r[0x9B]) if r[0x9B] else int(r[WEAPON])

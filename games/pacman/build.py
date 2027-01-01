@@ -35,6 +35,9 @@ FR = [(0x24, 6, (110, 200, 60), (255, 60, 60)), (0x25, 3, (80, 200, 70), (255, 7
 def build(g, theme, rom):
     a = os.path.join(theme, "assets"); prg = gamelib.prg(rom); tiles = gamelib.chr_tiles(rom); bg, sp = tiles[:256], tiles[256:]; P = lambda x: prg[x - 0xC000]
     us = g.get("tag") == "us"; TILE, ATTR, STAGE, MAZE = (0xDBEE, 0xDD22, 0xEBB6, 0xECEC) if us else (0xDB59, 0xDC8D, 0xEB42, 0xEC78)      # 表の場所（米国版は少し後ろにずれる）
+    # [multi] Rev B も少し後ろにずれる（この印の間は，基準の版の素材の版の計算に入らない）
+    if g.get("tag") == "v12": TILE, ATTR, STAGE, MAZE = 0xDBB0, 0xDCE4, 0xEB78, 0xECAE
+    # [/multi]
     def one(n):
         q = np.zeros((16, 16), np.uint8)
         for k in range(4):

@@ -1,8 +1,4 @@
-/* ロックマン4 新たなる野望!! 2画面目（作りと見た目は games/rockman2 にそろえた）
- *  WEAPON … 武器・ラッシュ・ワイヤー・バルーンをタッチで切り替え（ポーズ画面を開かない），全武器のエネルギー，ライフ・E缶・残機，
- *            チャージの目盛り，ボスの体力と効く武器
- *  STAGE  … 倒したボスの一覧，ステージごとのミスの回数，効く武器の早見
- *  PASS   … いまの状態のパスワード（ゲームの表示から作った決まりで計算）と，ひとつ前の控え
+/* ロックマン4 新たなる野望!! 2画面目 ―― 持ち替え・E缶・パスワード・記録の仕組み（見た目は view.js，面の図は assets/map.js）
  *
  * 武器切り替えの仕組み（くわしくは NOTES.md）
  *  1) 色2つ（$612/$613 と控えの $632/$633）・ポーズ画面のカーソル（$138）・武器ゲージ（$131）・武器番号（$A0）を書く → その場で武器が変わる
@@ -35,20 +31,20 @@
     chargeMax: 0x5C,
     // 武器（番号＝$A0 の値）：k＝画面の字，cur＝ポーズ画面のカーソル番号（$138）
     weapons: [
-      { k: "P", name: "ロックバスター", cur: 0 },
-      { k: "RC", name: "ラッシュコイル", cur: 10, rush: true },
-      { k: "RJ", name: "ラッシュジェット", cur: 12, rush: true },
-      { k: "RM", name: "ラッシュマリン", cur: 11, rush: true },
-      { k: "TO", name: "レインフラッシュ", cur: 2 },
-      { k: "WI", name: "ワイヤー", cur: 13, item: true },
-      { k: "BA", name: "バルーン", cur: 14, item: true },
-      { k: "DI", name: "ダイブミサイル", cur: 8 },
-      { k: "RI", name: "リングブーメラン", cur: 5 },
-      { k: "DR", name: "ドリルボム", cur: 3 },
-      { k: "DU", name: "ダストクラッシャー", cur: 6 },
-      { k: "PH", name: "ファラオショット", cur: 4 },
-      { k: "BR", name: "フラッシュストッパー", cur: 1 },
-      { k: "SK", name: "スカルバリアー", cur: 9 }
+      { k: "P", s: "バスター", name: "ロックバスター", cur: 0 },
+      { k: "RC", s: "Rコイル", name: "ラッシュコイル", cur: 10, rush: true },
+      { k: "RJ", s: "Rジェット", name: "ラッシュジェット", cur: 12, rush: true },
+      { k: "RM", s: "Rマリン", name: "ラッシュマリン", cur: 11, rush: true },
+      { k: "TO", s: "レイン", name: "レインフラッシュ", cur: 2 },
+      { k: "WI", s: "ワイヤー", name: "ワイヤー", cur: 13, item: true },
+      { k: "BA", s: "バルーン", name: "バルーン", cur: 14, item: true },
+      { k: "DI", s: "ダイブ", name: "ダイブミサイル", cur: 8 },
+      { k: "RI", s: "リング", name: "リングブーメラン", cur: 5 },
+      { k: "DR", s: "ドリル", name: "ドリルボム", cur: 3 },
+      { k: "DU", s: "ダスト", name: "ダストクラッシャー", cur: 6 },
+      { k: "PH", s: "ファラオ", name: "ファラオショット", cur: 4 },
+      { k: "BR", s: "フラッシュ", name: "フラッシュストッパー", cur: 1 },
+      { k: "SK", s: "スカル", name: "スカルバリアー", cur: 9 }
     ],
     order: [0, 12, 4, 9, 11, 8, 10, 7, 13, 1, 3, 2, 5, 6],     // 画面に並べる順（ゲームのポーズ画面と同じ）
     stages: ["BRIGHT MAN", "TOAD MAN", "DRILL MAN", "PHARAOH MAN", "RING MAN", "DUST MAN", "DIVE MAN", "SKULL MAN",
@@ -70,8 +66,7 @@
   var WRITES_PER_UPDATE = 3;
   // =====================================================================================
 
-  var W = 320, H = 240, ROM = window.RM_ROM || null;
-  var TABS = ["WEAPON", "STAGE", "PASS"], tab = +(DS.q.get("tab") || 0);
+  var ROM = window.RM_ROM || null;
   var save = DS.load(GAME.saveKey, { deaths: {}, total: 0, pw: "", pwPrev: "", switches: 0 });
   var A = GAME.addr, NW = GAME.weapons.length, NT = GAME.chr.tiles, BL = 3 + GAME.chr.perBatch * 16 + 1;
   var ppu = [];                         // ppu[t]＝PPU のタイル t にいま入っている絵の組（分からなければ null）
@@ -252,150 +247,35 @@
     if (pw && pw !== save.pw && (V.hp & 0x80) && (V.beat || save.pw)) { if (save.pw) save.pwPrev = save.pw; save.pw = pw; persist(); }
   }
 
-  // ---- 描画 ----
-  function big(str, x, y, c) { var g = DS.g; g.save(); g.translate(x, y); g.scale(2, 2); DS.text(str, 0, 0, c); g.restore(); }
-  function rock(w, x, y, alpha) { var g = DS.g; if (!DS.img.rock || !DS.img.rock.naturalWidth) return; g.globalAlpha = alpha || 1; g.drawImage(DS.img.rock, w * 24, 0, 24, 24, x, y, 24, 24); g.globalAlpha = 1; }
-  function face(id, x, y, dim) {
-    var g = DS.g;
-    if (id < 8 && DS.img.faces && DS.img.faces.naturalWidth) g.drawImage(DS.img.faces, id * 32, 0, 32, 32, x, y, 32, 32);
-    else { DS.rect(x, y, 32, 32, "#102040"); big(id < 12 ? "C" : "W", x + 8, y + 8, "c"); }
-    if (dim) { g.fillStyle = "rgba(0,0,0,.62)"; g.fillRect(x, y, 32, 32); }
-    g.fillStyle = "#fff"; g.fillRect(x - 1, y - 1, 34, 1); g.fillRect(x - 1, y + 32, 34, 1); g.fillRect(x - 1, y, 1, 32); g.fillRect(x + 32, y, 1, 32);
-  }
-  function wcol(w, n) { return ROM ? ROM.rgb[w][n || 0] : "#3cbcfc"; }
-  function gauge(x, y, val, max, c, unit) {
-    unit = unit || 2;
-    DS.rect(x, y, max * unit + 2, 8, "#fff"); DS.rect(x + 1, y + 1, max * unit, 6, "#000");
-    for (var i = 0; i < val && i < max; i++) DS.rect(x + 1 + i * unit, y + 1, unit - (unit > 1 ? 1 : 0), 6, c);
-  }
-
-  function header(V) {
-    var w = Math.min(NW - 1, V.weapon), hp = life(V), st = V.stage & 15;
-    DS.rect(0, 0, W, 30, "#000");
-    rock(w, 3, 3);
-    DS.text("LIFE", 32, 4, "y"); gauge(32, 15, hp, GAME.lifeMax, hp <= 7 && (DS.tick >> 2) & 1 ? "r" : "y", 4);
-    DS.text(DS.pad(hp, 2), 70, 4, "w");
-    DS.sys("E缶", 156, 3, 10, "c"); DS.text(String(bcd(V.etank)), 180, 5, "w");
-    DS.sys("残機", 200, 3, 10, "c"); DS.text(DS.pad(bcd(V.lives), 2), 224, 5, "w");
-    DS.sys("ミス", 256, 3, 10, "c"); DS.text(DS.pad(save.total, 3), 288, 5, "w");
-    // ステージ名．P を選んでいるステージ中は，右にチャージの目盛り
-    DS.text(V.hp & 0x80 && V.lgauge & 0x80 ? (GAME.stages[st] || "") : "", 156, 18, "g");
-    if (inPlay(V) && V.weapon === 0) {
-      var c = Math.min(GAME.chargeMax, V.charge), full = c >= GAME.chargeMax;
-      DS.rect(262, 18, 54, 8, "#fff"); DS.rect(263, 19, 52, 6, "#000");
-      DS.rect(263, 19, Math.round(52 * c / GAME.chargeMax), 6, full ? ((DS.tick >> 1) & 1 ? "y" : "o") : "c");
-    }
-  }
-
-  function drawWeapon(V) {
-    DS.rect(0, 30, W, H - 30 - DS.TAB_H, "#000");
-    var play = inPlay(V);
-    for (var n = 0; n < NW; n++) {
-      var i = GAME.order[n], x = 4 + (n % 5) * 62.5 | 0, y = 32 + ((n / 5) | 0) * 42, own = owned(V, i), on = V.weapon === i, wait = pending && pending.w === i;
-      var blink = (DS.tick >> 1) & 1, e = energy(V, i), wp = GAME.weapons[i];
-      DS.frame(x, y, 62, 42, on ? (flash > 0 && blink ? "w" : "y") : wait && blink ? "o" : own ? "w" : "d", on ? "#182048" : "#000");
-      big(wp.k, x + 4, y + 6, own ? (on ? "y" : wp.rush ? "c" : wp.item ? "n" : "w") : "d");
-      if (own) {
-        rock(i, x + 36, y + 3, play ? 1 : 0.45);
-        if (i) { DS.text(DS.pad(e, 2), x + 41, y + 30, e === 0 ? "r" : "w"); gauge(x + 4, y + 30, e, GAME.lifeMax, wcol(i, 0), 1); }
-        else { DS.sys("∞", x + 43, y + 27, 12, "w"); gauge(x + 4, y + 30, GAME.lifeMax, GAME.lifeMax, wcol(i, 0), 1); }
-      } else DS.text("--", x + 41, y + 30, "d");
-      DS.hit("w:" + i, x, y, 62, 42);
-    }
-    if (flash > 0) flash--;
-    var y0 = 160, hh = H - DS.TAB_H - y0;
-    if (bossOn(V)) drawBoss(V, y0, hh);
-    else {
-      DS.frame(4, y0, 312, hh, "w");
-      if (!play) { DS.sys("ステージで動けるあいだ，武器をタッチで切り替えられます", 12, y0 + 5, 11, "w"); DS.sys("パスワードは PASS，ボスの早見は STAGE のタブへ", 12, y0 + 21, 10, "g"); }
-      else if (isRush(V.weapon)) { DS.sys(GAME.weapons[V.weapon].name + (V.o4 ? "：ラッシュが出ています" : "：B ボタンでラッシュを呼ぶ"), 12, y0 + 5, 11, "c"); DS.sys("ほかの武器をタッチすると，ラッシュは帰ります", 12, y0 + 21, 10, "g"); }
-      else if (V.weapon === 0) { DS.sys("武器をタッチ → ポーズせずにその場で切り替え", 12, y0 + 5, 11, "w"); DS.sys("右上の目盛り＝チャージ（B を押し続けるとたまる）", 12, y0 + 21, 10, "g"); }
-      else { DS.sys("武器をタッチ → ポーズせずにその場で切り替え", 12, y0 + 5, 11, "w"); DS.sys(DS.ext ? "弾の絵も色も同じ瞬間に替わります．残っている弾は消えます" : "弾の絵は，画面が流れていないあいだに少しずつ送ります", 12, y0 + 21, 10, "g"); }
-    }
-    status(V, y0, hh);
-  }
-  function status(V, y0, hh) {
-    var y = y0 + hh - 17;
-    if (pending) { DS.rect(8, y - 1, 304, 13, "#000"); DS.sys(GAME.weapons[pending.w].name + " に切り替え待ち（" + pending.why + "）", 12, y, 10, "o"); }
-    else if (job && inPlay(V)) {
-      DS.rect(8, y - 1, 304, 13, "#000");
-      DS.sys(quiet >= 2 || (job.batch && job.batch.sent) ? "弾の絵を送っています" : "弾の絵は止まると送ります", 12, y, 10, "y");
-      for (var i = 0; i < NT; i++) DS.rect(150 + i * 10, y + 2, 8, 7, ppu[i] === job.set ? wcol(job.w, 0) : "#404040");
-    } else if (msgT > 0) { DS.rect(8, y - 1, 304, 13, "#000"); DS.sys(msg, 12, y, 10, "y"); }
+  // ---- E缶（自前アプリだけ．2度さわると使う）：体力を満タンにし，E缶を1つ減らす．同じコマに書く ----
+  function useTank(V, armed) {
+    var n = V.etank & 15;
+    if (!DS.ext) { say("E缶は ポーズ画面で つかいます"); return false; } if (!inPlay(V)) { say("ステージの中だけ使えます"); return false; } if (!n) { say("E缶を 持っていません"); return false; }
+    if (life(V) >= GAME.lifeMax) { say("体力は 満タンです"); return false; } if (life(V) === 0 || GAME.okStates.indexOf(V.state) < 0) { say("いまは 使えません"); return false; }
+    if (!armed) { say("もう一度 さわると E缶を つかう"); return true; }
+    DS.writes([[0xB0, 0x80 | GAME.lifeMax], [0xA2, n - 1]]); V.hp = 0x80 | GAME.lifeMax; V.etank = n - 1;
+    if (DS.buzz) DS.buzz(60); say("体力が 満タンに なった！"); return false;
   }
   // ボスに効く武器：ROM のダメージ表（その敵の番号の行）から，効く順に並べる
   function weakList(V) {
     var row = ROM && ROM.dmg[V.bossid], out = [];
     if (!row) return out;
-    for (var w = 0; w < NW; w++) if (!GAME.weapons[w].rush && !GAME.weapons[w].item && row[w] && row[w] < 0x80) out.push([w, row[w]]);
+    for (var w = 0; w < NW; w++) if (!GAME.weapons[w].rush && !GAME.weapons[w].item && row[w] && (row[w] < 0x80 || row[w] === 0xFF)) out.push([w, row[w] === 0xFF ? 99 : row[w]]);     // $FF＝動きが止まる（ファラオマンにフラッシュストッパー）
     out.sort(function (a, b) { return b[1] - a[1] || a[0] - b[0]; });
     return out;
   }
-  function chip(V, w, d, x, y, top) {
-    var own = owned(V, w), on = V.weapon === w;
-    DS.frame(x, y, 40, 22, on ? "y" : own ? "w" : "d", on ? "#182048" : "#000");
-    DS.text(GAME.weapons[w].k, x + 4, y + 7, own ? (top ? "r" : "w") : "d");
-    DS.text(String(d), x + 28, y + 7, own ? "y" : "d");
-    DS.hit("w:" + w, x, y, 40, 22);
-  }
-  function drawBoss(V, y0, hh) {
-    var st = V.stage & 15, b = GAME.bosses[st], hp = Math.min(28, V.bosshp), list = weakList(V).slice(0, 4);
-    DS.frame(4, y0, 312, hh, "r");
-    face(st, 10, y0 + 5);
-    DS.sys(b ? b.name : "ボス", 48, y0 + 4, 11, "w");
-    gauge(48, y0 + 19, hp, GAME.lifeMax, "r", 2); DS.text(DS.pad(hp, 2), 110, y0 + 19, "w");
-    var x = 316 - 5 - list.length * 41;
-    for (var i = 0; i < list.length; i++) chip(V, list[i][0], list[i][1], x + i * 41, y0 + 4, list[i][1] >= 4 && list[i][1] === list[0][1]);
-    if (!pending && !job && msgT <= 0) DS.sys(list.length ? "数字＝1発で減る体力（ROM の表から）．タッチで切り替え" : "このボスのダメージ表は読めません", 12, y0 + hh - 17, 10, "g");
-  }
 
-  function drawStage(V) {
-    DS.rect(0, 30, W, H - 30 - DS.TAB_H, "#000");
-    var play = (V.hp & 0x80) && (V.lgauge & 0x80), st = V.stage & 15, left = 8 - count(V.beat);
-    for (var i = 0; i < 8; i++) {
-      var x = 4 + (i % 4) * 78, y = 32 + ((i / 4) | 0) * 70, done = (V.beat >> i & 1) === 1, here = play && st === i, b = GAME.bosses[i];
-      DS.frame(x, y, 78, 70, here ? "y" : done ? "g" : "w", here ? "#182048" : "#000");
-      face(i, x + 6, y + 6, done);
-      if (done) DS.sys("撃破", x + 22, y + 16, 12, "y", "center");
-      DS.sys(b.name, x + 39, y + 41, 9, done ? "g" : "w", "center");
-      DS.sys("効く", x + 42, y + 6, 9, "c"); DS.text(GAME.weapons[b.weak].k, x + 60, y + 7, owned(V, b.weak) ? "y" : "g");
-      DS.sys("ミス", x + 42, y + 22, 9, "c"); DS.text(DS.pad(save.deaths[i] || 0, 2), x + 60, y + 23, "w");
-      DS.sys(b.get.map(function (w) { return GAME.weapons[w].k; }).join("・") + " を入手", x + 39, y + 54, 9, done ? "d" : "g", "center");
-    }
-    var y0 = 174, wd = 0;
-    DS.frame(4, y0, 312, H - DS.TAB_H - y0, "w");
-    for (var k = 8; k < 16; k++) wd += save.deaths[k] || 0;
-    var t = left ? "ボスはあと " + left + " 体" : "8体すべて撃破！";
-    if (play && st >= 8) t = GAME.stages[st] + "　ここでのミス " + (save.deaths[st] || 0);
-    DS.sys(t, 12, y0 + 6, 10, left ? "w" : "y");
-    DS.sys(owned(V, 5) ? "ワイヤー○" : "ワイヤー×（ダイブマン面）", 190, y0 + 7, 9, owned(V, 5) ? "n" : "g");
-    DS.sys(owned(V, 6) ? "バルーン○" : "バルーン×（ファラオマン面）", 190, y0 + 20, 9, owned(V, 6) ? "n" : "g");
-    DS.sys("ミス " + save.total + "（8ボス以外 " + wd + "）　切り替え " + save.switches + " 回", 12, y0 + 20, 9, "g");
-  }
-
-  function drawPass(V) {
-    DS.rect(0, 30, W, H - 30 - DS.TAB_H, "#000");
-    var c = pwCells(V), gx = 30, gy = 56, s = 23, g = DS.g, i;
-    DS.frame(4, 32, 172, 180, "w");
-    for (i = 0; i < 6; i++) { DS.text(String(i + 1), gx + i * s + 8, gy - 14, "w"); DS.text("ABCDEF"[i], gx - 14, gy + i * s + 8, "w"); }
-    for (i = 0; i <= 6; i++) { DS.rect(gx + i * s, gy, 1, 6 * s + 1, "c"); DS.rect(gx, gy + i * s, 6 * s + 1, 1, "c"); }
-    if (c) for (i = 0; i < 36; i++) if (c[i]) {
-      var x = gx + (i % 6) * s + 12, y = gy + ((i / 6) | 0) * s + 12;
-      g.fillStyle = "#f83800"; g.beginPath(); g.arc(x, y, 7, 0, 6.3); g.fill();
-      g.fillStyle = "#fca044"; g.fillRect(x - 4, y - 5, 3, 3);
-    }
-    DS.frame(180, 32, 136, 180, "w");
-    DS.sys("いまのパスワード", 188, 38, 11, "y");
-    if (c) { var t = pwText(c).split(" "); DS.text(t.slice(0, 3).join(" "), 188, 56, "w"); DS.text(t.slice(3).join(" "), 188, 68, "w"); }
-    else DS.sysWrap("パスワードの表がありません（capture.py）", 188, 56, 122, 10, "r");
-    DS.sys("倒したボス " + count(V.beat) + " 体", 188, 86, 10, "w");
-    DS.sys((owned(V, 5) ? "ワイヤー○" : "ワイヤー×") + "　" + (owned(V, 6) ? "バルーン○" : "バルーン×"), 188, 100, 10, "w");
-    DS.sysWrap("持っている武器と道具で決まります（E缶は入りません）．ゲームの PASS WORD 画面と同じ並びです", 188, 118, 122, 9, "g", 12);
-    if (save.pwPrev) { var p = save.pwPrev.split(" "); DS.sys("ひとつ前の控え", 188, 172, 10, "c"); DS.text(p.slice(0, 3).join(" "), 188, 186, "g"); DS.text(p.slice(3).join(" "), 188, 197, "g"); }
-  }
-
+  // ---- 見た目は view.js ----
+  RV.make({
+    title: DS.tag === "us" ? "MEGA MAN 4" : "ROCKMAN 4", order: GAME.order, weapons: GAME.weapons, bosses: GAME.bosses, max: GAME.lifeMax, route: [1, 0, 3, 4, 5, 7, 6, 2],      // route＝おすすめの順（前の面の武器が，次のボスに効く並び）
+    own: owned, energy: energy, cur: function (V) { return Math.min(NW - 1, V.weapon); }, inPlay: inPlay, onStage: function (V) { return (V.hp & 0x80) !== 0 && (V.lgauge & 0x80) !== 0; }, life: life, lives: function (V) { return bcd(V.lives); }, etank: function (V) { return V.etank & 15; },
+    stage: function (V) { return V.stage & 15; }, stageName: function (V) { return GAME.stages[V.stage & 15] || ""; }, stageShort: function (s) { return s < 12 ? "コサック" + (s - 7) : "W" + (s - 11); }, badge: function (i) { return i < 12 ? "C" : "W"; },
+    pos: function (V) { return V.pscr === undefined ? [-1, 0, 0] : [V.pscr, V.px, V.py]; }, done: function (V, i) { return (V.beat >> i & 1) === 1; }, boss: function (V) { return bossOn(V) ? { id: V.bossid, face: V.stage & 15, hp: Math.min(28, V.bosshp & 0x1F), name: GAME.bosses[V.stage & 15] ? GAME.bosses[V.stage & 15].name : (V.stage & 15) < 12 ? "コサックの ボス" : "ワイリーの ボス", weak: weakList(V) } : null; }, charge: function (V) { return Math.min(1, V.charge / GAME.chargeMax); },
+    msg: function () { return pending ? GAME.weapons[pending.w].s + "に 替えるのを 待っています" : msgT > 0 ? msg : ""; }, pending: function () { return pending ? pending.w : -1; }, request: request, useE: useTank, save: function () { return save; },
+    pw: function (V) { var c = pwCells(V), t = pwText(c); return { cells: c, lines: c ? [[t.split(" ").slice(0, 3).join(" "), 0], [t.split(" ").slice(3).join(" "), 0]] : [], info: ["たおした ボス " + count(V.beat) + "体", owned(V, 5) ? "ワイヤー ○" : "ワイヤー ×", owned(V, 6) ? "バルーン ○" : "バルーン ×"], note: "武器と 道具で 決まる．E缶は 入らない", prev: save.pwPrev }; }
+  });
   DS.start({
-    assets: { font: "assets/font.png", rock: "assets/rock.png", faces: "assets/faces.png" },
+    assets: { font: "assets/font.png", rock: "assets/rock.png", faces: "assets/faces.png", tiles: "assets/tiles.png" },
     font: GAME.font,
     init: function (V) {
       var d = { xf19: 0, xf1a: 0, stage: 0, state: 0, charge: 0, weapon: 0, lives: 2, etank: 0, beat: 0, hp: 0, bosshp: 0, screen: 0, scrollx: 0,
@@ -406,16 +286,8 @@
       if (DS.q.get("fresh")) save = { deaths: {}, total: 0, pw: "", pwPrev: "", switches: 0 };
     },
     update: update,
-    draw: function (g, V) {
-      if (msgT > 0) msgT--;
-      [drawWeapon, drawStage, drawPass][tab](V);
-      header(V);
-      DS.tabs(TABS, tab);
-    },
-    tap: function (id) {
-      if (!id) return;
-      if (id.indexOf("tab:") === 0) tab = +id.slice(4);
-      else if (id.indexOf("w:") === 0) request(DS.V, +id.slice(2));
-    }
+    draw: function (g, V) { if (msgT > 0) msgT--; if (flash > 0) flash--; RV.draw(g, V); },
+    tap: function (id, x, y) { RV.tap(id, x, y); }
   });
+  DS.dbg = function () { return RV.dbg(DS.V); };
 })();

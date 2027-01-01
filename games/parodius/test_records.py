@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 old = {'deaths': {'0': [2] * 17}, 'far': {}, 'total': 17, 'best': 0,
        'bestStage': 0, 'games': [], 'hist': [], 'stock': 0, 'touch': 0, 'stocked': 0}
-p = subprocess.Popen(['node', str(ROOT/'tools/harness.js'),
+p = subprocess.Popen(['node', str(ROOT/'games/parodius/harness.js'),
     str(ROOT/'dist/themes/PARODIUS_ParodiusDS'),
     '?store=' + urllib.parse.quote(json.dumps({'parodius_ds': old}))],
     stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)

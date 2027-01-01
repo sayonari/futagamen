@@ -17,7 +17,7 @@ def values(n):
 
 class Rig:
     def __init__(self, query="?fresh=1"):
-        self.p = subprocess.Popen(["node", os.path.join(gl.ROOT, "tools", "harness.js"), G["theme_dist"], query],
+        self.p = subprocess.Popen(["node", os.path.join(gl.ROOT, "games", "bomberman2", "harness.js"), G["theme_dist"], query],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         assert self.p.stdout.readline().strip() == "ready"
         self.pending = []          # 下画面が出した書き込み（まだゲームへ入れていないもの）

@@ -1,0 +1,29 @@
+{
+ "id": "mother2",
+ "system": "sfc",
+ "title": "MOTHER2 ギーグの逆襲",
+ "rom": "mother2.smc",
+ "crc": "2019FABE",
+ "profileId": "MOTHER2",
+ "themeId": "Mother2DS",
+ "titleEn": "MOTHER 2",
+ "kana": "まざー2 ぎーぐのぎゃくしゅう",
+ "kind": "rpg",
+ "writes": false,
+ "highlight": "町の地図と現在地，転がる HP が 0 になるまでの秒数，敵の HP と効く PSI",
+ "highlightEn": "Town maps with your position, seconds left on your rolling HP, enemy HP and weak points",
+ "features": [
+  "6つの町の地図と現在地（お店・病院・ホテルの札は 出す・隠すを選べる）",
+  "まわりの地図と，まだ開けていないプレゼント（出す・隠す，中みを見る）",
+  "仲間の HP・PP・持ち物・状態と，次のレベルまで",
+  "戦っている敵の HP と よく効く PSI，転がる HP が 0 になるまでの秒数",
+  "17 種類の PSI を だれが何レベルで覚えるかと，次の目当て（3段階）"
+ ],
+ "featuresEn": [
+  "Maps of six towns with your position (shop, hospital and hotel signs can be shown or hidden)",
+  "A map of your surroundings with unopened gifts (show, hide, or peek inside)",
+  "HP, PP, goods, ailments and EXP to the next level for each friend",
+  "Enemy HP and the PSI that works best, plus seconds left on your rolling HP",
+  "Who learns each of the 17 PSI and when, plus the next goal in three levels of hints"
+ ]
+}

@@ -7,7 +7,8 @@
  "themeId": "WaiwaiDS",
  "steps": [
   "capture_states.py",
-  "capture_assets.py"
+  "capture_assets.py",
+  "capture_rooms.py"
  ],
- "frames": 7121
+ "frames": 11000
 }

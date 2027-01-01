@@ -21,7 +21,7 @@ def check(ok, text):
 class Link:
     def __init__(self, name, store=None):
         self.store = {"waiwai_ds": store or {"use": [0] * 8, "dmg": [0] * 8, "down": [0] * 8, "sw": 0, "last": -1}}
-        self.node = subprocess.Popen(["node", os.path.join(ROOT, "tools", "harness.js"), G["theme_dist"], "?store=" + json.dumps(self.store)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        self.node = subprocess.Popen(["node", os.path.join(ROOT, "games", "waiwai", "harness.js"), G["theme_dist"], "?store=" + json.dumps(self.store)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         assert self.node.stdout.readline().strip() == "ready"
         self.queue = []; self.steps = []; self.writes = []; self.dbg = None; self.name = name; self.last = {}; self.t = 0
 
@@ -47,10 +47,10 @@ class Link:
         nes.pad = 0
 
     def tap(self, x, y): self.steps.append({"tap": [x, y], "wait": 1}); return self.ask({"tap": [x, y]})
-    def tap_char(self, c): return self.tap((c % 4) * 80 + 40, 21 + (c // 4) * 56 + 28)
+    def tap_char(self, c): return self.tap((c % 4) * 79.4 + 40, 114 + (c // 4) * 39 + 18)
 
     def picture(self, tab=0):
-        out = os.path.join(SH, "_ds.png"); steps = self.steps + ([{"tap": [53 + 107 * tab, 230]}] if tab else [])
+        out = os.path.join(SH, "_ds.png"); steps = self.steps + ([{"tap": [40 + 80 * tab, 230]}] if tab else [])
         r = shotmod.shot(GID, out, "tab=0&store=" + json.dumps(self.store), json.dumps(steps))
         ds = np.array(Image.open(out).convert("RGB").resize((320, 240), Image.NEAREST))
         img = np.zeros((240, 576, 3), np.uint8); img[:nes.frame.shape[0], :256] = nes.frame[:240]; img[:, 256:] = ds
@@ -112,8 +112,8 @@ def B():
     L.tap_char(4); L.run(12); check(not L.writes and nes.ram[0x7CA] == 0, "まだ助けていないフウマ：書き込みなし「%s」" % L.dbg["msg"])
     L.tap_char(0); L.run(12); check(not L.writes, "今のキャラ：書き込みなし「%s」" % L.dbg["msg"])
     L.tap_char(1); L.run(30); check(nes.ram[0x7CA] == 1, "コナミレディ：%s → %s" % (fmt(L.writes), state()))
-    n = len(L.writes); L.tap(263, 190); L.run(30); check(nes.ram[0x7CA] == 0 and len(L.writes) == n + 2, "「ひとつ前のキャラへ」：%s" % state())
-    L.tap(263, 150); L.run(30); check(nes.ram[0x7CA] == 1, "「いちばん元気な仲間へ」：%s" % state())
+    n = len(L.writes); L.tap(137, 202); L.run(30); check(nes.ram[0x7CA] == 0 and len(L.writes) == n + 2, "「ひとつ前のキャラへ」：%s" % state())
+    L.tap(48, 202); L.run(30); check(nes.ram[0x7CA] == 1, "「いちばん元気な仲間へ」：%s" % state())
     L.picture(); L.close()
 
 
@@ -126,7 +126,7 @@ def C():
     for st, name in (("lab", "基地の廊下"), ("sel", "ステージ選択")):
         load(nes, st); L = Link("C"); L.run(18); L.tap_char(1); L.run(12)
         check(not L.writes, "%s：書き込みなし「%s」" % (name, L.dbg["msg"])); L.close()
-    nes.lib.retro_reset(); nes.run(300); L = Link("C"); L.run(18); L.tap_char(1); L.tap(263, 150); L.run(12)
+    nes.lib.retro_reset(); nes.run(300); L = Link("C"); L.run(18); L.tap_char(1); L.tap(48, 202); L.run(12)
     check(not L.writes, "タイトル：書き込みなし「%s」" % L.dbg["msg"]); L.close()
 
 

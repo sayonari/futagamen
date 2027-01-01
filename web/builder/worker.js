@@ -49,7 +49,7 @@ async function build({ id, info, rom, key, resume }) {      // gid＝スクリ�
   const T0 = now(), steps = [...info.steps, "BUILD"], stat = { steps: [], heap: 0 }, total = info.frames; let base = 0, K;
   const say = (phase, i, n) => post({ type: "progress", id, phase, step: i, steps: steps.length, name: i < 0 ? "" : steps[i], frames: base + n, total, percent: phase === "start" ? 0 : phase === "build" ? 98 : total ? Math.min(97, Math.floor((base + n) * 97 / total)) : 50 });
   say("start", -1, 0); await start(); stat.startMs = now() - T0;
-  web.setup("/scripts.json", gid, info.rom, !!info.base, (info.lend || []).join(" ")); const cache = W + "/.cache/" + gid; { const f = W + "/roms/" + info.rom; py.FS.mkdirTree(f.slice(0, f.lastIndexOf("/"))); py.FS.writeFile(f, rom); }
+  web.setup("/scripts.json", gid, info.rom, info.tag || "", (info.lend || []).join(" ")); const cache = W + "/.cache/" + gid; { const f = W + "/roms/" + info.rom; py.FS.mkdirTree(f.slice(0, f.lastIndexOf("/"))); py.FS.writeFile(f, rom); }
   let done = [], frames = 0; const old = resume && await idb("readonly", s => s.get(id));
   if (old && old.key === key) { done = old.steps; frames = old.frames; writeAll(cache, old.files); } else if (old) await idb("readwrite", s => s.delete(id));
   base = frames; stat.resumed = done.length;

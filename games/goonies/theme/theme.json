@@ -10,7 +10,7 @@
     "name": "グーニーズ 2画面",
     "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
     "version": "0.1.0",
-    "description": "面の全体図と現在地・持ち物・隠しアイテムのヒント・面ごとの記録を2画面目に表示する",
+    "description": "カギ・なかま・かくし品・出口までの道を引いた宝の地図，全部の面の地図，道具，記録",
     "minAppVersion": 1
   }
 }

@@ -1,0 +1,29 @@
+{
+ "id": "ff6",
+ "system": "sfc",
+ "title": "ファイナルファンタジーVI",
+ "rom": "ff6.smc",
+ "crc": "45EF5AC8",
+ "profileId": "FF6",
+ "themeId": "Ff6DS",
+ "titleEn": "Final Fantasy VI",
+ "kana": "ふぁいなるふぁんたじー6",
+ "kind": "rpg",
+ "writes": true,
+ "highlight": "町と洞窟の全体図と宝箱，敵の弱点と盗める物，覚えかけの魔法",
+ "highlightEn": "Town and cave maps with chests, enemy weaknesses and steals, spells in progress",
+ "features": [
+  "世界・町・洞窟の全体図と現在地（まだ取っていない宝箱は 出す・隠すを選べる）",
+  "戦っている敵の HP・弱点・ぬすめる物と，必殺技の入力の表",
+  "覚えかけの魔法と，魔石の付け替え",
+  "次の目当てを3段階で（見るときだけ開く）",
+  "あとで行けなくなる所の，宝の残り"
+ ],
+ "featuresEn": [
+  "World, town and cave maps with your position (unopened chests can be shown or hidden)",
+  "Enemy HP, weaknesses and items to steal, plus a Blitz input chart",
+  "Spells in progress, and Esper swapping by touch",
+  "The next goal in three levels of hints, opened only when you ask",
+  "Treasure left in areas you cannot revisit"
+ ]
+}

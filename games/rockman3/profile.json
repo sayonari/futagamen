@@ -6,6 +6,9 @@
   "D9F1E47C"
  ],
  "dataPoints": [
+  { "id": "pscr", "type": "u8", "size": 1, "addresses": { "default": "0x0380" } },
+  { "id": "px", "type": "u8", "size": 1, "addresses": { "default": "0x0360" } },
+  { "id": "py", "type": "u8", "size": 1, "addresses": { "default": "0x03C0" } },
   { "id": "stage", "type": "u8", "size": 1, "addresses": { "default": "0x0022" } },
   { "id": "state", "type": "u8", "size": 1, "addresses": { "default": "0x0030" } },
   { "id": "scrl", "type": "u8", "size": 1, "addresses": { "default": "0x0050" } },

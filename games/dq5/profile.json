@@ -1,0 +1,19 @@
+{ "id": "DQ5", "name": "Dragon Quest V (JP)", "platform": "SNES", "gameIds": ["BC955F3B"], "dataPoints": [
+  { "id": "irq", "type": "u8", "size": 1, "addresses": { "default": "0x7E1944" } },
+  { "id": "area", "type": "u8", "size": 1, "addresses": { "default": "0x7E00BC" } },
+  { "id": "floor", "type": "u8", "size": 1, "addresses": { "default": "0x7E00BD" } },
+  { "id": "inside", "type": "u8", "size": 1, "addresses": { "default": "0x7E00BE" } },
+  { "id": "px", "type": "u8", "size": 1, "addresses": { "default": "0x7E00C1" } },
+  { "id": "py", "type": "u8", "size": 1, "addresses": { "default": "0x7E00C2" } },
+  { "id": "wx", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E00B6" } },
+  { "id": "wy", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E00B8" } },
+  { "id": "era", "type": "u8", "size": 1, "addresses": { "default": "0x7E1948" } },
+  { "id": "world", "type": "u8", "size": 1, "addresses": { "default": "0x7E1949" } },
+  { "id": "ride", "type": "u8", "size": 1, "addresses": { "default": "0x7E1954" } },
+  { "id": "time", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E075E" } },
+  { "id": "head", "type": "bytes", "size": 64, "addresses": { "default": "0x7E2000" } },
+  { "id": "ch", "type": "bytes", "size": 336, "addresses": { "default": "0x7E2040" } },
+  { "id": "got", "type": "bytes", "size": 64, "addresses": { "default": "0x7E2210" } },
+  { "id": "bag", "type": "bytes", "size": 226, "addresses": { "default": "0x7E2250" } },
+  { "id": "foe", "type": "bytes", "size": 128, "addresses": { "default": "0x7E07C0" } }
+ ] }

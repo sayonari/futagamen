@@ -28,7 +28,7 @@ def reset():
     gc.collect()
 
 
-def setup(path, gid, rom_name, us=False, lend=""):
+def setup(path, gid, rom_name, tag="", lend=""):
     """そのゲームに要る物だけを /work に広げる"""
     os.chdir("/"); shutil.rmtree(W, ignore_errors=True); LOG.clear(); pre = ("tools/", "lib/", "games/%s/" % gid, *("games/%s/" % x for x in lend.split()))      # lend＝部品を借りるゲーム
     for n, t in json.load(open(path, encoding="utf-8")).items():
@@ -36,7 +36,7 @@ def setup(path, gid, rom_name, us=False, lend=""):
             f = os.path.join(W, n); os.makedirs(os.path.dirname(f), exist_ok=True)
             with open(f, "w", encoding="utf-8") as o: o.write(t)
     for d in ("roms", ".cache/" + gid, "games/%s/theme" % gid): os.makedirs(os.path.join(W, d), exist_ok=True)
-    if us: reset(); import usver; usver.apply(W, gid)      # 海外版の ROM：違う所だけを重ねる
+    if tag: reset(); import usver; usver.apply(W, gid, tag)      # 海外版・別の版の ROM：違う所だけを重ねる
 
 
 def run(gid, step, core):

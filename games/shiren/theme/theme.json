@@ -1,0 +1,16 @@
+{
+  "id": "ShirenDS",
+  "type": "theme",
+  "targetProfileId": "SHIREN",
+  "targetConsole": "SNES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "風来のシレン 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "歩いた所の地図，見わけ帳，敵の特技と気をつけること，満腹度と階のめやす",
+    "minAppVersion": 1
+  }
+}

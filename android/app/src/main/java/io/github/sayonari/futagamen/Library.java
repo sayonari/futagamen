@@ -102,22 +102,28 @@ final class Library {
     }
     private void loadRomIndex(Map<String, Game> games) {
         byte[] b = file(new File(dir, "roms.json")); if (b == null) return;
-        try { JSONArray a = new JSONArray(new String(b, StandardCharsets.UTF_8)); for (int i = 0; i < a.length(); i++) addRom(games, a.getJSONObject(i)); } catch (JSONException e) { Log.e("futagamen", "roms", e); }
+        try { JSONArray a = new JSONArray(new String(b, StandardCharsets.UTF_8)); for (boolean first : new boolean[]{true, false}) for (int i = 0; i < a.length(); i++) {      // 1本に2つの指紋があるゲームは，先に書いてある指紋（前から対応していた ROM）を優先する
+            JSONObject o = a.getJSONObject(i); String crc = o.optString("crc"), id = byCrc.get(tagged(o.optString("sys", "nes"), crc)); Game g = id == null ? null : games.get(id); if ((g != null && g.crc.equals(crc)) == first) addRom(games, o);
+        } } catch (JSONException e) { Log.e("futagamen", "roms", e); }
     }
     private void addRom(Map<String, Game> games, JSONObject o) {
         String sys = o.optString("sys", "nes"); if (!sys.equals("nes")) { addOther(games, o, sys); return; }
-        String crc = o.optString("crc"), id = byCrc.get(crc); Game g = id == null ? null : games.get(id);
+        String crc = o.optString("crc"), id = byCrc.get(crc); Game g = id == null ? null : games.get(id); if (g != null && g.uri != null) g = null;      // もう1つの指紋の ROM で埋まっていれば，今までどおり共通の下画面の1本にする
         if (g == null) { g = new Game(); g.id = "rom-" + crc; g.title = o.optString("name").replaceAll("(?i)\\.(nes|zip)$", ""); games.put(g.id, g); }
-        if (g.uri != null) return;
-        if (!g.id.startsWith("rom-") && sp.contains("last.rom-" + crc)) {      // 前の版では未対応だった ROM：遊んだ記録とお気に入りを引き継ぐ
-            SharedPreferences.Editor e = sp.edit(); String r = "rom-" + crc; if (!sp.contains("last." + g.id)) e.putLong("last." + g.id, sp.getLong("last." + r, 0)).putLong("played." + g.id, sp.getLong("played." + r, 0)).putBoolean("fav." + g.id, sp.getBoolean("fav." + r, false));
-            e.remove("last." + r).remove("played." + r).remove("fav." + r).apply(); }
+        if (!g.id.startsWith("rom-")) inherit("rom-" + crc, g.id);
         g.crc = crc; g.file = o.optString("name"); g.uri = o.optString("uri"); g.zipEntry = o.has("entry") ? o.optString("entry") : null;
+    }
+
+    /** 前の版では未対応だった ROM：遊んだ記録とお気に入りを引き継ぐ（保存データは ROM の指紋で分けているので，そのまま使える） */
+    private void inherit(String r, String id) {
+        if (!sp.contains("last." + r) && !sp.contains("fav." + r)) return;
+        SharedPreferences.Editor e = sp.edit(); if (!sp.contains("last." + id)) e.putLong("last." + id, sp.getLong("last." + r, 0)).putLong("played." + id, sp.getLong("played." + r, 0)); if (sp.getBoolean("fav." + r, false)) e.putBoolean("fav." + id, true);
+        e.remove("last." + r).remove("played." + r).remove("fav." + r).apply();
     }
 
     /** ファミコン以外の ROM．専用の下画面があるゲーム（packs/index.json の system と crc）でなければ，共通の情報の画面（ui/sys.html）で遊ぶ */
     private void addOther(Map<String, Game> games, JSONObject o, String sys) {
-        if (!hasCore(sys)) return; String crc = o.optString("crc"), id = tagged(sys, crc), own = byCrc.get(id); Game g = games.get(own != null ? own : id); if (g != null && g.uri != null) return;
+        if (!hasCore(sys)) return; String crc = o.optString("crc"), id = tagged(sys, crc), own = byCrc.get(id); if (own != null && games.get(own).uri != null) own = null; Game g = games.get(own != null ? own : id); if (own != null) inherit(id, own);
         if (g == null) { g = new Game(); g.id = id; g.sys = sys; g.title = o.optString("name").replaceAll("(?i)\\.(sfc|smc|gbc?|zip)$", ""); games.put(id, g); }
         JSONObject f = o.optJSONObject("facts"); if (f != null) g.facts = f; g.crc = crc; g.file = o.optString("name"); g.uri = o.optString("uri"); g.zipEntry = o.has("entry") ? o.optString("entry") : null;
     }
@@ -237,14 +243,14 @@ final class Library {
     }
 
     String listJson() {
-        JSONArray a = new JSONArray();
+        JSONArray a = new JSONArray(); Set<String> other = new HashSet<>(); for (Game g : games.values()) if (g.info.has("ver") && g.hasRom()) other.add(g.base);
         for (Game g : games.values()) try {
-            if (!g.tag.isEmpty() && !g.hasRom()) continue;      // 海外版は，その ROM を持っている人にだけ見せる
+            if (!g.hasRom() && (!g.tag.isEmpty() || other.contains(g.id))) continue;      // 海外版・別の版は，その ROM を持っている人にだけ見せる．別の版だけを持っている人には，基準の版を「ROM がまだ」と並べない
             JSONObject o = new JSONObject().put("id", g.id).put("title", g.title).put("theme", g.theme ? g.id : JSONObject.NULL).put("hasRom", g.hasRom()).put("original", g.original).put("sys", g.sys)
                 .put("highlight", g.info.optString("highlight")).put("features", g.info.has("features") ? g.info.getJSONArray("features") : new JSONArray()).put("writes", g.info.optBoolean("writes"))
                 .put("kana", g.info.optString("kana")).put("caveats", g.info.has("caveats") ? g.info.getJSONArray("caveats") : new JSONArray())
                 .put("last", sp.getLong("last." + g.id, 0)).put("played", sp.getLong("played." + g.id, 0)).put("fav", sp.getBoolean("fav." + g.id, false)).put("ready", ready(g)).put("canResume", stateFile(g, 0).exists());
-            for (String k : new String[]{"kind", "titleEn", "highlightEn", "featuresEn", "guest", "author", "creditJa", "creditEn", "warnJa", "warnEn", "panelFeatures", "panelFeaturesEn"}) if (g.info.has(k)) o.put(k, g.info.get(k));
+            for (String k : new String[]{"kind", "titleEn", "highlightEn", "featuresEn", "caveatsEn", "guest", "author", "creditJa", "creditEn", "warnJa", "warnEn", "panelFeatures", "panelFeaturesEn", "vers", "ver"}) if (g.info.has(k)) o.put(k, g.info.get(k));
             File s = new File(stateDir(g), "shot.png");
             o.put("shot", s.exists() ? "/shot/" + g.id + ".png?" + s.lastModified() : g.assetRom && hasAsset("shots/" + g.id + ".png") ? "/shot/" + g.id + ".png" : JSONObject.NULL);
             a.put(o);

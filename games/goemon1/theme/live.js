@@ -8,14 +8,15 @@ window.GO = (function () {
   function u16(b, o) { return b[o] | b[o + 1] << 8; }
   function yen(b) { return (b >> 4) * 100 + (b & 15) * 10; }
   // ---- カートリッジの中の表 ----
-  var BASE = 0x81D400;
-  G.init = function () { VR.many([[BASE, 0xD00], [0x82C2DE, 216], [0x829CE1, 0x428]], function (a) { if (!a) return; T = a[0]; S = a[1]; R = a[2]; G.rom = true; for (var i = 0; i < 24; i++) G.goods.push([0, 1, 2].map(function (k) { var o = i * 9 + k * 3; return { id: S[o + 2], p1: yen(S[o]), p2: yen(S[o + 1]) }; })); }); };
-  function t16(a) { return u16(T, a - 0xD400); }
-  function size(s, r) { var p = u16(R, s * 2) - 0x9CE1 + r * 12; return [R[p], R[p + 1]]; }
+  // 1.2版：町の表は $10，迷路と店の表は 7 後ろ．本体のメモリも一部ずれる（games/goemon1/alt.json）
+  var V12 = DS.tag === "v12", BASE = V12 ? 0x81D410 : 0x81D400, D0 = BASE & 0xFFFF, R0 = V12 ? 0x9CE8 : 0x9CE1;
+  G.init = function () { VR.many([[BASE, 0xD00], [V12 ? 0x82C2E5 : 0x82C2DE, 216], [0x820000 | R0, 0x428]], function (a) { if (!a) return; T = a[0]; S = a[1]; R = a[2]; G.rom = true; for (var i = 0; i < 24; i++) G.goods.push([0, 1, 2].map(function (k) { var o = i * 9 + k * 3; return { id: S[o + 2], p1: yen(S[o]), p2: yen(S[o + 1]) }; })); }); };
+  function t16(a) { return u16(T, a - D0); }
+  function size(s, r) { var p = u16(R, s * 2) - R0 + r * 12; return [R[p], R[p + 1]]; }
   // 店・家の入口：(横, 縦, 番号) の並び．番号 → 種類と品ぞろえ
   var TOWN = { "0,0": 1, "0,5": 1, "1,0": 1, "2,1": 1, "3,0": 1, "4,3": 1, "5,2": 1, "6,0": 1, "6,1": 1, "7,0": 1, "8,0": 1 };
   G.shops = function (s, r) {
-    var out = [], q, n = 0; if (!T || !TOWN[s + "," + r]) return out; q = t16(t16(0xDE44 + s * 2) + r * 2) - 0xD400;
+    var out = [], q, n = 0; if (!T || !TOWN[s + "," + r]) return out; q = t16(t16(D0 + 0xA44 + s * 2) + r * 2) - D0;
     while (T[q] !== 0xFF && n++ < 40) { var x = T[q], i = T[q + 2], t = T[0xD51A - 0xD400 + i * 2], a = T[0xD51B - 0xD400 + i * 2]; out.push({ x: (x & 127) * 32 + (x & 128 ? 32 : 16), y: T[q + 1] * 32 + 32, t: t, a: a, row: t === 1 ? a & 15 : t === 2 ? 14 + (a & 15) : -1, n: out.length }); q += 3; }
     return out;
   };
@@ -58,7 +59,7 @@ window.GO = (function () {
   // ---- ひみつの めいろ ----  $7E1924 縦の数，$7E1925 1段のバイト数，$7E1926〜 1マス4ビット（15 は壁）
   function readMaze(V) {
     if (V.mw > 16 || !V.mw || !V.mh || V.mh > 32 || busy) return; busy = true; var w = V.mw, h = V.mh;
-    VR.many([[0x7E1926, w * h]], function (a) { busy = false; if (!a) return; var c = [], i; for (i = 0; i < w * h; i++) c.push(a[0][i] >> 4, a[0][i] & 15); G.maze = { w: w * 2, h: h, c: c }; });
+    VR.many([[V12 ? 0x7E1956 : 0x7E1926, w * h]], function (a) { busy = false; if (!a) return; var c = [], i; for (i = 0; i < w * h; i++) c.push(a[0][i] >> 4, a[0][i] & 15); G.maze = { w: w * 2, h: h, c: c }; });
     if (!G.mazeIcon) VR.many([[VR.VRAM, 0x10000], [VR.PAL, 512], [VR.OAM, 544]], function (a) {
       if (!a) return; var pal = VR.rgb(a[1]), o = a[2], out = [], k; for (k = 0; k < 5; k++) out.push(VR.pic(16, 16));
       for (var i = 127; i >= 0; i--) { var x = o[i * 4], y = o[i * 4 + 1], e = o[i * 4 + 2] | o[i * 4 + 3] << 8, hi = o[512 + (i >> 2)] >> (i & 3) * 2 & 3; if (hi & 1 || x > 124 || y < 170 || y > 190) continue; k = Math.floor((x - 8) / 24); if (k < 0 || k > 4) continue; VR.obj(out[k], a[0], 0xC000, e & 0x1FF, pal, e >> 9 & 7, x - 8 - k * 24, y - 172, { w: hi & 2 ? 2 : 1, flip: e & 0x4000, vflip: e & 0x8000 }); }

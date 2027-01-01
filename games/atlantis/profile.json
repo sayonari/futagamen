@@ -6,36 +6,270 @@
   "F808AF60"
  ],
  "dataPoints": [
-  { "id": "zone", "type": "u8", "size": 1, "addresses": { "default": "0x0192" } },
-  { "id": "entry", "type": "u8", "size": 1, "addresses": { "default": "0x0196" } },
-  { "id": "lives", "type": "u8", "size": 1, "addresses": { "default": "0x0194" } },
-  { "id": "t0", "type": "u8", "size": 1, "addresses": { "default": "0x01D0" } },
-  { "id": "t1", "type": "u8", "size": 1, "addresses": { "default": "0x01D1" } },
-  { "id": "t2", "type": "u8", "size": 1, "addresses": { "default": "0x01D2" } },
-  { "id": "s0", "type": "u8", "size": 1, "addresses": { "default": "0x01B0" } },
-  { "id": "s1", "type": "u8", "size": 1, "addresses": { "default": "0x01B1" } },
-  { "id": "s2", "type": "u8", "size": 1, "addresses": { "default": "0x01B2" } },
-  { "id": "s3", "type": "u8", "size": 1, "addresses": { "default": "0x01B3" } },
-  { "id": "s4", "type": "u8", "size": 1, "addresses": { "default": "0x01B4" } },
-  { "id": "s5", "type": "u8", "size": 1, "addresses": { "default": "0x01B5" } },
-  { "id": "s6", "type": "u8", "size": 1, "addresses": { "default": "0x01B6" } },
-  { "id": "i0", "type": "u8", "size": 1, "addresses": { "default": "0x0450" } },
-  { "id": "i1", "type": "u8", "size": 1, "addresses": { "default": "0x0451" } },
-  { "id": "i2", "type": "u8", "size": 1, "addresses": { "default": "0x0452" } },
-  { "id": "i3", "type": "u8", "size": 1, "addresses": { "default": "0x0453" } },
-  { "id": "i4", "type": "u8", "size": 1, "addresses": { "default": "0x0454" } },
-  { "id": "i5", "type": "u8", "size": 1, "addresses": { "default": "0x0455" } },
-  { "id": "i6", "type": "u8", "size": 1, "addresses": { "default": "0x0456" } },
-  { "id": "i7", "type": "u8", "size": 1, "addresses": { "default": "0x0457" } },
-  { "id": "chests", "type": "u8", "size": 1, "addresses": { "default": "0x019C" } },
-  { "id": "intro", "type": "u8", "size": 1, "addresses": { "default": "0x0148" } },
-  { "id": "dead", "type": "u8", "size": 1, "addresses": { "default": "0x01C3" } },
-  { "id": "demo", "type": "u8", "size": 1, "addresses": { "default": "0x0151" } },
-  { "id": "dia", "type": "u8", "size": 1, "addresses": { "default": "0x0190" } },
-  { "id": "p5", "type": "u8", "size": 1, "addresses": { "default": "0x01E5" } },
-  { "id": "p9", "type": "u8", "size": 1, "addresses": { "default": "0x01E9" } },
-  { "id": "pa", "type": "u8", "size": 1, "addresses": { "default": "0x01EA" } },
-  { "id": "pb", "type": "u8", "size": 1, "addresses": { "default": "0x01EB" } }
+  {
+   "id": "zone",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0192"
+   }
+  },
+  {
+   "id": "entry",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0196"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0194"
+   }
+  },
+  {
+   "id": "t0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01D0"
+   }
+  },
+  {
+   "id": "t1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01D1"
+   }
+  },
+  {
+   "id": "t2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01D2"
+   }
+  },
+  {
+   "id": "s0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01B0"
+   }
+  },
+  {
+   "id": "s1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01B1"
+   }
+  },
+  {
+   "id": "s2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01B2"
+   }
+  },
+  {
+   "id": "s3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01B3"
+   }
+  },
+  {
+   "id": "s4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01B4"
+   }
+  },
+  {
+   "id": "s5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01B5"
+   }
+  },
+  {
+   "id": "s6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01B6"
+   }
+  },
+  {
+   "id": "i0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0450"
+   }
+  },
+  {
+   "id": "i1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0451"
+   }
+  },
+  {
+   "id": "i2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0452"
+   }
+  },
+  {
+   "id": "i3",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0453"
+   }
+  },
+  {
+   "id": "i4",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0454"
+   }
+  },
+  {
+   "id": "i5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0455"
+   }
+  },
+  {
+   "id": "i6",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0456"
+   }
+  },
+  {
+   "id": "i7",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0457"
+   }
+  },
+  {
+   "id": "chests",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x019C"
+   }
+  },
+  {
+   "id": "intro",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0148"
+   }
+  },
+  {
+   "id": "dead",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01C3"
+   }
+  },
+  {
+   "id": "demo",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0151"
+   }
+  },
+  {
+   "id": "dia",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0190"
+   }
+  },
+  {
+   "id": "p5",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01E5"
+   }
+  },
+  {
+   "id": "p9",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01E9"
+   }
+  },
+  {
+   "id": "pa",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01EA"
+   }
+  },
+  {
+   "id": "pb",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x01EB"
+   }
+  },
+  {
+   "id": "px",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0210"
+   }
+  },
+  {
+   "id": "pf",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0211"
+   }
+  },
+  {
+   "id": "py",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0212"
+   }
+  }
  ],
  "credits": [
   {

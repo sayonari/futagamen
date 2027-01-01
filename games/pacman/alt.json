@@ -1,0 +1,4 @@
+{"label": "初期版", "labelEn": "first release", "alt": [
+ {"tag": "v11", "crc": "5CDB2823", "label": "Rev A", "labelEn": "Rev A", "rom": "alt/Pac-Man (J) (V1.1) [!].nes"},
+ {"tag": "v12", "crc": "2C7D68F3", "label": "Rev B", "labelEn": "Rev B", "rom": "alt/Pac-Man (Japan) (En) (Rev B).nes"}
+]}

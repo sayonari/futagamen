@@ -62,7 +62,7 @@ final class Builder {
     private static String text(File f) { byte[] b = Library.file(f); return b == null ? "" : new String(b, StandardCharsets.UTF_8); }
     static void delete(File f) { File[] c = f.listFiles(); if (c != null) for (File x : c) delete(x); f.delete(); }
 
-    /** 作業場．海外版は，その中の版ごとのフォルダ（tools/usver.py の workroot と同じ場所） */
+    /** 作業場．海外版・別の版は，その中の版ごとのフォルダ（tools/usver.py の workroot と同じ場所） */
     private File work(Library.Game g) { return g.tag.isEmpty() ? root : new File(root, g.tag); }
 
     private void run() {

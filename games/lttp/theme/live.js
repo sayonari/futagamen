@@ -78,7 +78,7 @@ window.LV = (function () {
     return (shapes[key] = q);
   };
   // ---- 世界の地図：区画（512×512 点）を半分の細かさで描いて並べる ----
-  var BIG = [0, 3, 5, 24, 27, 30, 48, 53], M32 = [0x18000, 0x1B400, 0x20000, 0x23400];
+  var BIG = [0, 3, 5, 24, 27, 30, 48, 53], M32 = DS.tag === "v10" ? [0x18000, 0x1B3C0, 0x20000, 0x233C0] : [0x18000, 0x1B400, 0x20000, 0x23400];      // 1.0版だけ，あとの2つが $40 前
   function headOf(i) { var a = i & 63, k; for (k = 0; k < 8; k++) if (a === BIG[k] || a === BIG[k] + 1 || a === BIG[k] + 8 || a === BIG[k] + 9) return i & 64 | BIG[k]; return i; }
   function area(i, dst) {
     var h = headOf(i), dm = /^(3|5|7)$/.test(h & 63), mode = (dm ? 2 : 0) + (h >> 6 & 1), P = new Uint32Array(128), r, k, x, y, j; function put(d, s, n) { for (var z = 0; z < n; z++) P[d + z] = rgb(u16(s + z * 2)); }

@@ -2,9 +2,11 @@
   assets/font.png         … PRG 内の文字の絵（1 ビット／画素．$175B5 から 8 バイトずつ）144 枚
   assets/world_tiles.png  … 世界地図に出てくる 16x16 の絵（ゲームに描かせて撮ったもの．重複なし）
   assets/atlas.png，atlas_l.png … 冒険の書に描いた世界地図（600 と 1000 画素．撮った地図の地形の並びから dq3_mapart.py が描き起こす）
+  assets/atlas_u.png，atlas_ul.png … 同じく下の世界
   assets/art.png，art.js … 敵 139 体（capture_mons.py がゲームに描かせて写す），職業ごとの姿 16，町・城・塔などの印
   assets/data.js          … 名前（道具・呪文・敵・職業），呪文の並び順の表，世界地図の各マスの絵の番号，場所の一覧，敵の強さ
 世界地図は .cache/dq3/world_full.png・world_tiles.png・world_ids.npy（capture_tiles.py が撮る．数分），
+下の世界は under_ids.npy・under_tiles.png・places_under.json（capture_under.py と explore_places.py under．約45秒），
 場所の一覧は .cache/dq3/places.json（explore_places.py が調べる．数分），敵の絵は .cache/dq3/mons.png（capture_mons.py．20 秒）．無ければここから呼ぶ．"""
 import base64, json, os, subprocess, sys
 import numpy as np
@@ -25,6 +27,11 @@ FACE = {0: (0x20080, 0), 1: (0x20E30, 2), 2: (0x213A0, 0), 3: (0x20600, 2), 4: (
 FACEPAL = (15, 54, 48, 17, 15, 54, 21, 3, 15, 54, 48, 27, 15, 54, 26, 6)
 
 
+# 下の世界の，町でない場所の呼び名（一般に知られた名前．場所は絵から，塔・ほこら・城は入って形を見た）
+UN = 160
+UNDER_SPOT = {(100, 9): "ルビスのとう", (24, 13): "ガライのいえ", (47, 21): "まおうのつめあと", (123, 53): "ぬまちのどうくつ", (67, 57): "ゾーマのしろ", (48, 66): "いわやまのどうくつ", (125, 118): "せいなるほこら", (99, 122): "せいれいのほこら"}
+
+
 def terrain(ids, sheet):
     """世界地図の絵の番号 → 地形の種類（0 海，1 森，2 岩山，3 草，4 丘，5 砂漠，6 氷，7 茂み，8 毒の沼）．色の割合で見分ける"""
     kind = np.full(int(ids.max()) + 1, 3); num = np.bincount(ids.ravel().astype(int))
@@ -43,11 +50,11 @@ def terrain(ids, sheet):
     return kind[ids]
 
 
-def atlas(G, A):
+def atlas(G, A, names=("atlas", "atlas_l")):
     import dq3_mapart as art
     kinds = {3: dict(wash=(150, 206, 72), a=.72, soft=.5), 5: dict(wash=(244, 206, 132), glyph="dune", edge=.3, a=.88), 4: dict(wash=(186, 178, 86), glyph="hill", edge=.2, a=.74), 2: dict(wash=(146, 132, 122), glyph="peak", edge=.3, a=.8),
              0: dict(wash=(36, 112, 190), coast=1, glyph="wave", a=.9), 1: dict(wash=(46, 136, 48), glyph="tree", edge=.25, a=.8), 7: dict(wash=(96, 172, 56), glyph="tree", edge=.1, a=.7), 6: dict(wash=(236, 246, 252), edge=.4, a=.95), 8: dict(wash=(60, 70, 60), glyph="bog", edge=.3, a=.8)}
-    for n, w, z, q in (("atlas", 600, .7, 2), ("atlas_l", 1000, 1.05, 1)): art.draw(G, w, w, kinds, seed=4, glyph=z, Q=q)[0].save(os.path.join(A, n + ".png"), optimize=True)
+    for n, w, z, q in ((names[0], 600, .7, 2), (names[1], 1000, 1.05, 1)): art.draw(G, w, w, kinds, seed=4, glyph=z, Q=q)[0].save(os.path.join(A, n + ".png"), optimize=True)
 
 
 def pictures(prg, C, ids, sheet, places, A):
@@ -97,7 +104,9 @@ def build(g, theme, rom):
     need = [os.path.join(C, n) for n in ("world_full.png", "world_tiles.png", "world_ids.npy")]
     if not all(os.path.exists(n) for n in need): subprocess.check_call([sys.executable, os.path.join(HERE, "capture_tiles.py"), "10"])
     if not os.path.exists(os.path.join(C, "places.json")): subprocess.check_call([sys.executable, os.path.join(HERE, "explore_places.py")])
-    Image.MAX_IMAGE_PIXELS = None
+    if not os.path.exists(os.path.join(C, "under_ids.npy")): subprocess.check_call([sys.executable, os.path.join(HERE, "capture_under.py")])      # 下の世界．絵は上の世界の並びの後ろに足してある
+    if not os.path.exists(os.path.join(C, "places_under.json")): subprocess.check_call([sys.executable, os.path.join(HERE, "explore_places.py"), "under"])
+    need[1] = os.path.join(C, "under_tiles.png"); Image.MAX_IMAGE_PIXELS = None
     Image.open(need[1]).convert("P", palette=Image.ADAPTIVE, colors=64).save(os.path.join(A, "world_tiles.png"), optimize=True)
     ids = np.load(need[2]); assert ids.shape == (256, 256) and ids.max() < 256
     places = [{k: p[k] for k in ("x", "y", "w", "h", "kind", "map")} for p in json.load(open(os.path.join(C, "places.json")))]
@@ -109,7 +118,13 @@ def build(g, theme, rom):
         x, y = prg[RURA + i * 4], prg[RURA + i * 4 + 1]; near = [p for p in places if abs(p["x"] + p["w"] / 2 - .5 - x) <= 2 and -3 <= p["y"] - y <= 1 and p["kind"] in ("town", "castle")]
         if near: near[0]["n"] = i
         else: places.append({"x": x + 1, "y": y - 2, "w": 1, "h": 1, "kind": "oasis" if i == 6 else "town", "map": None, "n": i})      # 地図に絵の無い町（オアシスの中の城，雲や木にかくれた国）
-    js = {"names": names, "ms": [tx.monster(prg[MONS + i * 23:MONS + i * 23 + 23]) for i in range(139)], "items": items, "spells": spells, "mons": mons, "classes": classes, "home": home, "order": order, "places": places, "low": [{"x": prg[RURA + i * 4], "y": prg[RURA + i * 4 + 1], "w": 1, "h": 1, "kind": "town", "map": None, "n": i} for i in range(15, 20)],
-          "equipPower": list(prg[0x27990:0x27990 + 76]), "ntiles": int(ids.max()) + 1, "ids": base64.b64encode(ids.astype(np.uint8).tobytes()).decode()}
+    # ---- 下の世界（アレフガルド）：横 158 × 縦 134．下画面では 160×160 の正方形として扱い，外側は 255
+    uid = np.load(os.path.join(C, "under_ids.npy")); uh, uw = uid.shape; low = [{k: p[k] for k in ("x", "y", "w", "h", "kind", "map")} for p in json.load(open(os.path.join(C, "places_under.json")))]; pad = np.full((UN, UN), 255, np.uint8); pad[:uh, :uw] = uid
+    sheet = np.array(Image.open(need[1]).convert("RGB")); g = np.zeros((UN, UN), int); g[:uh, :uw] = terrain(uid, sheet); atlas(g, A, ("atlas_u", "atlas_ul"))
+    for i in range(15, 20):
+        x, y = prg[RURA + i * 4], prg[RURA + i * 4 + 1]; near = [p for p in low if abs(p["x"] + p["w"] / 2 - .5 - x) <= 2 and -3 <= p["y"] - y <= 1 and p["kind"] == "town"]; assert len(near) == 1, ("下の世界の町", i); near[0]["n"] = i
+    for p in low: p.update({"s": UNDER_SPOT[p["x"], p["y"]]} if (p["x"], p["y"]) in UNDER_SPOT else {})
+    js = {"names": names, "ms": [tx.monster(prg[MONS + i * 23:MONS + i * 23 + 23]) for i in range(139)], "items": items, "spells": spells, "mons": mons, "classes": classes, "home": home, "order": order, "places": places, "low": low, "un": UN, "uids": base64.b64encode(pad.tobytes()).decode(),
+          "equipPower": list(prg[0x27990:0x27990 + 76]), "ntiles": int(uid.max()) + 1, "ids": base64.b64encode(ids.astype(np.uint8).tobytes()).decode()}
     with open(os.path.join(A, "data.js"), "w", encoding="utf-8") as fo:
         fo.write("window.DQ3=" + json.dumps(js, ensure_ascii=False, separators=(",", ":")) + ";")

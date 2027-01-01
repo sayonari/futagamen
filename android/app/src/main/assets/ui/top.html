@@ -38,7 +38,7 @@
 .note.many h1{font-size:30px}.note.many li{font-size:20px;padding:7px 0 7px 28px}.note.many li::before{top:14px}.note.many h2{margin-top:22px}
 /* まだできないこと：折り図の折り線（破線）で区切り，まだ折っていない紙を印にする */
 .note .cant{margin-top:22px;padding-top:15px;color:var(--mute);background:repeating-linear-gradient(90deg,var(--d) 0 9px,transparent 9px 15px) 0 0/100% 2px no-repeat}
-.note .cant h2{font-size:17px;margin:0 0 3px}
+.note .cant h2{font-size:17px;margin:0 0 3px}.note .vr{margin:16px 0 0;font-size:16px;color:var(--mute);line-height:1.4}
 .note .cant li{font-size:18px;line-height:1.34;padding:4px 0 4px 28px}
 .note .cant li::before{left:1px;top:10px;width:12px;height:12px;background:none;box-shadow:inset 0 0 0 1.5px var(--d)}
 /* 入りきらないときは，全体を少しずつ詰める（fitNote）．文は切らない．小さい字は 17px まで */
@@ -74,6 +74,7 @@ function sheet(g,anim){
    (g._fe.length?'<h2>'+T(g.guest?'about':'can')+'</h2><ul>'+g._fe.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>':!g.theme?'<h2>'+T('noTheme')+'</h2>':'')+
    (g._pf.length?'<h2>'+T('can')+'</h2><ul>'+g._pf.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>':'')+
    (g._cv.length?'<div class="cant"><h2>'+T('cant')+'</h2><ul>'+g._cv.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul></div>':'')+
+   (g._vr?'<p class="vr">'+esc(T('vers',{v:g._vr}))+'</p>':'')+
    (g._wn?'<div class="tch">'+esc(g._wn)+'</div>':g.writes?'<div class="tch">'+T('touchOk')+'</div>':'')+'</div></div><div class="fold"></div>'+(g._cr?'<div class="cred">'+esc(g._cr)+'</div>':'')+'</section>');
   art($('canvas',s),g,'bg');art($('.pic canvas',s),g,'art');return s}
 function fitNote(s){var n=$('.note',s),b=$('.in',n);for(var i=1;i<4&&b.scrollHeight>b.clientHeight;i++){n.classList.remove('many','t'+(i-1));n.classList.add('t'+i)}} // 入るまで詰める

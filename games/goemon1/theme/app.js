@@ -129,7 +129,7 @@
   function btn(id, x, y, w, s, on) { var p = s.split("\n"); DK.card(x, y, w, 29, { c: on ? "#ffe08a" : "#a08c70", c2: on ? "#e8a830" : "#86735a", line: "#2c1808", r: 4, flat: 1, key: "b" }); DK.fitx(p[0], x + w / 2, y + 4, 10, on ? "#5a2404" : "#5a4a38", "center", w - 5, true); if (p[1]) DK.fitx(p[1], x + w / 2, y + 16, 9, on ? "#5a2404" : "#5a4a38", "center", w - 5); DS.hit(id, x, y, w, 29); }
   function bank(V, d) {
     if (!play(V) || V.typ === 2) { say("お店を 出てから さわってね"); return; } var m = gold(V); if (d > 0 && m < d) { say("おかねが たりないよ"); return; } if (d < 0 && save.box < -d) { say("箱に そんなに ないよ"); return; } if (d < 0 && m - d > 99999) { say("もちきれないよ"); return; }
-    m -= d; save.box += d; persist(); var s = DS.pad(m, 5, "0"), h = function (i) { return +s[i] << 4 | +s[i + 1]; }; DS.writes([[0x7E1A9C, h(3)], [0x7E1A9D, h(1)], [0x7E1A9E, +s[0]], [0x7E1A8A, 1]]); V.gold = h(1) << 8 | h(3); V.gold2 = +s[0]; say(d > 0 ? d + "両 あずけた" : -d + "両 だした");
+    m -= d; save.box += d; persist(); var s = DS.pad(m, 5, "0"), h = function (i) { return +s[i] << 4 | +s[i + 1]; }; var o = DS.tag === "v12" ? 16 : 0; DS.writes([[0x7E1A9C + o, h(3)], [0x7E1A9D + o, h(1)], [0x7E1A9E + o, +s[0]], [0x7E1A8A + o, 1]]); V.gold = h(1) << 8 | h(3); V.gold2 = +s[0]; say(d > 0 ? d + "両 あずけた" : -d + "両 だした");
   }
   // ---- たびにっき ----
   function words(c) { return c.map(function (v) { return KANA[v] || "？"; }); }
@@ -144,7 +144,7 @@
   function record(kind, stage, off, V) { VR.many([[off + 2, 62]], function (a) { if (!a) return; var two = V.pl === 3, n = kind ? a[0].slice(31, 55).some(function (v) { return v; }) && two ? 55 : 31 : two ? 7 : 6, c = Array.from(a[0].slice(0, n)), s = c.join(","); if (c.some(function (v) { return v > 63; }) || save.diary.some(function (d) { return d.c.join(",") === s; })) return; save.diary.unshift({ k: kind, s: Math.min(8, stage), c: c, t: Date.now() }); save.diary.length = Math.min(4, save.diary.length); pick = 0; persist(); if (!kind) tab = 3; say(kind ? "たびにっきを ひかえました" : "おわりのことばを ひかえました", 75); }); }
   function write(V) {
     var e = save.diary[pick]; if (!e) { say("まだ ひかえが ありません"); return; } if (V.st !== 0x1A || V.sub !== 6) { say("字の 表が 出ている ときに おしてね"); return; } if (fill) return;
-    DS.read(0x82EFB3, 128, function (T) { if (!T) return; var w = [], i; for (i = 0; i < 60; i++) { var v = i < e.c.length ? T[e.c[i] * 2] | T[e.c[i] * 2 + 1] << 8 : 0x3F; w.push([0x7E1680 + i * 2, v & 255], [0x7E1681 + i * 2, v >> 8]); } w.push([0x7E1626, e.c.length], [0x7E1627, 0]); DS.writes(w); DS.press("a", 4); fill = { t: DS.tick, n: e.c.length, w: w.slice(0, 120) }; });
+    DS.read(DS.tag === "v12" ? 0x82EFBA : 0x82EFB3, 128, function (T) { if (!T) return; var w = [], i; for (i = 0; i < 60; i++) { var v = i < e.c.length ? T[e.c[i] * 2] | T[e.c[i] * 2 + 1] << 8 : 0x3F; w.push([0x7E1680 + i * 2, v & 255], [0x7E1681 + i * 2, v >> 8]); } w.push([0x7E1626, e.c.length], [0x7E1627, 0]); DS.writes(w); DS.press("a", 4); fill = { t: DS.tick, n: e.c.length, w: w.slice(0, 120) }; });
   }
   function fillStep(V) { if (!fill || DS.tick - fill.t < 12) return; if (V.st === 0x1A && V.sub === 6) { DS.writes(fill.w.concat([[0x7E1626, fill.n - 1], [0x7E1627, 0], [0x7E0568, 0x80], [0x7E056C, 0x60]])); say("書けました！ B を おすと はじまります", 90); } fill = null; }
   // ---- 進める ----

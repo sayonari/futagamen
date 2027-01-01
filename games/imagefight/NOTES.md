@@ -68,3 +68,6 @@
 - 作り直し：`python3 tools/build.py imagefight`．絵の確認：`python3 tools/live.py`．試験：`python3 games/imagefight/test_ext.py`
 - 前からある shots.py などの撮影用の道具は，見出しの番号や押す場所が前の画面のまま．絵を撮るときは live.py を使う
 - 実機（RG DDS）では未確認
+
+## 別の版の ROM（2027-01-01）
+- 日本版（D2038FC5）は，動くが残機・面の番地が違い，下画面が「待機中」のままになる（絵の組の並びも違う）．対応していない．共通の下画面で遊べる

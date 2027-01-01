@@ -1,0 +1,17 @@
+{
+  "id": "Saga1DS",
+  "type": "theme",
+  "targetProfileId": "SAGA1",
+  "targetConsole": "GB",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "interval": 4,
+  "hideOverlay": true,
+  "meta": {
+    "name": "魔界塔士Sa・Ga 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "塔の階と世界，本物の地図，肉を食べた時の変身，武器の残り回数，敵のHPと弱点",
+    "minAppVersion": 1
+  }
+}

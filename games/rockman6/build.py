@@ -9,6 +9,9 @@ from PIL import Image
 import gamelib
 
 N_CHOICE = 12
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rmmap, romstage6
+ITEMS = {0x1D: "E", 0x37: "1", 0x39: "L", 0x38: "l", 0x4A: "W", 0x49: "w"}      # 物の種類 → 絵の記号（処理を読んだ．NOTES.md「面の地図の表」）
 
 
 def rgb_from_rock(cache, n):
@@ -46,6 +49,7 @@ def build(g, theme, rom):
     for f in ("rock.png", "faces.png", "font.png"):
         assert os.path.exists(os.path.join(cache, f)), "先に python3 games/%s/capture.py を実行してください（%s が無い）" % (g["id"], f)
         shutil.copy(os.path.join(cache, f), assets)
-    data["rgb"] = rgb_from_rock(cache, 10)
+    data["rgb"] = rgb_from_rock(cache, 10) + [["#d83828", "#f0f0f8"], ["#c02818", "#f8a838"]]
     with open(os.path.join(assets, "romdata.js"), "w") as f:
         f.write("window.RM_ROM=" + json.dumps(data, separators=(",", ":")) + ";")
+    rmmap.write(romstage6.Stages6(prg, T), range(16), lambda t, s: ITEMS.get(t), assets)

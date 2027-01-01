@@ -10,7 +10,7 @@ window.Live = (function () {
              "fbc2fffec4eafeccc5f7d8a5e4e594cfef96bdf4abb3f3ccb5ebf2b8b8b8000000000000");
   var RGB = []; for (var i = 0; i < 64; i++) RGB.push([parseInt(PAL.substr(i * 6, 2), 16), parseInt(PAL.substr(i * 6 + 2, 2), 16), parseInt(PAL.substr(i * 6 + 4, 2), 16)]);
   function canvas(w, h) { var c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
-  var M = { cv: null, key: "", tiles: null, tkey: "", old: [], w: 0, h: 0 }, cand = "", candN = 0;
+  var M = { cv: null, key: "", tiles: null, tkey: "", old: [], w: 0, h: 0 }, cand = "", candN = 0, lastV = null, idle = 0;
   function atlas(V) {
     var cv = canvas(32 * 16, 16), x = cv.getContext("2d"), im = x.createImageData(32 * 16, 16); if (!im || !im.data) return cv;
     var d = im.data;
@@ -25,11 +25,12 @@ window.Live = (function () {
   }
   function sum(a) { var h = 7; for (var i = 0; i < a.length; i++) h = (h * 31 + a[i]) | 0; return h; }
   return {
-    clear: function () { M.cv = null; M.key = ""; M.tkey = ""; },
-    get: function () { return M.cv ? M : null; },
+    clear: function () { lastV = null; M.cv = null; M.key = ""; M.tkey = ""; },
+    // 値が変わらない間は update が呼ばれない（町に入って立ち止まったとき，暗転の色のまま黒く残っていた）ので，描くときにも確かめる
+    get: function () { if (lastV && cand !== M.tkey && ++idle > 4) { idle = 0; this.update(lastV); } return M.cv ? M : null; },
     // 値が届くたびに呼ぶ（中にいて，戦闘でないとき）
     update: function (V) {
-      var w = V.mw, h = V.mh; if (!V.mt || !w || !h || w * h > 3072) return;
+      var w = V.mw, h = V.mh; if (!V.mt || !w || !h || w * h > 3072) return; lastV = V;
       var ck = sum(V.chr) + "|" + sum(V.mch) + "|" + sum(V.mat) + "|" + V.pal.join(",");
       if (ck === cand) candN++; else { cand = ck; candN = 0; }                     // 暗転の途中を拾わないよう，2 回続けて同じになってから
       var all = false;

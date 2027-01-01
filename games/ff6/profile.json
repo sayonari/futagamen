@@ -1,0 +1,18 @@
+{"id": "FF6", "name": "Final Fantasy VI (J)", "platform": "SNES", "gameIds": ["45EF5AC8"], "dataPoints": [
+  {"id": "bank", "type": "u8", "size": 1, "addresses": {"default": "0x7E1503"}},
+  {"id": "fade", "type": "u8", "size": 1, "addresses": {"default": "0x7E004C"}},
+  {"id": "wfade", "type": "u8", "size": 1, "addresses": {"default": "0x7E0023"}},
+  {"id": "map", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0082"}},
+  {"id": "load", "type": "u8", "size": 1, "addresses": {"default": "0x7E0084"}},
+  {"id": "px", "type": "u8", "size": 1, "addresses": {"default": "0x7E00AF"}},
+  {"id": "py", "type": "u8", "size": 1, "addresses": {"default": "0x7E00B0"}},
+  {"id": "wx", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E00C6"}},
+  {"id": "wy", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E00C8"}},
+  {"id": "ax", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0034"}},
+  {"id": "ay", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0038"}},
+  {"id": "ride", "type": "u8", "size": 1, "addresses": {"default": "0x7E0020"}},
+  {"id": "dest", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E1F64"}},
+  {"id": "par", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E1F69"}},
+  {"id": "title", "type": "u8", "size": 1, "addresses": {"default": "0x7E0520"}},
+  {"id": "act", "type": "u8", "size": 1, "addresses": {"default": "0x7E629A"}}
+ ]}

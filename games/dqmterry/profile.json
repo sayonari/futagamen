@@ -1,0 +1,9 @@
+{ "id": "DQMTERRY", "name": "Dragon Quest Monsters - Terry no Wonderland (JP)", "platform": "GB", "gameIds": ["4702C4F1"], "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0xC88A" } },
+  { "id": "gate", "type": "bytes", "size": 8, "addresses": { "default": "0xC935" } },
+  { "id": "map", "type": "bytes", "size": 2, "addresses": { "default": "0xC968" } },
+  { "id": "bag", "type": "bytes", "size": 200, "addresses": { "default": "0xCA4B" } },
+  { "id": "mon", "type": "bytes", "size": 2980, "addresses": { "default": "0xCAC1" } },
+  { "id": "meat", "type": "bytes", "size": 6, "addresses": { "default": "0xDB83" } },
+  { "id": "bt", "type": "bytes", "size": 161, "addresses": { "default": "0xDBA3" } }
+ ] }

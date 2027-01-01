@@ -1,4 +1,4 @@
-{"id": "CHRONO", "name": "Chrono Trigger (J)", "platform": "SNES", "gameIds": ["F2CFCD04"], "dataPoints": [
+{"id": "CHRONO", "name": "Chrono Trigger (J)", "platform": "SNES", "gameIds": ["F2CFCD04", "4D014C20"], "dataPoints": [
   {"id": "loc", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0100"}},
   {"id": "px", "type": "u8", "size": 1, "addresses": {"default": "0x7E0102"}},
   {"id": "py", "type": "u8", "size": 1, "addresses": {"default": "0x7E0103"}},

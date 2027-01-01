@@ -15,6 +15,15 @@ BANK_TABLE = 0x4634    # 武器の絵のバンク（$EB に入る値）×12
 DMG_PTR = 0x3838D      # ダメージ表の場所：下位12バイト，続いて上位12バイト（武器ごと．表はバンク $0A の中に 256 バイトずつ）
 PW_TABLE = 0x69B1      # パスワードのマスの表（23バイト）
 N_WEAPON = 12
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rmmap, romstage
+
+ITEMS = {0x50: "L", 0x51: "l", 0x52: "W", 0x53: "w", 0x54: "E", 0x55: "1"}      # 物の種類 → 絵の記号．items.py で，取って増えた物を確かめた
+
+
+def kind(prg):
+    """敵は，物の表（バンク0 の $A400＝体力）で体力のある物だけ三角の印にする"""
+    return lambda t, s: ITEMS.get(t) or ("e" if t < 0x40 and 0 < prg[0x400 + t] < 28 else None)
 
 
 def rgb_from_rock(cache, n):
@@ -51,3 +60,4 @@ def build(g, theme, rom):
     data["rgb"] = rgb_from_rock(cache, N_WEAPON)
     with open(os.path.join(assets, "romdata.js"), "w") as f:
         f.write("window.RM_ROM=" + json.dumps(data, separators=(",", ":")) + ";")
+    rmmap.write(romstage.Stages("rockman3", prg, rom[16 + len(prg):]), range(18), kind(prg), assets)

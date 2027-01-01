@@ -6,22 +6,134 @@
   "D467C0CC"
  ],
  "dataPoints": [
-  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x0020" } },
-  { "id": "sub", "type": "u8", "size": 1, "addresses": { "default": "0x0021" } },
-  { "id": "auto", "type": "u8", "size": 1, "addresses": { "default": "0x0097" } },
-  { "id": "char", "type": "u8", "size": 1, "addresses": { "default": "0x008F" } },
-  { "id": "pos", "type": "u8", "size": 1, "addresses": { "default": "0x0030" } },
-  { "id": "gauge", "type": "u8", "size": 1, "addresses": { "default": "0x0078" } },
-  { "id": "mask", "type": "u8", "size": 1, "addresses": { "default": "0x0079" } },
-  { "id": "eqp", "type": "u8", "size": 1, "addresses": { "default": "0x0076" } },
-  { "id": "speed", "type": "u8", "size": 1, "addresses": { "default": "0x007A" } },
-  { "id": "bell", "type": "u8", "size": 1, "addresses": { "default": "0x007B" } },
-  { "id": "sc0", "type": "u8", "size": 1, "addresses": { "default": "0x0033" } },
-  { "id": "sc1", "type": "u8", "size": 1, "addresses": { "default": "0x0034" } },
-  { "id": "sc2", "type": "u8", "size": 1, "addresses": { "default": "0x0035" } },
-  { "id": "hi0", "type": "u8", "size": 1, "addresses": { "default": "0x007D" } },
-  { "id": "hi1", "type": "u8", "size": 1, "addresses": { "default": "0x007E" } },
-  { "id": "hi2", "type": "u8", "size": 1, "addresses": { "default": "0x007F" } }
+  {
+   "id": "mode",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0020"
+   }
+  },
+  {
+   "id": "sub",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0021"
+   }
+  },
+  {
+   "id": "auto",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0097"
+   }
+  },
+  {
+   "id": "char",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x008F"
+   }
+  },
+  {
+   "id": "pos",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0030"
+   }
+  },
+  {
+   "id": "gauge",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0078"
+   }
+  },
+  {
+   "id": "mask",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0079"
+   }
+  },
+  {
+   "id": "eqp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0076"
+   }
+  },
+  {
+   "id": "speed",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007A"
+   }
+  },
+  {
+   "id": "bell",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007B"
+   }
+  },
+  {
+   "id": "sc0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0033"
+   }
+  },
+  {
+   "id": "sc1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0034"
+   }
+  },
+  {
+   "id": "sc2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0035"
+   }
+  },
+  {
+   "id": "hi0",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007D"
+   }
+  },
+  {
+   "id": "hi1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007E"
+   }
+  },
+  {
+   "id": "hi2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007F"
+   }
+  }
  ],
  "credits": [
   {
@@ -30,7 +142,117 @@
   }
  ],
  "extPoints": [
-  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x80"}},
-  {"id": "stage", "type": "u8", "size": 1, "addresses": {"default": "0x81"}}
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x80"
+   }
+  },
+  {
+   "id": "stage",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x81"
+   }
+  },
+  {
+   "id": "sx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0060"
+   }
+  },
+  {
+   "id": "sl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0061"
+   }
+  },
+  {
+   "id": "boss",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0056"
+   }
+  },
+  {
+   "id": "px",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x6260"
+   }
+  },
+  {
+   "id": "py",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x62C0"
+   }
+  },
+  {
+   "id": "oc",
+   "type": "bytes",
+   "size": 20,
+   "addresses": {
+    "default": "0x621C"
+   }
+  },
+  {
+   "id": "ox",
+   "type": "bytes",
+   "size": 20,
+   "addresses": {
+    "default": "0x627C"
+   }
+  },
+  {
+   "id": "oy",
+   "type": "bytes",
+   "size": 20,
+   "addresses": {
+    "default": "0x62DC"
+   }
+  },
+  {
+   "id": "ot",
+   "type": "bytes",
+   "size": 20,
+   "addresses": {
+    "default": "0x651C"
+   }
+  },
+  {
+   "id": "on",
+   "type": "bytes",
+   "size": 20,
+   "addresses": {
+    "default": "0x669C"
+   }
+  },
+  {
+   "id": "ob",
+   "type": "bytes",
+   "size": 20,
+   "addresses": {
+    "default": "0x66CC"
+   }
+  },
+  {
+   "id": "ph",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0044"
+   }
+  }
  ]
 }

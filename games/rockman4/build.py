@@ -11,6 +11,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PAL_TABLE = 0x79B04
 N_WEAPON = 14
 DMG_BANK0 = 0x20       # ダメージ表：武器 w の表はバンク（$20＋w）の $B700 から 256 バイト（敵番号で引く）
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rmmap, romstage
+
+ITEMS = {0x5A: "L", 0x5B: "l", 0x7A: "W", 0x7B: "w", 0x7C: "1", 0x31: "1", 0x56: "E", 0x32: "E", 0x7D: "S", 0x7E: "S"}      # 物の種類 → 絵の記号（NOTES.md「面の地図の表」）
+
+
+def kind(prg):
+    """敵は，物の表（$703BF＝体力）で体力のある物だけ三角の印にする"""
+    return lambda t, s: ITEMS.get(t) or ("e" if t < 0x90 and 0 < prg[0x703BF + t] < 28 else None)
 
 
 def rgb_from_rock(cache, n):
@@ -46,3 +55,4 @@ def build(g, theme, rom):
     data["rgb"] = rgb_from_rock(cache, N_WEAPON)
     with open(os.path.join(assets, "romdata.js"), "w") as f:
         f.write("window.RM_ROM=" + json.dumps(data, separators=(",", ":")) + ";")
+    rmmap.write(romstage.Stages("rockman4", prg, rom[16 + len(prg):]), range(16), kind(prg), assets)

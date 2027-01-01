@@ -13,7 +13,9 @@ import gamelib
 WEAPON = 0xA0; SLOTS = (0x301, 0x302, 0x303)
 
 
-def cell(w): return (4 + (w % 4) * 78 + 30, 32 + (w // 4) * 42 + 20)
+def cell(w):
+    """view.js の武器の札の真ん中"""
+    o = [0, 1, 2, 3, 4, 5, 6, 8, 10, 7, 9, 11]; n = o.index(w); c = 5 if len(o) > 12 else 4; k = -(-len(o) // c); cw = (316 - (c - 1) * 3) / c; ch = (110 - (k - 1) * 3) / k; return (int(2 + n % c * (cw + 3) + cw / 2), int(102 + n // c * (ch + 3) + ch / 2))
 
 
 def fire(nes):

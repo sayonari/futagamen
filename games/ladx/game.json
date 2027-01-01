@@ -1,0 +1,29 @@
+{
+ "id": "ladx",
+ "system": "gb",
+ "title": "ゼルダの伝説 夢をみる島DX",
+ "rom": "ladx.gbc",
+ "crc": "BD8A1041",
+ "profileId": "LADX",
+ "themeId": "LaDS",
+ "titleEn": "Zelda: Link's Awakening DX (JP)",
+ "kana": "ぜるだのでんせつゆめをみるしまでらっくす",
+ "kind": "act",
+ "writes": true,
+ "highlight": "島まるごとの本物の地図と，さわって持ちかえる道具",
+ "highlightEn": "The whole island in real art, and items you equip with a tap",
+ "features": [
+  "行った所が本物の絵で埋まる，島の全体図といまの場所",
+  "ハートのかけらと秘密の貝がらの場所と取り方（出す・かくすを選べる）",
+  "迷宮の本物の間取り，宝箱，部屋ごとの仕掛けのヒント",
+  "道具を さわって その場で持ちかえ",
+  "わらしべの順番と，3段階の みちしるべ"
+ ],
+ "featuresEn": [
+  "Island map that fills in with real art as you explore",
+  "Heart pieces and seashells with how-tos - show or hide",
+  "Real dungeon maps with chests and a hint for each room",
+  "Tap an item to equip it on the spot",
+  "Trading sequence and three-step hints"
+ ]
+}

@@ -7,11 +7,11 @@ window.LV = (function () {
   var L = { course: null, names: {}, worlds: null, nodes: null, flags: null }, busy = false, age = 0, key = "", still = 0;
   function u16(b, o) { return b[o] | b[o + 1] << 8; }
   // ---- 置いてある物の表 ----  $FE0000 に番号ごとの場所．8 バイトずつ（分類，横，縦，品物の番号）．品物の番号 → $FF0040 の表 → はじめの設定 $FFxxxx
-  var OB = null, IN = null, romBusy = false, list = {}, MAPS = 0xF4CF00;
+  var OB = null, IN = null, romBusy = false, list = {}, MAPS = DS.tag === "v11" ? 0xF4CF24 : 0xF4CF00, M0 = MAPS & 0xFFFF;      // 地図の表は，1.1版だけ $24 後ろ
   L.init = function () { if (OB || romBusy) return; romBusy = true; VR.many([[0xFE0000, 0x10000], [0xFF0000, 0x10000], [MAPS, 0x900]], function (a) { romBusy = false; if (!a) return; OB = a[0]; IN = a[1]; nodes(a[2]); }); };
   function nodes(m) {      // 世界の地図の止まる所：11 バイトずつ．2 バイトめがコースの番号，1 バイトめの上の印が立っていれば店など
-    var w, k, at = function (p) { return u16(m, p - 0xCF00); }; L.nodes = []; L.worlds = [];
-    for (w = 0; w < 9; w++) { var b = at(at(0xCF1B + w * 2) + 6), q = [], c = []; for (k = 0; k < 24; k++) { var o = b - 0xCF00 + k * 11; if (o < 0 || o + 11 > m.length || m[o] === 255 && m[o + 1] === 255) break; q.push(m[o] & 0x80 ? -1 : m[o + 1]); if (w && L.isMain(m[o + 1]) && !(m[o] & 0x80)) c.push(m[o + 1]); } L.nodes.push(q); if (w) L.worlds.push(c); }
+    var w, k, at = function (p) { return u16(m, p - M0); }; L.nodes = []; L.worlds = [];
+    for (w = 0; w < 9; w++) { var b = at(at(M0 + 0x1B + w * 2) + 6), q = [], c = []; for (k = 0; k < 24; k++) { var o = b - M0 + k * 11; if (o < 0 || o + 11 > m.length || m[o] === 255 && m[o + 1] === 255) break; q.push(m[o] & 0x80 ? -1 : m[o + 1]); if (w && L.isMain(m[o + 1]) && !(m[o] & 0x80)) c.push(m[o + 1]); } L.nodes.push(q); if (w) L.worlds.push(c); }
   }
   function setup(o, out, deep) {      // 1つめの字が命令，あとの 2 バイトが値．$F9・$F4 はほかの設定を読みこむ，$FF は種類，$EF・$F0 で終わり，$EF より小さければ人物の表のその場所へ
     for (var i = 0; i < 60 && o + 3 <= IN.length; i++) { var c = IN[o], v = u16(IN, o + 1); if (c === 0xEF || c === 0xF0) break; o += 3; if (c === 0xF9 || c === 0xF4) { if (c === 0xF4) o += 9; if (deep < 6) setup(v, out, deep + 1); } else if (c === 0xFF) out.k = v; else if (c < 0xEF) out[c] = v; } return out;

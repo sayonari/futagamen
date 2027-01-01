@@ -1,0 +1,16 @@
+{
+ "id": "LAGB",
+ "name": "Zelda no Densetsu - Yume o Miru Shima (JP)",
+ "platform": "GB",
+ "gameIds": [
+  "EA20B82A"
+ ],
+ "dataPoints": [
+  { "id": "st", "type": "bytes", "size": 768, "addresses": { "default": "0x5001800" } },
+  { "id": "sv", "type": "bytes", "size": 256, "addresses": { "default": "0x5001B00" } },
+  { "id": "cd", "type": "bytes", "size": 38, "addresses": { "default": "0x5001DDA" } },
+  { "id": "hr", "type": "bytes", "size": 112, "addresses": { "default": "0xFF90" } },
+  { "id": "c1", "type": "bytes", "size": 160, "addresses": { "default": "0xC100" } },
+  { "id": "dc", "type": "u8", "size": 1, "addresses": { "default": "0x5001600" } }
+ ]
+}

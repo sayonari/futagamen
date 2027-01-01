@@ -46,7 +46,8 @@
   function gap(k) { if (!R || !R.car[k] || !R.car[0] || !R.C) return null; var lap = R.laps.filter(Boolean).pop() || 32; return (R.car[k].p - R.car[0].p) / R.C.len * lap; }      // ＋＝前にいる
 
   // ---- おたすけ ----
-  function put(v) { v = Math.max(1, Math.min(FULL, Math.round(v))); DS.writes([[0x7E00C9, v & 255], [0x7E00CA, v >> 8]]); DS.V.pow = v; }
+  // ゲームは，自分でパワーを増やし減らししたときに，帯の端の 2 マスだけを描き直す．まとめて動かすと帯が古いまま残るので，帯の絵の番号（$7E0A16〜$7E0A1D，下の段は ＋$20）もいっしょに書く．1 ドット＝32，$10＝いっぱい，$11〜$17＝1〜7 ドット欠け，$19＝から
+  function put(v) { v = Math.max(1, Math.min(FULL, Math.round(v))); var W = [[0x7E00C9, v & 255], [0x7E00CA, v >> 8]], px = v >> 5, k, f; for (k = 0; k < 8; k++) { f = Math.max(0, Math.min(8, px - k * 8)); f = f ? 24 - f : 25; W.push([0x7E0A16 + k, f], [0x7E0A36 + k, f]); } DS.writes(W); DS.V.pow = v; }
   function tank(V) {
     if (!FL.racing(V) || lapN(V) < 0 || lapN(V) > 4 || !pw(V)) return say("走っている ときに さわってね"); var p = pw(V), U = FULL >> 2;
     if (save.tank) { if (p > FULL - 200) return say("パワーは まんたんです"); put(p + save.tank); save.tank = 0; say("予備の パワーを もどした！"); }

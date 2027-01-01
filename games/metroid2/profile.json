@@ -1,0 +1,18 @@
+{
+ "id": "METROID2",
+ "name": "Metroid II - Return of Samus (W)",
+ "platform": "GB",
+ "gameIds": [
+  "DEE05370"
+ ],
+ "dataPoints": [
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0xFF9B" } },
+  { "id": "pos", "type": "bytes", "size": 12, "addresses": { "default": "0xFFC0" } },
+  { "id": "w", "type": "bytes", "size": 160, "addresses": { "default": "0x5001000" } },
+  { "id": "s", "type": "bytes", "size": 40, "addresses": { "default": "0x5001800" } },
+  { "id": "live", "type": "bytes", "size": 64, "addresses": { "default": "0x5000540" } },
+  { "id": "kept", "type": "bytes", "size": 448, "addresses": { "default": "0x5000900" } },
+  { "id": "en", "type": "bytes", "size": 512, "addresses": { "default": "0x5000600" } },
+  { "id": "met", "type": "bytes", "size": 75, "addresses": { "default": "0x500041B" } }
+ ]
+}

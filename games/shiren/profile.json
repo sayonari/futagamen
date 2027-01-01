@@ -1,0 +1,9 @@
+{ "id": "SHIREN", "name": "Furai no Shiren (JP)", "platform": "SNES", "gameIds": ["AF5703EE"], "dataPoints": [
+  { "id": "act", "type": "bytes", "size": 896, "addresses": { "default": "0x7E85A1" } },
+  { "id": "me", "type": "bytes", "size": 128, "addresses": { "default": "0x7E893D" } },
+  { "id": "run", "type": "bytes", "size": 32, "addresses": { "default": "0x7ED5EC" } },
+  { "id": "item", "type": "bytes", "size": 1408, "addresses": { "default": "0x7E8B8C" } },
+  { "id": "know", "type": "bytes", "size": 230, "addresses": { "default": "0x7E900C" } },
+  { "id": "look", "type": "bytes", "size": 460, "addresses": { "default": "0x7E90F2" } },
+  { "id": "nick", "type": "bytes", "size": 160, "addresses": { "default": "0x7E92BE" } }
+ ] }

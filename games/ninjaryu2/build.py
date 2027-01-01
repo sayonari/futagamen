@@ -1,20 +1,10 @@
-"""忍者龍剣伝II の素材：フォント（CHR-ROM の先頭．色番号 3 が地，1・2 が字の形），忍術の絵（ゲーム画面から切り出したもの），
-忍術の持ち替えで書く値の表と再開地点の表（ROM の表から作り，app.js の先頭に window.NINJA_DATA として入れる）．
-先に python3 games/ninjaryu2/capture_items.py で .cache/ninjaryu2/items.png を作っておく．"""
-import json, os, shutil
+"""忍者龍剣伝II の素材を，手元の ROM の表から作る（撮影はしない）．中身は njrom.py，人物と物の部品の並びは sprites.json（数字だけ．絵は入っていない）"""
+import json, os, sys
 import numpy as np
-from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gamelib
-
-FONT = {**{str(i): i for i in range(10)}, "A": 10, "C": 11, "E": 12, "G": 13, "I": 14, "J": 15, "M": 16, "N": 17, "O": 18, "P": 19, "R": 20, "S": 21, "T": 22, "Y": 23, "-": 24}
-ROWS = ["0123456789-", "ACEGIJMNOPRSTY"]
-
-
-def font(tiles, path):
-    a = np.zeros((8 * len(ROWS), 128, 4), np.uint8)
-    for r, row in enumerate(ROWS):
-        for i, ch in enumerate(row): a[r * 8:r * 8 + 8, i * 8:i * 8 + 8][tiles[FONT[ch]] != 3] = 255
-    Image.fromarray(a).save(path, optimize=True)
+for m in ("njrom",): sys.modules.pop(m, None)
+from njrom import assets
 
 
 def art_writes(prg):
@@ -39,13 +29,7 @@ def art_writes(prg):
 
 
 def build(g, theme, rom):
-    font(gamelib.chr_tiles(rom), os.path.join(theme, "assets", "font.png"))
-    src = os.path.join(g["cache"], "items.png")
-    assert os.path.exists(src), "素材がありません．python3 games/%s/capture_items.py を実行してください" % g["id"]
-    shutil.copy(src, os.path.join(theme, "assets", "items.png"))
-    prg = gamelib.prg(rom)
-    data = {"artWrites": art_writes(prg), "restart": [v >> 2 for v in prg[0x8240:0x8270]]}     # $8240：やられたあとの再開エリア（上位6ビット）
-    # データは app.js の先頭に入れる（tools/harness.js が ds.js と app.js しか読まないため）
-    p = os.path.join(theme, "app.js"); src = open(p, encoding="utf-8").read()
-    with open(p, "w", encoding="utf-8") as f:
-        f.write("window.NINJA_DATA=" + json.dumps(data, separators=(",", ":")) + ";\n" + src)
+    a = os.path.join(theme, "assets"); os.makedirs(a, exist_ok=True)
+    assets(g["id"], gamelib.prg(rom), np.stack(gamelib.chr_tiles(rom)), json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sprites.json"))), a)
+    p = os.path.join(a, "art.js")
+    with open(p, "a", encoding="utf-8") as f: f.write("window.NINJA_DATA=" + json.dumps({"artWrites": art_writes(gamelib.prg(rom))}, separators=(",", ":")) + ";\n")

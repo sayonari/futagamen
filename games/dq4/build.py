@@ -4,7 +4,8 @@
   assets/atlas.png，atlas_l.png … 冒険の書に描いた世界地図（600 と 1000 画素．撮った地図の地形の並びから dq4_mapart.py が描き起こす）
   assets/art.png，art.js … 敵 195 種（capture_mons.py がゲームに描かせて写す．.cache/dq4/mons.png），仲間の姿，城・町などの印
   assets/data.js   … 世界地図の大きさと各マスの絵の番号，敵の強さ，装備の強さ，入口の一覧，名前の表（道具・呪文・敵・場所・仲間），呪文の並び．dq4text.py が ROM の表から読む
-世界地図の元絵は .cache/dq4/world_full.png．無ければ capture_world.py を呼んで撮る（数分かかる）．"""
+  assets/atlas_o1.png，atlas_o3.png … 別の世界（ゴットサイドの島・地底）を同じように描いた物
+世界地図の元絵は .cache/dq4/world_full.png（別の世界は other1.png・other3.png．capture_other.py が 30 秒ほどで撮る）．無ければ capture_world.py を呼んで撮る（数分かかる）．"""
 import base64, json, os, sys
 import numpy as np
 from PIL import Image
@@ -65,11 +66,46 @@ def tiles_of(full):
     return ids, tl, kind[ids]
 
 
-def atlas(G, A):
+# 別の世界の場所：（世界の番号，マップ番号，x，y）は ROM の入口の表の 59 番目から．種類は撮った絵の形から．呼び名はゴットサイドだけ ROM の表，ほかは一般に知られた名前
+OTHER = {26: (1, "まち", "ゴットサイド"), 44: (1, "とう", "てんくうへのとう"), 60: (1, "どうくつ", "やみのどうくつ"), 71: (1, "ほこら", ""), 69: (3, "しろ", "デスキャッスル"), 38: (3, "ほこら", ""), 42: (3, "ほこら", ""),
+         39: (3, "ほこら", "けっかいのほこら"), 40: (3, "ほこら", "けっかいのほこら"), 41: (3, "ほこら", "けっかいのほこら"), 51: (3, "ほこら", "けっかいのほこら")}
+
+
+def other_kind(q, n):
+    """地底の絵 → 地形（色が地上とちがうので別に見分ける）．7＝溶岩"""
+    a = q.reshape(-1, 3).astype(int); has = lambda *k: float((np.abs(a - k).sum(1) <= 30).mean())
+    if has(181, 49, 32) + has(254, 129, 112) + has(108, 6, 0) > .3: return 7
+    if n > 50 and has(102, 102, 102) > .1: return 2
+    if n > 50 and has(0, 0, 0) > .7: return 8
+    if has(153, 78, 0) > .02 or has(0, 82, 0) > .25: return 1
+    if n > 4 and has(0, 64, 77) > .25: return 0
+    return 3
+
+
+def others(C, tl, places, A):
+    """別の世界（1 と 3）の地図：絵の番号の並びと，冒険の書に描いた絵．絵は地上の絵の一覧 tl の後ろに足す"""
+    at = {t.tobytes(): i for i, t in enumerate(tl)}; tl = list(tl); out = {}
+    for w, rows in ((1, 64), (3, 54)):                              # 地底は 54 段目から下がデータの外
+        f = np.asarray(Image.open(os.path.join(C, "other%d.png" % w)).convert("RGB"))[:rows * 16]; t = f.reshape(rows, 16, 64, 16, 3).transpose(0, 2, 1, 3, 4).reshape(-1, 16, 16, 3); keys = [q.tobytes() for q in t]; num = {}
+        for k in keys: num[k] = num.get(k, 0) + 1
+        red = max(num, key=num.get); ids = np.full(64 * 64, 255, np.uint8); G = np.zeros(64 * 64, int)
+        for i, q in enumerate(t):
+            k = keys[i]
+            if w == 3 and other_kind(q, 0) == 7 and not (q.sum(-1) == 0).any(): q, k = np.frombuffer(red, np.uint8).reshape(16, 16, 3), red      # 溶岩の動きの途中のコマは，ふつうの溶岩にそろえる
+            if k not in at: at[k] = len(tl); tl.append(q)
+            ids[i] = at[k]; G[i] = other_kind(q, num[k]) if w == 3 else -1
+        if w == 1:
+            G = tiles_of(f)[2].ravel()                                 # 色は地上と同じなので，地上と同じ見分け方
+        atlas(G.reshape(64, 64), A, (("atlas_o%d" % w, 600, .9, 2),), {7: dict(wash=(214, 74, 40), glyph="wave", edge=.2, a=.9)} if w == 3 else {})
+        out[w] = {"n": 64, "ids": base64.b64encode(ids.tobytes()).decode(), "pl": [{"m": m, "x": x, "y": y, "k": OTHER[m][1], "s": OTHER[m][2]} for m, x, y in places if m in OTHER and OTHER[m][0] == w]}
+    assert len(tl) < 250; return out, tl
+
+
+def atlas(G, A, sizes=(("atlas", 600, .7, 2), ("atlas_l", 1000, 1.05, 1)), more={}):
     import dq4_mapart as art
     kinds = {3: dict(wash=(150, 206, 72), a=.72, soft=.5), 5: dict(wash=(244, 206, 132), glyph="dune", edge=.3, a=.88), 4: dict(wash=(186, 178, 86), glyph="hill", edge=.2, a=.74), 2: dict(wash=(146, 132, 122), glyph="peak", edge=.3, a=.8),
              0: dict(wash=(56, 108, 200), coast=1, glyph="wave", a=.9), 1: dict(wash=(46, 136, 48), glyph="tree", edge=.25, a=.8), 6: dict(wash=(96, 172, 56), glyph="tree", edge=.1, a=.7), 8: dict(wash=(60, 70, 60), glyph="bog", edge=.3, a=.8)}
-    for n, w, z, q in (("atlas", 600, .7, 2), ("atlas_l", 1000, 1.05, 1)): art.draw(G, w, w, kinds, seed=9, glyph=z, Q=q)[0].save(os.path.join(A, n + ".png"), optimize=True)
+    for n, w, z, q in sizes: art.draw(G, w, w, {**kinds, **more}, seed=9, glyph=z, Q=q)[0].save(os.path.join(A, n + ".png"), optimize=True)
 
 
 def pictures(g, prg, full, ids, G, places, A):
@@ -105,17 +141,18 @@ def build(g, theme, rom):
         import capture_world; capture_world.capture()
     if not os.path.exists(os.path.join(C, "mons.png")): import capture_mons; capture_mons.capture()
     Image.MAX_IMAGE_PIXELS = None; full = np.asarray(Image.open(full).convert("RGB")); n = full.shape[0] // 16; ids, tl, G = tiles_of(full); atlas(G, A)
+    if not os.path.exists(os.path.join(C, "other3.png")): import capture_other; capture_other.capture()
+    import dq4text; N = dq4text.load(gamelib.prg(rom)); oth, tl = others(C, tl, N["places"][OVERWORLD_PLACES:], A)
     sheet = np.zeros(((len(tl) + 15) // 16 * 16, 256, 3), np.uint8)
     for i, t in enumerate(tl): sheet[i // 16 * 16:i // 16 * 16 + 16, i % 16 * 16:i % 16 * 16 + 16] = t
     Image.fromarray(sheet).convert("P", palette=Image.ADAPTIVE, colors=64).save(os.path.join(A, "tiles.png"), optimize=True)
     # 名前の表と世界地図の入口（どちらも ROM の中の表をそのまま読む）
-    import dq4text
-    N = dq4text.load(gamelib.prg(rom)); names = {m: N["towns"][i] for m, i in TOWN_OF_MAP.items()}; names.update(EXTRA_NAMES)
+    names = {m: N["towns"][i] for m, i in TOWN_OF_MAP.items()}; names.update(EXTRA_NAMES)
     places = [{"m": m, "x": x, "y": y, "k": kind(m)} for m, x, y in N["places"][:OVERWORLD_PLACES]]
     prg = gamelib.prg(rom); pictures(g, prg, full, ids, G, places, A)
     def mon(i): r = prg[MONS + i * 22:MONS + i * 22 + 22]; return {"hp": r[6] | (r[17] & 3) << 8, "atk": r[7] | (r[18] & 3) << 8, "def": r[8] | (r[19] & 3) << 8, "exp": r[2] | r[3] << 8, "g": r[9] | (r[20] & 3) << 8}
     assert mon(92)["def"] == 1023 and mon(168)["exp"] == 30010, (mon(92), mon(168))      # メタルスライム，メタルキング
-    D = {"world": [n, n], "places": places, "mapn": names, "ids": base64.b64encode(ids.astype(np.uint8).tobytes()).decode(), "ms": [mon(i) for i in range(211)], "power": list(prg[POWER:POWER + 80])}
+    D = {"world": [n, n], "other": oth, "places": places, "mapn": names, "ids": base64.b64encode(ids.astype(np.uint8).tobytes()).decode(), "ms": [mon(i) for i in range(211)], "power": list(prg[POWER:POWER + 80])}
     D.update({k: N[k] for k in ("spells", "classes", "items", "mons", "battle", "field", "who", "guest")})
     with open(os.path.join(A, "data.js"), "w", encoding="utf-8") as f:
         f.write("window.DQ4=" + json.dumps(D, separators=(",", ":"), ensure_ascii=False) + ";")

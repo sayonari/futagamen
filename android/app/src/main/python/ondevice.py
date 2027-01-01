@@ -47,7 +47,7 @@ class Resume:
 
 def run_step(root, gid, step, key, cb):
     root = str(root); step = str(step); gid = str(gid); base, _, tag = gid.rpartition("_")
-    if base and not os.path.exists(os.path.join(root, "games", gid)):      # 海外版の1本（zelda_us など）：版ごとの作業場で，日本版と同じ手順を動かす
+    if base and not os.path.exists(os.path.join(root, "games", gid)):      # 海外版・別の版の1本（zelda_us，lttp_v10 など）：版ごとの作業場で，日本版と同じ手順を動かす
         sys.path.insert(0, os.path.join(root, "tools")); import usver; sys.path.pop(0); root = usver.workroot(root, base, tag); gid = base
     rs = Resume(os.path.join(root, ".cache", gid), str(key))          # key＝ROM の CRC＋スクリプトの指紋．変わったら最初から
     if step != "BUILD" and step in rs.d["steps"]: return "済みなので飛ばす"

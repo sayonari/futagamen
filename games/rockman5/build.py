@@ -14,6 +14,15 @@ BANK_TABLE = 0x25F1    # 武器の絵のバンク（$ED に入る値）×カー�
 CUR_TABLE = 0x25E1     # カーソル番号 → 武器番号
 N_WEAPON = 13
 DMG_OFF = 0x0800       # ダメージ表：武器 w の表はバンク w の $A800 から 256 バイト
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rmmap, romstage
+
+ITEMS = {0x80: "E", 0x81: "E", 0x82: "M", 0x83: "1", 0x84: "L", 0x85: "l", 0x86: "W", 0x87: "w"}; ITEMS.update({0x88 + i: "V" for i in range(8)})      # 物の種類 → 絵の記号（NOTES.md「面の地図の表」）
+
+
+def kind(prg):
+    """敵は，物の表（$37C82＝体力）で体力のある物だけ三角の印にする"""
+    return lambda t, s: ITEMS.get(t) or ("e" if t < 0x80 and 0 < prg[0x37C82 + t] < 28 else None)
 
 
 def rgb_from_rock(cache, n):
@@ -45,5 +54,8 @@ def build(g, theme, rom):
         assert os.path.exists(os.path.join(cache, f)), "先に python3 games/%s/capture.py を実行してください（%s が無い）" % (g["id"], f)
         shutil.copy(os.path.join(cache, f), assets)
     data["rgb"] = rgb_from_rock(cache, N_WEAPON)
+    m = __import__("re").search(rb"\xb9(..)\x05\x6d\x85\x6d", prg, 16); at = 0x3C000 + (m.group(1)[0] | m.group(1)[1] << 8) - 0xC000 + 0x79      # 文字板を取ったときに $6D に立つビット（面ごと）
+    data["plate"] = list(prg[at:at + 8]); assert sorted(data["plate"]) == [1, 2, 4, 8, 16, 32, 64, 128], "文字板の表が想定と違う"
     with open(os.path.join(assets, "romdata.js"), "w") as f:
         f.write("window.RM_ROM=" + json.dumps(data, separators=(",", ":")) + ";")
+    rmmap.write(romstage.Stages("rockman5", prg, rom[16 + len(prg):]), range(16), kind(prg), assets)

@@ -1,6 +1,12 @@
 // Uncertain names use descriptive English; shared labels retain a neutral form.
 window.DS_EN = {
   "別の世界": "Another world",
+  "ゴットサイドの島": "Azimuth's isle",
+  "地底の世界": "The underworld",
+  "てんくうへのとう": "Stairway to Zenithia",
+  "やみのどうくつ": "Cave of Darkness",
+  "デスキャッスル": "Castle Nadiria",
+  "けっかいのほこら": "Barrier shrine",
   "ここは 地上の地図には のっていません": "Not on the surface map",
   "いまの位置　よこ #　たて #": "Position  X #  Y #",
   "別の世界では しるしを 付けられません": "Marks work only on the surface map",

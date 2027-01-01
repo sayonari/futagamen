@@ -1,0 +1,2 @@
+{ "id": "Ff6DS", "type": "theme", "targetProfileId": "FF6", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "ファイナルファンタジーVI 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "世界と町・洞窟の地図，宝箱の残り，覚えかけの魔法と魔石，敵の弱点と盗める物，必殺技の入力，次の目当てを2画面目に表示する", "minAppVersion": 1 } }

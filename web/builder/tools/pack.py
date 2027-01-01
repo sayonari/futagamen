@@ -66,9 +66,8 @@ def main():
         if lend: ix[gid]["lend"] = lend
         for m in mods:
             s = read("games", gid, m + ".py"); z["games/%s/%s.py" % (gid, m)] = e2elib(s) if m == "e2elib" else s
-        v = pack_app.variant(e, gid, pack_app.APP)
-        if v: ix[v["id"]] = {**ix[gid], "title": v["title"], "crc": v["crc"][0], "build": v["build"], "base": gid}
-        for f in ("game.json", "profile.json", "art.json", "us.json", "recipe.json"):
+        for v in pack_app.variants(e, gid, pack_app.APP): ix[v["id"]] = {**ix[gid], "title": v["title"], "crc": v["crc"][0], "build": v["build"], "base": gid, "tag": v["tag"]}
+        for f in ("game.json", "profile.json", "us.json", "alt.json") + tuple(sorted(f for f in os.listdir(os.path.join(R, "games", gid)) if f.endswith(".json") and f not in ("game.json", "profile.json", "us.json", "alt.json", "status_entry.json") and any(f in open(os.path.join(R, "games", gid, q), encoding="utf-8").read() for q in os.listdir(os.path.join(R, "games", gid)) if q.endswith(".py")))):      # .py が名前を書いている小物は全部（入れ忘れると，端末では動くのにブラウザでは止まる）
             if os.path.exists(os.path.join(d, f)): z["games/%s/%s" % (gid, f)] = read("games", gid, f)
         lits = {n.value for n in ast.walk(ast.parse(read("games", gid, "build.py"))) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
         for f in os.listdir(os.path.join(d, "theme")):                # build がプログラム自体を読んで書きかえるゲーム（ninjaryu2）だけ，その js も

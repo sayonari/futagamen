@@ -1,0 +1,29 @@
+{
+ "id": "metroid2",
+ "system": "gb",
+ "title": "メトロイドII",
+ "rom": "metroid2.gb",
+ "crc": "DEE05370",
+ "profileId": "METROID2",
+ "themeId": "Metroid2DS",
+ "titleEn": "Metroid II: Return of Samus",
+ "kana": "めとろいどつー",
+ "kind": "act",
+ "writes": true,
+ "highlight": "元のゲームに無い地図と，近いメトロイドまでの方角",
+ "highlightEn": "The map the game never had, plus a tracker for the nearest Metroid",
+ "features": [
+  "いま行ける所だけの本物の絵の地図．酸が下がると広がる",
+  "近いメトロイドまでの向きと画面の数，道すじ",
+  "あと何匹で酸が下がるか．残りの種類と たおし方",
+  "壊せるブロックの透視と，品の場所（出す・かくす）",
+  "ビームの交換場所と，3段階の みちしるべ"
+ ],
+ "featuresEn": [
+  "Real-art map of the area you can reach now - it grows as the acid drains",
+  "Direction, distance and route to the nearest Metroid",
+  "How many Metroids until the acid drains, and how to beat each kind",
+  "X-ray for breakable blocks and item locations - show or hide",
+  "Where to change beams, plus three-step hints"
+ ]
+}

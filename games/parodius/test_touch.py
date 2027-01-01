@@ -17,7 +17,7 @@ def gp(nes):
 class Link:
     def __init__(self, nes, query="?fresh=1"):
         self.nes = nes; self.queue = []; self.dbg = None; self.writes = []
-        self.node = subprocess.Popen(["node", os.path.join(ROOT, "tools", "harness.js"), g["theme_dist"], query], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        self.node = subprocess.Popen(["node", os.path.join(HERE, "harness.js"), g["theme_dist"], query], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         assert self.node.stdout.readline().strip() == "ready"
     def ask(self, m):
         self.node.stdin.write(json.dumps(m) + "\n"); self.node.stdin.flush(); r = json.loads(self.node.stdout.readline())
@@ -32,8 +32,8 @@ class Link:
             if self.nes.frames % 6 == 0:
                 r = self.nes.ram; self.ask({"v": gamelib.decode(pts, lambda a, n: r[a:a + n])})
     def tap(self, x, y): self.ask({"tap": [x, y]})
-    def cell(self, i): self.tap(4 + (i - 1) * (312 // NC) + 26, 28 + 30)
-    def stock(self): self.tap(260, 115)
+    def cell(self, i): self.tap(1.5 + (i - 1) * 45.3 + 21, 152)
+    def stock(self): self.tap(190, 198)
     def close(self): self.node.stdin.close(); self.node.wait()
 
 

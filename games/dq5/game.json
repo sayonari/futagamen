@@ -1,0 +1,33 @@
+{
+ "id": "dq5",
+ "system": "sfc",
+ "title": "ドラゴンクエストV 天空の花嫁",
+ "rom": "dq5.smc",
+ "crc": "BC955F3B",
+ "profileId": "DQ5",
+ "themeId": "Dq5DS",
+ "titleEn": "Dragon Quest V: Hand of the Heavenly Bride",
+ "kana": "どらごんくえすと5",
+ "kind": "rpg",
+ "writes": false,
+ "highlight": "仲間になる まもの が ひと目で分かる．割合と，これから覚える技つき．次に行く所は 3 段のヒントで，物語の驚きは封をしたまま",
+ "highlightEn": "See at a glance which monsters can join you, how likely it is and what they will learn. Three-step hints tell you where to go, with story surprises kept sealed",
+ "features": [
+  "3 つの世界の地図と，町・洞くつ・塔 362 枚の全体図．階段の行き先，宝箱・タンス・足もとの物の中身つき．取ると印が消える",
+  "戦いでは，敵 1 体ずつの HP，効く呪文・効かない呪文，仲間になる割合，落とす物",
+  "次に行く所のヒントを，弱い順に 3 段．物語のひみつは，見ると決めた時だけ開く封つき",
+  "馬車の中まで 8 人の強さとそうび，何レベルで何を覚えるか．預けた仲間の一覧も",
+  "いまいる所に出る まもの，仲間になる 40 種の見わけ，図鑑 227 体",
+  "たからの手帳：場所ごとの残りの数．さわるとその地図へ",
+  "時代が変わると，表紙の色も変わる"
+ ],
+ "featuresEn": [
+  "Maps of all three worlds plus 362 maps of towns, caves and towers, showing where stairs lead and what every chest, drawer and floor spot holds; marks vanish once taken",
+  "In battle: every enemy's HP, which spells work and which do not, the odds of it joining you, and its drop",
+  "Three hints of growing strength for where to go next; story secrets stay sealed until you choose to open them",
+  "All eight allies, wagon included, with stats, gear and the level at which each skill is learned, plus those left in storage",
+  "Monsters that appear right here, the 40 recruitable kinds, and a 227-monster book",
+  "A treasure log per place; tap to open its map",
+  "The cover changes colour as the ages pass"
+ ]
+}

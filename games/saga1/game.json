@@ -1,0 +1,31 @@
+{
+ "id": "saga1",
+ "system": "gb",
+ "title": "魔界塔士 Sa・Ga",
+ "rom": "saga1.gb",
+ "crc": "1953820F",
+ "profileId": "SAGA1",
+ "themeId": "Saga1DS",
+ "titleEn": "Makai Toushi SaGa (The Final Fantasy Legend, JP)",
+ "kana": "まかいとうしさが",
+ "kind": "rpg",
+ "writes": false,
+ "highlight": "肉を食べたら何に変わるかが，食べる前に絵で分かる．なりたい魔物から要る肉も引ける．塔の 23 階と 4 つの世界の本物の地図，武器の残り回数，戦いでは敵の HP と弱点",
+ "highlightEn": "See what your monster becomes before it eats the meat, or pick a form and find the meat for it. Real maps of all 23 floors and four worlds, weapon uses left, and enemy HP and weaknesses",
+ "features": [
+  "ちず：本物の絵の地図 199 枚．出入口の行き先と，まだ開けていない宝箱．出入口をさわると，その先の地図がめくれる",
+  "とう：23 階の塔の絵に，いまの階と行ったことのある高さ．階をさわると，とびらの先の世界，残りの宝箱，出る魔物",
+  "なかま：4人の武器とわざの残り回数．へった物から上に並び，あと少しで赤くなる",
+  "にく：いまの場所や戦っている相手の肉で，何に変わるか．25 の一族 150 ひきから，なりたい姿を選んで要る肉をさがせる",
+  "てき：戦いが始まると自動で開き，1体ずつの HP，弱点，わざ，肉で何になるか",
+  "しるべ：いまの進み具合に合わせた，3段階のヒント"
+ ],
+ "featuresEn": [
+  "Map: 199 real maps with where each exit leads and chests you have not opened; tap an exit to see beyond it",
+  "Tower: all 23 floors drawn with where you are and how high you have been; tap a floor for its door, chests and monsters",
+  "Party: uses left for everyone's weapons and skills, lowest first and red when nearly gone",
+  "Meat: what the meat found here or from current foes turns your monster into; or choose from 150 forms and find the meat",
+  "Foes: opens by itself in battle with each enemy's HP, weakness, skills and meat result",
+  "Guide: hints in three steps that follow your progress"
+ ]
+}

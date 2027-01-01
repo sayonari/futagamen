@@ -1,0 +1,2 @@
+{ "id": "Mother2DS", "type": "theme", "targetProfileId": "MOTHER2", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "MOTHER2 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "町の地図と まわりの地図，プレゼントの残り，転がる HP の残り時間，持ち物，PSI，敵に効く PSI，次の目当てを2画面目に表示する", "minAppVersion": 1 } }

@@ -7,7 +7,8 @@
  "themeId": "Dq4DS",
  "steps": [
   "capture_world.py",
+  "capture_other.py",
   "capture_mons.py"
  ],
- "frames": 174200
+ "frames": 182433
 }

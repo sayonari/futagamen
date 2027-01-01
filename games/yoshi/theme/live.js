@@ -13,7 +13,8 @@ window.YL = (function () {
   // ---- ROM の表（はじめに1回） ----
   function rom() {
     if (R || romBusy) return; romBusy = true;
-    VR.many([[lin(0x0FE20D), 0x400], [lin(0x0FE5E9), 0xDE * 6], [lin(0x1284EC), 256], [lin(0x18B2A4), 0xAC00]], function (a) { romBusy = false; if (a) R = { ent: a[0], ptr: a[1], siz: a[2], tab: a[3] }; });
+    var old = DS.tag === "v10";      // 1.0版だけ，コースの入口と部屋の場所の表が別の所にある
+    VR.many([[lin(old ? 0x17F3A3 : 0x0FE20D), 0x400], [lin(old ? 0x17F77F : 0x0FE5E9), 0xDE * 6], [lin(0x1284EC), 256], [lin(0x18B2A4), 0xAC00]], function (a) { romBusy = false; if (a) R = { ent: a[0], ptr: a[1], siz: a[2], tab: a[3] }; });
   }
   function entry(l) { var i = w16(R.ent, l * 2); return R.ent[0x8A + i]; }
   function ptr(a, k) { var o = a * 6 + k * 3; return R.ptr[o] | R.ptr[o + 1] << 8 | R.ptr[o + 2] << 16; }

@@ -1,2 +1,12 @@
-{ "id": "salamander", "title": "沙羅曼蛇", "rom": "salamander.nes", "crc": "AC652B47",
-  "profileId": "SALAMANDER", "themeId": "SalamanderDS" }
+{
+ "id": "salamander",
+ "title": "沙羅曼蛇",
+ "rom": "salamander.nes",
+ "crc": "AC652B47",
+ "profileId": "SALAMANDER",
+ "themeId": "SalamanderDS",
+ "steps": [
+  "capture_stages.py"
+ ],
+ "frames": 105000
+}

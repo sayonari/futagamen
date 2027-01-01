@@ -10,7 +10,7 @@
     "name": "ボンバーマンII 2画面",
     "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
     "version": "0.2.0",
-    "description": "直接読み取りの盤面・出口・敵撃破数・移動速度と記録",
+    "description": "面の全体図（敵・かくれた品・出口），爆風の届く所とにげ道，敵の性格，品の効き目，記録，パスワードの控え",
     "minAppVersion": 1
   }
 }

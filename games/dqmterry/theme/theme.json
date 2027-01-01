@@ -1,0 +1,16 @@
+{
+  "id": "DqmTerryDS",
+  "type": "theme",
+  "targetProfileId": "DQMTERRY",
+  "targetConsole": "GB",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "テリーのワンダーランド 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "配合の相手と結果，次に覚える特技，仲間になる割合と肉の効き目，とびらごとの まもの",
+    "minAppVersion": 1
+  }
+}

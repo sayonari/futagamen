@@ -1,0 +1,33 @@
+{
+ "id": "shiren",
+ "system": "sfc",
+ "title": "不思議のダンジョン2 風来のシレン",
+ "rom": "shiren.smc",
+ "crc": "AF5703EE",
+ "profileId": "SHIREN",
+ "themeId": "ShirenDS",
+ "titleEn": "Shiren the Wanderer (Super Famicom)",
+ "kana": "ふしぎのだんじょん2ふうらいのしれん",
+ "kind": "rpg",
+ "writes": false,
+ "highlight": "店で見た値段から，杖や腕輪や壺の正体の候補をしぼる見わけ帳．敵が近づくと，その特技と身の守り方がすぐ出る",
+ "highlightEn": "An identification notebook that narrows down staffs, bracelets and pots from the prices you see in shops, plus instant warnings about what each nearby foe can do",
+ "features": [
+  "歩いた所だけが描かれる大きな地図．見つけた階段・ワナ・道具と，いま見えている敵",
+  "敵が見えると，名前・HP・特技と，気をつけることが出る",
+  "見わけ帳：種類ごとの値段の表と，見た値段からしぼった候補．見た値段は冒険の間おぼえておく",
+  "持ち物の説明．店の中では売り値も",
+  "この階に出る敵と出やすさ．出会った敵の図鑑 48 種（強さ 3 段）",
+  "満腹度はあと何歩もつかで分かる．30 階の道のりと，つぎの村までの階の数",
+  "見えていないワナ・敵・正体は，どこにも出さない"
+ ],
+ "featuresEn": [
+  "A large map of only where you have walked, with stairs, traps and items you found and the foes in sight",
+  "When a foe comes into view: its name, HP, special move and how to deal with it",
+  "Identification notebook: price tables per kind and the matches for prices you have seen, remembered for the whole run",
+  "What each item in your bag does, with selling prices while you are in a shop",
+  "Foes on this floor and how common they are, and a book of 48 families in three strengths",
+  "Fullness shown as steps left, and the 30-floor road with the distance to the next village",
+  "Never reveals unseen traps, foes or what an item really is"
+ ]
+}

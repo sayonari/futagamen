@@ -5,7 +5,7 @@
 要：先に core/build_web.sh，python3，node（自作ゲームの見出し絵を撮る）"""
 import ast, glob, hashlib, json, os, re, shutil, subprocess, sys, time, zipfile, zlib
 W = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(W); sys.path.insert(0, os.path.join(R, "tools"))
-import gamelib, pack_app, romkind
+import gamelib, pack_app, romkind, usver
 arg = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 OUT = os.path.abspath(arg("--out", os.path.join(R, ".cache", "web"))); SOURCE = arg("--source", "https://github.com/sayonari/futagamen"); LINK = '<script src="../../link.js"></script>'
 UI = ("ui.css", "ui.js", "text.js", "catalog.js", "any.html", "sys.html")
@@ -58,9 +58,8 @@ def main():
         if gid in taken or gc in taken: continue      # 同梱した作品と同じ物は，2つ並べない
         e, g = pack_app.entry(os.path.join(R, "games", gid), gid, st.get(gid, {})); e["caveats"] = [c for c in e.get("caveats", []) if "NOTES.md" not in c and "app.js" not in c]
         if "rom" in e: e["rom"] = gid + "." + e.get("system", "nes")
-        ix.append(e); v = pack_app.variant(e, gid, OUT)
-        if v: ix.append(v)
-    src = {gid + t: "games/%s/theme/" % gid for gid in gamelib.games() for t in ("", "_us")}
+        ix.append(e); ix += pack_app.variants(e, gid, OUT)
+    src = {gid + t: "games/%s/theme/" % gid for gid in gamelib.games() for t in ["", *("_" + x for x in usver.tags(os.path.join(R, "games"), gid))]}
     for d, _, fs in os.walk(os.path.join(OUT, "packs")):
         for f in fs:
             p = os.path.join(d, f); rel = os.path.relpath(p, os.path.join(OUT, "packs")); gid, _, q = rel.partition(os.sep)
@@ -104,7 +103,7 @@ def builder(ix):
     b = os.path.join(W, "builder"); bj = os.path.join(b, "packs", "builds.json")
     if not os.path.exists(os.path.join(b, "index.js")) or not os.path.exists(os.path.join(b, "vendor", "pyodide", "pyodide.asm.wasm")): print("  素材づくりは入れない（web/builder/vendor が無い．web/builder/tools/fetch_pyodide.py）"); return
     want = {e["id"]: e["build"] for e in ix if e.get("builds")}; same = lambda: os.path.exists(bj) and {k: v["build"] for k, v in json.load(open(bj, encoding="utf-8")).items()} == want
-    if not same(): subprocess.run([sys.executable, os.path.join(b, "tools", "pack.py")], check=True)
+    subprocess.run([sys.executable, os.path.join(b, "tools", "pack.py")], check=True)      # 毎回作る（版の印が同じでも，入れる部品の決まりが変わっていることがある）
     if not same(): print("  注意：素材づくりの一覧（builds.json）と packs/index.json の版の印が合わない")
     shutil.copytree(b, os.path.join(OUT, "builder"), ignore=shutil.ignore_patterns("tools", "test", "*.md", "__pycache__", ".*", "index.html"))
 
@@ -143,7 +142,7 @@ Licenses of Pyodide (with Python, NumPy and Pillow) are in builder/vendor/pyodid
 def check(own, guests, rl):
     """市販ソフトに由来する物と，手元の情報が入っていないか"""
     ng = []; crcs = {}; have = set()
-    for gid in gamelib.games(): crcs[json.load(open(os.path.join(R, "games", gid, "game.json"), encoding="utf-8")).get("crc", "").upper()] = gid
+    for gid in gamelib.games(): crcs[json.load(open(os.path.join(R, "games", gid, "game.json"), encoding="utf-8")).get("crc", "").upper()] = gid; crcs.update((x["crc"], gid) for x in [*usver.versions(os.path.join(R, "games"), gid)[1], usver.load(os.path.join(R, "games"), gid)] if x)
     real = set(); mine = set()      # mine＝手元の市販 ROM のファイル全体（ファミコン以外）
     if os.path.isdir(os.path.join(R, "roms")):      # 手元の ROM の 16 バイト単位の絵（8x8）そのものが入っていないかは，絵のファイルを一切入れないことで守る
         for f in os.listdir(os.path.join(R, "roms")):

@@ -53,3 +53,6 @@ python3 games/smcol/states.py
 python3 tools/build.py smcol
 python3 tools/live_shot.py smcol .cache/smcol/v "w:240 shot tap:285,200 w:20 shot" --state p1
 ```
+
+## 別の版の ROM（2027-01-01）
+- 1.0版（232BB5B8）：使う番地も，下画面が動かす命令の場所も同じ．`states.py` の 5 場面（1・2・USA・3・水の面）で見比べた

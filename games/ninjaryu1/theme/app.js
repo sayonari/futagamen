@@ -1,231 +1,37 @@
-/* 忍者龍剣伝 2画面目
- *  ニンジュツ … 体力・ボスの体力・忍力，忍術のストック（手に入れたことのある忍術をためておき，タッチでその忍術にする）
- *  ステージ   … 章（幕）と場面の一覧，章ごとのやられた回数
- *  きろく     … 記録
+/* 忍者龍剣伝 2画面目 ―― 忍者の巻物
+ * 画面の作りは nj.js（1〜3 で同じ）．ここには，この作品の番地の読み方・忍術・物・ボスだけを書く．
  * 忍術の持ち替えは $C9（いまの忍術）に1バイト書くだけ．ゲームがアイテムを取ったときに入れる値と同じ．
  * 忍術の弾が画面に残っている間（$C8≠0）と，火炎車（無敵）の最中は書かない．
- * 2作目・3作目も同じ作り（先頭の CFG だけが違い，「ここから下は共通」より下は同じ）．
  */
 (function () {
   "use strict";
-  var CFG = {
-    key: "ninjaryu1_ds",
-    // 忍術：$C9 の値，名前，1回に使う忍力，絵の番号（assets/items.png の左から）
-    arts: [
-      { id: 0x81, name: "手裏剣", cost: 3, icon: 0, note: "まっすぐ飛ぶ" },
-      { id: 0x82, name: "風車手裏剣", cost: 5, icon: 1, note: "敵をつらぬいて戻ってくる" },
-      { id: 0x80, name: "火炎の術", cost: 5, icon: 2, note: "ななめ上へ火の玉を3つ" },
-      { id: 0x85, name: "回転斬り", cost: 5, icon: 3, note: "ジャンプ中に B．体当たりで斬る" }
-    ],
-    special: { id: 0x84, name: "火炎車", icon: 4 },        // 取ると一定時間むてき．その間は持ち替えない
-    // ステージ番号（$6D）→ 表示
-    levels: ["1-1", "1-2", "2-1", "2-2", "2-3", "3-1", "3-2", "3-3", "4-1", "4-2", "4-3", "4-4", "5-1", "5-2", "5-3", "5-4", "6-1", "6-2", "6-3", "6-4"],
-    actNames: ["", "", "", "", "", ""],                 // 章の題は確かめていないので出さない
-    fontRows: ["0123456789-.\u0000\u0000\u0000\u0000", "ABCDEFGHIJKLMNOP", "QRSTUVWXYZ"],
-    hpMax: 16,
-    // この場面でやられると戻される場所の注意（ステージ番号 → 文）
-    warn: function (V) { return V.level === 19 ? "6-4 のボスにやられると 6-1 まで戻されます" : ""; },
-    playing: function (V) { return V.mode === 1; },
-    isTitle: function (V) { return V.mode === 0; },        // タイトルなど．やられたあとの再開では通らない
-    levelName: function (V) { return this.levels[V.level] || "?-?"; },
+  var L = ["1-1", "1-2", "2-1", "2-2", "2-3", "3-1", "3-2", "3-3", "4-1", "4-2", "4-3", "4-4", "5-1", "5-2", "5-3", "5-4", "6-1", "6-2", "6-3", "6-4", "6-5"];
+  var N = [1, 1, 4, 3, 1, 1, 1, 1, 3, 1, 4, 1, 1, 4, 7, 1, 1, 5, 4, 2, 1], NAMES = []; N.forEach(function (n, i) { while (n--) NAMES.push(L[i]); });       // 部屋（$6E）→ 場面の名前．ROM の表 $AF2C・$AF6E と同じ
+  NINJA({
+    key: "ninjaryu1_ds", title: "忍者龍剣伝", nact: 6, names: NAMES, top: 48, lifeItem: 2, good: [2, 3, 7],
+    col: { main: "#8a2438", dark: "#2a1230", paper: "#fff0d0", line: "#ffb878", sky: ["#3a1a5a", "#a03a6a", "#ffa060"] },
+    // 忍術：$C9 の値，名前，1回に使う忍力，絵（物の種類の番号）
+    arts: [{ id: 0x81, name: "手裏剣", cost: 3, icon: 8, note: "まっすぐ 飛ぶ．忍力が 少なくて すむ" }, { id: 0x82, name: "風車手裏剣", cost: 5, icon: 9, note: "敵を つらぬいて 戻ってくる" }, { id: 0x80, name: "火炎の術", cost: 5, icon: 10, note: "ななめ上へ 火の玉を 3つ" }, { id: 0x85, name: "回転斬り", cost: 5, icon: 11, note: "ジャンプ中に B．体当たりで 斬る" }],
+    special: { id: 0x84, name: "火炎車", icon: 7 },        // 取ると一定時間むてき．その間は持ち替えない
+    items: ["忍力 +5", "忍力 +10", "1UP", "体力 回復", "時間が 止まる", "500点", "1000点", "火炎車", "手裏剣", "風車手裏剣", "火炎の術", "回転斬り"],
+    bosses: [
+      { room: 1, spr: "boss1", name: "大きな 刃の 男", tip: "歩いて 近づき，大きく ふる．ふり終わりに 斬って，すぐ はなれる", best: 3 },
+      { room: 9, spr: "boss9", name: "くさりがまの 男", tip: "かまを 投げて くる．とびこえて ふところに 入り，つづけて 斬る", best: 3 },
+      { room: 12, spr: "boss12", name: "かぎづめの 忍者", tip: "大きく とびはねる．下を くぐって，おりて きた ところを うつ", best: 3 },
+      { room: 21, spr: "boss21", name: "2ひきの けもの", tip: "かべと 台の 上を とびまわる．よけながら 近い ほうへ とびこむ", best: 3 },
+      { room: 34, spr: "boss34", name: "いなずまの 武者", tip: "いなずまから 玉を つくって 投げる．とびこえて 近づき，斬って はなれる", best: -1, why: "1発ずつ．よくばらない" },
+      { room: 45, spr: "boss45", name: "仮面の 男と 像", tip: "本人には きかない．うしろの 像の 赤い 玉を ねらう", best: 2, why: "火の玉が ななめ上の 玉に とどく" },
+      { room: 46, spr: "boss46", name: "空とぶ 魔王", tip: "上を 左右に 動き，火の玉を 2つ 落とす．玉の あいだに 立つ", best: 2 },
+      { room: 47, spr: "boss47", name: "よみがえった 魔神", tip: "口から たくさんの 弾が 出る．頭の 近くへ とびこんで 斬る", best: 3 }],
+    // この場面でやられると戻される場所の注意
+    warn: function (V) { return V.level >= 19 ? "ここで やられると 6-1 まで 戻される" : ""; },
+    // ゲームオーバーの画面でも $10 は 1 のまま．そのときは残り時間が 255 になっている
+    playing: function (V) { V.over = V.mode === 1 && V.time === 255 ? 1 : 0; return V.mode === 1 && !V.over; }, isTitle: function (V) { return V.mode === 0; },        // 0＝タイトルなど．やられたあとの再開では通らない
+    room: function (V) { return V.room; }, cam: function (V) { return { x: V.camh * 256 + V.caml, y: 0 }; }, me: function (V) { return { x: V.px, y: V.py }; },
+    boss: function (V) { var i; if (!V.fty) return null; for (i = 7; i >= 0; i--) if (V.fon >> i & 1 && V.fty[i] >= 0x17) return { x: V.fx[i], y: V.fy[i] }; return null; },
     busy: function (V) { return V.busy !== 0; },           // 忍術の弾が画面に残っている
     newGame: function (V) { return V.level === 0 && V.sc0 === 0 && V.sc1 === 0 && V.art === 0; },
     writes: function (i) { return [[0xC9, this.arts[i].id]]; },
-    defaults: { mode: 0, pause: 0, level: 0, room: 0, time: 150, ninpo: 0, hp: 16, bosshp: 16, lives: 2, busy: 0, art: 0, sc0: 0, sc1: 0 }
-  };
-  // ==== ここから下は 忍者龍剣伝 1〜3 で共通（直すときは3つとも同じにする） ====
-  var W = 320, H = 240, TAB_H = 26, VIEW_B = H - TAB_H;
-  var TABS = ["ニンジュツ", "ステージ", "きろく"], tab = +(DS.q.get("tab") || 0);
-  var NACT = CFG.actNames.length;
-  function fresh() { var d = []; for (var i = 0; i < NACT; i++) d.push(0); return { stock: [], deaths: d, swaps: 0, reached: 0, clears: 0 }; }
-  var save = DS.load(CFG.key, null) || fresh();
-  var queue = [], msg = "", msgT = 0, last = null, pending = null, confirmReset = 0, flash = -1, flashT = 0, sawTitle = false;
-
-  function persist() { DS.save(CFG.key, save); }
-  function say(s) { msg = s; msgT = 45; }
-  function aidx(id) { for (var i = 0; i < CFG.arts.length; i++) if (CFG.arts[i].id === id) return i; return -1; }
-  function playing(V) { return CFG.playing(V); }
-  function lvName(V) { return CFG.levelName(V); }
-  function act(V) { var n = +lvName(V)[0]; return n >= 1 && n <= NACT ? n - 1 : 0; }
-  function owned(i) { return save.stock.indexOf(CFG.arts[i].id) >= 0; }
-
-  // ---- 忍術の持ち替え ----
-  function canWrite(V) {
-    if (!playing(V)) return "いまは 持ち替えられません";
-    if (queue.length) return "持ち替えの途中です";
-    if (CFG.special && V.art === CFG.special.id) return CFG.special.name + "の最中は 持ち替えられません";
-    if (CFG.busy(V)) return "wait";                       // 忍術の弾が残っている → 消えるまで待つ
-    return "";
-  }
-  function doSwap(V, i) {
-    var w = CFG.writes(i, V);
-    if (!w) { say("いまは 持ち替えられません"); return; }
-    queue = w.slice();
-    flush();
-    save.swaps++; persist(); say(CFG.arts[i].name + " に 持ち替えた！"); flash = i; flashT = 10;
-  }
-  // 書き込みは値が届くたびに5バイト（物体の枠1つぶん）まで．最後の1バイトで忍術が切り替わる順に並んでいる．
-  // 途中で術を使われたら，弾が消えるまで続きを待つ
-  function flush(V) { if (queue.length && !(V && CFG.busy(V))) DS.writes(queue.splice(0, 5)); }
-  function swap(V, i) {
-    var a = CFG.arts[i];
-    if (!owned(i)) { say("まだ 手に入れていません"); return; }
-    if (V.art === a.id) { say("もう " + a.name + " です"); return; }
-    var why = canWrite(V);
-    if (why === "wait") { pending = { i: i, t: 25 }; say("術が消えたら 持ち替えます…"); return; }
-    if (why) { say(why); return; }
-    doSwap(V, i);
-  }
-
-  function update(V, first) {
-    var on = playing(V);
-    // あたらしいゲーム（タイトルなど mode＝0 の画面を通ってから，1-1・得点 0・忍術なしで始まった）ならストックを空にする．
-    // やられたあとの再開は mode が 0 を通らない（18 から 1 へ数えおろす）ので，ここには来ない
-    if (CFG.isTitle(V)) sawTitle = true;
-    if (!on) queue = []; else flush(V);
-    if (on && CFG.after) CFG.after(V);
-    if (on) {
-      if (sawTitle && CFG.newGame(V) && save.stock.length) { save.stock = []; persist(); }
-      sawTitle = false;
-    }
-    // 手に入れた忍術をストックへ
-    var k = aidx(V.art);
-    if (on && k >= 0 && !owned(k)) { save.stock.push(V.art); persist(); if (!first) { say(CFG.arts[k].name + " を ストックした！"); flash = k; flashT = 14; } }
-    // 待っていた持ち替え
-    if (pending) {
-      var why = canWrite(V);
-      if (!why) { doSwap(V, pending.i); pending = null; }
-      else if (why !== "wait" || --pending.t <= 0) { pending = null; say("持ち替えを とりやめました"); }
-    }
-    // やられた回数：残機が 1 減った／残機 0 でやられてコンティニューした（プレイ画面をいったん離れてから残機が増えた）
-    if (on) {
-      var a = act(V);
-      if (last && (V.lives === last.lives - 1 || (last.lives === 0 && V.lives > 0 && last.off))) { save.deaths[last.act]++; persist(); }
-      if (a > save.reached) { save.reached = a; persist(); }
-      last = { lives: V.lives, act: a, off: false };
-    } else if (last) last.off = true;
-  }
-
-  // ---- 描画の部品 ----
-  function tabs() {
-    var n = TABS.length, w = W / n, y = VIEW_B;
-    for (var i = 0; i < n; i++) {
-      var x = Math.round(i * w), x2 = Math.round((i + 1) * w), on = i === tab;
-      DS.rect(x, y, x2 - x, TAB_H, on ? "#fff" : "#000"); DS.rect(x, y, x2 - x, 1, "#fff"); DS.rect(x, y, 1, TAB_H, "#fff"); DS.rect(x2 - 1, y, 1, TAB_H, "#fff");
-      DS.sys(TABS[i], (x + x2) / 2, y + 7, 12, on ? "k" : "w", "center");
-      DS.hit("tab:" + i, x, y, x2 - x, TAB_H);
-    }
-  }
-  function header(V) {
-    DS.rect(0, 0, W, 22, "#000"); DS.rect(0, 21, W, 1, "g");
-    DS.text("STAGE-" + lvName(V), 6, 7, "w");
-    var low = playing(V) && V.time <= 30;
-    DS.text("TIMER-" + DS.pad(V.time, 3, "0"), 106, 7, low ? ((DS.tick >> 2) & 1 ? "r" : "y") : "w");
-    DS.text("P-" + DS.pad(V.lives, 2, "0"), 206, 7, "w");
-    if (V.pause) DS.sys("ポーズ中", 314, 5, 10, "y", "right");
-  }
-  function icon(i, x, y, s) { DS.g.drawImage(DS.img.items, i * 16, 0, 16, 16, x, y, 16 * s, 16 * s); }
-  function cells(x, y, val, max, c) {
-    for (var i = 0; i < max; i++) { DS.rect(x + i * 7, y, 5, 10, i < val ? c : "#402030"); }
-  }
-
-  function drawNinpo(V) {
-    DS.rect(0, 22, W, VIEW_B - 22, "#000");
-    // 体力
-    DS.frame(2, 24, 316, 42, "w");
-    DS.text("NINJA", 10, 31, "w"); cells(58, 30, V.hp, CFG.hpMax, V.hp <= 4 ? ((DS.tick >> 2) & 1 ? "r" : "y") : "#f878b8"); DS.text(DS.pad(V.hp, 2), 176, 31, V.hp <= 4 ? "r" : "w");
-    DS.text("ENEMY", 10, 49, "w"); cells(58, 48, V.bosshp, CFG.hpMax, "#f878b8"); DS.text(DS.pad(V.bosshp, 2), 176, 49, "w");
-    // 忍力
-    var cur = aidx(V.art), sp = CFG.special && V.art === CFG.special.id;
-    DS.sys("忍力", 206, 28, 10, "c"); DS.text(DS.pad(V.ninpo, 3, "0") + (CFG.ninpoMax ? "-" + DS.pad(V[CFG.ninpoMax], 3, "0") : ""), CFG.ninpoMax ? 230 : 236, 30, "y");
-    if (cur >= 0) { var n = Math.floor(V.ninpo / CFG.arts[cur].cost); DS.sys("あと " + n + " 回", 206, 46, 11, n === 0 ? "r" : "w"); icon(CFG.arts[cur].icon, CFG.ninpoMax ? 298 : 290, CFG.ninpoMax ? 25 : 30, CFG.ninpoMax ? 1 : 1.5); }
-    else if (sp) { DS.sys(CFG.special.name + "（むてき）", 206, 46, 10, "o"); icon(CFG.special.icon, 290, 28, 1); }
-    else DS.sys("忍術なし", 206, 46, 10, "g");
-    if (CFG.extra) CFG.extra(V);
-    // ストック
-    var by = 70, na = CFG.arts.length, bw = Math.floor(318 / na) - 2;
-    for (var i = 0; i < na; i++) {
-      var a = CFG.arts[i], x = 2 + Math.round(i * 318 / na), has = owned(i), on = i === cur, fl = flash === i && flashT > 0 && (flashT & 2);
-      DS.frame(x, by, bw, 74, fl ? "c" : on ? "y" : has ? "w" : "d", on ? "#3a2800" : "#000");
-      if (has) { icon(a.icon, x + (bw - 32 >> 1), by + 7, 2); DS.sys(a.name, x + bw / 2, by + 43, na > 4 ? 10 : 11, on ? "y" : "w", "center"); DS.sys("忍力 " + a.cost, x + bw / 2, by + 58, 9, V.ninpo >= a.cost ? "c" : "r", "center"); }
-      else { DS.g.globalAlpha = 0.25; icon(a.icon, x + (bw - 32 >> 1), by + 7, 2); DS.g.globalAlpha = 1; DS.sys("まだ", x + bw / 2, by + 45, 10, "g", "center"); DS.sys("もっていない", x + bw / 2, by + 58, 8, "g", "center"); }
-      DS.hit("a:" + i, x, by, bw, 74);
-    }
-    if (flashT > 0) flashT--;
-    // 説明
-    var my = by + 76;
-    DS.frame(2, my, 316, VIEW_B - my - 2, "w");
-    var wn = CFG.warn(V);
-    if (msgT > 0) DS.sys(msg, 10, my + 8, 12, "y");
-    else if (wn && playing(V)) { DS.sys("注意", 10, my + 6, 11, (DS.tick >> 3) & 1 ? "r" : "y"); DS.sys(wn, 44, my + 7, 10, "w"); }
-    else if (cur >= 0) { DS.sys(CFG.arts[cur].name + "：" + CFG.arts[cur].note, 10, my + 6, 11, "w"); }
-    else DS.sys("手に入れた忍術は ここにたまります．タッチでその忍術に持ち替え", 10, my + 7, 10, "g");
-    if (msgT <= 0) DS.sys(save.stock.length ? "タッチで持ち替え（忍力は使ったぶんだけ減ります）" : "ランプなどを斬って忍術を取ると ストックされます", 10, my + 23, 9, "g");
-  }
-
-  function drawStage(V) {
-    DS.rect(0, 22, W, VIEW_B - 22, "#000");
-    var a0 = act(V), rh = Math.floor((VIEW_B - 30) / NACT);
-    for (var a = 0; a < NACT; a++) {
-      var y = 26 + a * rh, cur = a === a0 && playing(V), d = save.deaths[a];
-      DS.frame(2, y, 316, rh - 1, cur ? "y" : a <= save.reached ? "w" : "d", cur ? "#2a1c00" : "#000");
-      DS.sys("第" + "一二三四五六七八"[a] + "章", 10, y + (rh - 14 >> 1), 11, cur ? "y" : a <= save.reached ? "w" : "g");
-      DS.sys(CFG.actNames[a], 52, y + (rh - 12 >> 1), 10, a <= save.reached ? "c" : "g");
-      var k = 0;
-      for (var i = 0; i < CFG.levels.length; i++) if (+CFG.levels[i][0] - 1 === a) {
-        var here = CFG.levels[i] === lvName(V).slice(0, 3) && playing(V), bx = 150 + k * (CFG.stageW || 30), past = playing(V) && CFG.levels.indexOf(lvName(V).slice(0, 3)) > i;
-        DS.rect(bx, y + 5, (CFG.stageW || 30) - 3, rh - 11, here ? ((DS.tick >> 2) & 1 ? "y" : "o") : past ? "#285828" : "#303030");
-        var sw = CFG.stageW || 30;
-        DS.text(sw < 30 ? CFG.levels[i].slice(2) : CFG.levels[i], bx + (sw < 30 ? (sw - 11 >> 1) : 2), y + (rh - 9 >> 1), here ? "k" : "w"); k++;
-      }
-      DS.sys(d ? "×" + d : "", 310, y + (rh - 12 >> 1), 10, "r", "right");
-    }
-  }
-
-  function drawRecord(V) {
-    DS.rect(0, 22, W, VIEW_B - 22, "#000");
-    DS.frame(4, 25, 312, 122, "w");
-    DS.sys("章ごとの やられた回数", 12, 30, 11, "y");
-    var total = 0;
-    for (var i = 0; i < NACT; i++) {
-      var y = 48 + i * (NACT > 6 ? 13 : 15), d = save.deaths[i]; total += d;
-      DS.sys("第" + "一二三四五六七八"[i] + "章  " + CFG.actNames[i], 14, y, 10, i === act(V) ? "y" : i <= save.reached ? "w" : "g");
-      DS.rect(150, y + 3, Math.min(110, d * 6), 6, "r");
-      DS.sys(d + " 回", 306, y, 10, d ? "w" : "g", "right");
-    }
-    DS.frame(4, 149, 312, 62, "w");
-    DS.sys("やられた回数の合計  " + total, 12, 155, 10, "w");
-    DS.sys("忍術を持ち替えた回数  " + save.swaps, 12, 169, 10, "w");
-    DS.sys("ストックした忍術  " + save.stock.length + " / " + CFG.arts.length, 12, 183, 10, "w");
-    DS.sys("いちばん進んだ章  第" + "一二三四五六七八"[save.reached] + "章", 12, 197, 10, "w");
-    DS.frame(226, 180, 86, 26, confirmReset ? "r" : "g");
-    DS.sys(confirmReset ? "もう一度で消去" : "記録を消す", 269, 187, 10, confirmReset ? "r" : "g", "center");
-    DS.hit("reset", 226, 180, 86, 26);
-  }
-
-  DS.dbg = function () { return { stock: save.stock, deaths: save.deaths, pending: pending }; };
-  DS.start({
-    assets: { font: "assets/font.png", items: "assets/items.png" },
-    font: { rows: CFG.fontRows, daku: "none" },
-    init: function (V) {
-      var d = CFG.defaults;
-      for (var k in d) if (!(k in V)) V[k] = d[k];
-    },
-    update: update,
-    draw: function (g, V) {
-      if (msgT > 0) msgT--;
-      [drawNinpo, drawStage, drawRecord][tab](V);
-      header(V); tabs();
-    },
-    tap: function (id) {
-      if (id !== "reset") confirmReset = 0;
-      if (!id) return;
-      if (id.indexOf("tab:") === 0) tab = +id.slice(4);
-      else if (id.indexOf("a:") === 0) swap(DS.V, +id.slice(2));
-      else if (id === "reset") {
-        if (confirmReset) { save = fresh(); persist(); confirmReset = 0; }
-        else confirmReset = 1;
-      }
-    }
+    defaults: { mode: 0, pause: 0, level: 0, room: 0, time: 150, ninpo: 0, hp: 16, bosshp: 16, lives: 2, busy: 0, art: 0, sc0: 0, sc1: 0, caml: 0, camh: 0, px: 40, py: 208, fon: 0 }
   });
 })();

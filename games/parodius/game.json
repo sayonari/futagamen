@@ -1,2 +1,12 @@
-{ "id": "parodius", "title": "パロディウスだ！", "rom": "parodius.nes", "crc": "D467C0CC",
-  "profileId": "PARODIUS", "themeId": "ParodiusDS" }
+{
+ "id": "parodius",
+ "title": "パロディウスだ！",
+ "rom": "parodius.nes",
+ "crc": "D467C0CC",
+ "profileId": "PARODIUS",
+ "themeId": "ParodiusDS",
+ "steps": [
+  "capture_stages.py"
+ ],
+ "frames": 65000
+}

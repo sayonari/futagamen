@@ -6,7 +6,8 @@
  "profileId": "SMBUSA",
  "themeId": "SmbUsaDS",
  "steps": [
-  "capture_chars.py"
+  "capture_chars.py",
+  "capture_course.py"
  ],
- "frames": 3175
+ "frames": 38000
 }

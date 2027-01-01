@@ -6,6 +6,9 @@
   "2D664D99"
  ],
  "dataPoints": [
+  { "id": "pscr", "type": "u8", "size": 1, "addresses": { "default": "0x046F" } },
+  { "id": "px", "type": "u8", "size": 1, "addresses": { "default": "0x0486" } },
+  { "id": "py", "type": "u8", "size": 1, "addresses": { "default": "0x04CB" } },
   { "id": "pchi", "type": "u8", "size": 1, "addresses": { "default": "0x0413" } },
   { "id": "pclo", "type": "u8", "size": 1, "addresses": { "default": "0x042A" } },
   { "id": "p0", "type": "u8", "size": 1, "addresses": { "default": "0x03A0" } },

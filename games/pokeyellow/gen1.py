@@ -8,6 +8,11 @@ ADDR = {
     "4EC85504": dict(ver="yellow", rod=(0x29, 0x4C7D), hdr=(0x3F, 0x41F2), hbank=(0x3F, 0x43E4), tiles=(3, 0x4554), wild=(3, 0x4B91), base=(0xE, 0x43DE), mew=None, moves=(0xE, 0x4000), mname=(4, 0x4000), pname=(0xE, 0x5462), iname=(1, 0x45C4), chart=(0xF, 0x68EA), dex=(0x10, 0x682D), evos=(0xE, 0x759C), tm=(4, 0x686C), hs=(3, 0x4697), miss=(3, 0x488E), hitem=(0x1D, 0x7C83), mpal=(0x1C, 0x664F), slots=(4, 0x7E2D), font=(4, 0x4A19), pic=[(0x1F, 9), (0x4A, 10), (0x74, 11), (0x99, 12), (0x100, 13)], tclass=(0xE, 0x5D34), tdata=(0xE, 0x6142), town=(0x1C, 0x53CA)),
 }
 ADDR["BAEACD2B"] = dict(ADDR["13652705"], ver="green")
+# [multi] 別の版の表の場所（この印の間は，基準の版の素材の版の計算に入らない＝足しても，使う人の端末で基準の版を作り直させない）
+# 1.1版・1.2版：表の中身は同じで，この表だけ場所がずれている
+for k, o in (("B77BE1E0", "13652705"), ("37AE8DC4", "BAEACD2B")): ADDR[k] = dict(ADDR[o], hdr=(0, 0x1BB9), chart=(0xF, 0x675D))
+for k in ("A2545D33", "FD3DA7FF"): ADDR[k] = dict(ADDR["4EC85504"], tiles=(3, 0x454B), wild=(3, 0x4B88), hs=(3, 0x468E), miss=(3, 0x4885), mpal=(0x1C, 0x665A))
+# [/multi]
 
 # 文字：番号 → 字（濁点つきは1つの番号）
 s8 = lambda v: v - 256 if v > 127 else v

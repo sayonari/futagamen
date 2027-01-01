@@ -1,0 +1,12 @@
+{"id": "FF5", "name": "Final Fantasy V (J)", "platform": "SNES", "gameIds": ["C1BC267D"], "dataPoints": [
+  {"id": "bank", "type": "u8", "size": 1, "addresses": {"default": "0x7E1F03"}},
+  {"id": "fade", "type": "u8", "size": 1, "addresses": {"default": "0x7E0B45"}},
+  {"id": "map", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0AD4"}},
+  {"id": "real", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0AD6"}},
+  {"id": "px", "type": "u8", "size": 1, "addresses": {"default": "0x7E0AD8"}},
+  {"id": "py", "type": "u8", "size": 1, "addresses": {"default": "0x7E0AD9"}},
+  {"id": "ride", "type": "u8", "size": 1, "addresses": {"default": "0x7E0ADC"}},
+  {"id": "par", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0AF5"}},
+  {"id": "mode", "type": "u8", "size": 1, "addresses": {"default": "0x6000005"}},
+  {"id": "title", "type": "u8", "size": 1, "addresses": {"default": "0x7E110E"}}
+ ]}

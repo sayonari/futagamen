@@ -57,14 +57,15 @@ function colorVars(g){var k=g._c;return '--c:'+k.c+';--t:'+k.t+';--l:'+k.l+';--d
 var SMALL={'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','っ':'つ','ゃ':'や','ゅ':'ゆ','ょ':'よ','ゎ':'わ'};
 function norm(s){return String(s).normalize('NFKD').toLowerCase().replace(/[\u3099\u309a\u0300-\u036f]/g,'').replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)}).replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return SMALL[c]}).replace(/[^\p{L}\p{N}]/gu,'').replace(/ー/g,'')}
 /* 一覧の1件に，表示用の値を足す */
-function dress(g){var m=CATALOG[g.id]||[];
+function dress(g){var m=CATALOG[g.id]||CATALOG[g.id.replace(/_[a-z0-9]+$/,'')]||[];
   g._kana=g.kana||m[0]||g.title;g._kind=g.kind||m[1]||'etc';if(!TEXT[g._kind+'_'])g._kind='etc';
-  g._en=g.titleEn||m[2]||g.title;g._title=en()?g._en:g.title;
+  g._en=g.titleEn||(m[2]||g.title)+(g.ver&&m[2]?' ('+g.ver[1]+')':'');g._title=en()?g._en:g.title;
   g._hl=en()?(g.highlightEn||enOf(g.highlight)||''):(g.highlight||'');
   g._fe=en()?(g.featuresEn||(g.features||[]).map(enOf).filter(Boolean)):(g.features||[]);
-  g._cv=(g.caveats||[]).map(function(s){return en()?enOf(s):s}).filter(Boolean); // 英訳の無い文は英語表示では出さない
+  g._cv=en()&&g.caveatsEn?g.caveatsEn:(g.caveats||[]).map(function(s){return en()?enOf(s):s}).filter(Boolean); // 英訳の無い文は英語表示では出さない
   g._cr=g.guest?(en()?g.creditEn:g.creditJa)||g.author||'':g.original?T('ownCredit'):'';      // 作者と使用条件
   g._pf=(en()?g.panelFeaturesEn:g.panelFeatures)||[];      // ほかの作者の作品で，専用の下画面があるとき
+  g._vr=(g.vers||[]).map(function(v){return v[en()?1:0]}).join(en()?', ':'，');      // 動く版の名前（1.2版，1.0版 …）
   g._wn=(en()?g.warnEn:g.warnJa)||'';      // 遊ぶ前の案内（点滅など）
   g._key=norm(en()?g._en:g._kana);
   g._hay=[norm(g._kana),norm(g.title),norm(g._en)];g._words=(g._kana+' '+g.title+' '+g._en).split(/[\s:\-・+＋]+/).map(norm);

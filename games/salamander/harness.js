@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path"), readline = require("readline");
 const dir = process.argv[2];
 let out = [], down = null;
-const ctx = new Proxy({}, { get: (t, k) => k === "measureText" ? (s) => ({ width: String(s).length * 8 }) : (k in t ? t[k] : () => {}), set: (t, k, v) => { t[k] = v; return true; } });
+const ctx = new Proxy({}, { get: (t, k) => k === "measureText" ? (s) => ({ width: String(s).length * 8 }) : /^create.*Gradient$/.test(k) ? () => ({ addColorStop() {} }) : (k in t ? t[k] : () => {}), set: (t, k, v) => { t[k] = v; return true; } });
 const canvas = () => ({ width: 320, height: 240, style: {}, getContext: () => ctx, addEventListener: (t, f) => { if (t === "pointerdown") down = f; },
   getBoundingClientRect: () => ({ left: 0, top: 0, width: 320, height: 240 }) });
 const cv = canvas(), store = {};
