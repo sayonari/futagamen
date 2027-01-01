@@ -2,6 +2,7 @@
 // CATALOG：id → [読み, 種類, 英語名]．CATALOG_EN：日本語の文の指紋（ui.js の fnv）→ 英文．
 // 紹介文が書きかわると指紋が合わなくなり，古い英訳は自然に出なくなる．
 var CATALOG={
+"sweethome":["すうぃーとほーむ", "rpg", "Sweet Home"],
 "contra":["こんとら", "act", "Contra (Japan)"],
 "momoden":["ももたろうでんせつ", "rpg", "Momotaro Densetsu"],
 "getsufuuma":["げつふうまでん", "act", "Getsu Fuuma Den"],
@@ -137,6 +138,16 @@ var CATALOG={
 "zgundam":["きどうせんしぜーたがんだむ ほっとすくらんぶる","stg","Mobile Suit Z Gundam: Hot Scramble"]
 };
 var CATALOG_EN={
+"8dbcaac9":"Clue texts stay in the game's own Japanese, even in English mode",
+"72cdb2d3":"Routes do not plan for sliding on ice without the pick, or for chasing shadows and armor",
+"29913952":"Checked to the ending by an automatic run. Levels and HP were raised after the Dining Room",
+"43be4a51":"Frescoes and notes you have read are copied down automatically",
+"8894f94f":"A guide in three layers (hint, where, how). You see only what you tap",
+"2bf0d3aa":"In battle: enemy HP, hits left, when to Pray, and the risk of losing someone",
+"ad034a60":"Pick an item or a friend to get a route you can really walk with what you carry now",
+"fee14cb0":"Tap a blocked spot to learn why, which tool it takes and who carries it",
+"917f44e2":"A map of the whole house: drag through the rooms and see all five people, items on the floor and the key each door needs",
+"b4a2b913":"A map of the house and a watch over five lives, with routes to every tool",
 "49176486":"Japanese version only. The overseas Contra is not supported",
 "dfa0a808":"With 2 players, falls are not recorded and practice tools are off",
 "cfde3754":"Not played from start to finish. Later stages and bosses were checked in set-up scenes",

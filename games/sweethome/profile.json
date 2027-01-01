@@ -1,0 +1,100 @@
+{
+ "id": "SWEETHOME",
+ "name": "Sweet Home (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "252FFD12"
+ ],
+ "dataPoints": [
+  {
+   "id": "zp",
+   "type": "bytes",
+   "size": 256,
+   "addresses": {
+    "default": "0x0000"
+   }
+  },
+  {
+   "id": "ob",
+   "type": "bytes",
+   "size": 768,
+   "addresses": {
+    "default": "0x0400"
+   }
+  },
+  {
+   "id": "dark",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x030D"
+   }
+  },
+  {
+   "id": "calls",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03D0"
+   }
+  },
+  {
+   "id": "bs",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03E6"
+   }
+  }
+ ],
+ "extPoints": [
+  {
+   "id": "sv",
+   "type": "bytes",
+   "size": 416,
+   "addresses": {
+    "default": "0x6100"
+   }
+  },
+  {
+   "id": "cp",
+   "type": "bytes",
+   "size": 5,
+   "addresses": {
+    "default": "0x69CA"
+   }
+  },
+  {
+   "id": "cq",
+   "type": "bytes",
+   "size": 5,
+   "addresses": {
+    "default": "0x6A38"
+   }
+  },
+  {
+   "id": "cr",
+   "type": "bytes",
+   "size": 5,
+   "addresses": {
+    "default": "0x6AA6"
+   }
+  },
+  {
+   "id": "cs",
+   "type": "bytes",
+   "size": 5,
+   "addresses": {
+    "default": "0x6B14"
+   }
+  },
+  {
+   "id": "foot",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x617D"
+   }
+  }
+ ]
+}

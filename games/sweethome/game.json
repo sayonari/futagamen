@@ -1,0 +1,40 @@
+{
+ "id": "sweethome",
+ "title": "スウィートホーム",
+ "rom": "sweethome.nes",
+ "crc": "252FFD12",
+ "profileId": "SWEETHOME",
+ "themeId": "SweetHomeDS",
+ "titleEn": "Sweet Home",
+ "kana": "すうぃーとほーむ",
+ "kind": "rpg",
+ "highlight": "5人を 生きて帰すための 館の地図と 見張り．道具のありかまで 道を引く",
+ "highlightEn": "A map of the house and a watch over five lives, with routes to every tool",
+ "features": [
+  "館まるごとの地図．部屋を ゆびで動かし，5人の居場所と 床の品と 扉のカギが分かる",
+  "通れない所を さわると わけと，いる道具と，それを持っている人が出る",
+  "品や仲間をえらぶと，今の持ち物で 本当に歩ける道を引く",
+  "戦いでは 敵の体力・あと何発・心の使いどころ・だれか倒れる割合を出す",
+  "手引きは 気づき→場所→やり方の3段．さわったぶんだけ見える",
+  "読んだフレスコ画と 書き置きを ひとりでに控える"
+ ],
+ "featuresEn": [
+  "A map of the whole house: drag through the rooms and see all five people, items on the floor and the key each door needs",
+  "Tap a blocked spot to learn why, which tool it takes and who carries it",
+  "Pick an item or a friend to get a route you can really walk with what you carry now",
+  "In battle: enemy HP, hits left, when to Pray, and the risk of losing someone",
+  "A guide in three layers (hint, where, how). You see only what you tap",
+  "Frescoes and notes you have read are copied down automatically"
+ ],
+ "caveats": [
+  "最後まで自動で通して確かめた．食堂より先は，レベルと体力を足して進めた",
+  "氷を ピッケルなしで すべる動きと，追ってくる影や鎧は，道あんないに入れていない",
+  "手がかりの文は，英語の表示でも ゲームの日本語のまま出る"
+ ],
+ "caveatsEn": [
+  "Checked to the ending by an automatic run. Levels and HP were raised after the Dining Room",
+  "Routes do not plan for sliding on ice without the pick, or for chasing shadows and armor",
+  "Clue texts stay in the game's own Japanese, even in English mode"
+ ],
+ "writes": false
+}

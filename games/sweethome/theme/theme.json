@@ -1,0 +1,16 @@
+{
+  "id": "SweetHomeDS",
+  "type": "theme",
+  "targetProfileId": "SWEETHOME",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "スウィートホーム 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "館の全体図と5人の見張り，道具のありかと道あんない，戦いの見込み，読んだ手がかりの控え，3段階の手引きを2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

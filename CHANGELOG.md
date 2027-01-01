@@ -1,5 +1,14 @@
 # Changelog / 変更履歴
 
+## 0.9.0 (2027-01-02)
+
+- **New lower screen: *Sweet Home*** (Famicom). / **新しい下画面：『スウィートホーム』**（ファミコン）．
+  - The whole house on one map, all 77 rooms: where each of the five is, items on the floor, and the key each door needs. / 77部屋の館を1枚の地図に．5人の居場所，床の品，扉に要るカギが分かります．
+  - Pick an item or a friend and it draws a route you can really walk with what you carry, and tells you which tool comes next and who has it. / 品や仲間を選ぶと，今の持ち物で歩ける道を引き，次に使う道具と，持っている人を教えます．
+  - In battle: enemy HP, hits left, tools that work, who you can call, and the odds that someone falls. / 戦いでは，敵の体力，あと何発，効く道具，呼べる仲間，だれかが倒れる割合．
+  - Frescoes and notes you have read are copied down for you (in Japanese). The guide opens one step at a time, and the last battle and the endings stay sealed until you open them. / 読んだフレスコ画と書き置きを自動で控えます．手引きは少しずつ開き，最後の戦いと結末のことは，自分で開くまで見えません．
+  - Checked to the ending by an automatic run, with levels and HP raised after the Dining Room. It has not been played through by hand. / 結末まで自動で通して確かめました．食堂より先は，レベルと体力を足しています．人の手で通して遊んだ確認ではありません．
+
 ## 0.8.0 (2027-01-01)
 
 - **New lower screens for fifteen classics:** *Final Fantasy IV*, *Dragon Quest I & II* and *III* (Super Famicom), *Secret of Mana (Seiken Densetsu 2)*, *Trials of Mana (Seiken Densetsu 3)*, *Romancing SaGa 2*, *Fire Emblem: Mystery of the Emblem*, *Mega Man X2* and *X3*, *Panel de Pon*, *Contra* (Famicom), *Contra III (Contra Spirits)*, *Akumajou Densetsu (Castlevania III, Japanese version)*, *Getsu Fuuma Den* and *Momotarou Densetsu*. / **名作15本に，新しい下画面：**『ファイナルファンタジーIV』，スーパーファミコンの『ドラゴンクエストI・II』と『III』，『聖剣伝説2』『聖剣伝説3』『ロマンシング サ・ガ2』『ファイアーエムブレム 紋章の謎』『ロックマンX2』『X3』『パネルでポン』，ファミコンの『魂斗羅』，『魂斗羅スピリッツ』『悪魔城伝説』『月風魔伝』『桃太郎伝説』．
