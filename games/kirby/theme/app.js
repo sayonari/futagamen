@@ -121,16 +121,19 @@
   }
   function stepExt(V) {
     if (!resv) return;
+    if (lastFight(V)) { resv = null; return; }
     if (resv.t === "give" && !save.slots[resv.i] || resv.t === "store" && V.abil === NONE) { resv = null; return; }
     if (canNow(V)) doNow(V);
     else if (!inGame(V) || --resv.n <= 0) { resv = null; say("いまは つかえませんでした"); }
   }
 
   // ---- タッチ ----
+  // 最後の戦い（部屋 $0F〜$11）．はじめの 2 秒ほどは，まだ能力なしのままスターロッドを受け取る前なので，ここで替えると スターロッドが手に入らない．従来の環境では，手前のデデデ大王の部屋 $0E での「つぎの扉」の予約も同じになる
+  function lastFight(V) { return V.abil === 0x18 || V.room >= 0x0F && V.room <= 0x11 || !DS.ext && V.room === 0x0E; }
   function refuse(V) {
     if (!inGame(V)) return "いまは つかえません（ゲーム中だけ）";
     if ((V.fb & 0x80) !== 0 && !DS.ext) return "演出のあいだは つかえません";
-    if (V.abil === 0x18) return "スターロッドのあいだは つかえません";
+    if (lastFight(V)) return "スターロッドのあいだは つかえません";
     if (V.abil === 0x0A || V.form === 7) return "ねむっているあいだは つかえません";
     if (V.abil !== NONE && V.abil >= AB.length) return "いまは つかえません";
     return null;
@@ -351,6 +354,7 @@
   }
   function hint(V) {
     if (!inGame(V)) return "コピー能力を3つまで しまっておけます．";
+    if (DS.ext && lastFight(V)) return "スターロッドのあいだは つかえません";
     if (DS.ext) return V.abil !== NONE ? "ストックを さわると その場で 入れかわる！" : "ストックを さわると その場で へんしん！";
     var S = resv && resv.t === "give" ? save.slots[resv.i] : null;
     if (S) return V.abil === NONE ? "よやく中：敵を1ぴき飲みこむか，扉をくぐると " + AB[S.a].n + "になります．" : "よやく中：つぎの扉で " + AB[S.a].n + "と入れかえます．セレクトで外せば，飲みこみでも．";

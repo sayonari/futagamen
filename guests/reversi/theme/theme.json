@@ -1,0 +1,1 @@
+{"id":"ReversiDS","type":"theme","targetProfileId":"RVRS","targetConsole":"NES","screenTarget":"secondary","pollingInterval":100,"interval":2,"hideOverlay":true,"meta":{"name":"読みの盤","author":"Futagamen","version":"1.0.0","description":"リバーシ（作：Hood）を指で打ち，石の移り変わりを見る下画面","minAppVersion":1}}

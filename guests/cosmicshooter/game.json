@@ -1,0 +1,60 @@
+{
+  "id": "cosmicshooter",
+  "title": "コズミックシューター",
+  "titleEn": "Cosmic Shooter",
+  "rom": "cosmicshooter.nes",
+  "crc": "9DD32BF1",
+  "guest": true,
+  "author": "SUZUKI PLAN",
+  "year": "2018-2019",
+  "players": "1",
+  "kind": "stg",
+  "kana": "こずみっくしゅーたあ",
+  "writes": true,
+  "highlight": "終わりのない敵の群れに，どこまで生き残れるか",
+  "features": [
+    "上下左右に動いて，敵の列を撃つ",
+    "落ちてくる星の札を取って点を上げる",
+    "札を落とすと星がへる",
+    "だんだん敵が速くなる8段階",
+    "短くて難しい，昔ながらの得点競争"
+  ],
+  "highlightEn": "Endless waves: how long can you survive?",
+  "featuresEn": [
+    "Move freely and shoot the waves",
+    "Catch falling star cards to raise your score",
+    "Miss a card and you lose a star",
+    "8 levels of rising speed",
+    "A short, hard, old-school score chase"
+  ],
+  "panel": true,
+  "panelFeatures": [
+    "いまの高さで安全な所が，緑と赤で分かる",
+    "敵と弾がこの先に通る道，札が落ちる線",
+    "強さの段階と点の内わけ．ハイスコアも残る"
+  ],
+  "panelFeaturesEn": [
+    "Green and red show where it is safe right now",
+    "Paths of enemies and shots, and where cards fall",
+    "Level, points and top scores; high score is kept"
+  ],
+  "creditJa": "作：SUZUKI PLAN　GPLv3（変更なし）",
+  "creditEn": "By SUZUKI PLAN. GPLv3 (unchanged)",
+  "creditLong": "プログラム・絵・音 SUZUKI PLAN．(C)2018, SUZUKI PLAN．GPL 第3版．曲は無く，効果音だけ．変更なしで収録．",
+  "creditLongEn": "Program, graphics and sound: SUZUKI PLAN. (C)2018, SUZUKI PLAN. GNU GPL version 3. Sound effects only, no music. Included unchanged.",
+  "license": "GPL-3.0",
+  "licenseUrl": "https://github.com/suzukiplan/stg-for-nes#license",
+  "homeUrl": "https://github.com/suzukiplan/stg-for-nes",
+  "sourceUrl": "https://github.com/suzukiplan/stg-for-nes",
+  "version": "v1.03",
+  "commit": "fdcf868708bb42ef0d92f780e9e406329487f7bf",
+  "romOriginalName": "stg.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2027-01-01",
+  "licenseFiles": [
+    "LICENSE"
+  ],
+  "profileId": "CSMS",
+  "themeId": "CosmicDS"
+}

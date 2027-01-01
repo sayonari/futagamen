@@ -26,7 +26,7 @@ window.SF = (function () {
     return null;
   };
   // ---- いる物の表：$7E0336 から 54 バイトずつ．頭が次の番地 ----
-  L.on = function (V) { return V.main !== 0 && V.bank === 0x0D && V.cleared < 10 && SHIP[V.sh]; };
+  L.on = function (V) { return V.main !== 0 && V.bank === 0x0D && V.cleared < 10 && V.cleared < [6, 6, 7][Math.min(2, V.route)] && SHIP[V.sh]; };      // ベノムは宇宙と地上の2面．それを終えたら（ルート3は 7），エンディング
   var SHIP = { 0xD320: 1, 0xD2CC: 1 };      // 自機の形（空の上，宇宙）
   function table(r) {
     var B = 0x336, a = B, out = [], g = 0, seen = {}, me = null, parts = {}; while (a >= B && a < 0x1200 && (a - B) % 54 === 0 && !seen[a] && g++ < 80) {

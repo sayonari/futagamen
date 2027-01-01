@@ -8,7 +8,7 @@
 (function (S) {
   "use strict";
   const NAME = "futagamen-gen", URLP = "https://futagamen.invalid/gen/", MARK = "?ok";
-  const MIME = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", json: "application/json; charset=utf-8", png: "image/png", jpg: "image/jpeg", svg: "image/svg+xml", wav: "audio/wav", txt: "text/plain; charset=utf-8" };
+  const MIME = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", json: "application/json; charset=utf-8", png: "image/png", jpg: "image/jpeg", svg: "image/svg+xml", wav: "audio/wav", txt: "text/plain; charset=utf-8", webmanifest: "application/manifest+json" };
   const mime = (p) => MIME[p.slice(p.lastIndexOf(".") + 1).toLowerCase()] || "application/octet-stream";
   const okId = (id) => { if (!/^[A-Za-z0-9_-]+$/.test(id)) throw new Error("bad id: " + id); return id; };
   const url = (id, path) => URLP + okId(id) + "/" + path.split("/").map(encodeURIComponent).join("/");

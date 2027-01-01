@@ -1,0 +1,27 @@
+{
+ "id": "SMETROID",
+ "name": "Super Metroid (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "D63ED5F8"
+ ],
+ "dataPoints": [
+  { "id": "state", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0998" } },
+  { "id": "room", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E079B" } },
+  { "id": "area", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E079F" } },
+  { "id": "mx", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E07A1" } },
+  { "id": "my", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E07A3" } },
+  { "id": "bw", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E07A5" } },
+  { "id": "bh", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E07A7" } },
+  { "id": "rst", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E07BB" } },
+  { "id": "sx", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0AF6" } },
+  { "id": "sy", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0AFA" } },
+  { "id": "stn", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0789" } },
+  { "id": "msg", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1C1F" } },
+  { "id": "frz", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0A78" } },
+  { "id": "eq", "type": "bytes", "size": 64, "addresses": { "default": "0x7E09A2" } },
+  { "id": "expl", "type": "bytes", "size": 256, "addresses": { "default": "0x7E07F7" } },
+  { "id": "flags", "type": "bytes", "size": 176, "addresses": { "default": "0x7ED820" } },
+  { "id": "stns", "type": "bytes", "size": 8, "addresses": { "default": "0x7ED908" } }
+ ]
+}

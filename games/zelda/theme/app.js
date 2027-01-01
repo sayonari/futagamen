@@ -129,6 +129,8 @@
   // ---- 迷宮の部屋の写し（DS.ext のときだけ） ----
   //   画面の並び（nt）の 8〜29 行目が部屋．タイル 704 枚と配色 176 マスを文字列にして，レベルごとに覚える
   var snaps = {}, snapCand = null, snapN = 0, thumbs = {};
+  // 裏では，中の番号（$10，地図・コンパス・トライフォースのビット）と，ゲームが画面に出す LEVEL の数字が 2と3，4と5，7と8 で入れ替わる（裏の迷宮 9 つに入って $6BB1 と見比べた）
+  function lab(V, n) { return V["quest" + (V.slot > 2 ? 0 : V.slot)] ? [0, 1, 3, 2, 5, 4, 6, 8, 7, 9][n] : +n; }
   function snapKey(V, n) { var s = V.slot > 2 ? 0 : V.slot; return "zelda1_room_" + s + (V["quest" + s] ? "r" : "") + "_" + n; }
   function snapOf(V, n) { var k = snapKey(V, n); return snaps[k] || (snaps[k] = DS.load(k, { pal: null, r: {} })); }
   function lum(p) { var n = 0; for (var i = 0; i < 16; i++) { var q = DS_PAL[p[i] & 63]; n += q[0] + q[1] + q[2]; } return n; }
@@ -148,13 +150,16 @@
     var b = atob(S.r[r]), nt = [], i; for (i = 0; i < 704; i++) nt.push(b.charCodeAt(i));
     return (thumbs[k] = K.nt("room", DS.img.dun, nt, 32, 22, S.pal, function (x, y) { return b.charCodeAt(704 + (y >> 1) * 16 + (x >> 1)); }) || null);
   }
-  // 地図を持っているとき，上の画面の小さな地図から「まだの部屋」を読む．印（リンクの点）の位置で横のずれが分かる
+  // 地図を持っているとき，上の画面の小さな地図から「まだの部屋」を読む．印（リンクの点）の位置で横のずれが分かる．部屋の列は 0〜15（レベル2・3・6・7・8 は右半分 8〜15 にある）
+  // START で道具の画面を開く・閉じる間は，上の帯ごと下へずれる．リンクの点の Y が今の部屋の段と合わないときは，その前に読んだものを使う
+  var hudLast = null;
   function hudRooms(V) {
+    if (V.hudmk && (V.hudmk[1] !== 62 || V.hudmk[0] !== 23 + 4 * (V.room >> 4 & 7))) return hudLast && hudLast.level === V.level ? hudLast : null;
     var nt = V.nt, m = V.hudmk, out = { rooms: [], tri: -1 }; if (!DS.ext || !nt || nt.length < 1024 || !m || m.length < 8 || V.level < 1 || m[1] !== 62 || !playing(V)) return null;
     var off = ((m[3] + 3) >> 3) - (V.room & 15), r, c;
-    if (V.level === 9 ? V.map9 : V.map & (1 << (V.level - 1))) for (r = 0; r < 8; r++) for (c = 0; c < 8; c++) { var t = nt[(3 + (r >> 1)) * 32 + c + off]; if (t === 255 || t === (r & 1 ? 251 : 103)) out.rooms.push(r * 16 + c); }
+    if (V.level === 9 ? V.map9 : V.map & (1 << (V.level - 1))) for (r = 0; r < 8; r++) for (c = 0; c < 16; c++) { if (c + off < 1 || c + off > 10) continue; var t = nt[(3 + (r >> 1)) * 32 + c + off]; if (t === 255 || t === (r & 1 ? 251 : 103)) out.rooms.push(r * 16 + c); }
     if ((V.level === 9 ? V.compass9 : V.compass & (1 << (V.level - 1))) && m[5] === 62) out.tri = (7 - ((51 - m[4]) >> 2)) * 16 + ((m[7] + 3) >> 3) - off;
-    return out;
+    out.level = V.level; return (hudLast = out);
   }
 
   // ---- 部品 ----
@@ -216,7 +221,7 @@
       if (F.dead["0:" + s]) { g.strokeStyle = "#fff0d0"; g.lineWidth = 2.6; cross(x + 4.5, y + CH - 4.5, 2.6); g.strokeStyle = C.red; g.lineWidth = 1.5; cross(x + 4.5, y + CH - 4.5, 2.6); }
     }
     g.strokeStyle = "rgba(74,40,14,.7)"; g.lineWidth = 0.8; g.strokeRect(MX, MY, MAP_W, MAP_H);
-    for (var lv in F.ent) { s = F.ent[lv]; medal(MX + (s & 15) * CW + CW / 2, MY + (s >> 4) * CH + CH / 2, lv); }
+    for (var lv in F.ent) { s = F.ent[lv]; medal(MX + (s & 15) * CW + CW / 2, MY + (s >> 4) * CH + CH / 2, lab(V, lv)); }
     if (sel !== null && sel !== cur) { x = MX + (sel & 15) * CW; y = MY + (sel >> 4) * CH; box(x - 1, y - 1, CW + 2, CH + 2, "#fff", 1.3); box(x - 0.4, y - 0.4, CW + 0.8, CH + 0.8, C.blue, 1); }
     // いまの場所：光の輪と，リンク
     x = MX + (cur & 15) * CW; y = MY + (cur >> 4) * CH; var lx = x + CW / 2, ly = y + CH / 2;
@@ -241,7 +246,7 @@
     if (m) g.drawImage(m, (t & 15) * 128, (t >> 4) * 88 + 5, 128, 78, 11, y + 6, 102, 62);
     K.num(posName(t), tx, y + 6, 1.667, C.red); if (t === cur) K.fitx("いまここ", tx + 48, y + 8, 11, C.red, "left", 90, true);
     for (l2 in F.ent) if (F.ent[l2] === t) lvHere = l2;
-    if (lvHere) { K.fitx("迷宮 LEVEL-" + lvHere + " の入口", tx, line, 11, C.blue, "left", 184, true); line += 13; }
+    if (lvHere) { K.fitx("迷宮 LEVEL-" + lab(V, lvHere) + " の入口", tx, line, 11, C.blue, "left", 184, true); line += 13; }
     if (F.caves[t]) { K.fitx("洞窟：" + CAVE[F.caves[t]][0], tx, line, 11, KIND[CAVE[F.caves[t]][1]], "left", 184, true); line += 13; }
     if (F.dead["0:" + t]) { K.fitx("ここでやられた回数 " + F.dead["0:" + t], tx, line, 10, C.red, "left", 184); line += 13; }
     if (line === y + 24) K.fitx("洞窟に入ると中身をメモします", tx, line, 10, C.sub, "left", 184);
@@ -262,7 +267,7 @@
     table(); g.save(); g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = 8; g.shadowOffsetY = 4; if (p) g.drawImage(p, 0, 0, 320, 136); g.restore();
     var bit = 1 << (n - 1), hasMap = n === 9 ? V.map9 : V.map & bit, hasComp = n === 9 ? V.compass9 : V.compass & bit, tri = n < 9 && (V.triforce & bit), RX = 290;
     // 右の欄：レベルと，この迷宮の宝
-    serif("LEVEL", RX, 8, 9, C.sub, "center"); K.num(String(n), RX, 17, 3, C.red, { al: "center" });
+    serif("LEVEL", RX, 8, 9, C.sub, "center"); K.num(String(lab(V, n)), RX, 17, 3, C.red, { al: "center" });
     K.btn("lv-", RX - 28, 18, 14, 22, "◀", false, { z: 9 }); K.btn("lv+", RX + 14, 18, 14, 22, "▶", false, { z: 9 });
     owned2("地図", hasMap, RX, 52, function (g, x, y) { g.fillStyle = "#fffaf0"; g.fillRect(x - 6, y - 7, 12, 15); g.strokeStyle = C.ink; g.lineWidth = 1; g.strokeRect(x - 6, y - 7, 12, 15); g.fillStyle = C.blue; [[-4, -4], [0, -4], [0, 0], [0, 4], [-4, 4]].forEach(function (a) { g.fillRect(x + a[0], y + a[1], 3.2, 3); }); });
     owned2("コンパス", hasComp, RX, 80, function (g, x, y) { g.beginPath(); g.arc(x, y, 7.4, 0, 7); g.fillStyle = "#fffaf0"; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 1.2; g.stroke(); g.save(); g.translate(x, y); g.rotate(0.6 + Math.sin(DS.tick * .12) * .12); g.fillStyle = C.red; g.beginPath(); g.moveTo(0, -6.4); g.lineTo(2, 0); g.lineTo(-2, 0); g.fill(); g.fillStyle = C.blue; g.beginPath(); g.moveTo(0, 6.4); g.lineTo(2, 0); g.lineTo(-2, 0); g.fill(); g.restore(); });
@@ -325,7 +330,7 @@
       if (pas[i][0]) K.artc(pas[i][0], x + 17, 153, 1.667, pas[i][1] ? null : { sil: "#4c301a" }); else shield(x + 17, 153, pas[i][1]);
     }
     // トライフォース 8 枚
-    var cnt = 0; for (i = 0; i < 8; i++) { var hasT = V.triforce >> i & 1; x = 113 + i * 23; if (hasT) cnt++; triangle(x, 193, 11.4, hasT ? "#fff2b0" : "#5a3a1c"); triangle(x, 193.4, 9.6, hasT ? "#ffb818" : "#2c190c"); DS.text(String(i + 1), x - 3.7, 193, hasT ? "#6a3000" : "#6a4a2c"); if (hasT) K.glint(x - 5, 187, 2 + K.pulse(18 + i * 3) * 2.4, "#fff"); }
+    var cnt = 0; for (i = 0; i < 8; i++) { var hasT = V.triforce >> lab(V, i + 1) - 1 & 1; x = 113 + i * 23; if (hasT) cnt++; triangle(x, 193, 11.4, hasT ? "#fff2b0" : "#5a3a1c"); triangle(x, 193.4, 9.6, hasT ? "#ffb818" : "#2c190c"); DS.text(String(i + 1), x - 3.7, 193, hasT ? "#6a3000" : "#6a4a2c"); if (hasT) K.glint(x - 5, 187, 2 + K.pulse(18 + i * 3) * 2.4, "#fff"); }
     serif("トライフォース", 52, 180, 11, C.gold, "center", 82, "#2a1204"); K.num(cnt + "/8", 52, 194, 1.667, "#fff", { al: "center", sh: "#1a0c04" });
   }
   function shield(x, y, on) { var g = DS.g; g.beginPath(); g.moveTo(x - 8, y - 10); g.lineTo(x + 8, y - 10); g.lineTo(x + 8, y + 1); g.quadraticCurveTo(x + 7, y + 8, x, y + 11); g.quadraticCurveTo(x - 7, y + 8, x - 8, y + 1); g.closePath(); g.fillStyle = on ? "#b03018" : "#4c301a"; g.fill(); if (!on) return; g.strokeStyle = "#ffe0a0"; g.lineWidth = 1.4; g.stroke(); g.fillStyle = "#ffe0a0"; g.fillRect(x - 1.3, y - 7, 2.6, 13); g.fillRect(x - 5, y - 4, 10, 2.6); }
@@ -340,7 +345,7 @@
       var y = 34 + i * 20; K.fitx(r[0], 14, y, 11, C.ink, "left", 84); K.num(String(r[1]), 148, y + 1, 1.333, r[2], { al: "right" }); g.fillStyle = "rgba(110,70,30,.35)"; g.fillRect(14, y + 14.5, 134, .6); });
     var worst = null; for (k in F.dead) if (!worst || F.dead[k] > F.dead[worst]) worst = k;
     K.fitx("よくやられる所", 14, 143, 10, C.sub, "left", 130);
-    if (worst) { var p = worst.split(":"); K.fitx((p[0] === "0" ? "地上 " + posName(+p[1]) : "LEVEL-" + p[0]) + "（" + F.dead[worst] + " 回）", 14, 156, 13, C.red, "left", 130, true); } else K.fitx("まだありません", 14, 156, 12, C.sub, "left", 130);
+    if (worst) { var p = worst.split(":"); K.fitx((p[0] === "0" ? "地上 " + posName(+p[1]) : "LEVEL-" + lab(V, p[0])) + "（" + F.dead[worst] + " 回）", 14, 156, 13, C.red, "left", 130, true); } else K.fitx("まだありません", 14, 156, 12, C.sub, "left", 130);
     plate("reset", 30, 182, 102, 21, confirmReset > 0 ? "本当に消す？" : "記録を消す", confirmReset > 0); if (confirmReset > 0) confirmReset--;
     // 洞窟メモの一覧
     var list = []; for (k in F.caves) list.push(+k); list.sort(function (a, b) { return a - b; }); var per = 9, pages = Math.max(1, Math.ceil(list.length / per)); if (page >= pages) page = 0;
@@ -379,7 +384,7 @@
       else if (id === "mark") { var t = sel === null ? curScreen(V, F) : sel; if (F.marks[t]) delete F.marks[t]; else F.marks[t] = 1; persist(); }
       else if (id === "lv-" || id === "lv+") {
         var n = viewLv !== null ? viewLv : (V.level > 0 ? V.level : (F.lastLv || 1));
-        viewLv = (n - 1 + (id === "lv+" ? 1 : 8)) % 9 + 1; if (viewLv === V.level) viewLv = null;
+        viewLv = lab(V, (lab(V, n) - 1 + (id === "lv+" ? 1 : 8)) % 9 + 1); if (viewLv === V.level) viewLv = null;
       }
       else if (id === "rooms" && roomHits) {
         var c = Math.floor((x - roomHits.ox) / roomHits.cw), r = Math.floor((y - roomHits.oy) / roomHits.ch), room = r * 16 + c, L = F.lv[roomHits.n];

@@ -40,7 +40,8 @@ window.GO = (function () {
       for (y = 0; y < H * 8 && !low; y++) if ((y & 7) > 5) for (x = 0; x < W * 8; x++) if (!blank[cell(x, y)]) { low = true; break; }
       var rowH = low ? 256 : 192, w = W * 256, h = H * rowH, sc = w * h > 2600000 ? 0.5 : 1, cv = DK.mk(w * sc, h * sc), g = cv.getContext("2d"); g.imageSmoothingEnabled = sc < 1;
       for (y = 0; y < H * 8; y++) { if (!low && (y & 7) > 5) continue; for (x = 0; x < W * 8; x++) { i = cell(x, y); if (!blank[i]) g.drawImage(img, (i & 15) * 32, (i >> 4) * 32, 32, 32, x * 32 * sc, ((y >> 3) * rowH + (y & 7) * 32) * sc, 32 * sc, 32 * sc); } }
-      var id = s << 4 | r; G.map = { key: key, stage: s, room: r, c: cv, k: sc, w: w, h: h, rowH: rowH, town: !!TOWN[s + "," + r], shops: G.shops(s, r), gates: gates(id), outs: outs(id === 0 ? 5 : id, w, H * 256) };
+      var id = s << 4 | r; var none = true, one = cell(0, 0); for (y = 0; y < H * 8 && none; y++) for (x = 0; x < W * 8; x++) { i = cell(x, y); if (i !== one && !(blank[i] && blank[one])) { none = false; break; } } if (none) g.clearRect(0, 0, cv.width, cv.height);
+      G.map = { none: none, key: key, stage: s, room: r, c: cv, k: sc, w: w, h: h, rowH: rowH, town: !!TOWN[s + "," + r], shops: G.shops(s, r), gates: gates(id), outs: outs(id === 0 ? 5 : id, w, H * 256) };
       icons(a[3], a[4]);
     });
   }

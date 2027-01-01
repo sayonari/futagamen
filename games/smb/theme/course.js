@@ -35,22 +35,23 @@ window.CO = (function () {
   };
   K.isUsed = function (s) { return !!used[s[0] + "," + s[1]]; };
 
-  function group(id) { return id >= 0x37 && id <= 0x3E ? { n: 2 + (id - 0x37 & 1), art: id < 0x3B ? "goomba" : "koopa", low: (id - 0x37 & 2) === 0 } : null; }
+  function group(id, V) { return id >= 0x37 && id <= 0x3E ? { n: 2 + (id - 0x37 & 1), art: id < 0x3B ? V.hard1 ? "buzzy" : "goomba" : "koopa", low: (id - 0x37 & 2) === 0 } : null; }
+  // クリア後の2周目（$76A）は，クリボーがメットに替わる
   // これから出てくる敵：[絵, 中心x, 足もとy, 番号]
   K.ahead = function (V, a, all) {
     var out = [], lim = all ? -1 : (K.cam(V) + 255 + 48) & ~15;
     (a.foes || []).forEach(function (e) {
-      if (e[3] && !V.hard || e[0] <= lim) return; var gr = group(e[2]), i;
+      if (e[3] && !V.hard || e[0] <= lim) return; var gr = group(e[2], V), i;
       if (gr) { for (i = 0; i < gr.n; i++) out.push([gr.art, e[0] + i * 24 + 8, gr.low ? 176 : 112, e[2]]); return; }
       if (e[2] >= 0x1B && e[2] <= 0x1F) { out.push(["*bar", e[0] + 8, e[1] * 16 + 8, e[2]]); return; }
-      var n = e[2] === 53 && V.world === 7 ? "peach" : ART_OF[e[2]]; if (n) out.push([n, e[0] + (n === "bowser" ? 16 : 8), e[1] * 16, e[2]]);
+      var n = e[2] === 53 && V.world === 7 ? "peach" : ART_OF[e[2] === 6 && V.hard1 ? 2 : e[2]]; if (n) out.push([n, e[0] + (n === "bowser" ? 16 : 8), e[1] * 16, e[2]]);
     });
     if (V.world | V.area) (a.pipe || []).forEach(function (p) { if (p[0] * 16 > lim) out.push(["piranha", p[0] * 16 + 16, p[1] * 16, 13]); });      // 1-1 のほかは，どの土管にもパックンが付く
     return out;
   };
-  // いま画面にいる敵
+  // いま画面にいる敵．クッパは枠を2つ使うので，前半分の枠（$368）だけを描く
   K.live = function (V) {
-    var out = []; for (var i = 0; i < 5; i++) if (V["f" + i]) { var id = V["e" + i], n = id === 53 && V.world === 7 ? "peach" : ART_OF[id]; if (n && V["ey" + i] < 240) out.push([n, V["ep" + i] * 256 + V["ex" + i] + (n === "bowser" ? 16 : 8), V["ey" + i] - 8, id]); }
+    var out = []; for (var i = 0; i < 5; i++) if (V["f" + i] && !(V["e" + i] === 45 && V.bfront !== undefined && V.bfront !== i)) { var id = V["e" + i], n = id === 53 && V.world === 7 ? "peach" : ART_OF[id]; if (n && V["ey" + i] < 240) out.push([n, V["ep" + i] * 256 + V["ex" + i] + (n === "bowser" ? 16 : 8), V["ey" + i] - 8, id]); }
     return out;
   };
 
@@ -93,7 +94,7 @@ window.CO = (function () {
     }
     if (!o.demo && !o.all) {
       if (V.pu_flag && V.pu_id === 0x2E && V.pu_hi === 1) DK.sticker(["mush", "flower", "star", "oneup"][V.pu_type] || "mush", X(V.pu_page * 256 + V.pu_x + 8), Y(V.pu_y - 32 + 8), Math.max(es, 2 / 3), { edge: 0.8, flat: true });
-      K.mario(V, X(K.px(V) + 8), Y(Math.max(oy + 14, V.phi === 1 ? V.py : 0)), o.ms || es);
+      K.mario(V, X(K.px(V) + 8), Y(Math.max(oy + 14, V.phi === 1 ? V.py : V.phi > 1 ? 260 : 0)), o.ms || es);
     }
     g.restore();
   };

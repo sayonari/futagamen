@@ -5,6 +5,7 @@
   "gameIds": ["2DD71ACB"],
   "dataPoints": [
     { "id": "map",  "type": "u8", "size": 1, "addresses": { "default": "0x0063" } },
+    { "id": "wld",  "type": "u8", "size": 1, "addresses": { "default": "0x0065" } },
     { "id": "sub",  "type": "u8", "size": 1, "addresses": { "default": "0x0064" } },
     { "id": "wx",   "type": "u8", "size": 1, "addresses": { "default": "0x0042" } },
     { "id": "wy",   "type": "u8", "size": 1, "addresses": { "default": "0x0043" } },

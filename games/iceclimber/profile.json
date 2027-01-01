@@ -1,120 +1,36 @@
-{
- "id": "ICECLIMBER",
- "name": "Ice Climber (Japan)",
- "platform": "NES",
- "gameIds": [
-  "0B58880C"
- ],
+{"id": "ICECLIMBER", "name": "Ice Climber (Japan)", "platform": "NES", "gameIds": ["0B58880C"], "credits": [{"name": "Data Crystal「Ice Climber/RAM map」", "reason": "メモリ番地の手がかり（使う番地は実測で確認）"}],
  "dataPoints": [
-  {
-   "id": "lives",
-   "type": "u8",
-   "size": 1,
-   "addresses": {
-    "default": "0x0020"
-   }
-  },
-  {
-   "id": "demo",
-   "type": "u8",
-   "size": 1,
-   "addresses": {
-    "default": "0x0053"
-   }
-  },
-  {
-   "id": "mode",
-   "type": "u8",
-   "size": 1,
-   "addresses": {
-    "default": "0x0055"
-   }
-  },
-  {
-   "id": "mt",
-   "type": "u8",
-   "size": 1,
-   "addresses": {
-    "default": "0x0059"
-   }
-  },
-  {
-   "id": "py",
-   "type": "u8",
-   "size": 1,
-   "addresses": {
-    "default": "0x0066"
-   }
-  },
-  {
-   "id": "scroll",
-   "type": "u8",
-   "size": 1,
-   "addresses": {
-    "default": "0x0090"
-   }
-  },
-  {
-   "id": "ice",
-   "type": "u8",
-   "size": 1,
-   "addresses": {
-    "default": "0x0361"
-   }
-  },
-  {
-   "id": "veg",
-   "type": "u8",
-   "size": 1,
-   "addresses": {
-    "default": "0x0362"
-   }
-  },
-  {
-   "id": "bird",
-   "type": "u8",
-   "size": 1,
-   "addresses": {
-    "default": "0x0363"
-   }
-  },
-  {
-   "id": "brick",
-   "type": "u8",
-   "size": 1,
-   "addresses": {
-    "default": "0x0364"
-   }
-  },
-  {
-   "id": "sc0",
-   "type": "u8",
-   "size": 1,
-   "addresses": {
-    "default": "0x07ED"
-   }
-  },
-  {
-   "id": "sc1",
-   "type": "u8",
-   "size": 1,
-   "addresses": {
-    "default": "0x07EE"
-   }
-  },
-  {
-   "id": "sc2",
-   "type": "u8",
-   "size": 1,
-   "addresses": {
-    "default": "0x07EF"
-   }
-  }
+  {"id": "tm", "type": "u8", "size": 1, "addresses": {"default": "0x07FA"}},
+  {"id": "lives", "type": "u8", "size": 1, "addresses": {"default": "0x0020"}},
+  {"id": "demo", "type": "u8", "size": 1, "addresses": {"default": "0x0053"}},
+  {"id": "mode", "type": "u8", "size": 1, "addresses": {"default": "0x0055"}},
+  {"id": "mt", "type": "u8", "size": 1, "addresses": {"default": "0x0059"}},
+  {"id": "py", "type": "u8", "size": 1, "addresses": {"default": "0x0066"}},
+  {"id": "scroll", "type": "u8", "size": 1, "addresses": {"default": "0x0090"}},
+  {"id": "veg", "type": "u8", "size": 1, "addresses": {"default": "0x0361"}},
+  {"id": "ice", "type": "u8", "size": 1, "addresses": {"default": "0x0362"}},
+  {"id": "bird", "type": "u8", "size": 1, "addresses": {"default": "0x0363"}},
+  {"id": "brick", "type": "u8", "size": 1, "addresses": {"default": "0x0364"}},
+  {"id": "sc0", "type": "u8", "size": 1, "addresses": {"default": "0x07ED"}},
+  {"id": "sc1", "type": "u8", "size": 1, "addresses": {"default": "0x07EE"}},
+  {"id": "sc2", "type": "u8", "size": 1, "addresses": {"default": "0x07EF"}},
+  {"id": "px", "type": "u8", "size": 1, "addresses": {"default": "0x0064"}},
+  {"id": "nx", "type": "u8", "size": 1, "addresses": {"default": "0x0065"}},
+  {"id": "ny", "type": "u8", "size": 1, "addresses": {"default": "0x0067"}},
+  {"id": "nlives", "type": "u8", "size": 1, "addresses": {"default": "0x0021"}},
+  {"id": "bt", "type": "u8", "size": 1, "addresses": {"default": "0x003D"}},
+  {"id": "bt2", "type": "u8", "size": 1, "addresses": {"default": "0x002C"}},
+  {"id": "bear", "type": "u8", "size": 1, "addresses": {"default": "0x007C"}},
+  {"id": "cl0", "type": "u8", "size": 1, "addresses": {"default": "0x0786"}},
+  {"id": "cl1", "type": "u8", "size": 1, "addresses": {"default": "0x0787"}},
+  {"id": "st", "type": "u8", "size": 1, "addresses": {"default": "0x0057"}},
+  {"id": "loop", "type": "u8", "size": 1, "addresses": {"default": "0x0056"}},
+  {"id": "pst", "type": "u8", "size": 1, "addresses": {"default": "0x006A"}},
+  {"id": "nst", "type": "u8", "size": 1, "addresses": {"default": "0x006B"}}
  ],
- "credits": [
-  {
-   "name": "Data Crystal「Ice Climber/RAM map」",
-   "reason": "メモリ番地の手がかり（使う番地は実測で確認）"
-  }
+ "extPoints": [
+  {"id": "mapr", "type": "bytes", "size": 216, "addresses": {"default": "0x0400"}},
+  {"id": "kd", "type": "bytes", "size": 8, "addresses": {"default": "0x0630"}},
+  {"id": "oam", "type": "bytes", "size": 256, "addresses": {"default": "0x0200"}}
  ]
 }

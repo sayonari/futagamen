@@ -42,6 +42,7 @@
   { "id": "c2x", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E001E" } },
   { "id": "c2y", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0020" } },
   { "id": "owx", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1F17" } },
-  { "id": "owy", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1F19" } }
+  { "id": "owy", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1F19" } },
+  { "id": "boss", "type": "u8", "size": 1, "addresses": { "default": "0x7E0D9B" } }
  ]
 }

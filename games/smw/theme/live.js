@@ -33,10 +33,10 @@ window.LV = (function () {
     VR.many([[0x7EC800, n], [0x7FC800, n], [0x7E0FBE, 0x400], [0x0D8000, 0x8000], [VR.VRAM, 0x10000], [VR.PAL, 512], [VR.REG, 0x50], [0x7E0701, 2]], function (a) {
       busy = false; if (!a || key !== lastKey) return;
       var pal = VR.rgb(a[5]), chr = (a[6][0x0B] & 15) << 13, cache = {}, v = a[4];
-      function b16(k) {      // 16×16 の1マス＝8×8 を4枚（左上・左下・右上・右下の順）
-        if (cache[k] !== undefined) return cache[k]; var at = (a[2][k * 2] | a[2][k * 2 + 1] << 8) - 0x8000, p = null;
+      function b16(k, scr) {      // 16×16 の1マス＝8×8 を4枚（左上・左下・右上・右下の順）．縦の土管（$133〜$13A）は，横のコースでは画面ごとに色が変わる（$05:8776 の表．4画面でひと回り）
+        var pipe = !vert && scr !== undefined && k >= 0x133 && k <= 0x13A, id = pipe ? k + 0x1000 * (1 + (scr & 3)) : k; if (cache[id] !== undefined) return cache[id]; var at = pipe ? [0x0AB0, 0x04E0, 0x0AF0, 0x0B30][scr & 3] + (k - 0x133) * 8 : (a[2][k * 2] | a[2][k * 2 + 1] << 8) - 0x8000, p = null;
         if (at >= 0 && at < 0x7FF8) { p = { w: 16, h: 16, px: new Uint32Array(256) }; for (var i = 0; i < 4; i++) VR.sfc(p, v, chr, a[3][at + i * 2] | a[3][at + i * 2 + 1] << 8, 4, pal, (i >> 1) * 8, (i & 1) * 8); p = p.px; }
-        return (cache[k] = p);
+        return (cache[id] = p);
       }
       var C = { ns: ns, vert: vert, lo: a[0], hi: a[1], w: vert ? 512 : ns * 256, h: vert ? ns * 256 : ROW * 16, key: key, b16: b16, at: 0, back: a[7][0] | a[7][1] ? VR.rgb(a[7])[0] : pal[0] };      // 空の色は固定色（$0701）で塗られる
       C.c = document.createElement("canvas"); C.c.width = C.w; C.c.height = C.h; C.g = C.c.getContext("2d");
@@ -49,7 +49,7 @@ window.LV = (function () {
   // 通し番号 i のマスの位置（マス）
   function pos(C, i) { if (C.vert) { var s = i >> 9, r = i & 0x1FF; return [(r & 15) + (r >> 8) * 16, s * 16 + (r >> 4 & 15)]; } var m = i % SCR; return [(i / SCR | 0) * 16 + (m & 15), m >> 4]; }
   function paint(C, i) {
-    var q = pos(C, i), t = C.b16((C.lo[i] | C.hi[i] << 8) & 0x1FF), im = C.im || (C.im = C.g.createImageData ? C.g.createImageData(16, 16) : null); if (!im || !im.data || !im.data.buffer) return;
+    var q = pos(C, i), t = C.b16((C.lo[i] | C.hi[i] << 8) & 0x1FF, q[0] >> 4), im = C.im || (C.im = C.g.createImageData ? C.g.createImageData(16, 16) : null); if (!im || !im.data || !im.data.buffer) return;
     var px = C.buf || (C.buf = new Uint32Array(im.data.buffer)); if (t) px.set(t); else px.fill(0); C.g.putImageData(im, q[0] * 16, q[1] * 16);
   }
   function survey(C) {      // 目印：ヨッシーコイン，中間のテープ，ゴール，3UP ムーン
@@ -98,8 +98,9 @@ window.LV = (function () {
   L.name = function (n) { return names[n] || null; };
   L.key = function (V) { return V.course + ":" + V.screens + ":" + (V.vert & 1); };
   var wasLevel = false, steady = 0;
-  L.tick = function (V, showing) {
-    age++; var level = V.mode === 0x14;
+  L.tick = function (V, showing, first) {
+    if (first) wasLevel = false;      // 状態を読みこんだ直後は，同じ「コースの中」でも別のコースかもしれない
+    age++; var boss = V.mode === 0x14 && V.boss & 0x80, level = V.mode === 0x14 && !boss; if (boss) L.course = L.next = null;      // ボスの部屋（$0D9B のいちばん上のビット）は，マスの並びを使わないので図にしない
     if (level) {
       if (!wasLevel) { steady = 0; lastKey = ""; if (bandImg && V.course) { names[V.course] = bandImg; try { var s = DS.load("smw_name", {}); s[V.course] = bandImg.toDataURL(); DS.save("smw_name", s); } catch (e) {} } }
       if (steady < 3) steady++; else {

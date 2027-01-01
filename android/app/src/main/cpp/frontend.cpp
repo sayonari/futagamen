@@ -27,6 +27,7 @@
 
 #include "automap.h"
 #include "host.h"
+#include "rewind.h"
 
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, "futagamen", __VA_ARGS__)
 
@@ -78,6 +79,13 @@ static std::string g_dir;
 // 自動地図（lib/automap）．g_core を取っている間だけ触る．使わないゲームでは g_map は空のまま
 static std::unique_ptr<automap::Map> g_map; static DsBg g_bg; static std::string g_mapFile; static uint32_t g_mapSaved = 0; static std::atomic<int> g_mapUs{0};
 static bool g_inited = false;
+// 巻き戻し（rewind.h）．g_core を取っている間だけ触る（atomic は別）
+//   遊んでいる間，決まったコマ数ごとに状態を控える．戻す間は，控えを1つずつ戻して1コマだけ動かし，その絵を見せる．離したら，控えをそのまま読み直して続ける
+static Rewind g_rew; static int g_rewEvery = 2, g_rewCount = 0, g_rewWait = 0;      // 控える間隔（コマ），前に控えてからのコマ数，次に戻すまでの回数
+static std::atomic<bool> g_rewOn{false}, g_rewWant{false}, g_rewActive{false};      // 設定，押している，戻している最中
+static std::atomic<int> g_rewUs{0}, g_rewMaxUs{0}, g_rewBack{0};                    // 控えるのにかかる時間（平均・最大），戻したコマ数
+static const size_t REW_CAP = 16u << 20; static const int REW_SECONDS = 30;
+static void rew_finish();
 
 // ---- 絵 ----
 //   描く係（draw_loop）だけが EGL に触る．エミュは最新の絵を置くだけで，画面の合成を待たない．
@@ -173,12 +181,16 @@ static double g_rate = 48000, g_fps = 60.0988;
 static std::atomic<int> g_underrun{0};
 static std::atomic<int> g_need{0};               // 鳴らし始めるまでに，ためておく量
 static std::atomic<uint32_t> g_heard{0}, g_silent{0}; static std::atomic<int> g_peak{0};      // 試験用：鳴らした量，ためるのを待って黙っていた量，いちばん大きな音
+static std::atomic<bool> g_flush{false};           // 巻き戻しのあと：戻す前に作った残りの音を捨てる
+static int g_ramp = 0;                            // 鳴らし始めの音を，10ms かけて大きくする（途中の波から始まるとプツッと鳴る）．音の係だけが触る
+static const int RAMP = 480;
+static std::vector<int16_t> g_tap; static std::atomic<int> g_tapAt{-1};      // 試験用：鳴らした音の写し（-1＝とらない）
 static bool g_primed = false;                    // ためおわって，鳴らしている（音の係だけが触る．開く前は g_audioM の中）
 static std::atomic<int> g_vol{256};
 static int16_t g_lastL = 0, g_lastR = 0;
 
 static size_t on_audio_batch(const int16_t* d, size_t n) {
-    if (g_fast || g_mute || !g_audioOn) return n;
+    if (g_fast || g_mute || g_rewActive || !g_audioOn) return n;
     uint32_t w = g_wr.load(std::memory_order_relaxed), r = g_rd.load(std::memory_order_acquire), cap = (uint32_t)std::min(g_rate * 0.12, RING * 0.5); int vol = g_vol;   // 詰まったら捨てる（遅れをためない）
     for (size_t i = 0; i < n && w - r < cap; i++, w++) { g_ring[(w & (RING - 1)) * 2] = (int16_t)(d[i * 2] * vol >> 8); g_ring[(w & (RING - 1)) * 2 + 1] = (int16_t)(d[i * 2 + 1] * vol >> 8); }
     g_wr.store(w, std::memory_order_release);
@@ -191,11 +203,16 @@ static aaudio_data_callback_result_t audio_cb(AAudioStream*, void*, void* out, i
     uint32_t r = g_rd.load(std::memory_order_relaxed), w = g_wr.load(std::memory_order_acquire);
     int i = 0;
     // 空のまま鳴らし始めると，目標までたまるのに数秒かかり，その間ずっと切れやすい．始めと切れたあとは，ためてから鳴らす
-    if (!g_primed && (int)(w - r) >= g_need) g_primed = true;
-    for (; g_primed && i < n && r != w; i++, r++) { g_lastL = o[i * 2] = g_ring[(r & (RING - 1)) * 2]; g_lastR = o[i * 2 + 1] = g_ring[(r & (RING - 1)) * 2 + 1]; }
-    { int pk = 0; for (int k = 0; k < i * 2; k++) pk = std::max(pk, std::abs((int)o[k])); if (pk > g_peak) g_peak = pk; g_heard += i; if (!g_paused) g_silent += n - i; }
-    if (i < n && g_primed) { g_primed = false; if (!g_paused && !g_fast && !g_mute) g_underrun++; }
+    if (g_flush.exchange(false)) { r = w; g_primed = false; }
+    if (!g_primed && (int)(w - r) >= g_need) { g_primed = true; g_ramp = 0; }
+    for (; g_primed && i < n && r != w; i++, r++) {
+        int a = g_ring[(r & (RING - 1)) * 2], b = g_ring[(r & (RING - 1)) * 2 + 1]; if (g_ramp < RAMP) { g_ramp++; a = a * g_ramp / RAMP; b = b * g_ramp / RAMP; }
+        g_lastL = o[i * 2] = (int16_t)a; g_lastR = o[i * 2 + 1] = (int16_t)b;
+    }
+    { int pk = 0; for (int k = 0; k < i * 2; k++) pk = std::max(pk, std::abs((int)o[k])); if (pk > g_peak) g_peak = pk; g_heard += i; if (!g_paused && !g_rewActive) g_silent += n - i; }
+    if (i < n && g_primed) { g_primed = false; if (!g_paused && !g_fast && !g_mute && !g_rewActive) g_underrun++; }
     for (; i < n; i++) { g_lastL = g_lastL * 63 / 64; g_lastR = g_lastR * 63 / 64; o[i * 2] = g_lastL; o[i * 2 + 1] = g_lastR; }   // 足りないときはプツッと鳴らないよう静かに 0 へ
+    if (int at = g_tapAt; at >= 0) { int m = std::min(n * 2, (int)g_tap.size() - at); if (m > 0) { memcpy(g_tap.data() + at, o, m * 2); g_tapAt = at + m; } }
     g_rd.store(r, std::memory_order_release);
     return AAUDIO_CALLBACK_RESULT_CONTINUE;
 }
@@ -204,7 +221,7 @@ static void audio_err(AAudioStream*, void*, aaudio_result_t) { g_audioLost = tru
 static void audio_close_locked() { g_audioOn = false; if (g_audio) { AAudioStream_requestStop(g_audio); AAudioStream_close(g_audio); g_audio = nullptr; } }
 static void audio_close() { std::lock_guard<std::mutex> l(g_audioM); audio_close_locked(); }
 static void audio_open() {
-    std::lock_guard<std::mutex> l(g_audioM); audio_close_locked(); g_audioLost = false; g_rd = 0; g_wr = 0; g_primed = false; g_need = (int)(g_rate * 0.04);
+    std::lock_guard<std::mutex> l(g_audioM); audio_close_locked(); g_audioLost = false; g_rd = 0; g_wr = 0; g_primed = false; g_flush = false; g_need = (int)(g_rate * 0.04);
     AAudioStreamBuilder* b;
     if (AAudio_createStreamBuilder(&b) != AAUDIO_OK) return;
     AAudioStreamBuilder_setFormat(b, AAUDIO_FORMAT_PCM_I16);
@@ -245,7 +262,8 @@ static void on_poll() {}
 static int16_t on_input(unsigned port, unsigned dev, unsigned, unsigned id) {
     if (port > 1 || dev != 1) return 0;
     uint32_t p = g_pad[port];
-    if (port == 0 && g_autoFrames > 0) p |= g_autoMask;
+    if (g_rewActive) p = port ? 0 : g_rew.tag();                             // 戻している間に見せる絵は，そのとき押していたボタンで作る
+    else if (port == 0 && g_autoFrames > 0) p |= g_autoMask;
     if (id == 256) return (int16_t)p;
     return id < 16 ? p >> id & 1 : 0;
 }
@@ -253,17 +271,42 @@ static int16_t on_input(unsigned port, unsigned dev, unsigned, unsigned id) {
 // ---- 走らせるスレッド ----
 static std::mutex g_wakeM; static std::condition_variable g_wake;
 static std::thread g_thread;
+// ---- 巻き戻し（どれも g_core を取ってから） ----
+static void rew_capture(uint32_t pad) {
+    if (!g_rewOn || ++g_rewCount < g_rewEvery) return;
+    g_rewCount = 0; auto t = std::chrono::steady_clock::now(); size_t n = core::serialize_size(); uint8_t* p = g_rew.slot(n);
+    if (n && core::serialize(p, n)) g_rew.commit(pad);
+    int us = (int)std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - t).count(); g_rewUs = (g_rewUs * 31 + us) / 32; if (us > g_rewMaxUs) g_rewMaxUs = us;
+}
+// 1コマの時間ごとに呼ぶ．2倍の速さで戻る（控えの間隔が n コマなら，n/2 回に1つ戻す）．いちばん古い所まで来たら，そこで待つ
+static void rew_step() {
+    if (!g_rewActive) { g_rewActive = true; g_rewBack = 0; g_rewWait = 0; std::lock_guard<std::mutex> q(g_q); g_writes.clear(); g_autoFrames = 0; }
+    if (g_rewWait > 0) { g_rewWait--; return; } g_rewWait = std::max(1, g_rewEvery / 2) - 1;
+    if (g_rewBack > 0 && !g_rew.count()) return;
+    if (g_rewBack > 0 || g_rewCount < g_rewEvery / 2) g_rew.back();         // 押した直後は，控えたばかりなら1つ前から
+    g_rewBack += g_rewEvery; if (core::unserialize(g_rew.state(), g_rew.size())) { core::run(); show_frame(); }
+}
+// 離した：見せるために進めた1コマを無かったことにして，控えの状態から続ける．扱いは「保存状態を読む」と同じ（書き込みを捨て，地図のつながりを切る）
+static void rew_finish() {
+    g_rewWant = false; if (!g_rewActive) return;
+    if (g_loaded) core::unserialize(g_rew.state(), g_rew.size());
+    { std::lock_guard<std::mutex> q(g_q); g_writes.clear(); g_autoFrames = 0; g_autoMask = 0; }
+    if (g_map) g_map->jumped(); g_rewCount = 0; g_flush = true; g_rewActive = false;
+}
 static void loop() {
     setpriority(PRIO_PROCESS, 0, -10);
     using clk = std::chrono::steady_clock;
     auto next = clk::now(); double rate = 48000, fps = 60.1;
     while (!g_quit) {
-        if (g_paused || !g_loaded) {                                             // 止まっている間は寝て待つ（電池を使わない）
-            std::unique_lock<std::mutex> l(g_wakeM); g_wake.wait_for(l, std::chrono::seconds(2), [] { return g_quit || (!g_paused && g_loaded); }); next = clk::now(); continue;
+        bool back = false;
+        if ((g_paused && !g_rewWant) || !g_loaded) {                                             // 止まっている間は寝て待つ（電池を使わない）
+            std::unique_lock<std::mutex> l(g_wakeM); g_wake.wait_for(l, std::chrono::seconds(2), [] { return g_quit || ((!g_paused || g_rewWant) && g_loaded); }); next = clk::now(); continue;
         }
         {
             std::lock_guard<std::mutex> l(g_core);
-            if (!g_loaded || g_paused) continue;
+            if (!g_loaded || (g_paused && !g_rewWant)) continue;
+            if (g_rewWant) { rew_step(); back = true; rate = g_rate; fps = g_fps; }      // 「ひとやすみ」の画面からも戻せるよう，止まっていても進める
+            if (!back) {
             if (g_audioLost) audio_open();                                       // イヤホンの抜き差しなど
             std::vector<Write> w;
             { std::lock_guard<std::mutex> q(g_q); w.swap(g_writes); }
@@ -274,13 +317,14 @@ static void loop() {
             if (g_map) { core::ds_bg_end(); auto t1 = clk::now(); g_map->frame(g_bg, pad); g_mapUs = (g_mapUs * 31 + (int)std::chrono::duration_cast<std::chrono::microseconds>(clk::now() - t1).count()) / 32; }
             g_busyUs = (g_busyUs * 31 + (int)std::chrono::duration_cast<std::chrono::microseconds>(clk::now() - t0).count()) / 32;
             if (g_autoFrames > 0) g_autoFrames--;
-            rate = g_rate; fps = g_fps; g_frames++;
+            rate = g_rate; fps = g_fps; g_frames++; rew_capture(pad);
             if (!g_fast || g_frames % 4 == 0) show_frame();
+            }
         }
-        if (g_fast) { next = clk::now(); continue; }
+        if (g_fast && !back) { next = clk::now(); continue; }
         // 時計を基準に走り，音のたまり具合が目標（約 50ms）からずれたぶんだけ，ごくわずか（最大 0.6%）速さを変える．音の装置が詰まってもゲームは遅れない
         double adj = 0;
-        if (g_audioOn && !g_mute) { double target = std::min(rate * 0.05, RING * 0.25), fill = g_wr.load() - g_rd.load(); adj = (fill - target) / target; adj = (adj > 1 ? 1 : adj < -1 ? -1 : adj) * 0.006; }
+        if (g_audioOn && !g_mute && !back) { double target = std::min(rate * 0.05, RING * 0.25), fill = g_wr.load() - g_rd.load(); adj = (fill - target) / target; adj = (adj > 1 ? 1 : adj < -1 ? -1 : adj) * 0.006; }
         next += std::chrono::nanoseconds((int64_t)(1e9 / fps * (1 + adj)));
         auto now = clk::now();
         if (next < now - std::chrono::milliseconds(100)) next = now;              // 大きく遅れたら追いかけない
@@ -321,7 +365,7 @@ static bool sram_save() {
 J(jboolean, load)(JNIEnv* e, jclass, jint session, jstring romPath, jstring dir, jstring lib) {      // Mesen は ROM をファイルから読む．ほかのコアには中身も渡す
     std::string nd = str(e, dir), path = str(e, romPath), so = str(e, lib);
     std::lock_guard<std::mutex> l(g_core);
-    g_map.reset(); g_loaded = false; g_dir = nd;
+    g_map.reset(); g_loaded = false; g_rewWant = g_rewActive = false; g_rew.release(); g_dir = nd;
     if (g_inited) { core::unload_game(); core::deinit(); g_inited = false; }      // 前のコアの後始末は，口を差し替える前に
     if (!core::load(so.c_str())) return false;
     g_fmt = core::nes ? host::XRGB8888 : host::RGB1555; bool gb = so == "libcore_gb.so"; g_w = gb ? 160 : 256; g_h = gb ? 144 : 240; memset(g_fb, 0, sizeof g_fb);
@@ -337,6 +381,7 @@ J(jboolean, load)(JNIEnv* e, jclass, jint session, jstring romPath, jstring dir,
     bool got = core::load_game(&gi); if (!core::nes) setpriority(PRIO_PROCESS, 0, nice0);
     if (!got) { LOGI("load_game failed: %s", path.c_str()); if (!core::nes) { core::deinit(); g_inited = false; } return false; }
     if (!core::nes) sram_load();
+    g_rewEvery = so == "libcore_sfc.so" ? 4 : 2; g_rewCount = 0; g_rewUs = g_rewMaxUs = 0; g_rew.setup(REW_CAP, REW_SECONDS * 60 / g_rewEvery);      // スーパーファミコンは状態が大きい（約 300KB）ので，間隔を広げる
     retro_av_info av{}; core::get_system_av_info(&av);
     if (av.t.rate > 8000) g_rate = av.t.rate;
     if (av.t.fps > 40) g_fps = av.t.fps;
@@ -362,10 +407,10 @@ J(void, setSurface)(JNIEnv* e, jclass, jobject sf, jint look) {
 }
 J(void, setLook)(JNIEnv*, jclass, jint k) { g_look = k; { std::lock_guard<std::mutex> l(g_showM); g_showNew = true; } g_showCv.notify_one(); }
 J(void, setPad)(JNIEnv*, jclass, jint port, jint mask) { if (port >= 0 && port < 2) g_pad[port] = (uint32_t)mask; }
-J(void, press)(JNIEnv*, jclass, jint session, jint mask, jint frames) { std::lock_guard<std::mutex> q(g_q); if (session != g_session) return; g_autoMask = mask; g_autoFrames = frames; }
+J(void, press)(JNIEnv*, jclass, jint session, jint mask, jint frames) { std::lock_guard<std::mutex> q(g_q); if (session != g_session || g_rewActive) return; g_autoMask = mask; g_autoFrames = frames; }
 J(void, setFast)(JNIEnv*, jclass, jboolean f) { g_fast = f; }
 J(void, setVolume)(JNIEnv*, jclass, jint v) { g_mute = v <= 0; g_vol = v * v * 256 / 10000; }
-J(void, reset)(JNIEnv*, jclass) { std::lock_guard<std::mutex> l(g_core); if (g_loaded) core::reset(); if (g_map) g_map->jumped(); }
+J(void, reset)(JNIEnv*, jclass) { std::lock_guard<std::mutex> l(g_core); rew_finish(); if (g_loaded) core::reset(); if (g_map) g_map->jumped(); }
 // 自動地図を始める（いまのゲームの間だけ）．前の地図があれば読む．呼び直しても，続いている地図はそのまま
 J(void, automapOn)(JNIEnv* e, jclass, jstring file) {
     std::string path = str(e, file); std::lock_guard<std::mutex> l(g_core); if (!g_loaded || !core::nes || (g_map && g_mapFile == path)) return;
@@ -384,7 +429,7 @@ J(jboolean, automapSave)(JNIEnv*, jclass) {
     if (!ok) { remove(tmp.c_str()); return false; } std::lock_guard<std::mutex> l(g_core); g_mapSaved = n; return true;
 }
 J(void, unload)(JNIEnv*, jclass) {
-    g_paused = true; std::lock_guard<std::mutex> l(g_core); audio_close(); g_loaded = false; g_autoFrames = 0; g_fast = false;
+    g_paused = true; std::lock_guard<std::mutex> l(g_core); audio_close(); g_loaded = false; g_autoFrames = 0; g_fast = false; g_rewWant = g_rewActive = false; g_rew.release();
     { std::lock_guard<std::mutex> q(g_q); g_writes.clear(); g_session = 0; }
     if (g_inited) { if (core::nes) core::ds_bg(nullptr); else sram_save(); } g_map.reset(); if (g_inited) { core::unload_game(); core::deinit(); g_inited = false; }
     memset(g_fb, 0, sizeof g_fb);
@@ -392,6 +437,8 @@ J(void, unload)(JNIEnv*, jclass) {
 J(jint, frames)(JNIEnv*, jclass) { return (jint)g_frames.load(); }
 J(jint, underruns)(JNIEnv*, jclass) { return g_underrun.load(); }
 J(jintArray, sound)(JNIEnv* e, jclass) { jint v[3] = {(jint)g_heard.load(), (jint)g_silent.load(), g_peak.exchange(0)}; jintArray a = e->NewIntArray(3); e->SetIntArrayRegion(a, 0, 3, v); return a; }
+// 試験用：鳴らした音を写し始める（null）／ここまでをファイルに書く
+J(void, tapSound)(JNIEnv* e, jclass, jstring file) { std::lock_guard<std::mutex> l(g_core); if (!file) { if (g_tapAt < 0) { g_tap.assign(48000 * 2 * 60, 0); g_tapAt = 0; } return; } int n = g_tapAt.exchange(-1); if (n <= 0) return; if (FILE* f = fopen(str(e, file).c_str(), "wb")) { fwrite(g_tap.data(), 2, n, f); fclose(f); } }
 J(jint, busyUs)(JNIEnv*, jclass) { return g_busyUs.load(); }
 J(jint, drawn)(JNIEnv*, jclass) { return (jint)g_drawn.load(); }
 // [番地, 長さ, 番地, 長さ, …] をまとめて同じコマの値で読む．番地に 0x10000 を足すと PPU 側
@@ -409,19 +456,19 @@ J(jbyteArray, peek)(JNIEnv* e, jclass, jintArray ranges) {
 // [番地, 値, …] を次のコマの頭でまとめて書く．番地に 0x10000 を足すと PPU 側
 J(void, poke)(JNIEnv* e, jclass, jint session, jintArray list) {
     jsize n = e->GetArrayLength(list); if (n > 65536) return; std::vector<jint> r(n); e->GetIntArrayRegion(list, 0, n, r.data());
-    std::lock_guard<std::mutex> q(g_q); if (session != g_session || g_writes.size() > 65536) return;
+    std::lock_guard<std::mutex> q(g_q); if (session != g_session || g_rewActive || g_writes.size() > 65536) return;
     for (jsize i = 0; i + 1 < n; i += 2) g_writes.push_back({(uint32_t)r[i], (uint8_t)r[i + 1]});
 }
 J(jbyteArray, saveState)(JNIEnv* e, jclass) {
-    std::lock_guard<std::mutex> l(g_core); if (!g_loaded) return nullptr;
+    std::lock_guard<std::mutex> l(g_core); if (!g_loaded) return nullptr; rew_finish();
     std::vector<uint8_t> b(core::serialize_size()); if (!core::serialize(b.data(), b.size())) return nullptr;
     return jbytes(e, b.data(), b.size());
 }
 J(jboolean, loadState)(JNIEnv* e, jclass, jbyteArray a) {
-    auto b = bytes(e, a); if (b.size() < 64) return false; std::lock_guard<std::mutex> l(g_core); { std::lock_guard<std::mutex> q(g_q); g_writes.clear(); }
+    auto b = bytes(e, a); if (b.size() < 64) return false; std::lock_guard<std::mutex> l(g_core); rew_finish(); { std::lock_guard<std::mutex> q(g_q); g_writes.clear(); }
     bool ok = g_loaded && core::unserialize(b.data(), b.size()); if (g_map) g_map->jumped(); return ok;
 }
-J(jboolean, saveBatteries)(JNIEnv*, jclass) { std::lock_guard<std::mutex> l(g_core); return !g_loaded || (core::nes ? core::ds_save_batteries() : sram_save()); }
+J(jboolean, saveBatteries)(JNIEnv*, jclass) { std::lock_guard<std::mutex> l(g_core); if (g_rewActive) return true;      /* 戻している最中の記録は書かない．離してから書く */ return !g_loaded || (core::nes ? core::ds_save_batteries() : sram_save()); }
 // 続きを読んだ・リセットした・離れたとき：たまっている書き込みと自動入力を捨てる
 J(void, flushInput)(JNIEnv*, jclass) { std::lock_guard<std::mutex> q(g_q); g_writes.clear(); g_autoFrames = 0; g_autoMask = 0; }
 J(jintArray, frame)(JNIEnv* e, jclass) {       // いまの画面（ARGB．状態保存の見出し絵に使う）．大きさは size()
@@ -429,3 +476,17 @@ J(jintArray, frame)(JNIEnv* e, jclass) {       // いまの画面（ARGB．状�
     { std::lock_guard<std::mutex> l(g_core); int w = g_w, h = g_h; v.resize(w * h); for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) { uint32_t c = g_fb[y * 256 + x]; v[y * w + x] = (jint)(0xFF000000u | (c & 0xFF) << 16 | (c & 0xFF00) | (c >> 16 & 0xFF)); } }
     jintArray a = e->NewIntArray((jsize)v.size()); e->SetIntArrayRegion(a, 0, (jsize)v.size(), v.data()); return a;
 }
+// 巻き戻し：押している間 true．離すと，その所から続けられる状態になってから戻る
+J(void, setRewind)(JNIEnv*, jclass, jboolean on) {
+    { std::lock_guard<std::mutex> l(g_core); if (!on) { rew_finish(); return; } if (!g_loaded || !g_rewOn || !g_rew.has()) return; { std::lock_guard<std::mutex> w(g_wakeM); g_rewWant = true; } }
+    g_wake.notify_one();
+}
+J(void, setRewindOn)(JNIEnv*, jclass, jboolean on) { std::lock_guard<std::mutex> l(g_core); if (!on) { rew_finish(); g_rew.release(); g_rewCount = 0; } g_rewOn = on; }
+J(jint, rewinding)(JNIEnv*, jclass) { return g_rewActive ? g_rewBack.load() : -1; }      // 戻したコマ数．戻していなければ -1
+// [戻れるコマ数, 使っているメモリ, 控えるのにかかる時間の平均と最大（マイクロ秒．最大は読むと 0 に戻る）, 状態の大きさ, 控えの間隔]
+J(jintArray, rewindInfo)(JNIEnv* e, jclass) {
+    jint v[6]; { std::lock_guard<std::mutex> l(g_core); jint n[] = {(jint)g_rew.count() * g_rewEvery, (jint)g_rew.memory(), g_rewUs, g_rewMaxUs.exchange(0), (jint)g_rew.size(), g_rewEvery}; memcpy(v, n, sizeof v); }
+    jintArray a = e->NewIntArray(6); e->SetIntArrayRegion(a, 0, 6, v); return a;
+}
+// 電池の記憶と時計の大きさ（ファミコン以外．無ければ 0）
+J(jintArray, batterySize)(JNIEnv* e, jclass) { jint v[2] = {0, 0}; { std::lock_guard<std::mutex> l(g_core); if (g_loaded && !core::nes) for (int i = 0; i < 2; i++) if (core::get_memory_data(i)) v[i] = (jint)core::get_memory_size(i); } jintArray a = e->NewIntArray(2); e->SetIntArrayRegion(a, 0, 2, v); return a; }

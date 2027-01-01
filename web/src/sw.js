@@ -4,6 +4,7 @@
 "use strict";
 importScripts("gen.js");
 const VER = "@VER@", FILES = /*FILES*/{}, CORE = /*CORE*/[];
+const PHONE = new URL(self.location).searchParams.has("phone");      // スマホを下画面にするだけの端末では，前もっての読み込みをしない（要る物だけを，使うときに読む）
 const CACHE = "futagamen-files", BASE = new URL("./", self.location).href, key = (p) => "https://futagamen.invalid/f/" + FILES[p] + "/" + p.split("/").map(encodeURIComponent).join("/");
 const hash = async (b) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", b)).subarray(0, 8), (x) => x.toString(16).padStart(2, "0")).join("");
 async function fetchFile(c, p, strict) {      // 指紋が合う物だけをしまう（公開の途中で新旧が混ざっても，混ざったまま残らない）
@@ -14,7 +15,7 @@ async function fetchFile(c, p, strict) {      // 指紋が合う物だけをし�
 }
 async function file(p) { const c = await caches.open(CACHE); return await c.match(key(p)) || fetchFile(c, p); }
 async function fill(list, strict) { const c = await caches.open(CACHE), have = new Set((await c.keys()).map((r) => r.url)), q = list.filter((p) => !have.has(key(p))); let bad = 0; await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { for (let p; (p = q.shift());) try { await fetchFile(c, p, strict); } catch (e) { if (strict) throw e; bad++; } })); return bad; }
-self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(fill(CORE, true)); });
+self.addEventListener("install", (e) => { self.skipWaiting(); if (PHONE) return; e.waitUntil(fill(CORE, true)); });
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   const c = await caches.open(CACHE), ok = new Set(Object.keys(FILES).map(key)); for (const r of await c.keys()) if (!ok.has(r.url)) await c.delete(r);      // 使わなくなった版の物だけ消す．素材の入れ物（futagamen-gen）には触らない
   await self.clients.claim();
@@ -27,6 +28,7 @@ self.addEventListener("message", (e) => { const say = (d) => e.source && e.sourc
 async function withLink(r) { const s = await r.text(); return s.includes("link.js") ? s : s.replace(/<script/i, '<script src="../../link.js"></script>$&'); }
 async function panel(id, p) {
   let r = null; const c = await caches.open(FutaGen.NAME); try { r = await c.match(FutaGen.url(id, p)); } catch (e) {}
+  id = id.replace(/^link_/, "");      // link_〈id〉＝つないだ PC から借りた素材（phone.js）．プログラムは，この端末が公開元から読んだ物だけを使う
   if (!r) r = FILES["packs/" + id + "/" + p] ? await file("packs/" + id + "/" + p) : new Response("", { status: 404 });
   return new Response(r.ok && /\.html$/.test(p) ? await withLink(r) : r.body, { status: r.status, headers: { "Content-Type": FutaGen.mime(p), "Cache-Control": "no-store" } });
 }

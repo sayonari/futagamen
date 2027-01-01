@@ -1,0 +1,39 @@
+{
+ "id": "rockmanx",
+ "system": "sfc",
+ "title": "ロックマンX",
+ "rom": "rockmanx.smc",
+ "crc": "5584641E",
+ "profileId": "ROCKMANX",
+ "themeId": "RockmanXDS",
+ "titleEn": "Mega Man X",
+ "kana": "ろっくまんえっくす",
+ "kind": "act",
+ "writes": true,
+ "highlight": "ステージ全体の図と，さわって持ち替える武器",
+ "highlightEn": "Whole-stage maps and touch-to-switch weapons",
+ "features": [
+  "全ステージの全体図と現在地（ぜんたい・ちかく）",
+  "ライフアップ・サブタンク・カプセルの場所と取り方",
+  "武器を さわるだけで 持ち替え．いまのボスに きく武器も 光る",
+  "8人のボスの弱点と，おすすめの順番",
+  "サブタンク・パーツ・ライフアップの ようす"
+ ],
+ "featuresEn": [
+  "Full maps of every stage with your position",
+  "Where hearts, sub tanks and capsules are, and how to get them",
+  "Tap to switch weapons - the one that beats this boss lights up",
+  "Weaknesses of all 8 bosses and a suggested order",
+  "Sub tanks, armor parts and heart tanks at a glance"
+ ],
+ "caveats": [
+  "専用の下画面は日本版 1.1 用です",
+  "自分の弾が画面にある間は，武器の持ち替えを待つ",
+  "ボスとの戦いとクリアの場面は未確認"
+ ],
+ "caveatsEn": [
+  "The lower screen is matched to the Japanese version 1.1",
+  "Weapon changes wait until your shots have left the screen",
+  "Boss fights and the ending have not been checked"
+ ]
+}

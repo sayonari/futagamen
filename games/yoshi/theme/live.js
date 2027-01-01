@@ -92,7 +92,8 @@ window.YL = (function () {
     });
   }
   L.inside = function (V) { return V.mode === 0x0F || V.mode === 0x10; };
-  L.tick = function (V, showing) {
+  L.tick = function (V, showing, first) {
+    if (first) { key = ""; steady = 0; L.room = next = null; L.who = null; }      // 状態を読みこんだ直後は，同じ場面でも別の部屋かもしれない
     age++; rom(); if (!R) return;
     if (age % 20 === 1) DS.read(0x7E02B8, 72, function (b) { if (b) L.score = b; });
     if (V.mode === 0x0F && V.level < 72 && V.level % 12 < 11) {

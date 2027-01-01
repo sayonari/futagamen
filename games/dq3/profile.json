@@ -12,6 +12,7 @@
     {"id": "mh", "type": "u8", "size": 1, "addresses": {"default": "0x0089"}},
     {"id": "map", "type": "u8", "size": 1, "addresses": {"default": "0x008B"}},
     {"id": "area", "type": "u8", "size": 1, "addresses": {"default": "0x009A"}},
+    {"id": "under", "type": "u8", "size": 1, "addresses": {"default": "0x002F"}},
     {"id": "time", "type": "u8", "size": 1, "addresses": {"default": "0x06DF"}},
     {"id": "night", "type": "u8", "size": 1, "addresses": {"default": "0x06E0"}},
     {"id": "bf", "type": "u8", "size": 1, "addresses": {"default": "0x0032"}},

@@ -400,6 +400,7 @@
     F.pins.forEach(function (p) { var c = pos(p.x, p.y); pin(p, c[0], c[1]); });
     if (card && !PK[card]) { var pc = card.split(","), cc = pos(+pc[0], +pc[1]); g.strokeStyle = "#fff8e4"; g.lineWidth = 3; g.strokeRect(cc[0] - s / 2 - 1, cc[1] - s / 2 - 1, s + 2, s + 2); g.strokeStyle = C.shu; g.lineWidth = 1.4; g.strokeRect(cc[0] - s / 2 - 1, cc[1] - s / 2 - 1, s + 2, s + 2); } else if (card) { cc = pos(PK[card].x, PK[card].y); ring(cc[0], cc[1], 10); }
     if (tp && !out) ring(tc[0], tc[1], 9 + K.pulse(18) * 4); if (ar) arrow(ar[0], ar[1], ar[2], ar[3], 13, C.shu, "#fff8e4");
+    if (py > 127) me[1] = Math.min(me[1], 178);      // キントウンで出られる，地図の外の海（Y＝128〜255）：南の端に立たせ，端からの歩数を下の帯に出す
     hero(me[0], me[1], V, 1.3333);
     if (!card) [["pan:-1,0", 0, 88, 12, 30, -1, 0], ["pan:1,0", 308, 88, 12, 30, 1, 0], ["pan:0,-1", 185, 0, 30, 11, 0, -1], ["pan:0,1", 185, 183, 30, 11, 0, 1]].forEach(function (a) { K.rr(g, a[1], a[2], a[3], a[4], 4); g.fillStyle = "rgba(255,246,220,.82)"; g.fill(); arrow(a[1] + a[3] / 2 - a[5], a[2] + a[4] / 2 - a[6], a[5], a[6], 4.6, C.wood); DS.hit(a[0], a[1] - 6, a[2] - 6, a[3] + 12, a[4] + 12); });
     seg(); if (look) fuda("me", 264, 24, 53, 18, "ここへ", 1, 10.5); if (tp && !card) goalBox(V, tp, way, px, py); if (card) cardBox(V); else { tag(V); land(V, px, py); }
@@ -429,6 +430,7 @@
   function land(V, x, y) {          // 下の帯：いまの地形，出る相手，体力の上がりやすさ
     var g = DS.g, L = landInfo(x, y); K.put("keru:land", 0, 193, W, 17, function (g, w, h) { K.paint.paper(g, w, h, { c: "#f6ead0", c2: "#ead8ae", flat: true, stain: "#c09858" }); g.fillStyle = "#6a4216"; g.fillRect(0, 0, w, 1); });
     if (inQuest(V)) { tx("体力", 6, 196.5, 10, C.sub, "left", 24); K.num(V.hp_max, 31, 197, 1.333, C.shu); } if (inQuest(V)) rect(68, 196, 0.7, 12, C.line); serif(L.n, inQuest(V) ? 74 : 8, 195.6, 11, C.ink, "left", 66);
+    if (y > 127) { tx("地図の外の海　南の端から " + (y - 127) + " 歩", 312, 197, 10, C.shu, "right", 190); return; }
     if (L.i < 0) { tx("ここでは 相手は 出ない", 312, 197, 10, C.sub, "right", 160); return; }
     var up = 256 - D.enc[1][L.i], mx = V.hp_max >= 999, w = up > 200 ? "◎" : up > 90 ? "○" : "△"; tx(foeBy("f", L.i)[0].replace(/ /g, "") + "　" + (D.enc[0][L.i] + 1) + "歩に 1回", 144, 197, 10, C.ink, "left", 92, true); tx(mx ? "体力は いっぱい" : "勝つと体力 " + w, 314, 197, 10, mx ? C.sub : up > 200 ? C.shu : C.ink, "right", 74, up > 200);
   }
@@ -439,7 +441,7 @@
     L.slice().reverse().forEach(function (q) { icon(q.p.t, q.x, q.y, "cVtm".indexOf(q.p.t) >= 0 ? 4.4 : 2.9); });
     var BIG = L.filter(function (q) { return q.tg || "cVtm".indexOf(q.p.t) >= 0; }), marks = BIG.map(function (q) { return [q.x - 4, q.y - 4, 8, 8]; });
     BIG.forEach(function (q, n) { var nm = pname(q.p.k), z = 9, w = Math.min(70, serifW(nm, z)) + 4, c = [[-w / 2, 4], [-w / 2, -14], [5, -5], [-w - 5, -5]], o = marks.filter(function (_, i) { return i !== n; }); for (var i = 0; i < 4; i++) { var r = [Math.max(4, Math.min(212 - w, q.x + c[i][0])), q.y + c[i][1], w, 10.5]; if (r[1] < 1 || r[1] > 198 || hit2(r, used) || hit2(r, o)) continue; used.push(r); serif(nm, r[0] + w / 2, r[1], z, q.tg ? C.shu : ICON[q.p.t], "center", w - 2, "#fff8e4", 2.8); break; } });
-    F.pins.forEach(function (p) { var c = pos(p.x, p.y); pin(p, c[0], c[1]); }); if (F.tgt) { var t = pos(PK[F.tgt].x, PK[F.tgt].y); ring(t[0], t[1], 6 + K.pulse(18) * 4); } hero(me[0], me[1], V, 1);
+    F.pins.forEach(function (p) { var c = pos(p.x, p.y); pin(p, c[0], c[1]); }); if (F.tgt) { var t = pos(PK[F.tgt].x, PK[F.tgt].y); ring(t[0], t[1], 6 + K.pulse(18) * 4); } if (py > 127) me[1] = Math.min(me[1], 186); hero(me[0], me[1], V, 1);
     sheet(219, 24, 98, 184, "side"); seg(); serif("道中絵図", 268, 28, 14, C.shu, "center", 90); rule(225, 45, 86);
     ["v", "V", "h", "t", "k", "c", "m", "s"].forEach(function (c, i) { var lx = 230 + (i & 1) * 45, ly = 55 + (i >> 1) * 15; icon(c, lx, ly, 5); tx(c === "s" ? "ヒミツ" : KIND[c], lx + 8, ly - (DS.lang === "ja" ? 5.4 : 4.6), DS.lang === "ja" ? 10 : 8.6, C.ink, "left", 31); });
     rule(225, 112, 86); fuda("mark", 224, 117, 88, 19, S.opt.mark === 2 ? "ヒミツ みせる" : "ヒミツ かくす", 0, 10.5); fuda("line", 224, 139, 88, 19, "うまやの道 " + (S.opt.line ? "あり" : "なし"), 0, 10.5); rule(225, 163, 86);

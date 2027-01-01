@@ -3,7 +3,7 @@ import json, os
 P = []
 def u8(i, a): P.append((i, "u8", 1, a))
 def u16(i, a): P.append((i, "u16_le", 2, a))
-u8("wx", 0x2A); u8("wy", 0x2B); u8("px", 0x30); u8("py", 0x31); u8("mw", 0x88); u8("mh", 0x89); u8("map", 0x8B); u8("area", 0x9A)
+u8("wx", 0x2A); u8("wy", 0x2B); u8("px", 0x30); u8("py", 0x31); u8("mw", 0x88); u8("mh", 0x89); u8("map", 0x8B); u8("area", 0x9A); u8("under", 0x2F)
 u8("time", 0x6DF); u8("night", 0x6E0); u8("bf", 0x32); u8("mus", 0xB6)
 u16("gold", 0x7AC); u8("goldh", 0x7AE)
 for k in range(4):

@@ -23,19 +23,20 @@ window.RL = (function () {
   // ---- 部屋の地図 ----
   function load(V) {
     var room = V.room & 511, k = key, sx = V.sx, sy = V.sy, px = V.px >> 4, py = V.py >> 4; busy = true;
-    VR.many([[0x7F0000, 0x4000], [0x7F5000, 0x2000], [VR.VRAM, 0x10000], [VR.PAL, 512], [VR.REG, 0x50], [0x7E00C0, 4], [C + 0x2000, 4]], function (a) {
-      busy = false; if (!a || k !== key || L.battle) return; sx = w16(a[5], 0); sy = w16(a[5], 2); px = w16(a[6], 0) >> 4; py = w16(a[6], 2) >> 4;
+    VR.many([[0x7F0000, 0x4000], [0x7F5000, 0x2000], [VR.VRAM, 0x10000], [VR.PAL, 512], [VR.REG, 0x50], [0x7E00C0, 4], [C + 0x2000, 6]], function (a) {
+      busy = false; if (!a || k !== key || L.battle) return; sx = w16(a[5], 0); sy = w16(a[5], 2); px = w16(a[6], 0) >> 4; py = w16(a[6], 2) >> 4; var pz = w16(a[6], 4); pz = pz > 0x7FFF ? 0 : pz >> 4;
       var chr = (a[4][0x0B] & 15) << 13, vr = a[2], pal = VR.rgb(a[3]), cache = [{}, {}], back = pal[0];
       function cell(n, t) { var q = cache[n][t]; if (q !== undefined) return q; var p = { w: 16, h: 16, px: new Uint32Array(256) }, i, any = 0; for (i = 0; i < 4; i++) VR.sfc(p, vr, chr, w16(a[1], (n ? 0x1000 : 0) + (t * 4 + i) * 2), 4, pal, (i & 1) * 8, (i >> 1) * 8); for (i = 0; i < 256; i++) if (p.px[i]) any++; return (cache[n][t] = any ? p.px : null); }
       function at(n, x, y) { return w16(a[0], (n ? 0x2000 : 0) + (y * 64 + x) * 2) & 511; }
       // いま見えている並び（VRAM）と照らして，画面の位置と図の位置の差を求める
       var bg = (a[4][7] >> 2 & 63) << 11, cx = sx >> 4 & 63, cy = sy >> 4 & 63, best = null, ox, oy, s = [], i, j; for (j = 1; j < 13; j += 2) for (i = 1; i < 14; i += 2) s.push([i, j]);
-      for (oy = 0; oy < 64; oy++) for (ox = 0; ox < 64; ox++) { var hit = 0; for (i = 0; i < s.length; i++) { var X1 = cx + s[i][0], Y1 = cy + s[i][1], t = at(0, (X1 + ox) & 63, (Y1 + oy) & 63), e = w16(vr, bg + ((Y1 & 15) * 2 * 32 + (X1 & 15) * 2) * 2); if (w16(a[1], t * 8) === e) hit++; if (i === 9 && hit < 4) break; } if (!best || hit > best[0] || hit === best[0] && Math.abs(((cx + ox) & 63) * 16 + 120 - px) + Math.abs(((cy + oy) & 63) * 16 + 110 - py) < best[3]) best = [hit, ox, oy, Math.abs(((cx + ox) & 63) * 16 + 120 - px) + Math.abs(((cy + oy) & 63) * 16 + 110 - py)]; }
+      var tie = function (d) { d &= 1023; return Math.min(d, 1024 - d); };      // 画面の中のマリオは，ほぼ (136, 128)．同じ柄がくり返す部屋で，遠くの似た所を選ばないように，そこからのずれも点に入れる
+      for (oy = 0; oy < 64; oy++) for (ox = 0; ox < 64; ox++) { var hit = 0; for (i = 0; i < s.length; i++) { var X1 = cx + s[i][0], Y1 = cy + s[i][1], t = at(0, (X1 + ox) & 63, (Y1 + oy) & 63), e = w16(vr, bg + ((Y1 & 15) * 2 * 32 + (X1 & 15) * 2) * 2); if (w16(a[1], t * 8) === e) hit++; if (i === 20 && hit < 5) break; } var far = tie(ox * 16 + sx - px + 136) + tie(oy * 16 + sy - py + pz + 128), sc = hit - far * 0.05; if (!best || sc > best[3]) best = [hit, ox, oy, sc]; }
       // マリオのいる所から，つながっている所だけを切り出す（同じ図にある，ほかの部屋は出さない）
       var on = new Uint8Array(4096), mark = new Uint8Array(4096), x, y, q = [], X0 = 64, Y0 = 64, XX = 0, YY = 0, mx = Math.min(63, px >> 4), my = Math.min(63, Math.max(0, py >> 4)); for (y = 0; y < 64; y++) for (x = 0; x < 64; x++) if (cell(0, at(0, x, y)) || cell(1, at(1, x, y))) on[y * 64 + x] = 1;
       var r, dx, dy; for (r = 0; r < 12 && !q.length; r++) for (dy = -r; dy <= r; dy++) for (dx = -r; dx <= r; dx++) { x = mx + dx; y = my + dy; if (!q.length && x >= 0 && y >= 0 && x < 64 && y < 64 && on[y * 64 + x]) { q.push(y * 64 + x); mark[y * 64 + x] = 1; } } if (!q.length) { key = -1; wait = 6; return; }
       while (q.length) { var c = q.pop(); x = c & 63; y = c >> 6; X0 = Math.min(X0, x); XX = Math.max(XX, x + 1); Y0 = Math.min(Y0, y); YY = Math.max(YY, y + 1); for (dy = -1; dy < 2; dy++) for (dx = -1; dx < 2; dx++) { var nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx > 63 || ny > 63) continue; var m = ny * 64 + nx; if (on[m] && !mark[m]) { mark[m] = 1; q.push(m); } } }
-      var w = (XX - X0) * 16, h = (YY - Y0) * 16, p = VR.pic(w, h), n, u; for (y = Y0; y < YY; y++) for (x = X0; x < XX; x++) { if (!mark[y * 64 + x]) continue; for (n = 1; n >= 0; n--) { u = cell(n, at(n, x, y)); if (!u) continue; for (j = 0; j < 16; j++) for (i = 0; i < 16; i++) if (u[j * 16 + i]) p.px[((y - Y0) * 16 + j) * w + (x - X0) * 16 + i] = u[j * 16 + i]; } }
+      var w = (XX - X0) * 16, h = (YY - Y0) * 16, p = VR.pic(w, h), n, u; for (y = Y0; y < YY; y++) for (x = X0; x < XX; x++) { if (!mark[y * 64 + x]) continue; for (n = 0; n < 4; n++) { var ly = n & 1 ? 0 : 1, tn = at(ly, x, y); u = cell(ly, tn); if (!u) continue; for (var c4 = 0; c4 < 4; c4++) { if ((w16(a[1], (ly ? 0x1000 : 0) + (tn * 4 + c4) * 2) >> 13 & 1) !== n >> 1) continue; for (j = (c4 >> 1) * 8; j < (c4 >> 1) * 8 + 8; j++) for (i = (c4 & 1) * 8; i < (c4 & 1) * 8 + 8; i++) if (u[j * 16 + i]) p.px[((y - Y0) * 16 + j) * w + (x - X0) * 16 + i] = u[j * 16 + i]; } }      /* 奥の並びにも，手前より上に出るマス（優先の桁）がある */ }
       L.map = { c: p.done(), w: w, h: h, x0: X0 * 16, y0: Y0 * 16, kx: best[1] * 16, ky: best[2] * 16, room: room, back: back, chests: [], fit: best[0] / s.length, mark: mark }; readNpc(room);
     });
   }
@@ -51,12 +52,14 @@ window.RL = (function () {
   }
   var seen = {};
   // ---- 人物の絵 ----
-  function compose(a, skip) { var p = VR.pic(256, 224), o = a[0], c = new Uint32Array(256), i; c.set(VR.rgb(a[2]), 128); for (i = 127; i >= 0; i--) { var hi = o[512 + (i >> 2)] >> (i & 3) * 2, x = o[i * 4] - (hi & 1 ? 256 : 0), y = o[i * 4 + 1], at = o[i * 4 + 3], big = hi & 2; if (y >= 0xE0 || x <= -16 || skip && skip(x + (big ? 8 : 4), y + (big ? 8 : 4), i)) continue; VR.obj(p, a[1], (at & 1) * 0x2000, o[i * 4 + 2], c, at >> 1 & 7, x, y + 1, { w: big ? 2 : 1, flip: at & 0x40, vflip: at & 0x80 }); } return p.done(); }
+  // 優先の桁が 0 の物は，背景のうしろに隠れて見えない（つくえや棚の覆い）ので描かない
+  function compose(a, skip) { var p = VR.pic(256, 224), o = a[0], c = new Uint32Array(256), i; c.set(VR.rgb(a[2]), 128); for (i = 127; i >= 0; i--) { var hi = o[512 + (i >> 2)] >> (i & 3) * 2, x = o[i * 4] - (hi & 1 ? 256 : 0), y = o[i * 4 + 1], at = o[i * 4 + 3], big = hi & 2; if (y >= 0xE0 || x <= -16 || !(at & 0x30) || skip && skip(x + (big ? 8 : 4), y + (big ? 8 : 4), i)) continue; VR.obj(p, a[1], (at & 1) * 0x2000, o[i * 4 + 2], c, at >> 1 & 7, x, y + 1, { w: big ? 2 : 1, flip: at & 0x40, vflip: at & 0x80 }); } return p.done(); }
   var OBJ = [[VR.OAM, 544], [VR.VRAM + 0xC000, 0x4000], [VR.PAL + 256, 256], [VR.REG + 1, 1], [0x7E00C0, 4]];
   function people() { if (whoBusy) return; whoBusy = true; VR.many(OBJ, function (a) { whoBusy = false; if (!a || (a[3][0] & 7) !== 3 || !L.map || L.battle) return; L.who = { c: compose(a), sx: w16(a[4], 0), sy: w16(a[4], 2) }; }); }
   // ---- 戦い ----
   L.pic = {}; var stored = DS.load("smrpg_pic", {});
-  L.portrait = function (id) { if (L.pic[id]) return L.pic[id]; if (stored[id]) { var im = new Image(); im.src = stored[id]; return (L.pic[id] = im); } return null; };
+  function flat(d) { var c = {}, n = 0; for (var i = 0; i < d.length; i += 4) if (d[i + 3]) { var k = d[i] << 16 | d[i + 1] << 8 | d[i + 2]; if (!c[k]) { c[k] = 1; if (++n > 3) return false; } } return true; }
+  L.portrait = function (id) { if (L.pic[id]) return L.pic[id]; if (stored[id]) { var im = new Image(); im.onload = function () { var c = document.createElement("canvas"); c.width = im.width; c.height = im.height; var g = c.getContext("2d"); g.drawImage(im, 0, 0); var q = g.getImageData && g.getImageData(0, 0, im.width, im.height); if (q && q.data && q.data.length && flat(q.data)) { delete L.pic[id]; delete stored[id]; DS.save("smrpg_pic", stored); } }; im.src = stored[id]; return (L.pic[id] = im); } return null; };
   function battle() {
     if (btBusy) return; btBusy = true; DS.read(0x7EFA80, 0x580, function (b) {
       btBusy = false; if (!b || !L.battle) return; var f = [], p = [], k; for (k = 0; k < 11; k++) { var o = k * 0x80, hp = w16(b, o + 0x11), mx = w16(b, o + 0x13); if (b[o] & 0x80 || !mx || mx > 20000 || hp > mx) continue; if (k < 3) p.push({ id: b[o + 1], hp: hp, max: mx }); else f.push({ k: k, id: b[o + 1], hp: hp, max: mx, x: b[o + 0x3B], y: b[o + 0x3C], nul: b[o + 0x4C] & 0xF0, weak: b[o + 0x4D] & 0xF0 }); }
@@ -64,13 +67,18 @@ window.RL = (function () {
     });
   }
   var shotAt = 0;
+  function island(d) {      // となりの敵の切れはしや，はなれた影を落とす：8×8 のマスでつながった，いちばん大きなかたまりだけ残す
+    var c = new Int32Array(896), g = new Int16Array(896), x, y, k, best = 0, bn = 0, id = 0; for (y = 0; y < 224; y++) for (x = 0; x < 256; x++) if (d[(y * 256 + x) * 4 + 3]) c[(y >> 3) * 32 + (x >> 3)]++;
+    for (k = 0; k < 896; k++) if (c[k] && !g[k]) { var q = [k], n = 0; g[k] = ++id; while (q.length) { var m = q.pop(), mx = m & 31, my = m >> 5; n += c[m]; for (y = -1; y < 2; y++) for (x = -1; x < 2; x++) { var ax = mx + x, ay = my + y, j = ay * 32 + ax; if (ax >= 0 && ax < 32 && ay >= 0 && ay < 28 && c[j] && !g[j]) { g[j] = id; q.push(j); } } } if (n > bn) { bn = n; best = id; } }
+    for (y = 0; y < 224; y++) for (x = 0; x < 256; x++) if (g[(y >> 3) * 32 + (x >> 3)] !== best) d[(y * 256 + x) * 4 + 3] = 0;
+  }
   function shoot() {      // 敵の絵を写す：いちばん近い敵の持ち物とみなして分ける
     var need = L.foes.filter(function (f) { return f.hp > 0 && !L.portrait(f.id); }); if (!need.length || whoBusy) return; whoBusy = true;
     VR.many(OBJ, function (a) {
       whoBusy = false; if (!a || (a[3][0] & 7) !== 3 || !L.battle) return;
       need.forEach(function (f) {
         if (L.pic[f.id]) return; var full = compose(a, function (x, y) { if (x < 104) return true; var best = null; L.foes.forEach(function (q) { if (q.hp <= 0) return; var d = Math.abs(q.x - x) + Math.abs(q.y - 18 - y) * 0.8; if (!best || d < best[0]) best = [d, q]; }); return !best || best[1].k !== f.k || best[0] > 70; });
-        var g = full.getContext("2d"), im = g.getImageData && g.getImageData(0, 0, 256, 224), d = im && im.data; if (!d || !d.length) return; var X0 = 256, Y0 = 224, X1 = 0, Y1 = 0, x, y, n = 0; for (y = 0; y < 224; y++) for (x = 0; x < 256; x++) if (d[(y * 256 + x) * 4 + 3]) { X0 = Math.min(X0, x); X1 = Math.max(X1, x + 1); Y0 = Math.min(Y0, y); Y1 = Math.max(Y1, y + 1); n++; } if (n < 80) return;
+        var g = full.getContext("2d"), im = g.getImageData && g.getImageData(0, 0, 256, 224), d = im && im.data; if (!d || !d.length) return; island(d); g.putImageData(im, 0, 0); var X0 = 256, Y0 = 224, X1 = 0, Y1 = 0, x, y, n = 0; for (y = 0; y < 224; y++) for (x = 0; x < 256; x++) if (d[(y * 256 + x) * 4 + 3]) { X0 = Math.min(X0, x); X1 = Math.max(X1, x + 1); Y0 = Math.min(Y0, y); Y1 = Math.max(Y1, y + 1); n++; } if (n < 80 || flat(d)) return;      // 登場の前は，影（1〜3色）しか出ていない
         var c = document.createElement("canvas"); c.width = X1 - X0; c.height = Y1 - Y0; c.getContext("2d").drawImage(full, -X0, -Y0); L.pic[f.id] = c; try { stored[f.id] = c.toDataURL(); DS.save("smrpg_pic", stored); } catch (e) {}
       });
     });

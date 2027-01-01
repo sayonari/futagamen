@@ -27,7 +27,7 @@ final class Library {
         boolean theme, original; JSONObject info = new JSONObject();
         List<Point> points = new ArrayList<>(); int interval = 6;
         String uri, zipEntry;         // 使う人が選んだフォルダの ROM
-        boolean builds; String build = "", base = "", tag = ""; List<String> steps = new ArrayList<>(); int frames; String romName = "", dist = "";   // 端末の中で素材を作る手順
+        boolean builds; String build = "", base = "", tag = ""; List<String> steps = new ArrayList<>(); int frames; String romName = "", dist = "", file = "";   // 端末の中で素材を作る手順
         boolean assetRom;             // 同梱（オリジナル作品）
         boolean hasRom() { return uri != null || assetRom; }
     }
@@ -112,14 +112,14 @@ final class Library {
         if (!g.id.startsWith("rom-") && sp.contains("last.rom-" + crc)) {      // 前の版では未対応だった ROM：遊んだ記録とお気に入りを引き継ぐ
             SharedPreferences.Editor e = sp.edit(); String r = "rom-" + crc; if (!sp.contains("last." + g.id)) e.putLong("last." + g.id, sp.getLong("last." + r, 0)).putLong("played." + g.id, sp.getLong("played." + r, 0)).putBoolean("fav." + g.id, sp.getBoolean("fav." + r, false));
             e.remove("last." + r).remove("played." + r).remove("fav." + r).apply(); }
-        g.crc = crc; g.uri = o.optString("uri"); g.zipEntry = o.has("entry") ? o.optString("entry") : null;
+        g.crc = crc; g.file = o.optString("name"); g.uri = o.optString("uri"); g.zipEntry = o.has("entry") ? o.optString("entry") : null;
     }
 
     /** ファミコン以外の ROM．専用の下画面があるゲーム（packs/index.json の system と crc）でなければ，共通の情報の画面（ui/sys.html）で遊ぶ */
     private void addOther(Map<String, Game> games, JSONObject o, String sys) {
         if (!hasCore(sys)) return; String crc = o.optString("crc"), id = tagged(sys, crc), own = byCrc.get(id); Game g = games.get(own != null ? own : id); if (g != null && g.uri != null) return;
         if (g == null) { g = new Game(); g.id = id; g.sys = sys; g.title = o.optString("name").replaceAll("(?i)\\.(sfc|smc|gbc?|zip)$", ""); games.put(id, g); }
-        JSONObject f = o.optJSONObject("facts"); if (f != null) g.facts = f; g.crc = crc; g.uri = o.optString("uri"); g.zipEntry = o.has("entry") ? o.optString("entry") : null;
+        JSONObject f = o.optJSONObject("facts"); if (f != null) g.facts = f; g.crc = crc; g.file = o.optString("name"); g.uri = o.optString("uri"); g.zipEntry = o.has("entry") ? o.optString("entry") : null;
     }
 
     /** 選んだフォルダの下を全部調べ，ROM の台帳を作り直す（ROM 自体は写さず，場所だけ覚える） */
@@ -223,7 +223,7 @@ final class Library {
         return back;
     }
     /** 空，または全部 0．良い控えを，壊れたり消えたりした中身で潰さないための見分け */
-    private static boolean blank(byte[] b) { if (b == null) return true; for (byte x : b) if (x != 0) return false; return true; }
+    static boolean blank(byte[] b) { if (b == null) return true; for (byte x : b) if (x != 0) return false; return true; }
     /** ほとんど1色の絵（暗転中など）．棚の写真には使わず，撮り直す */
     static boolean blank(int[] px) { if (px == null || px.length == 0) return true; int[] s = px.clone(); java.util.Arrays.sort(s); int best = 0; for (int i = 0, j; i < s.length; i = j) { for (j = i; j < s.length && s[j] == s[i]; ) j++; best = Math.max(best, j - i); } return best > s.length * 0.985; }
     static boolean blank(File f) { Bitmap b = BitmapFactory.decodeFile(f.getPath()); if (b == null) return true; int[] p = new int[b.getWidth() * b.getHeight()]; b.getPixels(p, 0, b.getWidth(), 0, 0, b.getWidth(), b.getHeight()); return blank(p); }

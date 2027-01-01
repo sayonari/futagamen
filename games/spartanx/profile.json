@@ -1,8 +1,4 @@
-{
- "id": "SPARTANX",
- "name": "Spartan X (Japan)",
- "platform": "NES",
- "gameIds": ["6058C65D"],
+{"id": "SPARTANX", "name": "Spartan X (Japan)", "platform": "NES", "gameIds": ["6058C65D"], "credits": [{"name": "Data Crystal「Kung Fu (NES)/RAM map」", "reason": "メモリ番地の手がかり（使う番地は実測で確認）"}],
  "dataPoints": [
   {"id": "mode", "type": "u8", "size": 1, "addresses": {"default": "0x0051"}},
   {"id": "demo", "type": "u8", "size": 1, "addresses": {"default": "0x006B"}},
@@ -19,9 +15,38 @@
   {"id": "t0", "type": "u8", "size": 1, "addresses": {"default": "0x0390"}},
   {"id": "t1", "type": "u8", "size": 1, "addresses": {"default": "0x0391"}},
   {"id": "t2", "type": "u8", "size": 1, "addresses": {"default": "0x0392"}},
-  {"id": "t3", "type": "u8", "size": 1, "addresses": {"default": "0x0393"}}
+  {"id": "t3", "type": "u8", "size": 1, "addresses": {"default": "0x0393"}},
+  {"id": "loop", "type": "u8", "size": 1, "addresses": {"default": "0x0056"}},
+  {"id": "hx", "type": "u8", "size": 1, "addresses": {"default": "0x00D4"}},
+  {"id": "hp2", "type": "u8", "size": 1, "addresses": {"default": "0x00E5"}},
+  {"id": "gl", "type": "u8", "size": 1, "addresses": {"default": "0x0373"}},
+  {"id": "gr", "type": "u8", "size": 1, "addresses": {"default": "0x0374"}},
+  {"id": "b85", "type": "u8", "size": 1, "addresses": {"default": "0x0085"}},
+  {"id": "b8c", "type": "u8", "size": 1, "addresses": {"default": "0x008C"}},
+  {"id": "scr", "type": "u8", "size": 1, "addresses": {"default": "0x0094"}},
+  {"id": "loop", "type": "u8", "size": 1, "addresses": {"default": "0x0056"}},
+  {"id": "hx", "type": "u8", "size": 1, "addresses": {"default": "0x00D4"}},
+  {"id": "hp2", "type": "u8", "size": 1, "addresses": {"default": "0x00E5"}},
+  {"id": "gl", "type": "u8", "size": 1, "addresses": {"default": "0x0373"}},
+  {"id": "gr", "type": "u8", "size": 1, "addresses": {"default": "0x0374"}},
+  {"id": "b85", "type": "u8", "size": 1, "addresses": {"default": "0x0085"}},
+  {"id": "b8c", "type": "u8", "size": 1, "addresses": {"default": "0x008C"}},
+  {"id": "scr", "type": "u8", "size": 1, "addresses": {"default": "0x0094"}},
+  {"id": "turn", "type": "u8", "size": 1, "addresses": {"default": "0x0055"}},
+  {"id": "floor2", "type": "u8", "size": 1, "addresses": {"default": "0x0059"}},
+  {"id": "lives2", "type": "u8", "size": 1, "addresses": {"default": "0x005D"}},
+  {"id": "loop2", "type": "u8", "size": 1, "addresses": {"default": "0x0057"}}
  ],
- "credits": [
-  { "name": "Data Crystal「Kung Fu (NES)/RAM map」", "reason": "メモリ番地の手がかり（使う番地は実測で確認）" }
+ "extPoints": [
+  {"id": "st", "type": "bytes", "size": 14, "addresses": {"default": "0x0080"}},
+  {"id": "sx8", "type": "bytes", "size": 7, "addresses": {"default": "0x008E"}},
+  {"id": "dir", "type": "bytes", "size": 7, "addresses": {"default": "0x00C0"}},
+  {"id": "wx", "type": "bytes", "size": 16, "addresses": {"default": "0x00CE"}},
+  {"id": "wp", "type": "bytes", "size": 16, "addresses": {"default": "0x00DF"}},
+  {"id": "pose", "type": "bytes", "size": 7, "addresses": {"default": "0x00B7"}},
+  {"id": "oy", "type": "bytes", "size": 7, "addresses": {"default": "0x00B0"}},
+  {"id": "kn", "type": "bytes", "size": 8, "addresses": {"default": "0x03D0"}},
+  {"id": "kf", "type": "bytes", "size": 4, "addresses": {"default": "0x03EC"}},
+  {"id": "bm", "type": "bytes", "size": 16, "addresses": {"default": "0x03F8"}}
  ]
 }

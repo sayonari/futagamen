@@ -70,21 +70,31 @@ window.LV = (function () {
   function b64(b) { var s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
   L.loadTabs = function () { var s = DS.load("chrono_tab", []); s.forEach(function (q) { try { var t = atob(q[1]), b = new Uint8Array(t.length); for (var i = 0; i < b.length; i++) b[i] = t.charCodeAt(i); tabs[q[0]] = b; order.push(q[0]); } catch (e) {} }); };
   function fits(m, T, v) {      // 先頭の人物のまわりの 9×9 マスが，画面の並びのどこかと合うか（並びの始まりは場所の入り方で変わる）
-    var me = L.me, best = 0, b, i; if (!me) return 0; var mx = me.x >> 4, my = me.y >> 4;
+    var me = L.me, best = me ? fitAt(m, T, v, me.x >> 4, me.y >> 4) : 0, x, y; if (best > 0.6) return best;
+    for (y = 4; y < 62; y += 5) for (x = 4; x < 62; x += 5) if ((best = fitAt(m, T, v, x, y)) > 0.6) return best;      // 先頭の人物が画面の外にいる場面もあるので，ほかの所も見る
+    return 0;
+  }
+  function fitAt(m, T, v, mx, my) {
+    var best = 0, b, i;
     for (b = 0; b < 2; b++) { var want = [], n = 0, kinds = {}; for (i = 0; i < 81; i++) { var X = mx + i % 9 - 4, Y = my + (i / 9 | 0) - 4; if (X < 0 || Y < 0 || X > 63 || Y > 63) { want.push(-1); continue; } var o = Y * 256 + X, c = m[o + 64 * b] | (m[o + 192] >> b & 1) << 8, w = u16(T, c * 8) & 0xDFFF; want.push(w); kinds[w] = 1; n++; } if (Object.keys(kinds).length < 5) continue;
       for (var fx = 0; fx < 64; fx += 2) for (var fy = 0; fy < 32; fy += 2) { var h = 0; for (i = 0; i < 81; i++) { if (i === 20 && h < 4) break; if (want[i] < 0) continue; var col = (i % 9 * 2 + fx) & 63, row = ((i / 9 | 0) * 2 + fy) & 31; if ((u16(v, (b ? 0xD000 : 0xC000) + ((col & 31) + row * 32 + (col > 31 ? 1024 : 0)) * 2) & 0xDFFF) === want[i]) h++; } best = Math.max(best, h / n); } }
     return best;
   }
-  function table(k, a) {
-    if (clean || fits(a[0], a[1], a[2]) > 0.6) { if (!tabs[k]) { tabs[k] = a[1]; order.push(k); if (order.length > 12) order.splice(0, order.length - 12); try { DS.save("chrono_tab", order.map(function (i) { return [i, b64(tabs[i])]; })); } catch (e) {} } return a[1]; }
+  var sure = {};      // 画面の並びと合うのを確かめた表
+  function table(k, a, re) {
+    if (fits(a[0], a[1], a[2]) > 0.6) { if (!sure[k]) { sure[k] = true; tabs[k] = a[1]; if (order.indexOf(k) < 0) order.push(k); if (order.length > 12) order.splice(0, order.length - 12); try { DS.save("chrono_tab", order.map(function (i) { return [i, b64(tabs[i])]; })); } catch (e) {} } return a[1]; }
+    if (clean && !re) { if (!sure[k]) tabs[k] = a[1]; return a[1]; }      // 入ってすぐの表．人物の多い場面では，このあと別の物に使われる
+    if (still >= 30 && clean && !sure[k]) { L.map = null; L.nomap = 2; return undefined; }      // 表が別の物に使われてしまい，正しい図を作れない場面
     return tabs[k] || null;
   }
   var again = 0, clean = false;      // この場所に入ってから，まだ戦いもメニューも開いていない
-  function room(loc) {
+  function room(loc, re) {
     if (busy.map) return; busy.map = true;
-    VR.many([[0x7E3000, 0x4000], [0x7EB000, 0x1000], [VR.VRAM, 0x10000], [VR.PAL, 256], [VR.REG, 0x50]], function (a) {
-      busy.map = false; if (!a || DS.V.loc !== loc || DS.V.btl === 1 || (a[4][8] & 0xFC) !== 0x68) return; var m = a[0], r = loc * 14, x0 = R.locs[r + 10] & 63, y0 = R.locs[r + 11] & 63, x1 = R.locs[r + 12] & 63, y1 = R.locs[r + 13] & 63; if (x1 <= x0 || y1 <= y0) { x0 = y0 = 0; x1 = y1 = 63; }
-      var W = x1 - x0 + 1, H = y1 - y0 + 1, pal = VR.rgb(a[3]), chr = (a[4][11] & 15) << 13, tab = table(R.locs[r + 1], a), p, t, x, y, b; if (!tab) { L.nomap = true; return; } L.nomap = false; t = bake(m, tab, a[2], chr, pal); p = VR.pic(W * 16, H * 16); p.px.fill(pal[0]);
+    VR.many([[0x7E3000, 0x4000], [0x7EB000, 0x1000], [VR.VRAM, 0x10000], [VR.PAL, 256], [VR.REG, 0x50], [0x7E1D1A, 4]], function (a) {
+      busy.map = false; if (!a || DS.V.loc !== loc || DS.V.btl === 1 || (a[4][8] & 0xFC) !== 0x68) return; var m = a[0], r = loc * 14, x0 = R.locs[r + 10] & 63, y0 = R.locs[r + 11] & 63, x1 = R.locs[r + 12] & 63, y1 = R.locs[r + 13] & 63; if ((a[4][5] & 7) !== 1 || R.locs[r + 1] === 255) { L.map = null; L.nomap = 2; return; }      // 時空のゆがみなど，地図の仕組みを使わない場面
+      if (R.locs[r + 10] & 128 && a[5][1] < 64 && a[5][3] < 64) { x0 = a[5][0]; x1 = a[5][1]; y0 = a[5][2]; y1 = a[5][3]; }      // 範囲の決まっていない場所は，ゲームが持っている画面の動く範囲で
+      if (x1 <= x0 || y1 <= y0) { x0 = y0 = 0; x1 = y1 = 63; }
+      var W = x1 - x0 + 1, H = y1 - y0 + 1, pal = VR.rgb(a[3]), chr = (a[4][11] & 15) << 13, tab = table(R.locs[r + 1], a, re), p, t, x, y, b; if (tab === undefined) return; if (!tab) { if (!L.map) L.nomap = true; return; } L.nomap = false; t = bake(m, tab, a[2], chr, pal); p = VR.pic(W * 16, H * 16); p.px.fill(pal[0]);
       for (b = 1; b >= 0; b--) for (y = 0; y < H; y++) for (x = 0; x < W; x++) { var o = (y + y0) * 256 + x + x0, i = m[o + 64 * b] | (m[o + 192] >> b & 1) << 8; stamp(p, t(i), x * 16, y * 16); }
       var sum = 0; for (x = 0; x < 256; x++) sum += a[3][x] * (x + 1); L.map = { c: p.done(), w: W * 16, h: H * 16, x0: x0, y0: y0, loc: loc, sum: sum, cells: m, back: pal[0], late: !clean };
     });
@@ -101,7 +111,7 @@ window.LV = (function () {
     var M = L.map; if (!M || busy.st) return; busy.st = true;
     VR.many(M.world ? [[VR.PAL, 256]] : [[VR.PAL, 256], [0x7E3000, 0x4000]], function (a) {
       busy.st = false; if (!a || M !== L.map || DS.V.loc !== M.loc || DS.V.btl === 1) return; var i, s = 0, n = 0; for (i = 0; i < 256; i++) s += a[0][i] * (i + 1); if (a[1] && M.cells) for (var y = M.y0; y < M.y0 + M.h / 16; y++) for (var x = M.x0; x < M.x0 + M.w / 16; x++) { i = y * 256 + x; if (a[1][i] !== M.cells[i] || a[1][i + 64] !== M.cells[i + 64]) n++; }
-      if (n || Math.abs(s - M.sum) > M.sum * 0.06) (M.world ? world : room)(M.loc);
+      if (n || Math.abs(s - M.sum) > M.sum * 0.06) (M.world ? world : room)(M.loc, true);
     });
   }
   // ---- 宝 ----
@@ -161,7 +171,7 @@ window.LV = (function () {
     var lit = (V.bright & 0x8F) >= 8 && !(V.bright & 0x80) || (V.bright & 0x8F) === 0x80 && L.field(V); if (lit) still++; if (V.btl === 1 || !L.field(V)) { clean = false; if (V.loc < 0x1F0) { still = -10; again = 1; } }
     if (V.btl === 1 && L.field(V)) { if (!was) L.foes = []; was = 1; fight(); if (age % 2 === 0) shoot(); return; } was = 0;
     if (V.loc >= 0x1F0) { if (still > 6 && !L.map) world(V.loc); if (still === 14 || still % 40 === 39) doors(); if (still === 18 || still === 30 || still === 60) sign(V.loc); if (L.map && age % 12 === 0) stale(); }
-    else if (L.field(V)) { if (again && still === 14 && L.map && L.map.late) { again = 0; room(V.loc); } if (still > 4 && !L.map && (!L.nomap || still % 10 === 0)) room(V.loc); if (age % 2 === 0) things(); if (L.map && age % 9 === 0) stale(); }
+    else if (L.field(V)) { if (again && still === 14 && L.map && L.map.late) { again = 0; room(V.loc); } if (still > 4 && !L.map && (!L.nomap || still % 10 === 0)) room(V.loc, still > 30); if (age % 2 === 0) things(); if (L.map && (still === 8 || still === 12 || still === 18 || still === 30)) room(V.loc, true); else if (L.map && age % 9 === 0) stale(); }      // 場所の番号は，新しい絵が VRAM に入るより先に変わる．少しあとに作り直す
   };
   L.R = R; return L;
 })();

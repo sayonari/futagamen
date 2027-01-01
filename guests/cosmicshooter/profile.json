@@ -1,0 +1,140 @@
+{
+ "id": "CSMS",
+ "name": "Cosmic Shooter",
+ "platform": "NES",
+ "gameIds": [
+  "7AA1312F"
+ ],
+ "dataPoints": [
+  {
+   "id": "over",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0000"
+   }
+  },
+  {
+   "id": "px",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0002"
+   }
+  },
+  {
+   "id": "py",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0003"
+   }
+  },
+  {
+   "id": "si",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0004"
+   }
+  },
+  {
+   "id": "cnt",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0006"
+   }
+  },
+  {
+   "id": "bomb",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0009"
+   }
+  },
+  {
+   "id": "med",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0024"
+   }
+  },
+  {
+   "id": "lv",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0026"
+   }
+  },
+  {
+   "id": "lc",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0027"
+   }
+  },
+  {
+   "id": "skip",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0028"
+   }
+  },
+  {
+   "id": "sc",
+   "type": "bytes",
+   "size": 3,
+   "addresses": {
+    "default": "0x0016"
+   }
+  },
+  {
+   "id": "hi",
+   "type": "bytes",
+   "size": 3,
+   "addresses": {
+    "default": "0x001F"
+   }
+  },
+  {
+   "id": "ms",
+   "type": "bytes",
+   "size": 16,
+   "addresses": {
+    "default": "0x0029"
+   }
+  },
+  {
+   "id": "es",
+   "type": "bytes",
+   "size": 32,
+   "addresses": {
+    "default": "0x0039"
+   }
+  },
+  {
+   "id": "en",
+   "type": "bytes",
+   "size": 32,
+   "addresses": {
+    "default": "0x0059"
+   }
+  }
+ ],
+ "extPoints": [
+  {
+   "id": "wnd",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x12077"
+   }
+  }
+ ]
+}

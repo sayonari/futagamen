@@ -1,0 +1,1 @@
+{"id":"MarineDS","type":"theme","targetProfileId":"BMRN","targetConsole":"NES","screenTarget":"secondary","pollingInterval":100,"interval":2,"hideOverlay":true,"meta":{"name":"海の見張り","author":"Futagamen","version":"1.0.0","description":"Battle Marine（作：SUZUKI PLAN）の撃ち時と倍率を見る下画面","minAppVersion":1}}

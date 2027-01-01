@@ -1,0 +1,60 @@
+{
+  "id": "chase",
+  "title": "チェイス",
+  "titleEn": "Chase",
+  "rom": "chase.nes",
+  "crc": "B887529D",
+  "guest": true,
+  "author": "Shiru",
+  "year": "2012",
+  "players": "1",
+  "kind": "act",
+  "kana": "ちぇいす",
+  "writes": true,
+  "highlight": "追っ手をまいて，迷路の宝石を全部集める",
+  "features": [
+    "覚えやすい十字ボタンだけの操作",
+    "追っ手は1人から3人へ",
+    "分かれ道のかけひきが熱い",
+    "全5面で，すぐ遊びきれる",
+    "C言語の手本として作られた作品"
+  ],
+  "highlightEn": "Shake off the chasers and grab every gem in the maze",
+  "featuresEn": [
+    "Just the D-pad: easy to learn",
+    "From one chaser up to three",
+    "Outsmart them at every fork",
+    "5 levels, quick to finish",
+    "Made as an example of NES games in C"
+  ],
+  "panel": true,
+  "panelFeatures": [
+    "追っ手がこの先に通る道が，色の線で見える",
+    "迷路全体と，のこりの宝石，面ごとの最速タイム",
+    "行ったことのある面から始められる"
+  ],
+  "panelFeaturesEn": [
+    "Colored lines show where each chaser will go",
+    "The whole maze, gems left and best time per level",
+    "Start from any level you have reached"
+  ],
+  "creditJa": "作：Shiru　公有（パブリックドメイン）",
+  "creditEn": "By Shiru. Public domain",
+  "creditLong": "プログラム・絵・曲 Shiru．基本の部品 neslib の改良 VEG．公有．記事「Programming NES games in C」の手本として作られた作品．変更なしで収録．",
+  "creditLongEn": "Code, graphics and music: Shiru. neslib improvements: VEG. Public domain. Made as the example game for the article Programming NES games in C. Included unchanged.",
+  "license": "Public Domain",
+  "licenseUrl": "https://shiru.untergrund.net/files/nes/chase.zip",
+  "homeUrl": "https://shiru.untergrund.net/software.shtml",
+  "sourceUrl": "https://shiru.untergrund.net/files/nes/chase.zip",
+  "version": "配布中の版",
+  "commit": "",
+  "romOriginalName": "Chase.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2027-01-01",
+  "licenseFiles": [
+    "LICENSE.md"
+  ],
+  "profileId": "CHSE",
+  "themeId": "ChaseDS"
+}

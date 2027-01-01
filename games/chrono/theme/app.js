@@ -58,7 +58,7 @@
   // ---- 1．ちず ----
   function drawMap(V) {
     if (!LV.map && !LV.field(V) || LV.fallen) { title(LV.fallen ? "ここまでの 冒険は 年表に のこっています" : ""); return; } ground(); head(V); var g = DS.g, M = LV.map, X = 4, Y = 25, W = 312, H = 186; win(X - 1, Y - 1, W + 2, H + 2, { key: "m" });
-    if (!M) { DK.txt(LV.nomap ? "いちど 場所を 出入りすると 地図が 出ます" : stay > 50 ? "この場面には 地図が ありません" : "地図を 書きうつしています…", 160, 108, 12, "#fff", "center", "#101820", 3); return; }
+    if (!M) { DK.txt(LV.nomap === true ? "いちど 場所を 出入りすると 地図が 出ます" : LV.nomap || stay > 50 ? "この場面には 地図が ありません" : "地図を 書きうつしています…", 160, 108, 12, "#fff", "center", "#101820", 3); return; }
     X += 3; Y += 3; W -= 6; H -= 6; var fit = Math.min(W / M.w, H / M.h, 1.3333), s = near ? Math.max(fit, M.world ? 0.5 : 0.6667) : fit, me = M.world ? { x: V.px * 8 + 4, y: V.py * 8 + 6 } : LV.me ? { x: LV.me.x - M.x0 * 16, y: LV.me.y - M.y0 * 16 } : null;
     var vw = W / s, vh = H / s, tx = me ? me.x - vw / 2 : (M.w - vw) / 2, ty = me ? me.y - vh / 2 : (M.h - vh) / 2; tx = M.w <= vw ? (M.w - vw) / 2 : Math.max(0, Math.min(M.w - vw, tx)); ty = M.h <= vh ? (M.h - vh) / 2 : Math.max(0, Math.min(M.h - vh, ty));
     if (!view || view.m !== M || view.s !== s) view = { m: M, s: s, x: tx, y: ty }; view.x += (tx - view.x) * 0.35; view.y += (ty - view.y) * 0.35; var ox = Math.round(view.x * s * 3) / 3, oy = Math.round(view.y * s * 3) / 3, b = M.back;

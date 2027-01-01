@@ -1,0 +1,2 @@
+{ "id": "SMetroidDS", "type": "theme", "targetProfileId": "SMETROID", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "スーパーメトロイド 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "惑星の地図・部屋の透視図・装備の切り替え・ヒントを2画面目に表示する", "minAppVersion": 1 } }

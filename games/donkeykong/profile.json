@@ -1,8 +1,4 @@
-{
- "id": "DONKEYKONG",
- "name": "Donkey Kong (Japan)",
- "platform": "NES",
- "gameIds": ["F863D5BB"],
+{"id": "DONKEYKONG", "name": "Donkey Kong (Japan)", "platform": "NES", "gameIds": ["F863D5BB"], "credits": [{"name": "Data Crystal「Donkey Kong (NES)/RAM map」", "reason": "メモリ番地の手がかり（使う番地は実測で確認）"}],
  "dataPoints": [
   {"id": "sc0", "type": "u8", "size": 1, "addresses": {"default": "0x0025"}},
   {"id": "sc1", "type": "u8", "size": 1, "addresses": {"default": "0x0026"}},
@@ -26,9 +22,23 @@
   {"id": "rv4", "type": "u8", "size": 1, "addresses": {"default": "0x00C5"}},
   {"id": "rv5", "type": "u8", "size": 1, "addresses": {"default": "0x00C6"}},
   {"id": "rv6", "type": "u8", "size": 1, "addresses": {"default": "0x00C7"}},
-  {"id": "rv7", "type": "u8", "size": 1, "addresses": {"default": "0x00C8"}}
+  {"id": "rv7", "type": "u8", "size": 1, "addresses": {"default": "0x00C8"}},
+  {"id": "floor", "type": "u8", "size": 1, "addresses": {"default": "0x0059"}},
+  {"id": "who", "type": "u8", "size": 1, "addresses": {"default": "0x0052"}},
+  {"id": "top0", "type": "u8", "size": 1, "addresses": {"default": "0x0021"}},
+  {"id": "top1", "type": "u8", "size": 1, "addresses": {"default": "0x0022"}},
+  {"id": "pau", "type": "u8", "size": 1, "addresses": {"default": "0x0516"}},
+  {"id": "clr", "type": "u8", "size": 1, "addresses": {"default": "0x009A"}},
+  {"id": "s20", "type": "u8", "size": 1, "addresses": {"default": "0x0029"}},
+  {"id": "s21", "type": "u8", "size": 1, "addresses": {"default": "0x002A"}},
+  {"id": "s22", "type": "u8", "size": 1, "addresses": {"default": "0x002B"}},
+  {"id": "over2", "type": "u8", "size": 1, "addresses": {"default": "0x0407"}},
+  {"id": "kind", "type": "u8", "size": 1, "addresses": {"default": "0x0051"}}
  ],
- "credits": [
-  { "name": "Data Crystal「Donkey Kong (NES)/RAM map」", "reason": "メモリ番地の手がかり（使う番地は実測で確認）" }
+ "extPoints": [
+  {"id": "oam", "type": "bytes", "size": 256, "addresses": {"default": "0x0200"}},
+  {"id": "bs", "type": "bytes", "size": 9, "addresses": {"default": "0x005E"}},
+  {"id": "bf", "type": "bytes", "size": 9, "addresses": {"default": "0x0068"}},
+  {"id": "it", "type": "bytes", "size": 3, "addresses": {"default": "0x00C9"}}
  ]
 }

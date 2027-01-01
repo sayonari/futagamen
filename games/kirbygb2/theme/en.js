@@ -1,4 +1,5 @@
 window.DS_EN = {
+  "いまの 部屋は この地図に のっていません": "This room is not on the map",
   "マップ": "Map",
   "のうりょく": "Abilities",
   "しずく": "Drops",

@@ -1,4 +1,5 @@
 window.DS_EN = {
+  "ここは 絵図に のっていません": "This place is not on the map",
   "えず": "Map", "しながき": "Shops", "もちもの": "Items", "たびにっき": "Diary", "ちかく": "Close", "ぜんたい": "Whole", "おおきく": "Large", "両": " ryo", "#両": "# ryo",
   "すてえじ {}": "Stage {}", "一": "1", "二": "2", "三": "3", "四": "4", "五": "5", "六": "6", "七": "7", "八": "8", "九": "9",
   "謎の女ゆうれい": "The Mysterious Ghost Woman", "こばん猫を探せ": "Find the Koban Cat", "からくり遊園地": "The Clockwork Fairground", "打倒おたふく隊": "Beat the Otafuku Army", "侵入！忍者屋敷": "Into the Ninja House", "恐怖天狗山の怪": "Terror of Mt. Tengu", "伝説の白鏡": "The Legendary Mirror", "ゆき姫を救え！": "Save Princess Yuki!", "ゆき姫救出絵巻": "Princess Yuki's Rescue",

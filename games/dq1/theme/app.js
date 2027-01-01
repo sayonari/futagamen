@@ -40,7 +40,10 @@
   function nameGlyphs(V, x, y, c) { [V.n0, V.n1, V.n2, V.n3].forEach(function (b, i) { if (b < 0x70) DS.glyph(b, x + i * 8, y, c || "w"); }); }
   // じゅもんを入れる画面（CONTINUE）では，窓の文字の控えの場所（$0400〜）にゲームの手順が置かれる．その決まった並びで見分ける
   function atInput(V) { return V.w0_0 === 0x04C9 && V.w0_1 === 0x05D0 && V.w0_2 === 0x90C6; }
-  function inBattle(V) { return V.bwin !== 0xFF && V.bwin !== undefined && !atInput(V) && V.lv >= 1 && V.lv <= 30 && V.mhp > 0; }      // 題名の画面では，強さがまだ入っていない
+  // りゅうおうの正体（39 番）だけは，敵の絵が背景で描かれて窓が無い（$060A は $FF のまま）．最下層で，敵の番号と HP がそろい，下の文の枠（$0646＝$59）が出ていれば戦い．倒した文が出ている間もつづける
+  var last39 = false;
+  function boss39(V) { return (last39 = V.map === 6 && V.foe === 39 && V.mwin === 0x59 && (last39 || V.foe_hp > 0 && V.foe_hp <= 130)); }
+  function inBattle(V) { return (boss39(V) || V.bwin !== 0xFF) && V.bwin !== undefined && !atInput(V) && V.lv >= 1 && V.lv <= 30 && V.mhp > 0; }      // 題名の画面では，強さがまだ入っていない
   // 敵の HP．残りより大きなダメージで倒すと，0 で止まらず 255 の側へ回りこむので，表の最大より大きいとき・「たおした」と出たときは 0 とみなす
   function foeHp(V) { var m = D.mons[V.foe], i, s = ""; for (i = 0; i < 56; i++) { var v = V["w" + (i / 7 | 0) + "_" + i % 7]; s += (i % 7 ? "" : "\uffff") + String.fromCharCode(v & 255, v >> 8); } return m && V.foe_hp > m.hp || s.indexOf(WON) >= 0 ? 0 : V.foe_hp; }
   function level(V) { return Math.max(1, Math.min(30, V.lv || 1)); }
@@ -196,7 +199,7 @@
   // ---- 上の帯：地図の拡大・つよさ などで，いつでも見える ----
   function header(V) {
     var g = DS.g; g.fillStyle = K.grad(g, 0, 0, 0, HEAD, ["#4a140c", "#2c0a06"]); g.fillRect(0, 0, W, HEAD); g.fillStyle = "#d8a048"; g.fillRect(0, HEAD - 1, W, 0.8);
-    name2(V, 6, 5.6, 1, "#ffe8b0"); function one(l, x, v, rx, c) { K.fitx(l, x, 4.6, 9, "#e8b468", "left", 20, true); K.num(v, rx, 5.6, 1, c || "#fff4d8", { al: "right" }); }
+    name2(V, 6, 5.6, 1, "#ffe8b0"); function one(l, x, v, rx, c) { K.fitx(l, x, 4.6, 9, "#e8b468", "left", 20, true); var k = Math.min(1, (rx - x - 14) / DS.textW(String(v))); K.num(v, rx, 5.6 + (1 - k) * 4, k, c || "#fff4d8", { al: "right" }); }      // 3 けたの HP・MP は，名札に重ならないように縮める
     one("Lv", 46, level(V), 74); one("HP", 84, V.hp + "/" + V.mhp, 148, V.hp <= V.mhp / 4 ? "#ff8068" : "#c8f0a0"); one("MP", 156, V.mp, 190); one("G", 200, V.gold, 252); one("E", 262, V.exp, 314);
   }
 
@@ -409,12 +412,12 @@
     }
     // 敵の HP
     g.fillStyle = K.grad(g, 0, 138, 0, 164, ["#4a140c", "#2c0a06"]); g.fillRect(0, 138, W, 26); g.fillStyle = "#d8a048"; g.fillRect(0, 137, W, 1.2);
-    if (mn) { K.num("HP", 10, 145, 1.667, "#ffe0a0"); hpGauge(44, 143, 196, 16, ehp, max); K.num(ehp + "/" + max, 312, 144, 1.667, "#fff", { al: "right", sh: "#000" }); }
+    if (mn) { K.num("HP", 10, 145, 1.667, "#ffe0a0"); hpGauge(44, 143, max > 99 ? 168 : 196, 16, ehp, max); K.num(ehp + "/" + max, 312, 144, 1.667, "#fff", { al: "right", sh: "#000" }); }
     // 自分
     cover2(); page(4, 167, 312, 44, "me", 25); K.artc("hero", 21, 186, 1.333); name2(V, 38, 173, 1.333, C.ink); K.fitx("レベル", 38, 190, 9, C.sub, "left", 30); K.num(level(V), 80, 189, 1.333, C.ink, { al: "right" });
     K.fitx("HP", 90, 173, 10, C.ink, "left", 16, true); hpGauge(108, 173, V.mhp > 99 ? 52 : 62, 10, V.hp, V.mhp); K.num(V.hp, 194, 173, 1.333, hpInk(V.hp, V.mhp), { al: "right" }); K.fitx("MP", 90, 191, 10, C.ink, "left", 16, true); gauge(108, 191, V.mhp > 99 ? 52 : 62, 10, V.mp, V.mmp, "#1c5cb0", "#70c0ff"); K.num(V.mp, 194, 191, 1.333, C.blue, { al: "right" });
     if (mn) {
-      g.fillStyle = C.line; g.fillRect(200, 171, 0.7, 36); K.fitx("あたえる", 206, 172.5, 9.5, C.sub, "left", 36); K.num(a[0] + "〜" + a[1], 268, 173, 1, C.green, { al: "right" }); K.fitx("うける", 206, 184.5, 9.5, C.sub, "left", 36); K.num(b[0] + "〜" + b[1], 268, 185, 1, b[1] >= V.hp ? C.red : C.ink, { al: "right" }); K.fitx("たおした かず", 206, 197, 8.5, C.sub, "left", 48); K.num(save.kills[id] || 0, 268, 197, 1, C.ink, { al: "right" });
+      g.fillStyle = C.line; g.fillRect(200, 171, 0.7, 36); [["あたえる", a, 172.5, C.green], ["うける", b, 184.5, b[1] >= V.hp ? C.red : C.ink]].forEach(function (r) { var s = r[1][0] + "〜" + r[1][1], w = DS.textW(s), k = Math.min(1, 38 / w); K.fitx(r[0], 206, r[2], 9.5, C.sub, "left", Math.min(36, 60 - w * k)); K.num(s, 268, r[2] + 0.5 + (1 - k) * 4, k, r[3], { al: "right" }); }); K.fitx("たおした かず", 206, 197, 8.5, C.sub, "left", 48); K.num(save.kills[id] || 0, 268, 197, 1, C.ink, { al: "right" });
       g.fillStyle = C.line; g.fillRect(272, 171, 0.7, 36); K.fitx("もらえる", 294, 172.5, 8.5, C.sub, "center", 36); K.num("E " + mn.exp, 294, 184, 1, "#9a6a00", { al: "center" }); K.num("G " + mn.g, 294, 197, 1, "#9a6a00", { al: "center" });
     }
   }

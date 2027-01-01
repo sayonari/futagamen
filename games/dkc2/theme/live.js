@@ -44,11 +44,12 @@ window.LV = (function () {
   }
   function load(V) {
     var k = key; busy = true; VR.many(LIVE.concat([[0x7F0000, 0x10000]]), function (a) {
-      if (!a || k !== key || (a[2][0] & 143) !== 15) { busy = false; return; } var ty = V.ty & 15, cols = { 5: 16, 4: 32, 6: 96, 7: 80 }[ty] || 0, tall = !!cols, C = { id: V.lv, key: k, tiles: {}, chunks: {}, vram: a[0], pal: VR.rgb(a[1]), chr: (a[2][11] & 15) << 13, main: a[2][0x2C] | a[2][0x2D], objs: L.objects(V.lv), tall: tall };
+      if (!a || k !== key || a[2][0] & 0x80 || (a[2][0] & 15) !== 15 && still < 40) { busy = false; return; } var ty = V.ty & 15, cols = { 5: 16, 4: 32, 6: 96, 7: 80 }[ty] || 0, tall = !!cols, C = { id: V.lv, key: k, tiles: {}, chunks: {}, vram: a[0], pal: VR.rgb(a[1]), chr: (a[2][11] & 15) << 13, main: a[2][0x2C] | a[2][0x2D], objs: L.objects(V.lv), tall: tall };
       C.cols = cols || Math.min(V.tb >> 5, Math.ceil((V.lx + 32) / 32)); C.rows = tall ? Math.min(Math.floor(V.tb / (cols * 2)), Math.ceil((V.ly + 32) / 32)) : 16; if (!C.cols || !C.rows || C.cols > 900) { busy = false; return; } C.w = C.cols * 32; C.h = C.rows * 32; C.map = a[3].subarray(0, V.tb); C.mt = a[3].subarray(V.tb); busy = false; L.course = C; back(C);
     });
   }
-  L.playing = function (V) { return (V.k0 === 0xE4 || V.k0 === 0xE8 || V.lead === 0xDE2 || V.lead === 0xE40) && V.tb > 0 && V.lx > 0 && V.k0 !== 8; };
+  L.playing = function (V) { return (V.k0 === 0xE4 || V.k0 === 0xE8 || V.lead === 0xDE2 || V.lead === 0xE40) && V.tb > 0 && V.lx > 0 && V.k0 !== 8 && V.lv !== 0x61; };
+  L.cabin = function (V) { return (V.k0 === 0xE4 || V.k0 === 0xE8) && V.lv > 0 && (V.tb === 0 || V.lv === 0x61); };      // 並びを使わない1枚絵の部屋（船長室のボーナスなど）
   L.onmap = function (V) { return V.k0 === 8 && V.tb === 0 && V.lx === 0; };
   L.pos = function (V) { var d = V.lead === 0xE40; return [(d ? V.x2 : V.x1) - 256, (d ? V.y2 : V.y1) - 256]; };
   L.draw = function (x, y, w, h, s, ox, oy, full) {

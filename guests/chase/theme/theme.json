@@ -1,0 +1,1 @@
+{"id":"ChaseDS","type":"theme","targetProfileId":"CHSE","targetConsole":"NES","screenTarget":"secondary","pollingInterval":100,"interval":2,"hideOverlay":true,"meta":{"name":"見張り台","author":"Futagamen","version":"1.0.0","description":"Chase（作：Shiru）の迷路と，追っ手がこの先に通る道を見る下画面","minAppVersion":1}}

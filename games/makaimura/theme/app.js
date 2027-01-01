@@ -94,7 +94,7 @@
     DS.sys(armor ? "あり" : "なし", 276, 4, 13, armor ? "c" : (DS.tick >> 2) & 1 ? "r" : "y");
   }
   function icon(i, x, y, s) { DS.g.drawImage(DS.img.items, i * 24, 0, 24, 16, x, y, 24 * s, 16 * s); }
-  function needCross(V) { return stage(V) >= 4 && V.weapon !== CROSS; }
+  function needCross(V) { return (stage(V) === 4 || stage(V) === 5) && V.weapon !== CROSS; }      // 調べられるのは ステージ6 の終わりだけ．ステージ7 に入ったあとは注意を出さない
 
   function drawWeapon(V) {
     var cur = widx(V.weapon), bw = 62, by = 28;

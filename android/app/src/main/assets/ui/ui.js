@@ -22,7 +22,7 @@ window.onApp=function(ev,d){if(typeof d==='string'&&d!==''){try{d=JSON.parse(d)}
   (HANDLERS[ev]||[]).forEach(function(f){f(d)})};
 
 /* ---- 設定 ---- */
-var DEF={lang:'ja',swap:'0',aspect:'square',scale:'int',look:'plain',volume:'100',light:'100',vibe:'1','list.sort':'kana','list.filter':'all','list.id':'',welcomed:'0'};
+var DEF={lang:'ja',swap:'0',aspect:'square',scale:'int',look:'plain',volume:'100',light:'100',vibe:'1',rewind:'1','list.sort':'kana','list.filter':'all','list.id':'',welcomed:'0'};
 var SET={};
 function loadSet(o){SET=Object.assign({},DEF,o||callJson('settings',{})||{})}
 function put(k,v){v=String(v);SET[k]=v;call('set',k,v)}

@@ -1,5 +1,6 @@
 /* ケルナグール 下画面の英語辞書．日本語の文 → 英語．せりふ（ROM の文）は訳さず，日本語のまま出す */
 window.DS_EN = {
+  "地図の外の海　南の端から # 歩": "Open sea: # steps south of the map",
   "タオのミで 上がる": "Tao Fruit",
   "ヒミツ": "Secret",
   "渡した": "given",

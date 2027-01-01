@@ -37,7 +37,7 @@ window.LV = (function () {
   function cell(C, cx, cy) { var o = C.vert ? (cy * 64 + cx) * 2 : (cx * 16 + cy) * 2; o -= C.off; return o >= 0 && o + 1 < C.map.length ? u16(C.map, o) : 0; }
   function chunk(C, i, j) {      // 256×512 の原寸の一枚
     var k = i + "," + j, c = C.chunks[k]; if (c) { c.age = DS.tick; return c.c; } var p = VR.pic(256, 512), x, y, r, q;
-    for (y = 0; y < 16; y++) for (x = 0; x < 8; x++) { var cx = C.x0 / 32 + i * 8 + x, cy = C.y0 / 32 + j * 16 + y; if (!C.vert && cy > 15 || cx * 32 >= C.x0 + C.w || cy * 32 >= C.y0 + C.h) continue; var t = bake(C, cell(C, cx, cy)); if (t) for (r = 0; r < 32; r++) { q = (y * 32 + r) * 256 + x * 32; p.px.set(t.subarray(r * 32, r * 32 + 32), q); } }
+    for (y = 0; y < 16; y++) for (x = 0; x < 8; x++) { var cx = C.x0 / 32 + i * 8 + x, cy = C.y0 / 32 + j * 16 + y; if (!C.vert && cy > 15 || cx * 32 >= C.x0 + C.w || cy < C.y0 / 32 || cy * 32 >= C.y0 + C.h) continue; var t = bake(C, cell(C, cx, cy)); if (t) for (r = 0; r < 32; r++) { q = (y * 32 + r) * 256 + x * 32; p.px.set(t.subarray(r * 32, r * 32 + 32), q); } }
     C.chunks[k] = { c: p.done(), age: DS.tick }; var ks = Object.keys(C.chunks); if (ks.length > 14) { ks.sort(function (a, b) { return C.chunks[a].age - C.chunks[b].age; }); delete C.chunks[ks[0]]; } return C.chunks[k].c;
   }
   function half(C) {      // 半分の大きさの全体図を少しずつ
@@ -53,9 +53,10 @@ window.LV = (function () {
       if (!a || k !== key) { busy = false; return; } var rt = u16(a[1], 0), mp = a[0][0] | a[0][1] << 8 | a[0][2] << 16, vert = rt !== 0x800D, mt = rt === 0x8168 ? 0xD00000 : (mp & 0xFF0000) | u16(a[1], 2), lo = u16(a[1], 0x14), hi = u16(a[1], 0x16), main = L.main(id), O = main >= 0 ? L.objects(main) : L.objects(id);
       var C = { id: main, raw: id, vert: vert, key: k, tiles: {}, chunks: {}, vram: a[2], pal: VR.rgb(a[3]), chr: (a[4][11] & 15) << 13, objs: O.map(function (o) { return { t: o.t, n: o.n, barrel: o.barrel, x: o.x, y: (vert ? 0x7000 : 512) - o.y }; }), bank: mp >> 16 };
       if (vert) { var ys = O.filter(function (o) { return o.y; }).map(function (o) { return 0x7000 - o.y; }), a0 = Math.max(0, Math.min.apply(null, ys.concat([V.cy])) - 96) & ~31, a1 = Math.max.apply(null, ys.concat([V.cy + 224])) + 96 & ~31; C.x0 = 0; C.w = 2048; C.y0 = a0; C.h = a1 - a0; C.off = (a0 >> 5) * 128; }
-      else { C.x0 = lo & ~31; C.w = ((hi + 256 + 31) & ~31) - C.x0; C.y0 = 0; C.h = 512; C.off = C.x0; if (hi < lo || C.w > 0x5000) { busy = false; return; } }
+      else { C.x0 = lo & ~31; C.w = ((hi + 256 + 31) & ~31) - C.x0; C.y0 = 0; C.h = 512; C.off = C.x0; if (hi < lo || C.w > 0x5000) { busy = false; return; } if (main < 0 && C.w <= 512) { C.small = true; C.y0 = Math.min(256, V.cy > 0x7FFF ? 0 : V.cy & ~31); C.h = 256; } }      // ボスの部屋など画面1〜2枚の所は，並びに関係のない絵も入っているので，カメラの映す所だけ
       var len = vert ? (C.h >> 5) * 128 : C.w;      // 横のコースは1列 16 マス＝32 バイト
-      VR.many([[mp + C.off, len], [mt, Math.min(0x8000, 0x10000 - (mt & 0xFFFF))]], function (b) { busy = false; if (!b || k !== key) return; C.map = b[0]; C.mt = b[1]; L.course = C; VR.sfcBg(function (c, i) { if (c && i.mode === 1) C.bg = c; }, 1); });
+      VR.many([[mp + C.off, len], [mt, Math.min(0x8000, 0x10000 - (mt & 0xFFFF))]], function (b) { busy = false; if (!b || k !== key) return; C.map = b[0]; C.mt = b[1]; L.course = C; if (id === 0x5C) { C.objs = []; C.h = 224; C.pic = DK.mk(8, 8); C.ready = true; VR.sfcBg(function (c) { if (c) C.pic = c; }, 0); return; }      // ドンキーの家は，マスの並びを使わない1枚の絵
+        VR.sfcBg(function (c, i) { if (c && i.mode === 1) C.bg = c; }, 1); });
     });
   }
   L.playing = function (V) { return V.rt === 0x800D || V.rt === 0x8168 || V.rt === 0x831B; };
@@ -65,6 +66,7 @@ window.LV = (function () {
     var g = DS.g, C = L.course; if (!C) return; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
     var sky = { 0xD9: ["#28489c", "#8898c8", "#101c10"], 0xDA: ["#2c1408", "#0c0604"], 0xE0: ["#486cb0", "#b0a0c0"], 0xC3: ["#183818", "#0c1808"], 0xE9: ["#102878", "#081040"], 0xE1: ["#4858a8", "#182048"] }[C.bank] || ["#1c1c24", "#08080c"]; g.fillStyle = DK.grad(g, 0, y, 0, y + h, sky); g.fillRect(x, y, w, h); g.imageSmoothingEnabled = true;
     if (C.bg) { var bw = C.bg.width * s, bh = Math.max(h, C.bg.height * s), bx = -((ox * s / 2) % bw); for (; bx < w; bx += bw) g.drawImage(C.bg, x + bx, y, bw, bh); g.fillStyle = "rgba(6,10,26,.3)"; g.fillRect(x, y, w, h); }
+    if (C.pic) { g.drawImage(C.pic, 0, 0, Math.min(256, C.pic.width), Math.min(224, C.pic.height), x - ox * s, y - oy * s, C.w * s, C.h * s); g.restore(); return; }
     for (var pass = 0; pass < (C.dark ? 2 : 1); pass++) { if (pass) { g.globalCompositeOperation = "lighter"; g.globalAlpha = C.dark; }      // 暗いコースは，図だけ明るくする
     if (!full || s < 0.2) { if (C.half) g.drawImage(C.half, x - ox * s, y - oy * s, C.half.width * 2 * s, C.half.height * 2 * s); }
     else { var i0 = Math.max(0, Math.floor(ox / 256)), i1 = Math.min(Math.ceil(C.w / 256) - 1, Math.floor((ox + w / s) / 256)), j0 = Math.max(0, Math.floor(oy / 512)), j1 = Math.min(Math.ceil(C.h / 512) - 1, Math.floor((oy + h / s) / 512)); for (var i = i0; i <= i1; i++) for (var j = j0; j <= j1; j++) g.drawImage(chunk(C, i, j), x + (i * 256 - ox) * s, y + (j * 512 - oy) * s, 256 * s + 0.3, 512 * s + 0.3); } }

@@ -1,0 +1,61 @@
+{
+  "id": "jeznes",
+  "title": "JezNES",
+  "titleEn": "JezNES",
+  "rom": "jeznes.nes",
+  "crc": "F466367B",
+  "guest": true,
+  "author": "Taylor Woll（boingoing）",
+  "year": "2023",
+  "players": "1-2",
+  "kind": "puz",
+  "kana": "じぇずねす",
+  "writes": true,
+  "highlight": "跳ね回る球をよけて線を引き，盤をぬりつぶす陣取り",
+  "features": [
+    "線を引いて，球のいない側をぬる",
+    "76%をぬれば，つぎのレベルへ",
+    "レベルごとに球が1つふえる",
+    "線がのびる間に球が当たるとミス",
+    "2人同時でも遊べる"
+  ],
+  "highlightEn": "Dodge bouncing balls, draw lines, paint the field",
+  "featuresEn": [
+    "Draw a line and paint the side with no balls",
+    "Fill 76% to reach the next level",
+    "One more ball every level",
+    "A ball hitting a growing line costs a life",
+    "Two players can play together"
+  ],
+  "panel": true,
+  "panelFeatures": [
+    "球がこの先どこを通るかを点線で表示",
+    "いま線を引いたら成功か，何%ふえるかを先に計算",
+    "2秒先までの「押しどき」の帯．さわった所へ動く"
+  ],
+  "panelFeaturesEn": [
+    "Dotted lines show where every ball is going",
+    "Know if a line will make it, and how much it paints",
+    "A timing bar for the next 2 seconds, and tap to move"
+  ],
+  "creditJa": "作：Taylor Woll（boingoing）　MIT（変更なし）",
+  "creditEn": "By Taylor Woll (boingoing). MIT (unchanged)",
+  "creditLong": "作者 Taylor Woll（boingoing）．MIT License（Copyright (c) Taylor Woll）．Doug Fraker さん（nesdoug）の部品（MIT License，Copyright (c) 2018 Doug Fraker）と，Shiru さんの公有の部品（neslib，FamiTone2，効果音の見本）を使っている．変更なしで収録．",
+  "creditLongEn": "By Taylor Woll (boingoing). MIT License (Copyright (c) Taylor Woll). Uses library code by Doug Fraker / nesdoug (MIT License, Copyright (c) 2018 Doug Fraker) and public domain parts by Shiru (neslib, FamiTone2, sample sound effects). Included unchanged.",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/boingoing/jeznes/blob/main/License.txt",
+  "homeUrl": "https://github.com/boingoing/jeznes",
+  "sourceUrl": "https://github.com/boingoing/jeznes",
+  "version": "v0.4.0-alpha",
+  "commit": "6554ee4d5819852aaea0806705e050e8a76d66c4",
+  "romOriginalName": "jeznes.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2027-01-01",
+  "licenseFiles": [
+    "LICENSE",
+    "LICENSE-nesdoug.txt"
+  ],
+  "profileId": "JEZNES",
+  "themeId": "JeznesDS"
+}

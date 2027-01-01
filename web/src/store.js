@@ -34,7 +34,7 @@ function sfcKind(f) {
   const off = f.length % 1024 === 512 ? 512 : 0, n = f.length - off; if (n < 0x8000 || n > MAX_ROM) return null; const b = off ? f.slice(off) : f; let best = -1, score = 4;      // 頭の 512 バイトは，コピー機の見出し
   AT.forEach((h, i) => { const s = h + 0x40 > n ? -1 : sfcScore(b, h, i); if (s > score) { score = s; best = i; } }); if (best < 0) return null;
   const h = AT[best], ram = b[h + 0x18], reg = b[h + 0x19], ty = b[h + 0x16]; let t = ""; for (let i = h; i < h + 21; i++) { const c = b[i]; t += c >= 0x20 && c < 0x7F ? String.fromCharCode(c) : c >= 0xA1 && c <= 0xDF ? String.fromCharCode(0xFF61 + c - 0xA1) : " "; }
-  const facts = { mapper: best === 0 && (b[h + 0x15] & 15) === 1 ? "HiROM" : MAPS[best], romKB: n / 1024 | 0, ramKB: ram === 0 || ram > 9 ? 0 : 1 << ram, region: reg === 0 ? "jp" : reg >= 2 && reg <= 12 ? "pal" : "other", chip: (ty & 15) >= 3 ? CHIP[ty >> 4] || "?" : "" };
+  const facts = { mapper: best === 0 && (b[h + 0x15] & 15) === 1 ? "HiROM" : MAPS[best], romKB: n / 1024 | 0, ramKB: ram === 0 || ram > 9 ? 0 : 1 << ram, region: reg === 0 ? "jp" : reg >= 2 && reg <= 12 ? "pal" : "other", battery: [2, 5, 6, 9, 10].includes(ty & 15), chip: (ty & 15) >= 3 ? CHIP[ty >> 4] || "?" : "" };
   const p = 2 ** Math.floor(Math.log2(n)), r = n - p; if (!r || p % r === 0) facts.checksum = (sum(b, 0, p) + (r ? sum(b, p, n) * (p / r) : 0) & 0xFFFF) === u16(b, h + 0x1E); return { sys: "sfc", body: b, title: t.trim(), facts };
 }
 

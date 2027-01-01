@@ -99,5 +99,20 @@ Games by other authors (guests/)
   Tobu Tobu Girl and Tobu Tobu Girl Deluxe (Game Boy) by Tangram Games, music by potato-tan:
     code MIT, Copyright (c) 2017 Tangram Games; images, text, sound and music CC BY 4.0; no changes made.
     https://github.com/SimonLarsen/tobutobugirl  https://github.com/SimonLarsen/tobutobugirl-dx
+  JezNES by Taylor Woll (boingoing), MIT License, Copyright (c) Taylor Woll; includes parts by Doug Fraker (MIT License, Copyright (c) 2018 Doug Fraker) and public domain parts by Shiru; no changes made.
+    https://github.com/boingoing/jeznes
+  Lunar Limit by Pubby, MIT License, Copyright (c) 2016 Pubby; music and sounds Copyright (c) 2016 MovieMovies1, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/);
+    some files copyright (c) Damien Yerrick, copying permitted with the notice preserved; no changes made.
+    https://github.com/pubby/lunarlimit
   Some of them are licensed for NON-COMMERCIAL use only ("nc": true in guests/<id>/game.json).
   If you charge money for this program or any part of it, remove those games first (how to: guests/README.md).
+  Cargo Shift (NES) by Hxyspace: By Hxyspace. MIT, Copyright (c) 2026 Cargo Shift contributors. All 18 stages are original. The minimum step counts and stage names on the lower screen come from the author's source. Included unchanged.
+    https://github.com/Hxyspace/cargo-shift
+  Reversi (NES) by Hood（hata6502）: By Hood (hata6502 / blue-hood). MIT, Copyright (c) 2020 Hood. The tunes are arrangements of old works: Pineapple Rag (Scott Joplin), Pathetique, 2nd and 3rd movements (Beethoven), and the hymn tune Lyngham. Included unchanged.
+    https://github.com/hata6502/reversi
+  Chase (NES) by Shiru: Code, graphics and music: Shiru. neslib improvements: VEG. Public domain. Made as the example game for the article Programming NES games in C. Included unchanged.
+    https://shiru.untergrund.net/software.shtml
+  Battle Marine (NES) by SUZUKI PLAN: Program, graphics and sound: SUZUKI PLAN. (C)2019, SUZUKI PLAN. GNU GPL version 3. The author's own NES port of their smartphone game. Sound effects only, no music. Included unchanged.
+    https://github.com/suzukiplan/battle-marine-fc
+  Cosmic Shooter (NES) by SUZUKI PLAN: Program, graphics and sound: SUZUKI PLAN. (C)2018, SUZUKI PLAN. GNU GPL version 3. Sound effects only, no music. Included unchanged.
+    https://github.com/suzukiplan/stg-for-nes

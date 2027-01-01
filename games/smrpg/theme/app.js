@@ -90,7 +90,7 @@
     for (k = 0; k < 5; k++) if (save.crew[k]) list.push(k); var h = list.length <= 3 ? 54 : (168 - (list.length - 1) * 2) / list.length, th = DK.t("heal", 14);
     list.forEach(function (k) {
       var y = 24 + n++ * (h + 3), hp = V["hp" + k], mh = V["mh" + k], nx = RL.next(V["lv" + k], V["xp" + k]), big = h > 40; frame(3, y, 196, h, "paper"); g.fillStyle = COL[k]; DK.rr(g, 7, y + 5, 40, h - 10, 4); g.fill(); g.strokeStyle = INK; g.lineWidth = 0.8; g.stroke(); dig("Lv", 11, y + 14, 7, "#fff"); dig(String(V["lv" + k]), 27, y + h / 2 + 9, 16, "#fff", "center", INK);
-      txt(NAME[k], 52, y + 5, 11, INK, "left", 60); dig(hp + "/" + mh, 194, y + 14, 9, hp * 4 <= mh ? "#d02010" : INK, "right"); bar(100, y + 16.4, 94, 5, hp, mh); txt(nx ? "あと " + nx + " で レベルアップ" : "さいだい レベル", 52, y + (big ? 24 : 16), 8.5, "#8a4a08", "left", 90);
+      txt(NAME[k], 52, y + 5, 11, INK, "left", 60); dig(hp + "/" + mh, 194, y + 14, 9, hp * 4 <= mh ? "#d02010" : INK, "right"); bar(big ? 100 : 130, y + 16.4, big ? 94 : 64, 5, hp, mh); txt(nx ? "あと " + nx + " で レベルアップ" : "さいだい レベル", 52, y + (big ? 24 : 16), 8.5, "#8a4a08", "left", big ? 90 : 75);
       if (big) { var q = [V["we" + k], V["ar" + k], V["ac" + k]].map(function (v) { return v === 255 || !v ? "なし" : RL.item(v) || "なし"; }); ["#c03018", "#2868b0", "#a07810"].forEach(function (c, i) { g.fillStyle = c; g.beginPath(); g.arc(55 + i * 48, y + h - 9, 2.6, 0, 6.3); g.fill(); txt(q[i], 60 + i * 48, y + h - 14, 8.5, "#5c3810", "left", 41); }); }
       if (th >= 0) DK_star(g, 60 + ((k * 37 + DS.tick * 9) % 130), y + h * (1 - th), 5, GOLD);
     });

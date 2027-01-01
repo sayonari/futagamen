@@ -56,7 +56,7 @@
   function starter(V) {      // リーグを決めたあと，コースを読みこむ前の短い間に，コースの番号を書く
     if (save.pick < 0) return; if (V.mode === 1 && V.sub === 7 && !V.prac && V.crs !== save.pick) { DS.writes([[0x7E0053, save.pick]]); R = null; } else if (V.mode === 2 && !V.prac && V.crs === save.pick && V.sub >= 2) { save.pick = -1; persist(); }
   }
-  function update(V, first) { FL.tick(V); starter(V); if (V.mode === 2 && V.sub === 3) follow(V); else if (V.mode === 3 && V.sub < 3) { if (!R && lapN(V) > 0) reset(V); } else if (V.mode === 1 || V.mode === 0) R = null; else if (R && V.mode === 2 && V.sub < 3) R = null; }
+  function update(V, first) { if (first) R = null; FL.tick(V); starter(V); if (V.mode === 2 && V.sub === 3) follow(V); else if (V.mode === 3 && V.sub < 3) { if (!R && lapN(V) > 0) reset(V); } else if (V.mode === 1 || V.mode === 0) R = null; else if (R && V.mode === 2 && V.sub < 3) R = null; }
 
   // ---- 部品 ----
   function txt(s, x, y, z, c, a, max) { DK.fitx(s, x, y, z, c || "#e8f4ff", a || "left", max || 300, true); }
@@ -105,7 +105,7 @@
     var g = DS.g, X = 217, W = 99, i, on = R && R.car[0], p = pw(V), m;
     // 順位と，つぎの線での合格ライン
     var out = V.safe - 1, left = out - V.rank; if (V.prac) { panel(X, 4, W, 44, MG); txt("れんしゅう", X + W / 2, 9, 9.5, MG, "center", W - 8); var rr = save.rec[FL.id(V)]; txt("ベスト ラップ", X + W / 2, 21, 7.5, "#b8c8ec", "center"); dig(rr && rr.lap ? fmt(rr.lap) : "-'--\"--", X + W / 2, 43, 10, "#fff", "center"); }
-    else { m = left < 0 ? RD : left < 2 ? YL : GR; panel(X, 4, W, 44, m); dig(String(V.rank || "-"), X + (V.rank > 9 ? 22 : 19), 41, 27, "#fff", "center"); txt("位", X + (V.rank > 9 ? 43 : 34), 29, 9, "#fff"); txt("この周 " + out + "位まで", X + W - 5, 9, 8, "#b8c8ec", "right", 56); if (left < 0) { if (DS.tick & 4) txt("あぶない", X + W - 5, 27, 10, RD, "right", 44); } else { txt("あと", X + 49, 27, 8, "#b8c8ec", "left", 19); dig(String(left), X + 77, 41, 15, m, "center"); txt("台", X + W - 5, 29, 9, "#b8c8ec", "right"); } }
+    else { m = left < 0 ? RD : left < 2 ? YL : GR; panel(X, 4, W, 44, m); dig(String(V.rank || "-"), X + (V.rank > 9 ? 22 : 19), 41, 27, "#fff", "center"); txt("位", X + (V.rank > 9 ? 43 : 34), 29, 9, "#fff"); txt("この周 " + out + "位まで", X + W - 5, 9, 8, "#b8c8ec", "right", 56); if (left < 0) { if (DS.tick & 4) txt("あぶない", X + W - 5, 27, 10, RD, "right", 44); } else { txt("あと", X + 49, 27, 8, "#b8c8ec", "left", 19); dig(String(left), X + (left > 9 ? 74 : 77), 41, left > 9 ? 12 : 15, m, "center"); txt("台", X + W - 5, 29, 9, "#b8c8ec", "right"); } }
     // まわりの車との秒差のはしご
     panel(X, 53, W, 91, CY); var my = 98.5; g.save(); g.beginPath(); g.rect(X + 2, 55, W - 4, 87); g.clip(); for (i = -4; i <= 4; i++) { var yy = my - i * 10; DS.rect(X + 15, yy, i ? 5 : 74, 0.8, i ? "#3c5488" : "#5a78b8"); } txt("前", X + 5, 57, 8, "#8aa0d0"); txt("後", X + 5, 131, 8, "#8aa0d0");
     if (on) { var used = []; for (i = 1; i < 5; i++) { var q = gap(i); if (q === null || Math.abs(q) > 14) continue; used.push([q, i]); } used.sort(function (a, b) { return Math.abs(a[0]) - Math.abs(b[0]); }); var ys = []; used.forEach(function (u) { var y0 = my - (u[0] < 0 ? -1 : 1) * Math.min(38, 8 + Math.sqrt(Math.abs(u[0])) * 13); while (ys.some(function (e) { return Math.abs(e - y0) < 10; })) y0 += u[0] < 0 ? 10 : -10; if (y0 < 60 || y0 > 137) return; ys.push(y0); car(X + 33, y0, 0, 0.72, colr(V, u[1])); dig(Math.abs(u[0]).toFixed(1), X + W - 20, y0 + 4, 9, u[0] > 0 ? "#ff9ec8" : "#8ce8b0", "right"); txt("秒", X + W - 6, y0 - 4, 8, "#8aa0d0", "right", 16); }); }

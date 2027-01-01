@@ -170,7 +170,7 @@ def check(own, guests, rl):
                 c = zlib.crc32(b[16:])
                 if q in ["roms/%s.nes" % g for g in guests]: pass
                 elif q not in ["roms/%s.nes" % g for g in own] or c in real or "%08X" % c in crcs: ng.append("ROM らしいファイル：" + q)
-            elif re.search(r"\.(png|jpg|gif|webp|wav|ogg|mp3|bin|sav|st|npy|zip|pkl)$", q) and not (q.startswith("shots/") or any(q.startswith("packs/%s/" % g) for g in own)): ng.append("素材らしいファイル：" + q)
+            elif re.search(r"\.(png|jpg|gif|webp|wav|ogg|mp3|bin|sav|st|npy|zip|pkl)$", q) and not (q.startswith("shots/") or re.fullmatch(r"icon-[a-z0-9-]+\.png", q) or any(q.startswith("packs/%s/" % g) for g in own)): ng.append("素材らしいファイル：" + q)
             elif re.match(r"packs/(\w+)/assets/", q) and not any(q.startswith("packs/%s/" % g) for g in own): ng.append("素材らしいファイル：" + q)
             try: s = b.decode("utf-8") if b"\0" not in b else None
             except UnicodeDecodeError: s = None

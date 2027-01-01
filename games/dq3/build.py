@@ -109,7 +109,7 @@ def build(g, theme, rom):
         x, y = prg[RURA + i * 4], prg[RURA + i * 4 + 1]; near = [p for p in places if abs(p["x"] + p["w"] / 2 - .5 - x) <= 2 and -3 <= p["y"] - y <= 1 and p["kind"] in ("town", "castle")]
         if near: near[0]["n"] = i
         else: places.append({"x": x + 1, "y": y - 2, "w": 1, "h": 1, "kind": "oasis" if i == 6 else "town", "map": None, "n": i})      # 地図に絵の無い町（オアシスの中の城，雲や木にかくれた国）
-    js = {"names": names, "ms": [tx.monster(prg[MONS + i * 23:MONS + i * 23 + 23]) for i in range(139)], "items": items, "spells": spells, "mons": mons, "classes": classes, "home": home, "order": order, "places": places,
+    js = {"names": names, "ms": [tx.monster(prg[MONS + i * 23:MONS + i * 23 + 23]) for i in range(139)], "items": items, "spells": spells, "mons": mons, "classes": classes, "home": home, "order": order, "places": places, "low": [{"x": prg[RURA + i * 4], "y": prg[RURA + i * 4 + 1], "w": 1, "h": 1, "kind": "town", "map": None, "n": i} for i in range(15, 20)],
           "equipPower": list(prg[0x27990:0x27990 + 76]), "ntiles": int(ids.max()) + 1, "ids": base64.b64encode(ids.astype(np.uint8).tobytes()).decode()}
     with open(os.path.join(A, "data.js"), "w", encoding="utf-8") as fo:
         fo.write("window.DQ3=" + json.dumps(js, ensure_ascii=False, separators=(",", ":")) + ";")

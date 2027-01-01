@@ -1,0 +1,1 @@
+{"id":"CosmicDS","type":"theme","targetProfileId":"CSMS","targetConsole":"NES","screenTarget":"secondary","pollingInterval":100,"interval":2,"hideOverlay":true,"meta":{"name":"戦術レーダー","author":"Futagamen","version":"1.0.0","description":"Cosmic Shooter（作：SUZUKI PLAN）の敵の道と安全な所を見る下画面","minAppVersion":1}}

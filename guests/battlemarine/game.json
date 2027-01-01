@@ -1,0 +1,60 @@
+{
+  "id": "battlemarine",
+  "title": "バトルマリン",
+  "titleEn": "Battle Marine",
+  "rom": "battlemarine.nes",
+  "crc": "6BBA6DE7",
+  "guest": true,
+  "author": "SUZUKI PLAN",
+  "year": "2019",
+  "players": "1",
+  "kind": "stg",
+  "kana": "ばとるまりん",
+  "writes": true,
+  "highlight": "船から潜水艦を狙い撃つ．はずすと倍率が半分",
+  "features": [
+    "1発ずつ，当てる場所を読んで撃つ",
+    "当て続けるほど点がふえる",
+    "真上へ来る魚雷を横へかわす",
+    "跳ねる魚，カモメ，カニも出る",
+    "短い時間で何度も遊べる得点競争"
+  ],
+  "highlightEn": "Snipe submarines from your ship; a miss halves your bonus",
+  "featuresEn": [
+    "One shot at a time: lead your target",
+    "Keep hitting and each hit pays more",
+    "Sidestep torpedoes from below",
+    "Jumping fish, gulls and crabs too",
+    "A quick score chase you can replay"
+  ],
+  "panel": true,
+  "panelFeatures": [
+    "いま撃てば当たるかと，撃ち時の場所が見える",
+    "星の数と，次の1匹の点，命中率",
+    "上位の記録．ハイスコアも残る"
+  ],
+  "panelFeaturesEn": [
+    "Shows if a shot now would hit, and where to fire",
+    "Stars, value of the next hit, and accuracy",
+    "Top scores; your high score is kept"
+  ],
+  "creditJa": "作：SUZUKI PLAN　GPLv3（変更なし）",
+  "creditEn": "By SUZUKI PLAN. GPLv3 (unchanged)",
+  "creditLong": "プログラム・絵・音 SUZUKI PLAN．(C)2019, SUZUKI PLAN．GPL 第3版．同じ作者のスマホ用ゲームを，作者自身がファミコンに移した作品．曲は無く，効果音だけ．変更なしで収録．",
+  "creditLongEn": "Program, graphics and sound: SUZUKI PLAN. (C)2019, SUZUKI PLAN. GNU GPL version 3. The author's own NES port of their smartphone game. Sound effects only, no music. Included unchanged.",
+  "license": "GPL-3.0",
+  "licenseUrl": "https://github.com/suzukiplan/battle-marine-fc#license",
+  "homeUrl": "https://github.com/suzukiplan/battle-marine-fc",
+  "sourceUrl": "https://github.com/suzukiplan/battle-marine-fc",
+  "version": "2020-11-04 の版",
+  "commit": "8be84748f565fc9fb79b651da865d751b7c2e4b3",
+  "romOriginalName": "bmarine.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2027-01-01",
+  "licenseFiles": [
+    "LICENSE"
+  ],
+  "profileId": "BMRN",
+  "themeId": "MarineDS"
+}

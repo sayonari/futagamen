@@ -1,0 +1,39 @@
+{
+ "id": "lttp",
+ "system": "sfc",
+ "title": "ゼルダの伝説 神々のトライフォース",
+ "rom": "lttp.smc",
+ "crc": "B28B2F77",
+ "profileId": "LTTP",
+ "themeId": "LttpDS",
+ "titleEn": "The Legend of Zelda: A Link to the Past",
+ "kana": "ぜるだのでんせつかみがみのとらいふぉーす",
+ "kind": "act",
+ "writes": true,
+ "highlight": "光と闇の大きな地図と，さわって持ち替える道具",
+ "highlightEn": "Big maps of both worlds and touch-to-equip items",
+ "features": [
+  "光と闇の世界の本物の絵の地図と現在地（ひろく・ちかく）",
+  "かけら・妖精・お店・宝の洞窟の場所（出す・かくすを選べる）",
+  "迷宮の階の地図，カギ，宝箱の残り，この部屋の図",
+  "道具とびんを さわるだけで 持ち替え",
+  "つぎの目当てを 3段階で 教える 手紙"
+ ],
+ "featuresEn": [
+  "Real-art maps of the Light and Dark Worlds with your position",
+  "Heart pieces, fairies, shops and chests - show or hide",
+  "Dungeon floor maps, keys, chests left and a room view",
+  "Equip any item or bottle with one tap",
+  "Three-step letters that hint at your next goal"
+ ],
+ "caveats": [
+  "専用の下画面は日本版 1.2 用です（1.0・1.1 はこれから）",
+  "木がたおれる，水がぬけるなど，話の進みで変わる地形は地図に出ない",
+  "最初から最後まで通しては確かめていない"
+ ],
+ "caveatsEn": [
+  "The lower screen is matched to the Japanese version 1.2 (1.0 and 1.1 are still to come)",
+  "Terrain that changes with the story is not shown on the map",
+  "Not yet checked from start to finish"
+ ]
+}

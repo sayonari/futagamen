@@ -323,7 +323,7 @@
   function header(V) {
     var g = DS.g, w = Math.min(11, V.weapon), n = Math.max(0, V.lives + GAME.livesOffset), i, play = inPlay(V);
     DK.sticker("r" + w, 17, 16, 1, { edge: 1.2 });
-    DK.txt(GAME.weapons[w].name, 33, 3, 15, "#fff", "left", INK, 3.4); DK.num(play ? GAME.stages[V.stage] || "" : demo(V) ? (DS.tag === "us" ? "MEGA MAN 2" : "ROCKMAN 2") : "STAGE SELECT", 34, 21, 1, tone(w, 0.75), { edge: INK });
+    DK.txt(GAME.weapons[w].name, 33, 3, 15, "#fff", "left", INK, 3.4); DK.num(play ? GAME.stages[V.stage] || "" : demo(V) ? (DS.tag === "us" ? "MEGA MAN 2" : "ROCKMAN 2") : V.bossid === 13 && V.bstate >= 0x80 ? "ENDING" : "STAGE SELECT", 34, 21, 1, tone(w, 0.75), { edge: INK });
     // E缶（さわって使う）と残機
     var hot = DS.ext && V.etank && play && V.hp < 14 && V.hp > 0; plate(204, 3, 60, 26, armE > 0 ? GOLD : hot && DS.tick & 4 ? "#ff6040" : V.etank ? "#80c0ff" : 0); if (armE > 0) { g.fillStyle = "rgba(255,220,60,.35)"; DK.rr(g, 204, 3, 60, 26, 5); g.fill(); }
     if (V.etank < 4) for (i = 0; i < Math.max(1, V.etank); i++) can(209 + i * 16.5, 7, i < V.etank); else { can(209, 7, true); DK.num("x" + V.etank, 228, 12, 1.3333, "w", { edge: INK }); }

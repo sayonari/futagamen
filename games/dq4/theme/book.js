@@ -71,7 +71,7 @@ window.BK = (function () {
     var g = DS.g, n = Math.max(1, ms.length), w = Math.min(105.4, (W - 4) / n), x0 = (W - w * n) / 2; g.fillStyle = K.grad(g, 0, 0, 0, 42, [C.cover, C.cover2]); g.fillRect(0, 0, W, 42); g.fillStyle = C.gold; g.fillRect(0, 41, W, 0.9);
     ms.forEach(function (m, i) {
       var x = x0 + i * w + 1, q = w - 2; plaque(m, x, 2, q, 37, { id: sel === undefined ? null : "who:" + m.k, on: sel === m.k }); B.face(m, x + 9, 10.6, 1, m.alive ? null : "#6a5a54"); m.name(x + 18.5, 5, 1, C.ink);
-      var bad = !m.alive ? "しに" : m.bad, lw = DS.textW(String(m.lv)); if (bad) K.fitx(bad, x + q - 3, 4.6, 9, C.red, "right", q - 53, true); else if (m.lv !== "" && q > 70) { K.num(m.lv, x + q - 2, 5, 1, C.ink, { al: "right" }); K.fitx("Lv", x + q - 2.6 - lw, 6, 6.8, C.sub, "right", 8); }
+      var bad = !m.alive ? "しに" : m.bad, lw = DS.textW(String(m.lv)); if (bad) K.fitx(bad, x + q - 3, 4.6, 9, C.red, "right", q - 53, true); else if (m.lv !== "" && q > 70) { K.num(m.lv, x + q - 2, 5, 1, C.ink, { al: "right" }); K.fitx("Lv", x + q - 2.6 - lw, 6, 6.8, C.sub, "right", q < 80 && m.lv > 9 ? 6.2 : 8); }
       K.num(m.hp, x + 27, 18.4, 1, B.hpInk(m.hp, m.mhp), { al: "right" }); B.hpGauge(x + 30, 18.8, q - 33, 7, m.hp, m.mhp); K.num(m.mp, x + 27, 28.4, 1, C.blue, { al: "right" }); B.mpGauge(x + 30, 28.8, q - 33, 7, m.mp, m.mmp);
     });
     if (!ms.length) K.fitx("冒険の書を ひらくと ここに 仲間が ならびます", 160, 15, 11, C.btnInk, "center", 300);

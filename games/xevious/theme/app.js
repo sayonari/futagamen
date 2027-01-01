@@ -37,7 +37,7 @@
   var save = DS.load(KEY, blank()), prev = null, sess = null, last = null, radar = null, dirty = false;
   if (DS.q.get("show")) save.show = true;
   function persist() { DS.save(KEY, save); }
-  function playing(V) { return V.lives >= 1 && V.lives < 10; }      // エリアの番地は，やられたあとの読み込み中に一時 255 になる
+  function playing(V) { return V.lives >= 1 && V.lives < 128; }      // エリアの番地は，やられたあとの読み込み中に一時 255 になる
   var areaNow = 0;
   function A(V) { if (V.area < 16) areaNow = V.area; return areaNow; }
   function digits(V, p) { var s = 0; for (var i = 0; i < 7; i++) s = s * 10 + (V[p + i] & 15); return s * 10; }
@@ -123,7 +123,7 @@
 
   function header(V) {
     var play = playing(V), g = DS.g, i; metal(3, 2, 314, 22, "hd", { r: 5 }); DS.sys("SCORE", 10, 8.5, 8, "#ff8060"); DK.num(score(V), 42, 7, 1.5, "#fff");
-    for (i = 0; i < Math.min(4, play ? V.lives - 1 : 0); i++) DK.artc("ship", 142 + i * 15, 13, 0.85); if (play && V.lives > 5) DS.sys("+" + (V.lives - 5), 200, 8, 9, "#fff"); if (play && V.lives === 1) DS.sys("さいごの1機", 134, 8.5, 9, "#ffb080");
+    for (i = 0; i < (play ? V.lives > 5 ? 3 : V.lives - 1 : 0); i++) DK.artc("ship", 142 + i * 15, 13, 0.85); if (play && V.lives > 5) DS.sys("+" + (V.lives - 4), 184, 8, 9, "#fff"); if (play && V.lives === 1) DS.sys("さいごの1機", 146, 8.5, 9, "#ffb080");
     DK.fitx("やられた", tab ? 236 : 282, 8.5, 8, "#b8c0c4", "right", 40); DK.num(save.total, tab ? 239 : 285, 7, 1.5, "#ffb080"); if (tab) { DK.fitx("エリア", 258, 9, 8, CY, "left", 26); DK.num(play ? A(V) + 1 : "-", 311, 7, 1.5, AMBER, { al: "right" }); }
   }
   function hintsOf(a) { return HID.filter(function (h) { return h[0] === a; }); }

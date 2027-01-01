@@ -1,12 +1,9 @@
 window.DS_EN = {
-  "回数": "Count",
-  "コース図はレース中に表示されます": "The track map appears during a race.",
-  "オーバーヒート！ 冷えるまで走れません": "Overheated! Wait to cool down.",
-  "オーバーヒートまで あと": "Heat room left",
-  "A＝ふつう  B＝ターボ（温度が上がる）  矢印の上を通ると冷える": "A: normal. B: turbo (heats up). Arrows cool you down.",
-  "転倒": "Falls",
-  "過熱": "Heat",
-  "この先のコース（左の印が自分）": "Track ahead (you are the left marker)",
-  "× ＝ これまでに転んだ場所（#）": "X = past falls (#)",
-  "A＝ひとりで走る  B＝ライバルあり．タイムは完走したレースだけ": "A: solo. B: rivals. Times count only finished races."
+  "レース": "Race", "コース": "Track", "コツ": "Tips", "きろく": "Records",
+  "小さなコブ": "Small bump", "前輪を 上げて のりこえよう": "Lift the front wheel over it", "山": "Hill", "てっぺんで とんだら 前へ かたむけて 着地": "Jump off the top, lean forward to land", "高い山": "Big hill", "とびすぎに 注意．かたむきを 地面に 合わせよう": "Don't overjump. Match the slope as you land", "大ジャンプ台": "Huge ramp", "ターボで のぼり，空中で 姿勢を 直そう": "Turbo up it, then level out in the air", "奥だけの 台": "Far-side ramp", "手前の レーンなら 通らずに すむ": "Use a near lane to skip it", "みぞ": "Gap", "ターボで いきおいを つけて とぼう": "Hit turbo and fly across", "冷える矢印": "Cooling arrow", "上を 通ると エンジンが 冷える": "Ride over it to cool the engine", "泥": "Mud", "泥の無い レーンへ よけよう": "Switch to a clean lane",
+  "コースを えらぶと ここに 図が出る": "Pick a track to see its map", "ゴール！": "Goal!", "よーい…": "Ready...", "3位より 速い！ 予選を 通った": "Faster than 3rd! You qualified", "おつかれさま": "Nice ride", "スタートは ターボで 一気に": "Blast off with turbo", "オーバーヒート！": "Overheated!", "およそ 4秒 動けない": "Stuck for about 4 seconds", "転んだ！": "Crash!", "もどるまで 1〜6秒 かかる": "1 to 6 seconds to get back on", "すぐ！": "Now!", "あと #秒": "in #s", "この先は まっすぐ": "All clear ahead",
+  "冷えるまで 待とう": "Cooling down...", "ターボ あと": "Turbo left", "# 秒": "# s", "ベストとの差": "vs best", "3位との差": "vs 3rd", "水色＝ベストの走り": "Blue = best run", "#位 #": "3rd #2", "#/#周": "Lap #/#", "ゴールは すぐ そこ！": "Almost there!", "さいごまで アクセル 全開": "Full throttle to the line", "-/2周": "Lap -/2", "コース#A": "Track #A", "コース#B": "Track #B", "コース #": "Track #", "転倒 #": "Falls #", "転倒#": "Falls #", "過熱 #": "Heat #", "新記録！": "New record!",
+  "5つのコースの ベスト": "Best on each track", "A＝ひとりで 走る．予選の タイムに いどむ": "A = solo. Beat the qualifying time", "B＝ライバルと 走る．前輪を ぶつけると 転ぶ": "B = with rivals. Hit them with your front wheel and you fall", "❄ エンジンが 冷える　× 転んだ所 #": "❄ cools engine   × falls #",
+  "ターボ（B）は 6〜7秒まで": "Turbo (B) lasts 6-7 seconds", "冷えた 状態から 押しつづけると，それで オーバーヒート．A に 切りかえると 下がっていく": "Hold it from cold and you overheat by then. Switch to A and the engine cools", "矢印は 冷えの まほう": "Arrows cool you at once", "エンジンの 温度が 一気に 下がる．矢印の 手前は ターボで いこう": "The engine temperature drops right away, so go turbo just before an arrow", "空中では 左右で かたむける": "Lean with left and right in the air", "上り坂に 前輪から ぶつかると 転ぶ．着地する 坂と 同じ 向きに": "Nose first into an upslope is a crash. Match the slope you land on", "転ぶと 1〜6秒の 損": "A fall costs 1 to 6 seconds", "よく 転ぶ所は「コース」の × で 分かる．そこだけ A で ゆっくり 走るのも 手": "The × marks on Track show where you fall. Try easing off to A there",
+  "A　ひとりで": "A  Solo", "B　ライバルと": "B  With rivals", "ラップ #": "Lap #", "ラップ -:--:--": "Lap -:--:--", "#回": "#x"
 };

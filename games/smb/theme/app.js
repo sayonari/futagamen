@@ -103,7 +103,7 @@
   function hud(V) {
     var t = timeLeft(V), on = V.oper > 0, E = { edge: INK };
     DK.num("WORLD " + (V.world + 1) + "-" + (V.lvl + 1), 6, 5, 1, "w", E);
-    DK.artb(V.status === 2 ? "smallF" : "small", 114, 17, 0.8333); DK.num("×" + DS.pad(V.lives + 1, 2), 122, 5, 1, "w", E);
+    DK.artb(V.status === 2 ? "smallF" : "small", 114, 17, 0.8333); DK.num("×" + DS.pad(V.lives + 1 & 255, 2), 122, 5, 1, "w", E);
     DK.artc(((DS.tick >> 2) & 3) === 3 ? "coin" : "coin", 174, 9, 0.8333); DK.num("×" + DS.pad(V.coins, 2, "0"), 180, 5, 1, "#ffe070", E);
     if (on) DK.num("TIME " + DS.pad(t, 3, "0"), 314, 5, 1, on && playing(V) && t < 100 ? (DS.tick & 4 ? "#fff" : "#ff5030") : "w", { edge: INK, al: "right" });
   }
@@ -197,7 +197,7 @@
         if (i < rows - 1) { g.fillStyle = "#ffe060"; g.beginPath(); g.moveTo(x0 + ww - 7, yy + rh / 2 - 5); g.lineTo(x0 + ww, yy + rh / 2); g.lineTo(x0 + ww - 7, yy + rh / 2 + 5); g.fill(); }
       }
       if (live) {
-        var px = CO.px(V), r = Math.max(0, Math.min(rows - 1, Math.floor(px / per))), mx = x0 + (px + 8 - r * per) * sc, my = T + gap + r * (rh + gap) + Math.max(17, Math.min(208 * sc, V.py * sc)), cw = 256 * sc, c0 = x0 + (CO.cam(V) - r * per) * sc;
+        var px = CO.px(V), r = Math.max(0, Math.min(rows - 1, Math.floor(px / per))), mx = x0 + (px + 8 - r * per) * sc, my = T + gap + r * (rh + gap) + Math.max(17, Math.min(208 * sc, (V.phi === 1 ? V.py : V.phi > 1 ? 208 : 0) * sc)), cw = 256 * sc, c0 = x0 + (CO.cam(V) - r * per) * sc;
         g.strokeStyle = "#fff"; g.lineWidth = 1; g.strokeRect(Math.max(x0, c0), T + gap + r * (rh + gap), Math.min(cw, x0 + w - c0), rh);
         g.strokeStyle = "#ff3010"; g.lineWidth = 1.6; g.beginPath(); g.arc(mx, my - 6, 9 + DK.pulse(14) * 3, 0, 6.3); g.stroke(); DK.sticker(V.status === 2 ? "smallF" : "small", mx, my - 7, 1, { edge: 1.1, flat: true });
       }
@@ -226,7 +226,7 @@
     font: { rows: ["0123456789ABCDEF", "GHIJKLMNOPQRSTUV", "WXYZ \u0000\u0000\u0000-×\u0000!"], daku: "none" },
     init: function (V) {
       var d = { oper: 0, task: 0, pstate: 0, status: 0, world: 0, lvl: 0, area: 0, atype: 1, lives: 2, coins: 0, t0: 0, t1: 0, t2: 0, ppage: 0, px: 40, py: 176, phi: 1,
-                spage: 0, sx: 0, pu_flag: 0, pu_id: 0, pu_type: 0, pu_page: 0, pu_x: 0, pu_y: 0, pu_hi: 0, star: 0, adl: 0, adh: 0, hard: 0, face: 1, air: 0 };
+                spage: 0, sx: 0, pu_flag: 0, pu_id: 0, pu_type: 0, pu_page: 0, pu_x: 0, pu_y: 0, pu_hi: 0, star: 0, adl: 0, adh: 0, hard: 0, hard1: 0, face: 1, air: 0 };
       for (var i = 0; i < 5; i++) ["f", "e", "ep", "ex", "ey"].forEach(function (n) { d[n + i] = 0; });
       for (var k in d) if (!(k in V)) V[k] = d[k];
       var q = DS.q.get("stock"); if (q) q.split(",").forEach(function (t, i) { if (i < N) save.shelf[i] = +t; });

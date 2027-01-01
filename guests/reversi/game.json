@@ -1,0 +1,60 @@
+{
+  "id": "reversi",
+  "title": "リバーシ",
+  "titleEn": "Reversi",
+  "rom": "reversi.nes",
+  "crc": "4E51C84A",
+  "guest": true,
+  "author": "Hood（hata6502）",
+  "year": "2020",
+  "players": "1-2",
+  "kind": "etc",
+  "kana": "りばあし",
+  "writes": true,
+  "highlight": "3つの強さのコンピュータか，友だちと打つリバーシ",
+  "features": [
+    "初級・中級・上級のコンピュータ",
+    "勝つと続けて次の対局へ",
+    "2人でも打てる",
+    "日本語の画面",
+    "懐かしい名曲つき"
+  ],
+  "highlightEn": "Play Reversi against three computer levels or a friend",
+  "featuresEn": [
+    "Easy, medium and hard computer players",
+    "Win and move on to the next game",
+    "Two-player games too",
+    "Japanese on-screen text (English below)",
+    "With classic public-domain tunes"
+  ],
+  "panel": true,
+  "panelFeatures": [
+    "マスにさわって打てる．裏返る石と枚数が先に見える",
+    "石の差の移り変わりが線で見える",
+    "待った，相手の次の手の先読み，強さごとの記録"
+  ],
+  "panelFeaturesEn": [
+    "Touch to play; see which discs will flip first",
+    "A graph of who was ahead, move by move",
+    "Undo, a peek at the reply, and records per level"
+  ],
+  "creditJa": "作：Hood（hata6502）　MIT（変更なし）",
+  "creditEn": "By Hood (hata6502). MIT (unchanged)",
+  "creditLong": "作者 Hood（hata6502／blue-hood）．MIT（Copyright (c) 2020 Hood）．曲は昔の名曲の編曲：Scott Joplin「Pineapple Rag」，Beethoven「悲愴」第2・第3楽章，讃美歌の旋律「Lyngham」．変更なしで収録．",
+  "creditLongEn": "By Hood (hata6502 / blue-hood). MIT, Copyright (c) 2020 Hood. The tunes are arrangements of old works: Pineapple Rag (Scott Joplin), Pathetique, 2nd and 3rd movements (Beethoven), and the hymn tune Lyngham. Included unchanged.",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/hata6502/reversi/blob/master/LICENSE",
+  "homeUrl": "https://github.com/hata6502/reversi",
+  "sourceUrl": "https://github.com/hata6502/reversi",
+  "version": "2020-08-05 の版",
+  "commit": "5b7d856e9f764035a59f45451ce30aa65467e27b",
+  "romOriginalName": "reversi.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2027-01-01",
+  "licenseFiles": [
+    "LICENSE"
+  ],
+  "profileId": "RVRS",
+  "themeId": "ReversiDS"
+}

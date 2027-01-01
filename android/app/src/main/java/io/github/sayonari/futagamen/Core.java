@@ -13,10 +13,21 @@ final class Core {
     static native void setPad(int port, int mask);
     static native void press(int session, int mask, int frames);
     static native void setFast(boolean f);
+    /** 巻き戻し：押している間 true．false にすると，その所から続けられる状態になってから戻る */
+    static native void setRewind(boolean on);
+    /** 巻き戻しのための控えをとるか（切ると控えを捨てる） */
+    static native void setRewindOn(boolean on);
+    /** 戻したコマ数．戻していなければ -1 */
+    static native int rewinding();
+    /** [戻れるコマ数, 使っているメモリ（バイト）, 控えにかかる時間の平均, 同じく最大（マイクロ秒）, 状態の大きさ, 控えの間隔（コマ）] */
+    static native int[] rewindInfo();
+    /** 電池の記憶と時計の大きさ（ファミコン以外） */
+    static native int[] batterySize();
     static native void setVolume(int percent);
     static native void reset();
     static native int frames();
     static native int underruns(); static native int[] sound();
+    static native void tapSound(String file);      // 試験用
     static native int busyUs();
     static native int drawn();
     static native byte[] peek(int[] ranges);

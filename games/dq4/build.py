@@ -115,7 +115,7 @@ def build(g, theme, rom):
     prg = gamelib.prg(rom); pictures(g, prg, full, ids, G, places, A)
     def mon(i): r = prg[MONS + i * 22:MONS + i * 22 + 22]; return {"hp": r[6] | (r[17] & 3) << 8, "atk": r[7] | (r[18] & 3) << 8, "def": r[8] | (r[19] & 3) << 8, "exp": r[2] | r[3] << 8, "g": r[9] | (r[20] & 3) << 8}
     assert mon(92)["def"] == 1023 and mon(168)["exp"] == 30010, (mon(92), mon(168))      # メタルスライム，メタルキング
-    D = {"world": [n, n], "places": places, "mapn": names, "ids": base64.b64encode(ids.astype(np.uint8).tobytes()).decode(), "ms": [mon(i) for i in range(0xC3)], "power": list(prg[POWER:POWER + 80])}
+    D = {"world": [n, n], "places": places, "mapn": names, "ids": base64.b64encode(ids.astype(np.uint8).tobytes()).decode(), "ms": [mon(i) for i in range(211)], "power": list(prg[POWER:POWER + 80])}
     D.update({k: N[k] for k in ("spells", "classes", "items", "mons", "battle", "field", "who", "guest")})
     with open(os.path.join(A, "data.js"), "w", encoding="utf-8") as f:
         f.write("window.DQ4=" + json.dumps(D, separators=(",", ":"), ensure_ascii=False) + ";")

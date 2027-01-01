@@ -1,10 +1,10 @@
-# ほかの作者の作品（21本）
+# ほかの作者の作品（28本）
 
 ここにある作品は，フタガメンの作者が作った物ではありません．それぞれの作者が，下の条件で公開している作品を，**1バイトも変えずに**並べて入れています．フタガメンの作者やフタガメンとの提携，作者による推薦を示す物ではありません．
 
 - アプリ本体（GPLv3）とこれらの作品は，それぞれ独立した別の作品です．作品の条件はアプリ本体へ及ばず，アプリの GPLv3 も作品の条件を変えません
 - 条件の全文は各フォルダの LICENSE など，ソースの場所は SOURCE.md か下の表にあります
-- 条件を確かめた日：2026-12-28（Tobu Tobu Girl の2本は 2026-12-31．作者の配布物と公式の頁で確認）
+- 条件を確かめた日：2026-12-28（Tobu Tobu Girl の2本は 2026-12-31，JezNES から下の7本は 2027-01-01．作者の配布物と公式の頁で確認）
 - 作品名は，それぞれの持ち主の物です
 
 ## 非営利に限る作品（重要）
@@ -37,6 +37,13 @@
 | Steel Fortress（スティール・フォートレス） | Infinity Factory | [GPL-3.0-only ＋ CC-BY-NC-ND-4.0](https://github.com/InfinityFactory/nfps/blob/v1.1.2/LICENSING.md)・**非営利** | [公式](https://github.com/InfinityFactory/nfps) | [ソース](https://github.com/InfinityFactory/nfps) v1.1.2 | なし |
 | Tobu Tobu Girl（ゲームボーイ） | Tangram Games | [MIT ＋ CC-BY-4.0](https://github.com/SimonLarsen/tobutobugirl/blob/master/README.md#license) | [公式](https://tangramgames.itch.io/tobutobugirl) | [ソース](https://github.com/SimonLarsen/tobutobugirl) itch.io の公開版 | なし |
 | Tobu Tobu Girl Deluxe（ゲームボーイ） | Tangram Games | [MIT ＋ CC-BY-4.0](https://github.com/SimonLarsen/tobutobugirl-dx/blob/master/README.md#license) | [公式](https://tangramgames.itch.io/tobu-tobu-girl-deluxe) | [ソース](https://github.com/SimonLarsen/tobutobugirl-dx) itch.io の公開版 | なし |
+| JezNES（ジェズネス） | Taylor Woll（boingoing） | [MIT](https://github.com/boingoing/jeznes/blob/main/License.txt) | [公式](https://github.com/boingoing/jeznes) | [ソース](https://github.com/boingoing/jeznes) v0.4.0-alpha | なし |
+| Lunar Limit（ルナ・リミット） | Pubby | [MIT ＋ CC-BY-4.0](https://github.com/pubby/lunarlimit/blob/master/LICENSE.txt) | [公式](https://github.com/pubby/lunarlimit) | [ソース](https://github.com/pubby/lunarlimit) GitHub の公開版 | なし |
+| Cargo Shift（カーゴシフト） | Hxyspace | [MIT](https://github.com/Hxyspace/cargo-shift/blob/main/LICENSE) | [公式](https://github.com/Hxyspace/cargo-shift) | [ソース](https://github.com/Hxyspace/cargo-shift) v0.1.0 | なし |
+| Reversi（リバーシ） | Hood（hata6502） | [MIT](https://github.com/hata6502/reversi/blob/master/LICENSE) | [公式](https://github.com/hata6502/reversi) | [ソース](https://github.com/hata6502/reversi) 2020-08-05 の版 | なし |
+| Chase（チェイス） | Shiru | [Public Domain](https://shiru.untergrund.net/files/nes/chase.zip) | [公式](https://shiru.untergrund.net/software.shtml) | [ソース](https://shiru.untergrund.net/files/nes/chase.zip) 配布中の版 | なし |
+| Battle Marine（バトルマリン） | SUZUKI PLAN | [GPL-3.0](https://github.com/suzukiplan/battle-marine-fc#license) | [公式](https://github.com/suzukiplan/battle-marine-fc) | [ソース](https://github.com/suzukiplan/battle-marine-fc) 2020-11-04 の版 | なし |
+| Cosmic Shooter（コズミックシューター） | SUZUKI PLAN | [GPL-3.0](https://github.com/suzukiplan/stg-for-nes#license) | [公式](https://github.com/suzukiplan/stg-for-nes) | [ソース](https://github.com/suzukiplan/stg-for-nes) v1.03 | なし |
 
 ## 作者全員と素材ごとの条件
 
@@ -307,3 +314,73 @@ By Tangram Games, original soundtrack by potato-tan. Code: MIT (Copyright (c) 20
 - 画面用の短い表示：作：Tangram Games　曲：potato-tan　MIT ＋ CC BY 4.0（変更なし） ／ By Tangram Games, music by potato-tan. MIT + CC BY 4.0 (unchanged)
 - 根拠：README の License 節「The source code for Tobu Tobu Girl is licensed under the MIT License」「All assets (images, text, sound and music) are licensed under the Creative Commons Attribution 4.0 International License」，LICENSE 全文．曲の作者は公式の頁の「featuring an original soundtrack by potato-tan」
 - CRC32：16650A8B　SHA-1：fe6eef70d48dda741f7ad3b6cc5e753e8cd13239（公式の itch.io で配られている物と同じ）
+
+### JezNES
+作者 Taylor Woll（boingoing）．MIT License（Copyright (c) Taylor Woll）．Doug Fraker さん（nesdoug）の部品（MIT License，Copyright (c) 2018 Doug Fraker）と，Shiru さんの公有の部品（neslib，FamiTone2，効果音の見本）を使っている．変更なしで収録．
+
+By Taylor Woll (boingoing). MIT License (Copyright (c) Taylor Woll). Uses library code by Doug Fraker / nesdoug (MIT License, Copyright (c) 2018 Doug Fraker) and public domain parts by Shiru (neslib, FamiTone2, sample sound effects). Included unchanged.
+
+- 画面用の短い表示：作：Taylor Woll（boingoing）　MIT（変更なし） ／ By Taylor Woll (boingoing). MIT (unchanged)
+- 根拠：GitHub の License.txt（MIT の全文）．README の Thanks に出てくる部品：nesdoug さんの公開物は MIT（License.txt），Shiru さんの neslib・FamiTone2 は公有．README と作者の頁に，AI についての断りは見当たらない．README の History にあるとおり，遊び方は Windows の JezzBall を手本にしているが，名前・絵・音・文は作者自身の物
+- 確かめた日：2027-01-01
+- CRC32：F466367B（公式の配布物と同じ）
+
+### Lunar Limit
+作者 Pubby．プログラムと絵は MIT License（Copyright (c) 2016 Pubby）．曲と効果音は MovieMovies1（Copyright (c) 2016）で，CC BY 4.0．一部のファイルは Damien Yerrick さんの作で，表示を残せば自由に使える条件．変更なしで収録．
+
+By Pubby. Code and graphics: MIT License (Copyright (c) 2016 Pubby). Music and sounds: Copyright (c) 2016 MovieMovies1, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Some files by Damien Yerrick under a permissive notice license. Included unchanged.
+
+- 画面用の短い表示：作：Pubby　曲・音：MovieMovies1　MIT ＋ CC BY 4.0（変更なし） ／ By Pubby, sound by MovieMovies1. MIT + CC BY 4.0 (unchanged)
+- 根拠：GitHub の LICENSE.txt「Pubby doesn’t care what you do with these files. Do whatever the hell you want, but if you really want a license then you can use these: Copyright (c) 2016 Pubby under MIT license」「Music and sounds copyright (c) 2016 MovieMovies1 under CC by 4.0」．作者の頁（pubby.games）と GitHub に，AI についての断りは見当たらない
+- 確かめた日：2027-01-01
+- CRC32：EB26681E（公式の配布物と同じ）
+
+### Cargo Shift
+作者 Hxyspace．MIT（Copyright (c) 2026 Cargo Shift contributors）．18面は作者の自作．下画面に出す「最短」の歩数と面の名前は，作者のソースにある値．変更なしで収録．
+
+By Hxyspace. MIT, Copyright (c) 2026 Cargo Shift contributors. All 18 stages are original. The minimum step counts and stage names on the lower screen come from the author's source. Included unchanged.
+
+- 条件：[MIT](https://github.com/Hxyspace/cargo-shift/blob/main/LICENSE)　公式：https://github.com/Hxyspace/cargo-shift　ソース：https://github.com/Hxyspace/cargo-shift（v0.1.0）　変更：なし
+- 画面用の短い表示：作：Hxyspace　MIT（変更なし） ／ By Hxyspace. MIT (unchanged)
+- 根拠：LICENSE 全文（MIT，Copyright (c) 2026 Cargo Shift contributors），README の「本项目以 MIT License 发布」「18 个原创关卡」，docs/LEVELS.md（面の作り方．よその面集は考え方だけを参考にし，地図は作り直したと明記）
+- CRC32：8A548069
+
+### Reversi
+作者 Hood（hata6502／blue-hood）．MIT（Copyright (c) 2020 Hood）．曲は昔の名曲の編曲：Scott Joplin「Pineapple Rag」，Beethoven「悲愴」第2・第3楽章，讃美歌の旋律「Lyngham」．変更なしで収録．
+
+By Hood (hata6502 / blue-hood). MIT, Copyright (c) 2020 Hood. The tunes are arrangements of old works: Pineapple Rag (Scott Joplin), Pathetique, 2nd and 3rd movements (Beethoven), and the hymn tune Lyngham. Included unchanged.
+
+- 条件：[MIT](https://github.com/hata6502/reversi/blob/master/LICENSE)　公式：https://github.com/hata6502/reversi　ソース：https://github.com/hata6502/reversi（2020-08-05 の版）　変更：なし
+- 画面用の短い表示：作：Hood（hata6502）　MIT（変更なし） ／ By Hood (hata6502). MIT (unchanged)
+- 根拠：LICENSE 全文（MIT，Copyright (c) 2020 Hood），題名の画面の「COPYRIGHT (C) 2020 HOOD RELEASED UNDER THE MIT LICENSE.」．曲の元の作品は，ソースの札の名前（PineappleRag，Pathetique2，Pathetique3，Lyngham）による．どれも作曲者の没後 70 年を過ぎている
+- CRC32：4E51C84A
+
+### Chase
+プログラム・絵・曲 Shiru．基本の部品 neslib の改良 VEG．公有．記事「Programming NES games in C」の手本として作られた作品．変更なしで収録．
+
+Code, graphics and music: Shiru. neslib improvements: VEG. Public domain. Made as the example game for the article Programming NES games in C. Included unchanged.
+
+- 条件：[Public Domain](https://shiru.untergrund.net/files/nes/chase.zip)　公式：https://shiru.untergrund.net/software.shtml　ソース：https://shiru.untergrund.net/files/nes/chase.zip（配布中の版）　変更：なし
+- 画面用の短い表示：作：Shiru　公有（パブリックドメイン） ／ By Shiru. Public domain
+- 根拠：配布の zip に入っているソースの先頭「Feel free to do anything you want with this code, consider it Public Domain」（game.c，neslib.s），題名の画面の「PD2012 SHIRU」．絵と曲の元データも，同じ zip に入っている
+- CRC32：B887529D
+
+### Battle Marine
+プログラム・絵・音 SUZUKI PLAN．(C)2019, SUZUKI PLAN．GPL 第3版．同じ作者のスマホ用ゲームを，作者自身がファミコンに移した作品．曲は無く，効果音だけ．変更なしで収録．
+
+Program, graphics and sound: SUZUKI PLAN. (C)2019, SUZUKI PLAN. GNU GPL version 3. The author's own NES port of their smartphone game. Sound effects only, no music. Included unchanged.
+
+- 条件：[GPL-3.0](https://github.com/suzukiplan/battle-marine-fc#license)　公式：https://github.com/suzukiplan/battle-marine-fc　ソース：https://github.com/suzukiplan/battle-marine-fc（2020-11-04 の版）　変更：なし
+- 画面用の短い表示：作：SUZUKI PLAN　GPLv3（変更なし） ／ By SUZUKI PLAN. GPLv3 (unchanged)
+- 根拠：README の License 節「一般向け: GPLv3」「カスタムライセンスを希望される場合emailにて個別にご連絡ください」，LICENSE.txt（GPL 第3版の全文）．絵の元画像と音のプログラムも，同じ置き場にすべて入っている
+- CRC32：6BBA6DE7
+
+### Cosmic Shooter
+プログラム・絵・音 SUZUKI PLAN．(C)2018, SUZUKI PLAN．GPL 第3版．曲は無く，効果音だけ．変更なしで収録．
+
+Program, graphics and sound: SUZUKI PLAN. (C)2018, SUZUKI PLAN. GNU GPL version 3. Sound effects only, no music. Included unchanged.
+
+- 条件：[GPL-3.0](https://github.com/suzukiplan/stg-for-nes#license)　公式：https://github.com/suzukiplan/stg-for-nes　ソース：https://github.com/suzukiplan/stg-for-nes（v1.03）　変更：なし
+- 画面用の短い表示：作：SUZUKI PLAN　GPLv3（変更なし） ／ By SUZUKI PLAN. GPLv3 (unchanged)
+- 根拠：README の License 節「一般向け: GPLv3」「カスタムライセンスを希望される場合emailにて個別にご連絡ください」，LICENSE.txt（GPL 第3版の全文）．絵の元画像と音のプログラムも，同じ置き場にすべて入っている
+- CRC32：9DD32BF1

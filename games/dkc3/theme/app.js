@@ -11,6 +11,7 @@
   function flag(id) { return LV.flags && id >= 0 && id < 0x50 ? LV.flags[id] : 0; }      // 2 クリア，4・8・16 ボーナス，32 DK コイン
 
   function update(V, first) {
+    if (V.lives > 0xF000) V.lives = 0;      // ゲームオーバーでは 0 の下（$FFFF）になる
     LV.tick(V, first); if (dirty && --dirty === 0) DS.save("dkc3_ds", save); if (first) { last = null; run = null; }
     var on = LV.playing(V), id = on && LV.isMain(V.c0) ? V.c0 : -1;
     if (on) {      // ボーナスの部屋に入っても，もとのコースの続きとして数える
@@ -62,7 +63,7 @@
 
   // ---- 1．コース ----
   function hud(V) {
-    var id = LV.playing(V) ? V.c0 : LV.under(V); plate(2, 2, 316, 22); title(id, 16, 5, 106); ["K", "O", "N", "G"].forEach(function (c, i) { letter(c, 134 + i * 15.6, 13, 14, !!(V.kong >> i & 1)); }); banana(203, 13, 1.1); DK.fitx("×" + ((V.ban >> 4) * 10 + (V.ban & 15)), 210, 7.4, 11, "#fff", "left", 24, true); balloon(241, 11, 0.9); DK.fitx("×" + V.lives, 248, 7.4, 11, "#fff", "left", 20, true); coin(277, 13, 1.05, "coin"); DK.fitx("×" + V.coin, 285, 7.4, 11, "#fff", "left", 24, true);
+    var id = LV.playing(V) || LV.boss(V) ? V.c0 : LV.under(V); plate(2, 2, 316, 22); title(id, 16, 5, 106); ["K", "O", "N", "G"].forEach(function (c, i) { letter(c, 134 + i * 15.6, 13, 14, !!(V.kong >> i & 1)); }); banana(203, 13, 1.1); DK.fitx("×" + ((V.ban >> 4) * 10 + (V.ban & 15)), 210, 7.4, 11, "#fff", "left", 24, true); balloon(241, 11, 0.9); DK.fitx("×" + V.lives, 248, 7.4, 11, "#fff", "left", 20, true); coin(277, 13, 1.05, "coin"); DK.fitx("×" + V.coin, 285, 7.4, 11, "#fff", "left", 24, true);
   }
   function marks(V, C, x, y, w, h, s, ox, oy, z, sm) {
     var g = DS.g, p = LV.pos(V); g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); C.objs.forEach(function (o) { if (!shown(o) || sm && (o.t === "bunch" || o.t === "dk")) return; var X = x + (o.x - ox) * s, Y = y + (o.y - oy) * s; if (X < x - 9 || X > x + w + 9 || Y < y - 60 * s - 9 || Y > y + h + 60 * s) return; icon(o, Math.min(X, x + w - 5 * z), Math.max(y + 8 * z, Math.min(y + h - 7 * z, Y)), z); }); var X = x + (p[0] - ox) * s, Y = y + (p[1] - oy) * s; if (X > x - 5 && X < x + w + 5 && Y > y - 30 && Y < y + h + 30) me(V, X, Math.max(y + 14 * z, Math.min(y + h - 5, Y - 6 * s)), z); g.restore();
@@ -75,7 +76,7 @@
     var f = flag(id), n = LV.objects(id).filter(function (o) { return o.t === "bonus"; }).reduce(function (a, o) { return Math.max(a, o.n); }, 0), k = LV.objects(id).some(function (o) { return o.t === "koin"; }), i; for (i = 0; i < n; i++) coin(x + i * 14 * s, y, s, "bonus", !(f >> (2 + i) & 1)); if (k) coin(x + (n * 14 + 2) * s, y, s, "dk", !(f & 32)); return n * 14 * s + (k ? 16 * s : 0);
   }
   function waiting(V) {
-    var id = LV.under(V), play = LV.playing(V), room = play && !LV.isMain(V.c0); if (room && V.c0 >= 0x50 && LV.isMain(V.par)) id = V.par; board(24, 52, 272, id >= 0 ? 130 : 92, "wt"); if (room && id < 0) { DK.fitx("この部屋の 地図は ありません", 160, 88, 13, "#24503a", "center", 240, true); return; } if (play && !room) { DK.fitx("地図を 書きうつしています…", 160, 88, 13, "#24503a", "center", 240, true); return; } if (id < 0) { DK.fitx("コースに 入ると 地図が ひらきます", 160, 88, 13, "#24503a", "center", 240, true); return; }
+    var id = LV.under(V), play = LV.playing(V), room = (play || LV.boss(V)) && !LV.isMain(V.c0); if (room && V.c0 >= 0x50 && LV.isMain(V.par)) id = V.par; board(24, 52, 272, id >= 0 ? 130 : 92, "wt"); if (room && id < 0) { DK.fitx("この部屋の 地図は ありません", 160, 88, 13, "#24503a", "center", 240, true); return; } if (play && !room) { DK.fitx("地図を 書きうつしています…", 160, 88, 13, "#24503a", "center", 240, true); return; } if (id < 0) { DK.fitx("コースに 入ると 地図が ひらきます", 160, 88, 13, "#24503a", "center", 240, true); return; }
     title(id, 40, 60, 236, true); DK.fitx("ここで 見つけた物", 40, 84, 10.5, "#5c5434", "left", 100); marked(id, 158, 90, 1.15); if (save.best[id]) DK.fitx("さいそく " + clock(save.best[id]), 280, 84, 10.5, "#a04818", "right", 70, true);
     DS.rect(40, 103, 240, 0.8, "#b8ac84"); if (!hint) { DK.fitx("かくし場所：出さない", 160, 128, 11, "#8a8468", "center", 240); return; }
     DK.fitx("このコースに ある物", 40, 109, 10.5, "#5c5434", "left", 110); var cnt = {}; LV.objects(id).forEach(function (o) { var k = o.t; if ("bonus warp koin coin balloon animal star".indexOf(k) >= 0) cnt[k] = cnt[k] || { o: o, n: 0 }, cnt[k].n++; }); ["bonus", "koin", "warp", "animal", "star", "balloon", "coin"].filter(function (k) { return cnt[k]; }).forEach(function (k, i, a) { var x = 160 + (i - (a.length - 1) / 2) * 36; icon({ t: k, n: k === "bonus" ? "" : 1 }, x - 8, 142, 1.3); DK.fitx("×" + cnt[k].n, x + 4, 146, 11, "#24503a", "left", 18, true); });

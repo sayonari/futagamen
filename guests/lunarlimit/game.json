@@ -1,0 +1,61 @@
+{
+  "id": "lunarlimit",
+  "title": "Lunar Limit",
+  "titleEn": "Lunar Limit",
+  "rom": "lunarlimit.nes",
+  "crc": "EB26681E",
+  "guest": true,
+  "author": "Pubby",
+  "year": "2017",
+  "players": "1",
+  "kind": "stg",
+  "kana": "るなりみっと",
+  "writes": true,
+  "highlight": "月を動かして，四方から来る敵を撃つシューティング",
+  "features": [
+    "弾は自動．ねらう向きをA・Bで回す",
+    "敵は画面の外の四方から来る",
+    "シールド，ボム，連射の道具",
+    "波が進むほど，敵と弾がふえる",
+    "1回が短く，くり返し遊べる"
+  ],
+  "highlightEn": "Move the moon and blast enemies from every side",
+  "featuresEn": [
+    "Shots fire on their own. Turn your aim with A and B",
+    "Enemies fly in from off screen on every side",
+    "Shield, bomb and rapid-fire items",
+    "More enemies and bullets with every wave",
+    "Short rounds you can play again and again"
+  ],
+  "panel": true,
+  "panelFeatures": [
+    "画面の外から来る敵も見えるレーダー",
+    "弾の先を計算して，よける向きを緑で表示",
+    "道具をさわって使う．上位5回の記録"
+  ],
+  "panelFeaturesEn": [
+    "A radar that shows enemies before they reach the screen",
+    "Green arrows for the way to dodge",
+    "Tap to use items, and your five best runs"
+  ],
+  "creditJa": "作：Pubby　曲・音：MovieMovies1　MIT ＋ CC BY 4.0（変更なし）",
+  "creditEn": "By Pubby, sound by MovieMovies1. MIT + CC BY 4.0 (unchanged)",
+  "creditLong": "作者 Pubby．プログラムと絵は MIT License（Copyright (c) 2016 Pubby）．曲と効果音は MovieMovies1（Copyright (c) 2016）で，CC BY 4.0．一部のファイルは Damien Yerrick さんの作で，表示を残せば自由に使える条件．変更なしで収録．",
+  "creditLongEn": "By Pubby. Code and graphics: MIT License (Copyright (c) 2016 Pubby). Music and sounds: Copyright (c) 2016 MovieMovies1, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Some files by Damien Yerrick under a permissive notice license. Included unchanged.",
+  "license": "MIT ＋ CC-BY-4.0",
+  "licenseUrl": "https://github.com/pubby/lunarlimit/blob/master/LICENSE.txt",
+  "homeUrl": "https://github.com/pubby/lunarlimit",
+  "sourceUrl": "https://github.com/pubby/lunarlimit",
+  "version": "GitHub の公開版",
+  "commit": "71a3412e02a3909bd2cd39d00a861a37e02fe8fa",
+  "romOriginalName": "lunarlimit.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2027-01-01",
+  "licenseFiles": [
+    "LICENSE",
+    "LICENSE-CC-BY-4.0.txt"
+  ],
+  "profileId": "LUNARLIM",
+  "themeId": "LunarLimitDS"
+}

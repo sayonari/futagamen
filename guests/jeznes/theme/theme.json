@@ -1,0 +1,1 @@
+{"id":"JeznesDS","type":"theme","targetProfileId":"JEZNES","targetConsole":"NES","screenTarget":"secondary","pollingInterval":100,"interval":3,"hideOverlay":true,"meta":{"name":"陣取り作戦盤","author":"Futagamen","version":"1.0.0","description":"JezNES（作：Taylor Woll）の球の通り道と，線を引いた結果を先に見せる下画面","minAppVersion":1}}

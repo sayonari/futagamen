@@ -1,0 +1,60 @@
+{
+  "id": "cargoshift",
+  "title": "カーゴシフト",
+  "titleEn": "Cargo Shift",
+  "rom": "cargoshift.nes",
+  "crc": "8A548069",
+  "guest": true,
+  "author": "Hxyspace",
+  "year": "2026",
+  "players": "1",
+  "kind": "puz",
+  "kana": "かあごしふと",
+  "writes": true,
+  "highlight": "荷物を押して，緑の印の上へ．18面の倉庫パズル",
+  "features": [
+    "押すだけ，引けない．順番がカギ",
+    "荷物は3つから6つまで",
+    "18面すべて自作の面",
+    "何手でも前にもどせる",
+    "少しずつ難しくなる"
+  ],
+  "highlightEn": "Push every crate onto a green dock in 18 stages",
+  "featuresEn": [
+    "Push only, no pulling: order matters",
+    "3 to 6 crates per stage",
+    "18 original stages",
+    "Undo up to 128 moves",
+    "Gets harder step by step"
+  ],
+  "panel": true,
+  "panelFeatures": [
+    "床にさわると歩き，荷物にさわると押す",
+    "もう解けない形になったら知らせる．ヒントも出せる",
+    "どの面からでも始められ，歩数の記録が残る"
+  ],
+  "panelFeaturesEn": [
+    "Touch the floor to walk, touch a crate to push",
+    "Warns when a stage can't be won; hints if you ask",
+    "Start from any stage; your best steps are saved"
+  ],
+  "creditJa": "作：Hxyspace　MIT（変更なし）",
+  "creditEn": "By Hxyspace. MIT (unchanged)",
+  "creditLong": "作者 Hxyspace．MIT（Copyright (c) 2026 Cargo Shift contributors）．18面は作者の自作．下画面に出す「最短」の歩数と面の名前は，作者のソースにある値．変更なしで収録．",
+  "creditLongEn": "By Hxyspace. MIT, Copyright (c) 2026 Cargo Shift contributors. All 18 stages are original. The minimum step counts and stage names on the lower screen come from the author's source. Included unchanged.",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/Hxyspace/cargo-shift/blob/main/LICENSE",
+  "homeUrl": "https://github.com/Hxyspace/cargo-shift",
+  "sourceUrl": "https://github.com/Hxyspace/cargo-shift",
+  "version": "v0.1.0",
+  "commit": "886fab9bedf6f35d5fd40ae55091a9ae71109468",
+  "romOriginalName": "cargo_shift.nes",
+  "changed": false,
+  "map": "none",
+  "checked": "2027-01-01",
+  "licenseFiles": [
+    "LICENSE"
+  ],
+  "profileId": "CRGO",
+  "themeId": "CargoDS"
+}

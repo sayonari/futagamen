@@ -1,0 +1,1 @@
+{"id":"LunarLimitDS","type":"theme","targetProfileId":"LUNARLIM","targetConsole":"NES","screenTarget":"secondary","pollingInterval":100,"interval":3,"hideOverlay":true,"meta":{"name":"月の見張りレーダー","author":"Futagamen","version":"1.0.0","description":"Lunar Limit（作：Pubby）の，画面の外の敵と，弾をよける向きが見える下画面","minAppVersion":1}}

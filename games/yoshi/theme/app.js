@@ -40,7 +40,7 @@
   }
 
   function update(V, first) {
-    YL.tick(V, tab === 0 && zoom > 0); if (tab === 2 && V.mode === 0x0F) readIds();
+    YL.tick(V, tab === 0 && zoom > 0, first); if (tab === 2 && V.mode === 0x0F) readIds();
     if (!first && last && YL.inside(V)) { if (V.flower > last.flower && last.mode === 0x0F) { DK.kick("fl"); say(V.flower >= 5 ? "お花が 5つ そろった！" : "お花 みつけた！ のこり " + (5 - V.flower)); } if (V.red >= 20 && last.red === 19) say("赤コイン 20まい コンプリート！", 70); }
     last = { flower: V.flower, red: V.red, mode: V.mode };
   }

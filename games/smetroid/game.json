@@ -1,0 +1,39 @@
+{
+ "id": "smetroid",
+ "system": "sfc",
+ "title": "スーパーメトロイド",
+ "rom": "smetroid.smc",
+ "crc": "D63ED5F8",
+ "profileId": "SMETROID",
+ "themeId": "SMetroidDS",
+ "titleEn": "Super Metroid",
+ "kana": "すーぱーめとろいど",
+ "kind": "act",
+ "writes": true,
+ "highlight": "惑星まるごとの本物の絵の地図と，隠れた物を透視する部屋の図",
+ "highlightEn": "A real-art map of the whole planet and an X-ray view of each room",
+ "features": [
+  "行った所が本物の絵で埋まる，6エリアの地図",
+  "のこりのアイテムの場所（出す・かくすを選べる）",
+  "部屋の全体図と，こわせるブロックの透視",
+  "ミサイルなどの持ち替え，ビームとスーツの付けかえ",
+  "親玉のたおし方と，3段階の みちしるべ"
+ ],
+ "featuresEn": [
+  "Six area maps that fill in with real room art",
+  "Remaining items on the map - show or hide",
+  "Room view that reveals hidden breakable blocks",
+  "Tap to select weapons and change beams and suits",
+  "Boss tips and three-step hints"
+ ],
+ "caveats": [
+  "ビームとスーツの付けかえには，4秒ほどかかる",
+  "一部の部屋は，絵ではなく箱の形で出る",
+  "親玉との戦いと脱出の場面は未確認"
+ ],
+ "caveatsEn": [
+  "Changing beams or suits takes about 4 seconds",
+  "Some rooms are drawn as plain boxes",
+  "Boss fights and the escape have not been checked"
+ ]
+}

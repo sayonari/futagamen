@@ -20,9 +20,10 @@
   function solo(V) { return V.kind === 4; }
 
   // ---- 走りの記録：通過点ごとの時刻を覚え，秒差とベストラップとの差を出す ----
-  function start(V) { R = { lap: lapOf(V, 0), ok: false, trk: V.trk, cls: classOf(V), pass: [], last: [], from: 0, split: {}, laps: [], done: false, base: null }; for (var i = 0; i < 8; i++) { R.pass.push({}); R.last.push(""); } R.base = save.split[R.trk + ":" + R.cls] || null; delta = null; }
+  function start(V) { R = { lap: lapOf(V, 0), ok: false, trk: V.trk, cls: classOf(V), pass: [], last: [], from: 0, split: {}, laps: [], fin: {}, done: false, base: null }; for (var i = 0; i < 8; i++) { R.pass.push({}); R.last.push(""); } R.base = save.split[R.trk + ":" + R.cls] || null; delta = null; }
   function follow(V) {
     var t = clock(V), k, n = 0; if (!R || R.trk !== V.trk || V.sub === 4 || t + 1 < R.t) start(V); R.t = t; if (V.sub !== 6) return;
+    for (k = 1; k < 8; k++) if (lapOf(V, k) > 5 && !(k in R.fin)) R.fin[k] = DS.tick;      // ゴールした順（ゴールしたあとも走りつづけるので，周と通過点では並べられない）
     for (k = 0; k < 8; k++) { var l = lapOf(V, k), key = l + ":" + V["p" + k]; if (l < 0 || l > 6 || key === R.last[k]) continue; R.last[k] = key; if (!(key in R.pass[k])) R.pass[k][key] = t; }
     var lap = lapOf(V, 0), cp = V.p0; if (lap !== R.lap) { if (lap === R.lap + 1 && R.lap >= 1) R.wait = { i: lap - 2, sp: R.ok ? R.split : null }; if (lap === R.lap + 1) { R.from = t; R.split = {}; R.ok = true; } R.lap = lap; }
     if (R.wait && cum(V, R.wait.i) !== null) { var q = R.wait; R.wait = null; lapDone(V, q.i, q.sp); }      // 線を越えてから，ゲームが時間を書くまで少し間がある
@@ -40,7 +41,7 @@
   }
 
   // 並び：自分の順位はゲームの値．ほかの7人の値は動かないので，周・通過点・そこを通った時刻で並べる
-  function order(V) { var o = [], i; for (i = 1; i < 8; i++) o.push(i); function at(k) { var key = lapOf(V, k) + ":" + V["p" + k]; return R && key in R.pass[k] ? R.pass[k][key] : 9999; } o.sort(function (a, b) { return lapOf(V, b) - lapOf(V, a) || V["p" + b] - V["p" + a] || at(a) - at(b) || V["r" + a] - V["r" + b]; }); o.splice(Math.min(7, V.r0 >> 1), 0, 0); return o; }
+  function order(V) { var o = [], i; for (i = 1; i < 8; i++) o.push(i); function at(k) { var key = lapOf(V, k) + ":" + V["p" + k]; return R && key in R.pass[k] ? R.pass[k][key] : 9999; } o.sort(function (a, b) { if (R && (a in R.fin || b in R.fin)) { var fa = a in R.fin ? R.fin[a] : 1e9, fb = b in R.fin ? R.fin[b] : 1e9; if (fa !== fb) return fa - fb; } return lapOf(V, b) - lapOf(V, a) || V["p" + b] - V["p" + a] || at(a) - at(b) || V["r" + a] - V["r" + b]; }); o.splice(Math.min(7, V.r0 >> 1), 0, 0); return o; }
 
   // ---- おたすけ：アイテムのポケット ----
   function give(v) { DS.writes([[0x7E0D70, v], [0x7E0D74, IPTR[v]], [0x7E0D75, 0xB3], [0x7E0D78, 12], [0x7E0D79, 0], [0x7E0D71, 0x80]]); }
@@ -50,7 +51,7 @@
     if (!has) { give(p); save.pocket = -1; say(ITEM[p] + "を 出した！"); } else { save.pocket = V.item; if (p < 0) { give(7); say(ITEM[V.item] + "を しまった．おつりは コイン！"); } else { give(p); say(ITEM[V.item] + "と " + ITEM[p] + "を いれかえた！"); } } V.ist = 0x80; persist(); DS.buzz(20); DK.kick("pk");
   }
 
-  function update(V, first) { KL.tick(V); if (KL.racing(V) && one(V)) follow(V); else if (V.mode !== 2) { if (R && !R.done) R = null; delta = null; } }
+  function update(V, first) { if (first) R = null; KL.tick(V); if (KL.racing(V) && one(V)) follow(V); else if (V.mode !== 2) { if (R && !R.done) R = null; delta = null; } }
 
   // ---- 部品：ドライバーセレクトの鉄板と電光板 ----
   function plate() {
@@ -76,7 +77,7 @@
     panel(x, y, w, 17, true); if (msgT > 0) { txt(msg, x + w / 2, y + 3, 10.5, LED, "center", w - 10); return; } var on = KL.racing(V); if (!on) { txt("スーパーマリオカート", x + w / 2, y + 3, 10.5, LED, "center", w - 10); return; }
     txt(cname(V.trk), x + 6, y + 3.4, 10, LED, "left", w - 70); var l = lapOf(V, 0); txt(l > 5 ? "ゴール" : l === 5 ? "さいごの 周" : "のこり " + (6 - Math.max(1, l)) + "周", x + w - 6, y + 3.4, 10, l >= 5 ? "#ff5040" : "#70e060", "right", 60);
   }
-  function wait(x, y, w, h) { var g = DS.g, i; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = "#58585c"; g.fillRect(x, y, w, h); g.fillStyle = "#6c6c70"; for (i = 0; i < 8; i++) g.fillRect(x, y + i * 26 + (DS.tick * 2) % 52 - 26, w, i & 1 ? 0 : 26); checker(x, y + h * 0.3, w, 12, 6); for (i = 0; i < 8; i++) head(i, x + w / 2 + (i % 4 - 1.5) * Math.min(38, w / 4.6), y + h * 0.56 + (i >> 2) * 28 + (Math.abs(Math.sin(DS.tick / 6 + i)) * -3), 1.1); DK.txt("レースが はじまると ナビが うごきます", x + w / 2, y + 16, Math.min(12, w / 21), "#fff", "center", INK, 3); g.restore(); }
+  function wait(x, y, w, h) { var g = DS.g, i; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = "#58585c"; g.fillRect(x, y, w, h); g.fillStyle = "#6c6c70"; for (i = 0; i < 8; i++) g.fillRect(x, y + i * 26 + (DS.tick * 2) % 52 - 26, w, i & 1 ? 0 : 26); checker(x, y + h * 0.3, w, 12, 6); for (i = 0; i < 8; i++) head(i, x + w / 2 + (i % 4 - 1.5) * Math.min(38, w / 4.6), y + h * 0.56 + (i >> 2) * 28 + (Math.abs(Math.sin(DS.tick / 6 + i)) * -3), 1.1); var V = DS.V, two = (V.mode === 14 || V.mode === 2 && !one(V)) && (V.sub === 4 || V.sub === 6); DK.txt(two ? "ナビは 1人で あそぶときに うごきます" : "レースが はじまると ナビが うごきます", x + w / 2, y + 16, Math.min(12, w / 21), "#fff", "center", INK, 3); g.restore(); }
 
   // ---- 1．ナビ ----
   function lerp(a, b, f) { var d = ((b - a) % 6.28319 + 9.42478) % 6.28319 - 3.14159; return a + d * f; }

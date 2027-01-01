@@ -19,7 +19,7 @@ L.forEach(function(g){if(g.shot==='S')g.shot=shot(g.id)});
 var S={lang:q.get('lang')||'ja',welcomed:q.get('first')?'0':'1',aspect:q.get('shape')||'square',look:q.get('look')||'plain',_version:'0.0-mock',_displays:2};
 [0,1,2,5].forEach(function(i){states[i]={slot:i,time:now-[.2,3,30,900][i>2?3:i]*H,shot:i===5?null:shot('st'+i)}});
 var post=function(to,ev,d){if(parent!==window)parent.postMessage({to:to,ev:ev,d:d},'*');else if(to==='all')onApp(ev,d)};
-var log=window.mockLog=[];
+var log=window.mockLog=[],MB=[{key:''+(now-50*H),why:'in',time:now-60*H,size:8192,cont:true},{key:''+(now-400*H),why:'in',time:0,size:-1,cont:false}];
 function build(done){var i=0,T=L.length||20,t=setInterval(function(){i+=1;post2('build',{id:'x',done:Math.min(i,T),total:T,text:(L[i]||{title:''}).title});if(i>=T){clearInterval(t);if(done)done()}},60)}
 function post2(ev,d){window.onApp(ev,JSON.stringify(d))}
 window.mockBuild=build;
@@ -28,7 +28,8 @@ window.app={list:function(){return JSON.stringify(L)},settings:function(){return
  launch:function(id){post('all','_page','pause')},resume:function(id){post('all','_page','pause')},
  pickRoms:function(){setTimeout(function(){L.forEach(function(g){g.hasRom=fnv(g.id)%9!==0});var i=0,t=setInterval(function(){i+=9;post2('scan',{count:i,name:'game-'+i+'.nes'});if(i>=L.length){clearInterval(t);post2('list',{});if(q.get('build')!=='0')build()}},60)},300)},
  fav:function(id,b){L.find(function(g){return g.id===id}).fav=b},states:function(){return JSON.stringify(Object.values(states))},
- saveState:function(s){states[s]={slot:s,time:Date.now(),shot:shot('st'+Date.now())};setTimeout(function(){post2('state',{slot:s,ok:true})},50)},loadState:function(){},reset:function(){},fast:function(){},quit:function(){post('all','_page','menu')},closeMenu:function(){},buzz:function(){},
+ saveState:function(s){states[s]={slot:s,time:Date.now(),shot:shot('st'+Date.now())};setTimeout(function(){post2('state',{slot:s,ok:true})},50)},loadState:function(){},reset:function(){},fast:function(){},rewind:function(o){clearInterval(this._r);var b=0;if(o)this._r=setInterval(function(){b+=12;post2('rewind',{back:b,left:Math.max(0,900-b)})},100);else post2('rewind',{back:-1,left:500})},rewindLeft:function(){return S.rewind==='0'?-1:900},
+ saveInfo:function(id){setTimeout(function(){post2('savedata',{id:id,ok:true,size:8192,clock:false,ext:'.sav',time:now-3*H,backs:MB})},400)},saveImport:function(id){setTimeout(function(){post2('savemsg',{key:q.get('sv')||'sv_ask',file:'game.sav',want:8192,got:2048})},300)},saveCommit:function(y){if(y){MB.unshift({key:''+Date.now(),why:'in',time:now-3*H,size:8192,cont:true});post2('savemsg',{key:'sv_done'});window.app.saveInfo(q.get('id'))}},saveExport:function(){post2('savemsg',{key:'sv_out'})},saveRestore:function(id){post2('savemsg',{key:'sv_back'});window.app.saveInfo(id)},quit:function(){post('all','_page','menu')},closeMenu:function(){},buzz:function(){},
  exportLog:function(){return ''},licenses:function(){return 'GNU GENERAL PUBLIC LICENSE\nVersion 3, 29 June 2007\n\n（アプリでは LICENSE の全文が入ります）'},
  bind:function(k){if(k)setTimeout(function(){post2('bound',{btn:k,code:97,name:'BUTTON_B'})},1200)},
  current:function(){return L[0]?q.get('id')||'dq4':''}};

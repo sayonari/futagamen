@@ -1,0 +1,98 @@
+{
+ "id": "CRGO",
+ "name": "Cargo Shift",
+ "platform": "NES",
+ "gameIds": [
+  "7489A5F5"
+ ],
+ "dataPoints": [
+  {
+   "id": "mode",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03C5"
+   }
+  },
+  {
+   "id": "wait",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03C6"
+   }
+  },
+  {
+   "id": "lock",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03C7"
+   }
+  },
+  {
+   "id": "anim",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x03C8"
+   }
+  },
+  {
+   "id": "player",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0425"
+   }
+  },
+  {
+   "id": "level",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0426"
+   }
+  },
+  {
+   "id": "solved",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0427"
+   }
+  },
+  {
+   "id": "count",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x04A9"
+   }
+  },
+  {
+   "id": "steps",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x03D1"
+   }
+  },
+  {
+   "id": "pushes",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x03D3"
+   }
+  },
+  {
+   "id": "board",
+   "type": "bytes",
+   "size": 80,
+   "addresses": {
+    "default": "0x03D5"
+   }
+  }
+ ]
+}

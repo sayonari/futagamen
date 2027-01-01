@@ -70,7 +70,7 @@ kbd{font:700 14px/20px Roboto,"Helvetica Neue",sans-serif;display:inline-block;b
 .gd h1{font-size:36px;padding:34px 48px 0;line-height:1.25}.gd .for{padding:6px 48px 0;font-size:20px;font-weight:500;color:var(--mute)}
 .gd ol{list-style:none;position:absolute;left:0;right:0;top:142px;bottom:118px;display:flex;flex-direction:column}
 .gd li{flex:1;display:flex;align-items:center;gap:30px;padding:0 48px 0 0;background:var(--k);color:var(--kt);position:relative}
-.gd li b{width:118px;align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:62px;background:var(--kd);color:var(--kdt)}
+.gd li b{flex:none;width:118px;align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:62px;background:var(--kd);color:var(--kdt)}
 .gd li h2{font-size:28px;line-height:1.3}.gd li p{font-size:19px;font-weight:500;margin-top:5px}
 .gd li.wait{background:var(--paper);color:var(--ink)}.gd li.wait b{background:var(--ground2);color:var(--mute)}
 .gd .row{position:absolute;right:28px;bottom:21px;display:flex;gap:14px}.gd .bt{min-height:76px}
@@ -79,6 +79,13 @@ kbd{font:700 14px/20px Roboto,"Helvetica Neue",sans-serif;display:inline-block;b
 @keyframes grow{from{transform:scaleY(0)}}
 .bd .strips{position:absolute;left:48px;right:48px;top:190px;width:auto;height:330px;gap:2px}.bd h2{position:absolute;left:48px;top:540px;font-size:25px}.bd .num{position:absolute;right:48px;top:40px;font-size:44px}
 .bd p{position:absolute;left:48px;top:96px;font-size:20px;font-weight:500;color:var(--mute)}
+/* セーブデータ */
+.svd header{position:absolute;left:0;top:0;right:0;height:116px;background:var(--c);color:var(--t);padding:18px 40px 0;overflow:hidden}.svd header h1{font-size:32px;line-height:1.25}.svd header p{font-size:19px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svd .nw{position:absolute;left:40px;right:40px;top:130px;height:62px;display:flex;align-items:center;gap:18px;font-size:22px}.svd .nw span{font-weight:500}
+.svd .two{position:absolute;left:40px;right:40px;top:200px;display:flex;gap:16px}.svd .two .bt{flex:1;height:112px;flex-direction:column;gap:5px;font-size:25px}.svd .two small{font-size:17px;font-weight:500}
+.svd h2{position:absolute;left:40px;right:40px;top:330px;font-size:22px}.svd h2 small{font-size:17px;font-weight:500;color:var(--mute);margin-left:14px}
+.svd .bks{position:absolute;left:40px;right:40px;top:372px;height:240px}.svd .bk{display:flex;align-items:center;height:74px;margin-bottom:6px;padding:0 10px 0 20px;background:var(--paper);font-size:20px;gap:18px}.svd .bk div{flex:1;min-width:0;line-height:1.35}.svd .bk span{display:block;font-size:17px;font-weight:500;color:var(--mute)}.svd .bk .bt{--b:var(--ground);min-height:58px;font-size:20px}
+.svd .row{position:absolute;right:40px;bottom:18px}.svd .row .bt{min-height:70px;min-width:200px}.svd .msg{position:absolute;left:40px;right:260px;bottom:18px;height:70px;display:flex;align-items:center;font-size:19px;line-height:1.4;color:#B3261E}.svd .msg.good{color:#17693A}
 /* 設定 */
 .st{display:flex}.st nav{width:224px;height:720px;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;flex:none}
 .st nav h1{font-size:30px;padding:26px 28px 22px}.st nav button{height:82px;padding:0 28px;font-size:22px;position:relative}
@@ -248,19 +255,40 @@ var SC=0;
 on('scan',function(d){SC=1;var m=$('#scan');if(!m){m=el('<div id="scan"><b>'+T('scan')+'</b><span></span><em></em></div>');$('#stage').appendChild(m)}$('span',m).textContent=(d&&d.name)||'';$('em',m).textContent=d&&d.count?T('games',{n:d.count}):''});
 on('list',function(l){reload(l);welStep();if(SC){SC=0;var m=$('#scan');if(m)m.remove();if(!all.some(function(g){return g.hasRom&&!g.original&&!g.guest}))toast(T('scanNone'))}});
 
+/* ---- セーブデータ（電池の記憶）の取り込みと書き出し．中身はアプリの Saves.java ---- */
+var SV=null;
+function when(t){return fDate(t)+' '+fClock(t)}
+function openSave(g){if(!g||!has('saveInfo')||SV)return;var D=null,busy=false,l=layer({html:'<div class="full svd" style="z-index:30;'+colorVars(g)+'"><header><h1></h1><p></p></header><div class="nw"></div><div class="two"></div><h2></h2><div class="bks scroll"></div><div class="msg"></div><div class="row"><button class="bt pri" data-f data-x>'+T('close')+'</button></div></div>',close:function(){unlayer(l)},onclose:function(){SV=null}});
+  function paint(f){var ok=D&&D.ok&&D.size>0;$('header h1',l.el).textContent=T('sv');$('header p',l.el).textContent=g._title;
+    $('.nw',l.el).innerHTML='<b>'+T('svNow')+'</b><span>'+(!D?T('svLook'):!D.ok?T('sv_norom'):!ok?T('svNoBat'):D.time?when(D.time)+'　'+T('svBytes',{n:D.size})+(D.clock?'　'+T('svClock'):''):T('svNone'))+'</span>';
+    $('.two',l.el).innerHTML='<button class="bt" data-f data-first data-in'+(ok&&!busy?'':' disabled')+'>'+T('svIn')+'<small>'+T('svInS')+'</small></button><button class="bt" data-f data-out'+(ok&&D.time&&!busy?'':' disabled')+'>'+T('svOut')+'<small>'+T('svOutS')+'</small></button>';
+    var b=D&&D.backs||[];$('h2',l.el).innerHTML=b.length?T('svBks')+'<small>'+T('svBksS')+'</small>':'';
+    $('.bks',l.el).innerHTML=b.map(function(x){return '<div class="bk"><div>'+when(+x.key)+'<span>'+(x.size>=0?T('svBkOf',{d:when(x.time)}):T('svBkNo'))+(x.cont?(en()?' + ':'　＋「')+T('svBkCont')+(en()?'':'」'):'')+'</span></div><button class="bt" data-f data-bk="'+esc(x.key)+'"'+(busy?' disabled':'')+'>'+T('svBack')+'</button></div>'}).join('');
+    focusOn(f&&$(f,l.el)||$('[data-in]:not(:disabled)',l.el)||$('[data-x]',l.el),l.el)}
+  function say(s,good){var m=$('.msg',l.el);m.textContent=s;m.className='msg'+(good?' good':'')}
+  SV={data:function(d){if(d.id===g.id){D=d;busy=false;paint()}},msg:function(d){var k=d.key;busy=false;
+    if(k==='sv_ask'){paint();confirmBox(T('svQ'),(D&&D.time?T('svT',{f:d.file,d:when(D.time)}):T('svT0',{f:d.file}))+(d.noclock?T('svNoClock'):''),T('svYes'),function(){busy=true;say(T('svLook'),true);paint();call('saveCommit',true)});return}
+    say(T(k,d),k==='sv_done'||k==='sv_back'||k==='sv_out');paint()}};
+  l.el.onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;if(b.hasAttribute('data-x'))return l.close();say('');
+    if(b.hasAttribute('data-in'))call('saveImport',g.id);else if(b.hasAttribute('data-out'))call('saveExport',g.id);
+    else if(b.dataset.bk)confirmBox(T('svBackQ'),T('svBackT',{d:when(+b.dataset.bk)}),T('svBack'),function(){busy=true;paint();call('saveRestore',g.id,b.dataset.bk)})};
+  paint();call('saveInfo',g.id)}
+on('savedata',function(d){if(SV&&d)SV.data(d)});on('savemsg',function(d){if(SV&&d)SV.msg(d)});
+
 /* ---- 設定 ---- */
-var PADK=['a','b','a2','b2','select','start','up','down','left','right','menu','r'],CODE={a:96,b:97,a2:99,b2:100,select:109,start:108,up:19,down:20,left:21,right:22,menu:110,r:103,l:102},
+var PADK=['a','b','a2','b2','select','start','up','down','left','right','r','rew','menu'],CODE={rew:104,a:96,b:97,a2:99,b2:100,select:109,start:108,up:19,down:20,left:21,right:22,menu:110,r:103,l:102},
   CNAME={96:'A',97:'B',99:'X',100:'Y',102:'L1',103:'R1',104:'L2',105:'R2',106:'L3',107:'R3',108:'START',109:'SELECT',110:'MODE',19:'↑',20:'↓',21:'←',22:'→'};
-function codeOf(k){return +(SET['key.'+k]||CODE[k])}
+function codeOf(k){if(k==='rew'&&!SET['key.rew']&&Object.keys(CODE).some(function(i){return i!=='rew'&&+SET['key.'+i]===CODE.rew}))return 0;return +(SET['key.'+k]||CODE[k])}      // 巻き戻しはあとから足したので，L2 を自分でほかに使っている人は，そちらを変えない
 function openSettings(at){var sec=at||'c_pic',C=['c_pic','c_pad','c_snd','c_data','c_about'],l=layer({html:'<div class="full st"><nav></nav><main class="scroll"></main></div>',close:function(){unlayer(l);refresh()},key:key});
   function seg(k,t,o,sub){return '<div class="it" data-f data-seg="'+k+'"><h2>'+T(t)+(sub?'<small>'+T(sub)+'</small>':'')+'</h2><div class="sg">'+o.map(function(x){return '<button data-v="'+x[0]+'"'+(SET[k]===x[0]?' class="on"':'')+'>'+(x[2]||T(x[1]))+'</button>'}).join('')+'</div></div>'}
   function sl(k,t,min){var v=Math.round(+SET[k]/10),h='';for(var i=1;i<=10;i++)h+='<i class="'+(i<=v?'on':'')+'" style="height:'+(18+i*4.6)+'px"></i>';return '<div class="it" data-f data-sl="'+k+'" data-min="'+min+'"><h2>'+T(t)+'</h2><div class="sl">'+h+'</div><div class="v">'+v+'</div></div>'}
   function btn(o,t,b,sub,ok){return '<div class="it"><h2>'+T(t)+(sub?'<small>'+T(sub)+'</small>':'')+'</h2><button class="bt" data-f data-o="'+o+'"'+(ok===false?' disabled':'')+'>'+T(ok===false?'unavailable':b)+'</button></div>'}
   var P={c_pic:function(){return seg('swap','swap',[['0','up'],['1','down']])+seg('aspect','shape',[['square','square'],['tv','tv']])+seg('scale','scale',[['int','int'],['full','full_']])+seg('look','look',[['plain','raw'],['crt','crt']])+seg('lang','langT',[['ja','','日本語'],['en','','English']])},
-   c_pad:function(){return '<p class="tx1">'+T('padT')+'</p><div class="km">'+PADK.map(function(k){return '<button data-f data-learn="'+k+'"><span>'+T('k_'+k)+'</span><i>'+esc(CNAME[codeOf(k)]||'No. '+codeOf(k))+'</i></button>'}).join('')+'</div><button class="bt" data-f data-o="padreset">'+T('padReset')+'</button>'},
+   c_pad:function(){return (has('rewind')?seg('rewind','rewT',[['1','on'],['0','off']],'rewS'):'')+'<p class="tx1"'+(has('rewind')?' style="margin-top:18px"':'')+'>'+T('padT')+'</p><div class="km">'+PADK.map(function(k){return '<button data-f data-learn="'+k+'"><span>'+T('k_'+k)+'</span><i>'+esc(CNAME[codeOf(k)]||(codeOf(k)?'No. '+codeOf(k):T('noKey')))+'</i></button>'}).join('')+'</div><button class="bt" data-f data-o="padreset">'+T('padReset')+'</button>'},
    c_snd:function(){return sl('volume','volume',0)+sl('light','light',1)+seg('vibe','buzz',[['1','on'],['0','off']])},
-   c_data:function(){return btn('roms','romPlace','choose')+btn('rebuild','rebuild','again','rebuildS',has('retryBuild'))+btn('log','log','export','logS',has('exportLog'))+btn('guide','guide','see')},
+   c_data:function(){return btn('roms','romPlace','choose')+(has('saveInfo')?svRow():'')+btn('rebuild','rebuild','again','rebuildS',has('retryBuild'))+btn('log','log','export','logS',has('exportLog'))+btn('guide','guide','see')},
    c_about:function(){return '<div class="ab"><p class="tx1">'+T('ab1')+'</p><p class="tx1">'+T('ab2')+'</p><p class="tx1">'+T('ab3')+'</p><p class="tx1">'+T('ab5')+'</p><p class="tx1">'+T('ab4')+'</p><h2>'+T('used')+'</h2><table><tr><td>Mesen</td><td>'+T('u_mesen')+'</td><td>GPLv3</td></tr><tr><td>libretro API</td><td>'+T('u_lib')+'</td><td>MIT</td></tr></table>'+(SET._version?'<p class="tx1">'+T('version')+' '+esc(SET._version)+'</p>':'')+(has('licenses')?'<button class="bt" data-f data-o="lic">'+T('license')+'</button>':'')+'</div>'}};
+  function svRow(){var g=view[sel];return '<div class="it"><h2>'+T('sv')+'<small>'+(g&&g.hasRom?esc(T('svS',{t:g._title})):T('svNoSel'))+'</small></h2><button class="bt" data-f data-o="sv"'+(g&&g.hasRom?'':' disabled')+'>'+T('svOpen')+'</button></div>'}
   function paint(f){$('nav',l.el).innerHTML='<h1>'+T('settings')+'</h1>'+C.map(function(c){return '<button data-f data-c="'+c+'"'+(c===sec?' class="on"':'')+'>'+T(c)+'</button>'}).join('')+'<button class="bk" data-f data-bk>'+T('back')+'</button>';
     $('main',l.el).innerHTML=P[sec]();$('main',l.el).scrollTop=0;focusOn(f&&$(f,l.el)||$('main [data-f]:not(:disabled)',l.el)||$('nav .on',l.el),l.el)}
   function set(k,v,sel){if(SET[k]===String(v))return;put(k,v);buzz(6);if(view[sel])call('select',view[sel].id);if(k==='lang'){all.forEach(dress);applyText()}paint(sel)}
@@ -276,13 +304,13 @@ function openSettings(at){var sec=at||'c_pic',C=['c_pic','c_pad','c_snd','c_data
   l.el.onclick=function(e){var b=e.target.closest('button'),s=e.target.closest('[data-seg]');
     if(!b)return;if(b.dataset.v)return set(s.dataset.seg,b.dataset.v,'[data-seg="'+s.dataset.seg+'"]');
     if(b.dataset.c){sec=b.dataset.c;return paint(document.body.classList.contains('pad')?'':'nav .on')}if(b.hasAttribute('data-bk'))return l.close();if(b.dataset.learn)return learn(b.dataset.learn);
-    var o=b.dataset.o;if(o==='padreset'){for(var c in CODE)put('key.'+c,CODE[c]);paint('[data-o=padreset]')}else if(o==='roms')romGuide();else if(o==='rebuild'){call('retryBuild');toast(T('building'))}else if(o==='guide'){l.close();welcome()}else if(o==='log'){var r=call('exportLog');toast(typeof r==='string'&&r?r:T('exported'))}else if(o==='lic')licence()};
+    var o=b.dataset.o;if(o==='padreset'){for(var c in CODE)put('key.'+c,CODE[c]);paint('[data-o=padreset]')}else if(o==='roms')romGuide();else if(o==='sv')openSave(view[sel]);else if(o==='rebuild'){call('retryBuild');toast(T('building'))}else if(o==='guide'){l.close();welcome()}else if(o==='log'){var r=call('exportLog');toast(typeof r==='string'&&r?r:T('exported'))}else if(o==='lic')licence()};
   function drag(e){var x=e.target.closest('.sl')||drag.s;if(!x)return;drag.s=x;var r=x.getBoundingClientRect();slide(x.closest('.it'),Math.ceil((e.clientX-r.left)/r.width*10));}
   l.el.addEventListener('pointerdown',function(e){drag.s=null;var x=e.target.closest('.sl');if(x){try{x.setPointerCapture(e.pointerId)}catch(z){}drag(e)}});
   l.el.addEventListener('pointermove',function(e){if(drag.s&&e.buttons)drag(e)});l.el.addEventListener('pointerup',function(){drag.s=null});
   function learn(k){if(!has('bind'))return toast(T('unavailable'));var n=8,t,m=layer({html:'<div class="veil"><div class="ask"><h2>'+T('learn',{k:T('k_'+k)})+'</h2><p></p><div class="row"><button class="bt" data-x>'+T('cancel')+'</button></div></div></div>',key:function(){return true},onclose:function(){clearInterval(t);learn.f=null}});
     var tk=function(){$('p',m.el).textContent=T('learnS',{n:n});if(n--<=0){call('bind',null);unlayer(m)}};tk();t=setInterval(tk,1000);$('[data-x]',m.el).onclick=function(){call('bind',null);unlayer(m)};
-    learn.f=function(d){var old=codeOf(k);for(var i in CODE)if(i!==k&&codeOf(i)===+d.code)put('key.'+i,old);put('key.'+k,d.code);buzz(15);  // ほかで使っていたボタンなら入れかえる
+    learn.f=function(d){var old=codeOf(k);if(!old){var u=Object.keys(CODE).filter(function(i){return i!==k&&codeOf(i)===+d.code})[0];if(u){put('key.'+k,'');unlayer(m);toast(T('keyUsed',{k:T('k_'+u)}));return}}for(var i in CODE)if(i!==k&&codeOf(i)===+d.code)put('key.'+i,old);put('key.'+k,d.code);buzz(15);  // ほかで使っていたボタンなら入れかえる
       unlayer(m);paint('[data-learn="'+k+'"]')};LEARN=function(d){if(learn.f)learn.f(d)};call('bind',k)}
   function licence(){var m=layer({html:'<div class="full lic" style="z-index:30"><pre class="scroll"></pre><button class="bt pri" data-f>'+T('close')+'</button></div>',close:function(){unlayer(m)},key:function(k){if(k==='up'||k==='down'){$('pre',m.el).scrollTop+=k==='down'?160:-160;return true}}});$('pre',m.el).textContent=call('licenses')||'';$('.bt',m.el).onclick=m.close}
   paint()}

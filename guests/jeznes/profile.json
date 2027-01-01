@@ -1,0 +1,154 @@
+{
+ "id": "JEZNES",
+ "name": "JezNES",
+ "platform": "NES",
+ "gameIds": [
+  "13142CA5"
+ ],
+ "dataPoints": [
+  {
+   "id": "t",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0001"
+   }
+  },
+  {
+   "id": "x1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003D"
+   }
+  },
+  {
+   "id": "y1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003E"
+   }
+  },
+  {
+   "id": "f1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0041"
+   }
+  },
+  {
+   "id": "x2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0044"
+   }
+  },
+  {
+   "id": "y2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0045"
+   }
+  },
+  {
+   "id": "f2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0048"
+   }
+  },
+  {
+   "id": "st",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00BD"
+   }
+  },
+  {
+   "id": "lv",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00BE"
+   }
+  },
+  {
+   "id": "balls",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00BF"
+   }
+  },
+  {
+   "id": "pl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00C1"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00C2"
+   }
+  },
+  {
+   "id": "pct",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00C3"
+   }
+  },
+  {
+   "id": "cnt",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x00C4"
+   }
+  },
+  {
+   "id": "score",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x00C6"
+   }
+  },
+  {
+   "id": "ball",
+   "type": "bytes",
+   "size": 100,
+   "addresses": {
+    "default": "0x0049"
+   }
+  },
+  {
+   "id": "line",
+   "type": "bytes",
+   "size": 16,
+   "addresses": {
+    "default": "0x00AD"
+   }
+  },
+  {
+   "id": "field",
+   "type": "bytes",
+   "size": 704,
+   "addresses": {
+    "default": "0x0300"
+   }
+  }
+ ]
+}

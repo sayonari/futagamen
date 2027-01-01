@@ -1,0 +1,124 @@
+{
+ "id": "BMRN",
+ "name": "Battle Marine",
+ "platform": "NES",
+ "gameIds": [
+  "8CC87739"
+ ],
+ "dataPoints": [
+  {
+   "id": "wave",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0001"
+   }
+  },
+  {
+   "id": "over",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0002"
+   }
+  },
+  {
+   "id": "px",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0003"
+   }
+  },
+  {
+   "id": "shot",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0006"
+   }
+  },
+  {
+   "id": "shx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0007"
+   }
+  },
+  {
+   "id": "shy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0008"
+   }
+  },
+  {
+   "id": "kill",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005B"
+   }
+  },
+  {
+   "id": "medal",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005D"
+   }
+  },
+  {
+   "id": "ready",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x006D"
+   }
+  },
+  {
+   "id": "e",
+   "type": "bytes",
+   "size": 32,
+   "addresses": {
+    "default": "0x000A"
+   }
+  },
+  {
+   "id": "ei",
+   "type": "bytes",
+   "size": 32,
+   "addresses": {
+    "default": "0x002A"
+   }
+  },
+  {
+   "id": "sc",
+   "type": "bytes",
+   "size": 3,
+   "addresses": {
+    "default": "0x0066"
+   }
+  },
+  {
+   "id": "hi",
+   "type": "bytes",
+   "size": 3,
+   "addresses": {
+    "default": "0x0086"
+   }
+  }
+ ],
+ "extPoints": [
+  {
+   "id": "sea",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x12200"
+   }
+  }
+ ]
+}

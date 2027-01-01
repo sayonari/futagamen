@@ -27,7 +27,10 @@
   function put() { DS.save("punchout_ds", save); }
   function say(s) { msg = s; msgT = 50; }
   function ok(V) { return V.opp >= 0 && V.opp < 14; }
-  function atTitle(V) { return V.scr === 1 && V.round === 0; }              // NEW / CONTINUE を選ぶ画面と，そこから紹介の画面が出るまでの約 3.5 秒
+  // 負けてゲームオーバーになったあとの題名は，ラウンドが 1 のまま残り，相手の番号が 14 以上になる．NEW を押すと番号が 0 に，紹介の画面が出るとき両者の体力が 0 になる
+  var again = false;
+  function watchTitle(V) { if (V.scr !== 1 || V.round === 0 || !V.ohp && !V.mhp) again = false; else if (V.opp > 13) again = true; }
+  function atTitle(V) { return V.scr === 1 && (V.round === 0 || again); }              // NEW / CONTINUE を選ぶ画面と，そこから紹介の画面が出るまでの約 3.5 秒
   function inFight(V) { return V.scr === 255 && ok(V) && V.round >= 1 && V.round <= 4; }      // 4＝3ラウンドのあとの判定（$00 が FA＝勝ち，F9＝負け）
   function sec(V) { return V.mn * 60 + V.s10 * 10 + V.s1; }
   function clock(t) { return Math.floor(t / 60) + ":" + DS.pad(t % 60, 2, "0"); }
@@ -41,9 +44,11 @@
   }
 
   function update(V, first) {
+    watchTitle(V);
     // 予約した相手：題名の画面から紹介の画面が出るまでの間，相手の番号を書いておく
-    if (want >= 0) { if (atTitle(V)) { if (V.opp !== want) DS.write(0x0001, want); } else if (V.round >= 1) { if (V.opp === want) say("この相手と 試合だ！"); want = -1; } }
+    if (want >= 0) { if (atTitle(V)) { if (V.opp !== want && !(again && V.opp > 13)) DS.write(0x0001, want); } else if (V.round >= 1) { if (V.opp === want) say("この相手と 試合だ！"); want = -1; } }
     if (!inFight(V)) {
+      if (V.scr === 1 && !(f && f.done)) lastDmg = 0;      // 前の相手に当てたパンチの強さを，次の相手の「あと何発」に使わない
       if (atTitle(V)) { f = null; result = null; }
       else if (f && f.done && V.scr === 1 && ++f.wait > 60) { f = null; result = null; }      // 結果の判子は 6 秒ほど見せてから，次の対戦の紹介へ
       return;
@@ -91,7 +96,7 @@
   function toast() { if (msgT > 0) { msgT--; DK.card(40, 186, 240, 22, { c: GOLD, c2: "#e0900c", line: INK, lw: 1.4, r: 3, key: "t" }); DK.fitx(msg, 160, 190, 12, INK, "center", 226, true); } }
 
   function drawFight(g, V) {
-    var on = f && (inFight(V) || result), id = on ? f.opp : ok(V) ? V.opp : 0, o = O[id], vs = V.scr === 1 && V.round >= 1 && !result;
+    var on = f && (inFight(V) || result), id = on ? f.opp : ok(V) ? V.opp : 0, o = O[id], vs = V.scr === 1 && V.round >= 1 && !result && !atTitle(V);
     if (!on && !vs) { drawPoster(g, V); return; }
     if (vs) { o = O[ok(V) ? V.opp : 0]; id = ok(V) ? V.opp : 0; }
     poster(GREEN, o.c, "f" + id); var hm = vs ? FULL : V.mhp, ho = vs ? FULL : V.ohp, sx = shakeO > 0 ? Math.sin(shakeO * 2.4) * shakeO * 0.6 : 0, sm = shakeM > 0 ? Math.sin(shakeM * 2.4) * shakeM * 0.6 : 0; if (shakeO > 0) shakeO--; if (shakeM > 0) shakeM--;
@@ -172,7 +177,7 @@
       if (id.indexOf("tab:") === 0) { tab = +id.slice(4); pick = -1; confirm = 0; }
       else if (id.indexOf("op:") === 0) pick = +id.slice(3);
       else if (id === "back") pick = -1; else if (id === "hint") { hint++; hintT = 0; }
-      else if (id === "go") { if (want === pick) { want = -1; if (atTitle(V)) DS.write(0x0001, 0); say("予約を とりけした"); } else if (!atTitle(V)) say("題名の画面（NEW と CONTINUE）で さわってね"); else { want = pick; tab = 0; pick = -1; DS.write(0x0001, want); DS.buzz(20); say("予約した！ NEW を えらんで START"); } }
+      else if (id === "go") { if (want === pick) { want = -1; if (atTitle(V)) DS.write(0x0001, 0); say("予約を とりけした"); } else if (!atTitle(V)) say("題名の画面（NEW と CONTINUE）で さわってね"); else { want = pick; tab = 0; pick = -1; if (!(again && V.opp > 13)) DS.write(0x0001, want); DS.buzz(20); say("予約した！ NEW を えらんで START"); } }
       else if (id === "clear") { if (confirm > 0) { save = { ko: {}, w: {}, l: {}, log: [] }; put(); confirm = 0; say("戦績を 消した"); } else confirm = 60; }
     }
   });

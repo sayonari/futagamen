@@ -26,7 +26,7 @@ window.KL = (function () {
     var C = L.course; if (busy || !C) return; busy = true; DS.read(0x7F0000, 0x4000, function (m) { busy = false; if (!m || C !== L.course || !key) return; var n = 0, i; for (i = 0; i < 0x4000; i++) if (m[i] !== C.m[i]) { C.m[i] = m[i]; tile(C, m[i], i & 127, i >> 7); n++; } if (n) C.p.done(); });
   }
   L.tick = function (V) {
-    age++; if (!L.racing(V)) { steady = 0; key = ""; return; } if (steady < 3) { steady++; return; }
+    age++; if (!L.racing(V)) { steady = 0; key = ""; return; } if (key && key.split(":")[0] !== String(V.trk)) { steady = 0; key = ""; } /* レース中に，別のコースの保存へ飛んだとき */ if (steady < 3) { steady++; return; }
     if (!key) { key = V.trk + ":" + age; full = V.sub === 6; load(V); } else if (!full && V.sub === 6 && !busy) { full = true; load(V); } else if (age % 10 === 0) refresh();
   };
   return L;

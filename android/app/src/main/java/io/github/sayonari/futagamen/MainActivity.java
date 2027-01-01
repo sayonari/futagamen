@@ -30,15 +30,15 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
     private int mode = MENU; private volatile Library.Game cur;
     private static final ExecutorService io = Executors.newSingleThreadExecutor();      // コアはアプリに1つなので，この係も1つ（画面が作り直されても同じ係を使う）．ROM の読み込み・保存・コアの出し入れは全部この係が順番に行う
     private Builder builder;
-    private static volatile int session; private boolean busy, dead; private volatile String listCache = "[]";
+    private static volatile int session; private volatile boolean busy; private boolean dead; private volatile String listCache = "[]";
     private FrameLayout root; private Presentation pres; private DisplayManager dm;
-    private GameView game; private Web topWeb, menuWeb, panel; private FrameLayout gameHost, panelHost;
+    private GameView game; private Web topWeb, menuWeb, panel; private android.widget.TextView rewLabel; private FrameLayout gameHost, panelHost;
     private boolean resumed; private int sentFrame = -1; private boolean first; private long playStart; private int[] ranges;
     private int keyMask, axisMask, touchMask; private String selected = "";
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        lib = new Library(this); refreshList();
+        lib = new Library(this); saves = new Saves(lib); refreshList();
         builder = new Builder(getApplicationContext(), lib, io, new Builder.Listener() {
             @Override public void progress(String id, int percent, int done, int total) { toMenu("build", "{\"id\":\"" + id + "\",\"done\":" + done + ",\"total\":" + Math.max(1, total) + ",\"percent\":" + percent + "}"); }
             @Override public void finished(String id, boolean ok, int done, int total) { refreshList(); toMenu("list", "{}"); toMenu("build", "{\"id\":\"" + id + "\",\"end\":true,\"ok\":" + ok + ",\"done\":" + done + ",\"total\":" + total + "}"); }
@@ -90,6 +90,8 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
         Context gc = gameHost == here ? this : ctx2, pc = panelHost == here ? this : ctx2;
         game = new GameView(gc); gameHost.addView(game, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
         topWeb = new Web(gc, lib); topWeb.addJavascriptInterface(new App(), "app"); gameHost.addView(topWeb, match());
+        float px = Math.max(1, (gc.getResources().getDisplayMetrics().heightPixels) / 720f); rewLabel = new android.widget.TextView(gc); rewLabel.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 30 * px); rewLabel.setTypeface(Typeface.DEFAULT_BOLD); rewLabel.setTextColor(0xFF14212B); rewLabel.setBackgroundColor(0xFFFFC928);
+        rewLabel.setPadding((int) (22 * px), (int) (8 * px), (int) (22 * px), (int) (8 * px)); rewLabel.setVisibility(View.GONE); gameHost.addView(rewLabel, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.LEFT));
         newPanel(pc);
         menuWeb = new Web(pc, lib); menuWeb.addJavascriptInterface(new App(), "app"); panelHost.addView(menuWeb, match());
         for (Web w : new Web[]{topWeb, menuWeb, panel}) w.gone = this::later;
@@ -171,7 +173,7 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
     }
     private void begin(Library.Game g) {
         builder.enable(false); cur = g; mode = PLAY; clearInput(); lib.sp.edit().putLong("last." + g.id, System.currentTimeMillis()).apply(); lastSave = SystemClock.elapsedRealtime(); playStart = 0; clock(resumed);
-        openPanel(); show(); game.requestLayout(); volume(); if (resumed) Core.setPaused(false); ui.removeCallbacks(shot); ui.postDelayed(shot, 12000);
+        openPanel(); show(); game.requestLayout(); volume(); Core.setRewindOn(!set("rewind", "1").equals("0")); if (resumed) Core.setPaused(false); ui.removeCallbacks(shot); ui.postDelayed(shot, 12000);
     }
     private boolean ja() { String l = set("lang", "auto"); return l.equals("auto") ? Locale.getDefault().getLanguage().equals("ja") : l.equals("ja"); }
     private void toast(String k) {
@@ -190,6 +192,7 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
     }
     private final Runnable shot = new Runnable() { public void run() { Library.Game g = cur; if (g != null) { int[] px = Core.frame(); if (Library.blank(px)) { ui.postDelayed(this, 5000); return; } io.execute(() -> { File f = new File(lib.stateDir(g), "shot.png"); if (!f.exists() || Library.blank(f)) { lib.putShot(f, px); ui.post(MainActivity.this::refreshList); } }); } } };
     private void openPanel() {
+        stale = false;
         int[] r = new int[cur.points.size() * 2]; for (int i = 0; i < cur.points.size(); i++) { r[i * 2] = cur.points.get(i).addr; r[i * 2 + 1] = cur.points.get(i).size; }
         if (!cur.sys.equals("nes") && !lib.ready(cur)) { ranges = r; first = true; sentFrame = -1; newPanel(panel.getContext()); panel.go("ui/sys.html?id=" + cur.id); return; }      // 専用の下画面が無い，ファミコン以外のゲーム：共通の情報の画面（自動地図は使えない）
         if (!lib.ready(cur)) { String mf = new File(lib.stateDir(cur), "automap.bin").getPath(); io.execute(() -> Core.automapOn(mf)); }      // 専用の下画面が無いゲームは，歩いた所を地図にする
@@ -214,9 +217,17 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
     /** 電池保存と自動地図を書く（裏の係から呼ぶ） */
     private static boolean saveAll() { boolean m = Core.automapSave(); return Core.saveBatteries() && m; }
     private void stop() {
-        Core.setPaused(true); autosave(); ui.removeCallbacks(shot); clearInput(); cur = null; session++; io.execute(Core::unload); newPanel(panel.getContext());
+        Core.setPaused(true); clearInput(); autosave(); ui.removeCallbacks(shot); cur = null; session++; io.execute(Core::unload); newPanel(panel.getContext());
     }
-    private void clearInput() { keyMask = axisMask = touchMask = 0; Core.setPad(0, 0); Core.setFast(false); Core.flushInput(); }
+    private void clearInput() { keyMask = axisMask = touchMask = 0; Core.setPad(0, 0); Core.setFast(false); Core.setRewind(false); if (stale) first = true; Core.flushInput(); }
+    /** 巻き戻し．押している間だけ．遊んでいるときと「ひとやすみ」の画面で使える（「ひとやすみ」では，離すとその場面で止まったまま） */
+    private void rewind(boolean on) { if (on && (cur == null || mode == MENU || !resumed)) return; if (on && Core.rewindInfo()[0] > 0) stale = true; Core.setRewind(on); if (!on && stale) first = true; showRewind(); }
+    private int rewShown = -1; private volatile boolean stale;      // stale＝下画面がまだ巻き戻す前の値を見ている．この間の書き込みは，戻した場面に古い値を混ぜてしまうので捨てる
+    private void showRewind() {
+        int b = Core.rewinding(), k = b < 0 ? -1 : b / 6; if (k == rewShown) return; rewShown = k; rewLabel.setVisibility(k < 0 ? View.GONE : View.VISIBLE); int[] i = Core.rewindInfo();
+        if (k >= 0) rewLabel.setText(i[0] == 0 ? (ja() ? "◀◀ ここまで" : "◀◀ The oldest point") : String.format(Locale.ROOT, ja() ? "◀◀ %.1f 秒" : "◀◀ %.1f s", k / 10.0));
+        if (mode == PAUSE) toMenu("rewind", "{\"back\":" + b + ",\"left\":" + i[0] + "}");
+    }
 
     private void refreshList() { listCache = lib.listJson(); }
     private void pauseMenu(boolean open) {
@@ -244,6 +255,7 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
     private final Runnable tick = new Runnable() { public void run() {
         ui.postDelayed(this, 8);
         if (cur == null || mode == MENU) return;
+        if (rewShown >= 0 || Core.rewinding() >= 0) { showRewind(); if (Core.rewinding() >= 0) { first = true; return; } }      // 戻している間は下画面へ値を渡さず，離したところで「保存状態を読んだ」ときと同じように渡す
         if (SystemClock.elapsedRealtime() - lastSave > 30000) { lastSave = SystemClock.elapsedRealtime(); io.execute(MainActivity::saveAll); }
         if (!panel.ready) return;
         int f = Core.frames(); if (!first && f - sentFrame < cur.interval) return;
@@ -254,15 +266,15 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
             else { long v = 0; boolean be = p.type.endsWith("_be"); for (int i = 0; i < p.size; i++) v |= (long) (b[o + (be ? p.size - 1 - i : i)] & 255) << 8 * i; s.append(v); }
             o += p.size;
         }
-        panel.js("window.updateData&&updateData('" + Base64.encodeToString(s.append("}}").toString().getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP) + "'," + first + ")"); first = false;
+        String up = "window.updateData&&updateData('" + Base64.encodeToString(s.append("}}").toString().getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP) + "'," + first + ")"; first = false; if (stale) panel.evaluateJavascript(up, v -> { if (Core.rewinding() < 0) stale = false; }); else panel.js(up);      // 新しい値を下画面が受け取ってから，書き込みを受けつける
     } };
 
     /** 下画面のプログラムが使う口（window.emulink） */
     private final class Link {
         final int ses; Link(int ses) { this.ses = ses; }      // このページを開いたときのゲームの番号．替わった後に届いたものは捨てられる
-        @JavascriptInterface public void write(int addr, int size, int val) { if (size < 1 || size > 4) return; int[] l = new int[size * 2]; for (int i = 0; i < size; i++) { l[i * 2] = addr + i; l[i * 2 + 1] = val >> 8 * i & 255; } Core.poke(ses, l); }
-        @JavascriptInterface public void writes(String json) { if (json == null || json.length() > 1 << 20) return; try { JSONArray a = new JSONArray(json); int[] l = new int[a.length() * 2]; for (int i = 0; i < a.length(); i++) { JSONArray w = a.getJSONArray(i); l[i * 2] = w.getInt(0); l[i * 2 + 1] = w.getInt(1); } Core.poke(ses, l); } catch (JSONException e) { Log.w("futagamen", "writes " + e); } }
-        @JavascriptInterface public void press(int mask, int frames) { Core.press(ses, mask, Math.max(1, Math.min(600, frames))); }
+        @JavascriptInterface public void write(int addr, int size, int val) { if (size < 1 || size > 4 || stale) return; int[] l = new int[size * 2]; for (int i = 0; i < size; i++) { l[i * 2] = addr + i; l[i * 2 + 1] = val >> 8 * i & 255; } Core.poke(ses, l); }
+        @JavascriptInterface public void writes(String json) { if (json == null || json.length() > 1 << 20 || stale) return; try { JSONArray a = new JSONArray(json); int[] l = new int[a.length() * 2]; for (int i = 0; i < a.length(); i++) { JSONArray w = a.getJSONArray(i); l[i * 2] = w.getInt(0); l[i * 2 + 1] = w.getInt(1); } Core.poke(ses, l); } catch (JSONException e) { Log.w("futagamen", "writes " + e); } }
+        @JavascriptInterface public void press(int mask, int frames) { if (!stale) Core.press(ses, mask, Math.max(1, Math.min(600, frames))); }
         @JavascriptInterface public void pad(int mask) { ui.post(() -> { if (ses != session) return; touchMask = mask; Core.setPad(0, keyMask | axisMask | touchMask); }); }      // 画面上のボタン（押している間）
         @JavascriptInterface public String peek(int addr, int len) { if (ses != session) return ""; return Base64.encodeToString(Core.peek(new int[]{addr, Math.max(1, Math.min(0x10000, len))}), Base64.NO_WRAP); }
         @JavascriptInterface public String automap(int full) { if (ses != session) return ""; byte[] b = Core.automap(full != 0); return b == null ? "" : Base64.encodeToString(b, Base64.NO_WRAP); }      // 自動地図の，前回から変わった所（lib/automap/README.md）
@@ -298,6 +310,14 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
         }); }
         @JavascriptInterface public void reset() { ui.post(() -> { io.execute(() -> { Core.flushInput(); Core.reset(); }); first = true; pauseMenu(false); }); }
         @JavascriptInterface public void fast(boolean f) { ui.post(() -> { pauseMenu(false); Core.setFast(f); }); }
+        @JavascriptInterface public void rewind(boolean on) { ui.post(() -> MainActivity.this.rewind(on)); }      // 押している間 true
+        @JavascriptInterface public int rewindLeft() { return MainActivity.this.set("rewind", "1").equals("0") ? -1 : Core.rewindInfo()[0]; }      // 戻れるコマ数．設定で切っていれば -1
+        // セーブデータ（電池の記憶）．答えは onApp("savedata", …) と onApp("savemsg", …) で届く
+        @JavascriptInterface public void saveInfo(String id) { io.execute(() -> tellSave(id, null)); }
+        @JavascriptInterface public void saveImport(String id) { ui.post(() -> { saveId = id; try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, DOWNLOADS), 2); } catch (android.content.ActivityNotFoundException e) { saveMsg("sv_nopick", null); } }); }
+        @JavascriptInterface public void saveCommit(boolean yes) { io.execute(() -> { SaveForm f = pendForm; Library.Game g = pendGame; pendForm = null; pendGame = null; if (!yes || f == null || g == null || away()) return; String e = saves.take(g, pendBox, f); ui.post(MainActivity.this::refreshList); saveMsg(e == null ? "sv_done" : e, null); tellSave(g.id, pendBox); }); }
+        @JavascriptInterface public void saveExport(String id) { ui.post(() -> { saveId = id; Library.Game g = lib.games.get(id); if (g != null) try { startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE, Saves.fileName(g)).putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, DOWNLOADS), 3); } catch (android.content.ActivityNotFoundException e) { saveMsg("sv_nopick", null); } }); }
+        @JavascriptInterface public void saveRestore(String id, String key) { io.execute(() -> { Library.Game g = lib.games.get(id); if (g == null || away()) return; String e = saves.restore(g, key); ui.post(MainActivity.this::refreshList); saveMsg(e == null ? "sv_back" : e, null); tellSave(id, null); }); }
         @JavascriptInterface public void quit() { ui.post(MainActivity.this::quit); }
         @JavascriptInterface public void closeMenu() { ui.post(() -> pauseMenu(false)); }
         @JavascriptInterface public void buzz(int ms) { vibrate(ms); }
@@ -305,7 +325,36 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
         @JavascriptInterface public String licenses() { byte[] b = lib.asset("licenses.txt"), c = lib.asset("guests.txt"); return (b == null ? "" : new String(b, StandardCharsets.UTF_8)) + (c == null ? "" : new String(c, StandardCharsets.UTF_8)); }
         @JavascriptInterface public void bind(String btn) { ui.post(() -> binding = btn); }     // 次に押したボタンを btn に割り当てる
     }
+    // ---- セーブデータの取り込みと書き出し（棚にいるときだけ） ----
+    private static final Uri DOWNLOADS = android.provider.DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Download");      // 選ぶ画面を「ダウンロード」から始める（ほかの場所へも移れる）
+    private Saves saves; private String saveId = ""; private Saves.Box pendBox; private Library.Game pendGame; private SaveForm pendForm;      // pend＝選んだファイル．確かめの画面で「取り込む」を押すまで，何も変えない．裏の係だけが触る
+    /** 遊んでいる（または始めるところ）．このときはコアにも保存にも触らない */
+    private boolean away() { return cur != null || busy; }
+    private void saveMsg(String key, JSONObject o) { try { JSONObject j = o == null ? new JSONObject() : o; j.put("key", key); Log.i("futagamen", "SAVE " + key); ui.post(() -> { refreshList(); toMenu("savemsg", j.toString()); }); } catch (JSONException ignored) {} }
+    private void tellSave(String id, Saves.Box b) { Library.Game g = lib.games.get(id); if (g == null || away()) return; try { JSONObject o = saves.info(g, b != null ? b : saves.ask(g)); ui.post(() -> toMenu("savedata", o.toString())); } catch (JSONException ignored) {} }
+    /** 選ばれたファイルを調べる（裏の係から）．合っていれば，取り込んでよいかを画面でたずねる */
+    private void checkSave(String id, Uri u) {
+        Library.Game g = lib.games.get(id); if (g == null || away()) return; String name = "";
+        try {
+            if ("content".equals(u.getScheme())) try (android.database.Cursor c = getContentResolver().query(u, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) { if (c != null && c.moveToFirst() && c.getString(0) != null) name = c.getString(0); } else name = new File(u.getPath()).getName();
+            JSONObject o = new JSONObject().put("file", name); byte[] f; String l = name.toLowerCase(Locale.ROOT);
+            if (!l.endsWith(".sav") && !l.endsWith(".srm")) { saveMsg("sv_kind", o); return; }
+            try (java.io.InputStream in = getContentResolver().openInputStream(u)) { f = Library.readAll(in, Saves.MAX); }
+            Saves.Box b = saves.ask(g); if (b == null) { saveMsg("sv_norom", o); return; } if (b.name == null) { saveMsg("sv_none", o); return; }
+            SaveForm s = SaveForm.read(f, b.size, b.clock, System.currentTimeMillis() / 1000); o.put("want", b.size).put("got", f.length);
+            if (s == null) { saveMsg("sv_size", o); return; }
+            if (Library.blank(f)) { saveMsg("sv_blank", o); return; }
+            pendGame = g; pendBox = b; pendForm = s; saveMsg("sv_ask", o.put("noclock", b.clock && s.rtc == null));
+        } catch (Exception e) { Log.w("futagamen", "save " + e); saveMsg("sv_read", null); }
+    }
+    private void writeSave(String id, Uri u) {
+        Library.Game g = lib.games.get(id); if (g == null || away()) return; Saves.Box b = saves.ask(g); byte[] d = b == null || b.name == null ? null : saves.give(g, b);
+        if (d == null) { saveMsg("sv_empty", null); return; }
+        try (java.io.OutputStream o = getContentResolver().openOutputStream(u, "wt")) { o.write(d); o.flush(); } catch (Exception e) { Log.w("futagamen", "export " + e); saveMsg("sv_write", null); return; }
+        Log.i("futagamen", "exported " + d.length); saveMsg("sv_out", null);
+    }
     private void applySetting(String k) {
+        if (k.equals("rewind")) Core.setRewindOn(!set("rewind", "1").equals("0"));
         if (k.equals("swap") || k.equals("dual")) later(); else if (k.equals("aspect") || k.equals("scale")) game.requestLayout(); else if (k.equals("look")) Core.setLook(look()); else if (k.equals("volume")) volume(); else if (k.equals("light")) light();
     }
     private void volume() { int v = 100; try { v = Integer.parseInt(set("volume", "100")); } catch (NumberFormatException ignored) {} Core.setVolume(Math.max(0, Math.min(100, v))); }
@@ -313,6 +362,7 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
     private void light() { int v = 100; try { v = Integer.parseInt(set("light", "100")); } catch (NumberFormatException ignored) {} if (panelHost != null) panelHost.setForeground(v >= 100 ? null : new android.graphics.drawable.ColorDrawable(Color.argb((100 - Math.max(10, v)) * 230 / 100, 0, 0, 0))); }
     private void toMenu(String ev, String json) { if (menuWeb != null) menuWeb.js("window.onApp&&onApp('" + ev + "'," + JSONObject.quote(json) + ")"); }
     @Override protected void onActivityResult(int rq, int rs, Intent d) {
+        if ((rq == 2 || rq == 3) && rs == RESULT_OK && d != null && d.getData() != null) { String id = saveId; Uri u = d.getData(); io.execute(() -> { if (rq == 2) checkSave(id, u); else writeSave(id, u); }); return; }
         if (rq != 1 || rs != RESULT_OK || d == null || d.getData() == null) return; Uri u = d.getData();
         getContentResolver().takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION);
         new Thread(() -> { lib.scan(u, (n, name) -> ui.post(() -> toMenu("scan", "{\"count\":" + n + ",\"name\":" + JSONObject.quote(name) + "}"))); ui.post(() -> { lib.reload(); refreshList(); toMenu("list", "{}"); builder.retry(); if (mode == MENU) builder.enable(resumed); }); }).start();
@@ -322,10 +372,10 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
     private android.hardware.input.InputManager im;
     /** 無線のパッドが切れたとき，押したままにならないように */
     private final android.hardware.input.InputManager.InputDeviceListener pads = new android.hardware.input.InputManager.InputDeviceListener() {
-        @Override public void onInputDeviceAdded(int id) {} @Override public void onInputDeviceChanged(int id) {} @Override public void onInputDeviceRemoved(int id) { keyMask = axisMask = 0; Core.setPad(0, touchMask); Core.setFast(false); } };
+        @Override public void onInputDeviceAdded(int id) {} @Override public void onInputDeviceChanged(int id) {} @Override public void onInputDeviceRemoved(int id) { keyMask = axisMask = 0; Core.setPad(0, touchMask); Core.setFast(false); rewind(false); } };
     private String binding;
     private static final Object[][] DEF = {{"a", KeyEvent.KEYCODE_BUTTON_A}, {"b", KeyEvent.KEYCODE_BUTTON_B}, {"b2", KeyEvent.KEYCODE_BUTTON_Y}, {"a2", KeyEvent.KEYCODE_BUTTON_X}, {"start", KeyEvent.KEYCODE_BUTTON_START}, {"select", KeyEvent.KEYCODE_BUTTON_SELECT},
-        {"up", KeyEvent.KEYCODE_DPAD_UP}, {"down", KeyEvent.KEYCODE_DPAD_DOWN}, {"left", KeyEvent.KEYCODE_DPAD_LEFT}, {"right", KeyEvent.KEYCODE_DPAD_RIGHT}, {"l", KeyEvent.KEYCODE_BUTTON_L1}, {"r", KeyEvent.KEYCODE_BUTTON_R1}, {"menu", KeyEvent.KEYCODE_BUTTON_MODE},
+        {"up", KeyEvent.KEYCODE_DPAD_UP}, {"down", KeyEvent.KEYCODE_DPAD_DOWN}, {"left", KeyEvent.KEYCODE_DPAD_LEFT}, {"right", KeyEvent.KEYCODE_DPAD_RIGHT}, {"l", KeyEvent.KEYCODE_BUTTON_L1}, {"r", KeyEvent.KEYCODE_BUTTON_R1}, {"rew", KeyEvent.KEYCODE_BUTTON_L2}, {"menu", KeyEvent.KEYCODE_BUTTON_MODE},
         {"a", KeyEvent.KEYCODE_X}, {"b", KeyEvent.KEYCODE_Z}, {"start", KeyEvent.KEYCODE_ENTER}, {"select", KeyEvent.KEYCODE_SHIFT_RIGHT}, {"menu", KeyEvent.KEYCODE_ESCAPE}};
     private String nameOf(int code) {
         for (Object[] d : DEF) { String s = lib.sp.getString("set.key." + d[0], null); if (s != null && s.equals("" + code)) return (String) d[0]; }
@@ -344,11 +394,13 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
             if (dn && e.getRepeatCount() == 0) back(); return true; }
         String n = nameOf(c); if (n == null) return false;
         if (n.equals("menu")) { if (dn && e.getRepeatCount() == 0) back(); return true; }
+        if (n.equals("rew") || n.equals("l") && c == KeyEvent.KEYCODE_BUTTON_L1 && mode == PLAY && !sfc()) {      // 早送りの R1 と対．L1 は，自分でほかの操作に割り当てた人の分はそちらが勝つ
+            if (!dn || e.getRepeatCount() == 0) rewind(dn); return true; }
         if (mode == PLAY) {
             if (n.equals("r") && !sfc()) { Core.setFast(dn); return true; }
             int b = bitNow(n); keyMask = dn ? keyMask | b : keyMask & ~b; Core.setPad(0, keyMask | axisMask | touchMask); return true;
         }
-        if (dn) toMenu("key", "\"" + (n.equals("a2") ? "x" : n.equals("b2") ? "y" : n) + "\""); return true;
+        if (dn) toMenu("key", "\"" + (n.equals("a2") ? "x" : n.equals("b2") ? "y" : n) + "\""); else if (mode == PAUSE) toMenu("keyup", "\"" + n + "\""); return true;
     }
     @Override public boolean dispatchGenericMotionEvent(MotionEvent e) { return stick(e) || super.dispatchGenericMotionEvent(e); }
     boolean stick(MotionEvent e) {
@@ -364,8 +416,13 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
         switch (a[0]) {
             case "pad": Core.press(session, Integer.parseInt(a[1]), Integer.parseInt(a[2])); break;
             case "roms": io.execute(() -> { lib.scanDir(getExternalFilesDir("roms")); ui.post(() -> { lib.reload(); refreshList(); toMenu("list", "{}"); builder.enable(mode == MENU && resumed); }); }); break;
+            case "tap": Core.tapSound(a[1].equals("1") ? null : new File(getExternalFilesDir(null), "tap.pcm").getPath()); break;
+            case "rew": rewind(a[1].equals("1")); break;      // 押す・離す
+            case "savein": { String id = a[1]; File f = new File(getExternalFilesDir("saves"), a[2]); io.execute(() -> checkSave(id, Uri.fromFile(f))); break; }      // ファイルの選択画面を通らずに，取り込みと書き出しを試す
+            case "saveyes": new App().saveCommit(true); break; case "saveout": { String id = a[1]; File f = new File(getExternalFilesDir("saves"), a[2]); io.execute(() -> writeSave(id, Uri.fromFile(f))); break; }
+            case "saveback": { String id = a[1]; int k = Integer.parseInt(a[2]); io.execute(() -> { try { Library.Game g = lib.games.get(id); JSONArray l = saves.info(g, new Saves.Box()).getJSONArray("backs"); Log.i("futagamen", "BACKS " + l); if (k >= 0) { String e = saves.restore(g, l.getJSONObject(k).getString("key")); Log.i("futagamen", "RESTORED " + e); ui.post(this::refreshList); } } catch (JSONException e) { Log.w("futagamen", "saveback " + e); } }); break; }
             case "menu": back(); break; case "quit": if (cur != null) quit(); break; case "js": panel.js(c.substring(3)); break;
-            case "state": Log.i("futagamen", "STATE mode=" + mode + " id=" + (cur == null ? "-" : cur.id) + " frames=" + Core.frames() + " drawn=" + Core.drawn() + " busyUs=" + Core.busyUs() + " mapUs=" + Core.automapUs() + " t=" + SystemClock.elapsedRealtime() + " underruns=" + Core.underruns() + " sound=" + java.util.Arrays.toString(Core.sound()).replace(" ", "") + " displays=" + dm.getDisplays().length + " panel=" + panel.getWidth() + "x" + panel.getHeight() + " game=" + game.getWidth() + "x" + game.getHeight()); break;
+            case "state": Log.i("futagamen", "STATE mode=" + mode + " id=" + (cur == null ? "-" : cur.id) + " frames=" + Core.frames() + " drawn=" + Core.drawn() + " busyUs=" + Core.busyUs() + " mapUs=" + Core.automapUs() + " t=" + SystemClock.elapsedRealtime() + " underruns=" + Core.underruns() + " sound=" + java.util.Arrays.toString(Core.sound()).replace(" ", "") + " rewind=" + java.util.Arrays.toString(Core.rewindInfo()).replace(" ", "") + " displays=" + dm.getDisplays().length + " panel=" + panel.getWidth() + "x" + panel.getHeight() + " game=" + game.getWidth() + "x" + game.getHeight()); break;
         }
     }
 }

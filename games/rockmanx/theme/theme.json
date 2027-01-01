@@ -1,0 +1,2 @@
+{ "id": "RockmanXDS", "type": "theme", "targetProfileId": "ROCKMANX", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "ロックマンX 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "ステージの全体図・武器の持ち替え・ボスの弱点・パーツの場所を2画面目に表示する", "minAppVersion": 1 } }

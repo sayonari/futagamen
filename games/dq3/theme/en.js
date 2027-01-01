@@ -1,5 +1,7 @@
 // Uncertain names use descriptive English; shared labels retain a neutral form.
 window.DS_EN = {
+  "下の世界": "Lower world",
+  "町の位置だけの略図": "Sketch: towns only",
   "（めやす）": "(estimate)",
   "しに": "Dead",
   "E＝そうび": "E: worn",

@@ -61,6 +61,7 @@ window.LV = (function () {
     if (!C.tall) return; var y, x, last = C.rows - 1; for (y = C.rows - 1; y > 0; y--) { var used = {}, n = 0; for (x = 0; x < C.cols; x++) { var e = cell(C, x, y) & 0x3FFF; if (!used[e]) { used[e] = 1; n++; } } if (n > 1) { last = y; break; } } C.rows = last + 1; C.h = C.rows * 32;
   }
   L.playing = function (V) { return V.tb > 0 && V.c0 >= 0x1D && V.c0 <= 0xA0 && V.k0 !== 0x304 && V.k0 !== 0x310; };
+  L.boss = function (V) { return V.c0 >= 0x1D && V.c0 <= 0x24 && V.k0 !== 0x304 && V.k0 !== 0x310; };      // 雪玉合戦と最後の2戦は，並びを使わない部屋（tb が 0）
   L.onmap = function (V) { return V.k0 === 0x304 && V.tb === 0; };
   // 世界の地図で乗っているコースの番号（店や洞くつの上なら -1）
   L.under = function (V) { var q = L.nodes && L.onmap(V) && V.world > 0 && V.world < 9 && L.nodes[V.world]; return q && L.isMain(q[V.node & 0xFF]) ? q[V.node & 0xFF] : -1; };

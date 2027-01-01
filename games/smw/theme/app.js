@@ -23,7 +23,7 @@
   function drop(V) { if (!inLevel(V)) { say("コースの中で さわると 落ちてくる"); return; } if (!V.box) { say("わくが からっぽ．棚から えらぼう"); return; } DS.press("select", 4); say(NAME[V.box] + "が 落ちてくる！"); DK.kick("drop"); }
 
   function update(V, first) {
-    LV.tick(V, tab < 2);
+    LV.tick(V, tab < 2, first);
     if (first || !last) { last = { box: V.box, lives: V.lives, mode: V.mode }; mine = -1; return; }
     if (V.box !== last.box) {
       if (V.box === mine) mine = -1;
@@ -31,7 +31,7 @@
         var e = save.shelf.indexOf(0); if (e >= 0) { save.shelf[e] = last.box; save.catches++; persist(); fly = { i: e, up: false, a: 0, b: last.box, k: 0 }; say("こぼれた " + NAME[last.box] + "を 棚で キャッチ！", 80); }
       }
     }
-    if (V.lives < last.lives && last.lives < 100 && last.mode === 0x14) { save.deaths++; persist(); }
+    if ((last.lives - V.lives & 255) === 1 && last.mode === 0x14) { save.deaths++; persist(); }
     if (inLevel(V)) {
       var g = V.goalt > 0, k = V.course; if (g && !goal && k) { var t = time(V); save.clear[k] = (save.clear[k] || 0) + 1; if (!(save.best[k] >= t)) { save.best[k] = t; say("しんきろく！ のこり " + t, 90); } else say("コース クリア！", 90); if (V.ycoin >= 5) save.coin[k] = 1; persist(); } goal = g;
     } else goal = false;
@@ -50,7 +50,7 @@
   function hud(V) {
     var g = DS.g, E = { edge: INK }; g.fillStyle = "rgba(20,12,30,.55)"; g.fillRect(0, 0, 320, 19); var nm = LV.name(V.course);
     if (inLevel(V) && nm && nm.width) { g.save(); g.imageSmoothingEnabled = false; g.drawImage(nm, 4, 1); g.restore(); } else DK.fitx(inLevel(V) ? "コースの とちゅう" : V.mode === 0x0E ? "せかいの 地図" : "スーパーマリオワールド", 6, 4, 11, "#fff", "left", 130, true);
-    DK.num("×" + DS.pad(V.lives + 1, 2), 188, 6, 1, "w", E); DK.artc("coin", 216, 9.6, 0.75); DK.num("×" + DS.pad(V.coins, 2, "0"), 223, 6, 1, "#ffe070", E); if (inLevel(V)) DK.num("TIME " + DS.pad(time(V), 3, "0"), 316, 6, 1, time(V) < 100 && DS.tick & 4 ? "#ff6040" : "w", { edge: INK, al: "right" });
+    DK.num("×" + DS.pad(V.lives + 1 & 255, 2), 188, 6, 1, "w", E); DK.artc("coin", 216, 9.6, 0.75); DK.num("×" + DS.pad(V.coins, 2, "0"), 223, 6, 1, "#ffe070", E); if (inLevel(V)) DK.num("TIME " + DS.pad(time(V), 3, "0"), 316, 6, 1, time(V) < 100 && DS.tick & 4 ? "#ff6040" : "w", { edge: INK, al: "right" });
     var i; g.fillStyle = "#e02818"; g.beginPath(); g.arc(180, 9.4, 5.4, 3.14, 0); g.fill(); g.fillRect(173, 9, 14, 2.2); g.fillStyle = "#ffd0a0"; g.fillRect(176, 11, 8, 4);
   }
   function slotTex(full) {
@@ -108,7 +108,7 @@
   function waiting(V, x, y, w, h) {
     var g = DS.g, W = LV.world; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
     if (V.mode === 0x0E && W) { var s = Math.max(w / 224, h / 168) * (W.sub ? 1 : 1), p = where(V, W), ox = W.sub ? 0 : Math.max(0, Math.min(W.w - w / s, p[0] - w / s / 2)), oy = Math.max(0, Math.min(W.h - h / s, p[1] - h / s / 2)); g.imageSmoothingEnabled = false; g.drawImage(W.c, x - ox * s, y - oy * s, W.w * s, W.h * s); me(x + (p[0] - ox) * s, y + (p[1] - oy) * s, 9); DK.tag("せかいの 地図", x + 6, y + 6, { bg: "#1c5080" }); }
-    else { g.fillStyle = DK.grad(g, 0, y, 0, y + h, ["#3c94e0", "#a8dcf4"]); g.fillRect(x, y, w, h); g.fillStyle = "#38b050"; for (var i = 0; i < 6; i++) { g.beginPath(); g.ellipse(x + i * 66 + 10, y + h, 48, 30 + (i % 3) * 14, 0, 3.14, 6.28); g.fill(); } DK.txt(inLevel(V) ? "コースの図を 書きうつしています…" : "コースに 入ると 全体図が 出ます", x + w / 2, y + h / 2 - 8, 12, "#fff", "center", INK, 3); }
+    else { g.fillStyle = DK.grad(g, 0, y, 0, y + h, ["#3c94e0", "#a8dcf4"]); g.fillRect(x, y, w, h); g.fillStyle = "#38b050"; for (var i = 0; i < 6; i++) { g.beginPath(); g.ellipse(x + i * 66 + 10, y + h, 48, 30 + (i % 3) * 14, 0, 3.14, 6.28); g.fill(); } DK.txt(inLevel(V) ? V.boss & 0x80 ? "ボスの へやだ！" : "コースの図を 書きうつしています…" : "コースに 入ると 全体図が 出ます", x + w / 2, y + h / 2 - 8, 12, "#fff", "center", INK, 3); }
     g.restore();
   }
 

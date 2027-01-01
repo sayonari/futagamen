@@ -63,7 +63,7 @@
     var vw = w / k, vh = h / k, tx = Math.max(0, Math.min(m.w - vw, P[0] - vw / 2)), ty = Math.max(0, Math.min(m.h - vh, P[1] - vh * 0.6)); if (vw > m.w) tx = (m.w - vw) / 2; if (vh > m.h) ty = (m.h - vh) / 2;
     if (camX === null) { camX = tx; camY = ty; } camX += (tx - camX) * 0.35; camY += (ty - camY) * 0.35; if (Math.abs(tx - camX) < 1) camX = tx; if (Math.abs(ty - camY) < 1) camY = ty;
     var X = function (x) { return x0 + (x - camX) * k; }, Y = function (y) { return y0 + (y - camY) * k; };
-    g.imageSmoothingEnabled = k < 1; g.imageSmoothingQuality = "high"; g.drawImage(m.c, X(0), Y(0), m.w * k, m.h * k); g.imageSmoothingEnabled = false;
+    g.imageSmoothingEnabled = k < 1; g.imageSmoothingQuality = "high"; g.drawImage(m.c, X(0), Y(0), m.w * k, m.h * k); g.imageSmoothingEnabled = false; if (m.none) DK.fitx("ここは 絵図に のっていません", x0 + w / 2, y0 + 40, 13, C.ink, "center", w - 20, true);      // 絵が全部うしろの背景にある部屋
     if (m.rowH < 256) for (var r = 1; r < m.h / m.rowH; r++) { g.fillStyle = "#b88850"; for (var q = 0; q < w; q += 7) g.fillRect(x0 + q, Y(r * m.rowH) - 0.4, 4, 0.8); }
     var small = k < 0.3, R0 = small ? 5.2 : 8;
     // 道のつながり

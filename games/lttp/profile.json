@@ -1,0 +1,34 @@
+{
+ "id": "LTTP",
+ "name": "Zelda no Densetsu - Kamigami no Triforce (J) 1.2",
+ "platform": "SNES",
+ "gameIds": [
+  "B28B2F77"
+ ],
+ "dataPoints": [
+  { "id": "mod", "type": "u8", "size": 1, "addresses": { "default": "0x7E0010" } },
+  { "id": "sub", "type": "u8", "size": 1, "addresses": { "default": "0x7E0011" } },
+  { "id": "indoor", "type": "u8", "size": 1, "addresses": { "default": "0x7E001B" } },
+  { "id": "ow", "type": "u8", "size": 1, "addresses": { "default": "0x7E008A" } },
+  { "id": "dung", "type": "u8", "size": 1, "addresses": { "default": "0x7E040C" } },
+  { "id": "floor", "type": "u8", "size": 1, "addresses": { "default": "0x7E00A4" } },
+  { "id": "item", "type": "u8", "size": 1, "addresses": { "default": "0x7E0202" } },
+  { "id": "act", "type": "u8", "size": 1, "addresses": { "default": "0x7E0303" } },
+  { "id": "lstate", "type": "u8", "size": 1, "addresses": { "default": "0x7E005D" } },
+  { "id": "busyY", "type": "u8", "size": 1, "addresses": { "default": "0x7E003A" } },
+  { "id": "busyI", "type": "u8", "size": 1, "addresses": { "default": "0x7E0301" } },
+  { "id": "busyS", "type": "u8", "size": 1, "addresses": { "default": "0x7E037A" } },
+  { "id": "cape", "type": "u8", "size": 1, "addresses": { "default": "0x7E0055" } },
+  { "id": "byrna", "type": "u8", "size": 1, "addresses": { "default": "0x7E037F" } },
+  { "id": "menu", "type": "u8", "size": 1, "addresses": { "default": "0x7E0200" } },
+  { "id": "ly", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0020" } },
+  { "id": "lx", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0022" } },
+  { "id": "room", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E00A0" } },
+  { "id": "rflag", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0402" } },
+  { "id": "quad", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E0408" } },
+  { "id": "outY", "type": "u16_le", "size": 2, "addresses": { "default": "0x7EC148" } },
+  { "id": "outX", "type": "u16_le", "size": 2, "addresses": { "default": "0x7EC14A" } },
+  { "id": "outA", "type": "u16_le", "size": 2, "addresses": { "default": "0x7EC140" } },
+  { "id": "sv", "type": "bytes", "size": 144, "addresses": { "default": "0x7EF340" } }
+ ]
+}

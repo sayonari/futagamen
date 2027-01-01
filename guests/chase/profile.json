@@ -1,0 +1,156 @@
+{
+ "id": "CHSE",
+ "name": "Chase",
+ "platform": "NES",
+ "gameIds": [
+  "331BCC87"
+ ],
+ "dataPoints": [
+  {
+   "id": "wait",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x002F"
+   }
+  },
+  {
+   "id": "all",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x005A"
+   }
+  },
+  {
+   "id": "total",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0083"
+   }
+  },
+  {
+   "id": "got",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0084"
+   }
+  },
+  {
+   "id": "level",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0085"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0086"
+   }
+  },
+  {
+   "id": "done",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0087"
+   }
+  },
+  {
+   "id": "paused",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0088"
+   }
+  },
+  {
+   "id": "clear",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0089"
+   }
+  },
+  {
+   "id": "fc",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x008A"
+   }
+  },
+  {
+   "id": "px",
+   "type": "bytes",
+   "size": 8,
+   "addresses": {
+    "default": "0x005B"
+   }
+  },
+  {
+   "id": "py",
+   "type": "bytes",
+   "size": 8,
+   "addresses": {
+    "default": "0x0063"
+   }
+  },
+  {
+   "id": "dir",
+   "type": "bytes",
+   "size": 4,
+   "addresses": {
+    "default": "0x006B"
+   }
+  },
+  {
+   "id": "cnt",
+   "type": "bytes",
+   "size": 8,
+   "addresses": {
+    "default": "0x006F"
+   }
+  },
+  {
+   "id": "pw",
+   "type": "bytes",
+   "size": 4,
+   "addresses": {
+    "default": "0x007F"
+   }
+  },
+  {
+   "id": "map",
+   "type": "bytes",
+   "size": 208,
+   "addresses": {
+    "default": "0x032B"
+   }
+  }
+ ],
+ "extPoints": [
+  {
+   "id": "hud",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x12042"
+   }
+  },
+  {
+   "id": "t1",
+   "type": "bytes",
+   "size": 4,
+   "addresses": {
+    "default": "0x12186"
+   }
+  }
+ ]
+}

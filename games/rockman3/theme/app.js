@@ -69,7 +69,7 @@
   function bcd(v) { return (v >> 4) * 10 + (v & 15); }
 
   // ---- 状態の読み取り ----
-  function inPlay(V) { return (V.hp & 0x80) !== 0 && (V.pflag & 0x80) !== 0 && (V.lgauge & 0x80) !== 0 && V.mode === 0 && V.scrl === 0; }
+  function inPlay(V) { return (V.hp & 0x80) !== 0 && (V.pflag & 0x80) !== 0 && (V.lgauge & 0x80) !== 0 && (V.mode === 0 || V.mode === 2) && V.scrl === 0; }      // $F8：ふつうの面は 0，ジェミニマン面とドクロボット2 は 2
   function owned(V, i) { var e = GAME.weapons[i].en; return !e || (V[e] & 0x80) !== 0; }
   function energy(V, i) { var e = GAME.weapons[i].en; return e ? V[e] & 0x1F : GAME.lifeMax; }
   function life(V) { return V.hp & 0x80 ? V.hp & 0x1F : 0; }

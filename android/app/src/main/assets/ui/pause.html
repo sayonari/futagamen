@@ -8,6 +8,8 @@
 #side button.go{height:140px;background:var(--ink);color:var(--paper);font-size:32px;border:0}
 #side button.go::after{content:"";width:0;height:0;border:16px solid transparent;border-left:24px solid #FFC928;border-right:0}
 #side button:active{background:var(--d)}
+#side .rw{width:30px;height:22px;background:currentColor;clip-path:polygon(100% 0,50% 50%,50% 0,0 50%,50% 100%,50% 50%,100% 100%)}
+#side button small{display:block;font-size:17px;font-weight:500;line-height:1.3}#side button.rew{touch-action:none}#side button.rew.now{background:var(--paper);color:var(--ink)}#side button:disabled{opacity:.55}
 #side .ff{width:30px;height:22px;background:currentColor;clip-path:polygon(0 0,50% 50%,50% 0,100% 50%,50% 100%,50% 50%,0 100%)}
 .pad #side .fo{outline:0;background:var(--paper);color:var(--ink)}.pad #side .go.fo{background:var(--red);color:var(--paper)}
 #tabs{position:absolute;left:276px;top:0;width:684px;height:76px;display:flex}
@@ -32,7 +34,17 @@ var G=null,mode='save',ST=[],home={el:$('#home'),key:key,close:cont};LAYERS.push
 function cont(){call('closeMenu')}
 function side(){var k=G?G._title:T('appName');if(G)$('#side').setAttribute('style',colorVars(G));else $('#side').setAttribute('style','--c:#58BCEB;--t:#14212B;--l:#A9DDF5;--d:#3A8FB6');
   $('#side').innerHTML='<header><p>'+T('paused')+'</p><h1'+(k.length>(en()?30:17)?' class="s"':'')+'>'+(G?G._p.map(esc).join('<br>'):esc(k))+'</h1>'+(G&&G._cr?'<p class="cr">'+esc(G._cr)+'</p>':'')+'</header><button class="go" data-f data-first data-o="cont">'+T('cont')+'</button>'+
-   '<button data-f data-o="fast">'+T('fast')+'<span class="ff"></span></button><button data-f data-o="reset">'+T('reset')+'</button><button data-f data-o="quit">'+T('quit')+'</button>'}
+   (has('rewind')?'<button class="rew" data-f data-o="rew"><span></span><span class="rw"></span></button>':'')+'<button data-f data-o="fast">'+T('fast')+'<span class="ff"></span></button><button data-f data-o="reset">'+T('reset')+'</button><button data-f data-o="quit">'+T('quit')+'</button>';rewShow()}
+/* 巻き戻し：押している間だけ戻る．離すとその場面で止まり，「つづける」で遊べる */
+var RW={on:false,d:null};
+function sec(f){return (Math.max(0,f)/60).toFixed(1)}
+function rewShow(){var b=$('#side .rew');if(!b)return;var d=RW.d,left=d?d.left:call('rewindLeft'),now=RW.on&&d&&d.back>=0;b.classList.toggle('now',!!now);b.disabled=!now&&!(left>0);
+  b.firstChild.innerHTML=now?T('rewNow',{n:sec(d.back)})+'<small>'+(d.left>0?T('rewLeft',{n:sec(d.left)}):T('rewEnd'))+'</small>':T('rew')+'<small>'+(left<0?T('rewOffS'):left>0?T('rewHold'):T('rewNone'))+'</small>'}
+function rew(on){if(RW.on===on)return;if(on&&($('#side .rew')||{}).disabled)return;RW.on=on;call('rewind',on);buzz(on?15:8);if(!on){var moved=RW.d&&RW.d.back>0;RW.d=null;rewShow();if(moved)toast(T('rewDone'))}}
+on('rewind',function(d){if(d&&d.back>=0)RW.d=d;else if(!RW.on)RW.d=null;rewShow()});      // back＝戻したコマ数（-1 は終わり），left＝まだ戻れるコマ数
+on('keyup',function(k){if(k==='a')rew(false)});
+$('#home').addEventListener('pointerdown',function(e){var b=e.target.closest('.rew');if(!b||b.disabled)return;try{b.setPointerCapture(e.pointerId)}catch(z){}rew(true)});
+['pointerup','pointercancel','lostpointercapture'].forEach(function(n){addEventListener(n,function(){rew(false)})});
 function slots(){$('#tabs').innerHTML='<button data-f data-m="save"'+(mode==='save'?' class="on"':'')+'>'+T('save')+'</button><button data-f data-m="load"'+(mode==='load'?' class="on"':'')+'>'+T('load')+'</button>';
   $('#hint').textContent=T(mode+'Hint');var h='',i;
   for(i=1;i<=10;i++){var n=i%10,s=ST.find(function(x){return +x.slot===n}),dis=mode==='save'?n===0:!s;      // 1〜9 は手で保存，最後に自動（0）
@@ -41,8 +53,8 @@ function slots(){$('#tabs').innerHTML='<button data-f data-m="save"'+(mode==='sa
 function read(){ST=callJson('states',[]);if(!Array.isArray(ST))ST=[]}
 function paint(f){side();slots();focusOn($(f||'.go',home.el),home.el)}
 function name(n){return n?T('slotN',{n:n}):T('autoN')}
-function key(k){if(k==='l'||k==='r'){mode=mode==='save'?'load':'save';slots();focusOn($('.sl:not(:disabled)',home.el)||$('#tabs .on'),home.el);return true}if(k==='start'||k==='select'){cont();return true}}
-$('#home').onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var o=b.dataset.o,n=b.dataset.n;
+function key(k){if(k==='a'&&$('#side .rew.fo')){rew(true);return true}if(RW.on)return true;if(k==='l'||k==='r'){mode=mode==='save'?'load':'save';slots();focusOn($('.sl:not(:disabled)',home.el)||$('#tabs .on'),home.el);return true}if(k==='start'||k==='select'){cont();return true}}
+$('#home').onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var o=b.dataset.o,n=b.dataset.n;if(o==='rew')return;
   if(b.dataset.m){mode=b.dataset.m;slots();focusOn($('#tabs .on'),home.el);return}
   if(o==='cont')cont();
   else if(o==='fast')call('fast',true)

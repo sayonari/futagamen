@@ -138,29 +138,35 @@
   // この場所は，戦闘のあいだだけ戦闘の記録になる（ふだんは地図の絵の表）．$7200 倒した数−1（始まりは $FF），$7201 ゴールドの合計，$7203 経験値の合計，
   // 始まり＝$7200 が $FF で生きた敵がいる．終わり＝$7205 が 0 でなくなる（地図の表に戻る．NOTES.md）．敵のグループの種類は $7206〜 4 つ，
   // 敵は $7274〜 14 バイトずつ 8 体：6 状態（$80 居る），10 HP，13 の下位 2 ビット＝グループ
+  // デスピサロ（174）は，姿が変わるたびに種類が 205〜210 になる（名前の表では空き．ゲームの画面にはずっと「デスピサロ」と出る）．名前・絵・図鑑は 174 として扱う
+  function okId(id) { return id <= 0xC2 || id >= 205 && id <= 210; }
+  function base(id) { return id >= 205 && id <= 210 ? 174 : id; }
+  // 地図の絵の表は「0 p 1 p 2 p 3 p …」．p が 0 の場面があり，$7205 だけでは戦いの終わりを見落とす（第五章の荷物で，戦いのあと地図に戻らなかった）
+  function isTable(b) { return b[0] === 0 && b[2] === 1 && b[4] === 2 && b[1] === b[3] && b[3] === b[5] && b[5] === b[7]; }
   function foes(V) {
-    var b = V.bat, o = [], k; if (!b || b[5] !== 0 || b[6] > 0xC2 || b[0] !== 0xFF && (!battle || b[0] > 7)) return null;
-    for (k = 7; k < 10; k++) if (b[k] > 0xC2 && b[k] !== 0xFF) return null;
-    for (var i = 0; i < 8; i++) { var p = 0x74 + 14 * i, g = b[p + 13] & 3, id = b[6 + g]; if (!(b[p + 6] & 0x80) && !b16(b, p + 10)) continue; if (id > 0xC2) return null; o.push({ slot: i, g: g, id: id, hp: b16(b, p + 10) }); }
+    var b = V.bat, o = [], k; if (!b || isTable(b) || b[5] !== 0 || !okId(b[6]) || b[0] !== 0xFF && (!battle || b[0] > 7)) return null;
+    for (k = 7; k < 10; k++) if (!okId(b[k]) && b[k] !== 0xFF) return null;
+    for (var i = 0; i < 8; i++) { var p = 0x74 + 14 * i, g = b[p + 13] & 3, id = b[6 + g]; if (!(b[p + 6] & 0x80) && !b16(b, p + 10)) continue; if (!okId(id)) return null; o.push({ slot: i, g: g, id: id, hp: b16(b, p + 10) || (base(id) === 174 && id !== 210 ? 1 : 0) }); }      // 最後の姿のほかは，HP が 0 でも倒れずに次の姿へ
     if (!battle && !o.some(function (e) { return e.hp > 0; })) return null;
     return o.length ? o : null;
   }
   function inBattle(V) { return !!battle; }
   var battle = null, peek = false, who = 0, spPage = 0, page = +(DS.q.get("page") || 0), sel = +(DS.q.get("sel") || 0), grp = +(DS.q.get("grp") || 0);
   // 1 体ぶんの記録：見た最大 HP と，HP が 0 なら倒した数
-  function tally(s) { var id = battle.id[s]; if (battle.max[s] > (save.maxhp[id] || 0)) save.maxhp[id] = battle.max[s]; if (!battle.hp[s]) save.kills[id] = (save.kills[id] || 0) + 1; }
+  function tally(s) { var id = base(battle.id[s]); if (battle.max[s] > (save.maxhp[id] || 0)) save.maxhp[id] = battle.max[s]; if (!battle.hp[s]) save.kills[id] = (save.kills[id] || 0) + 1; }
   function updateBattle(V) {
     var f = foes(V);
     if (f) {
       if (!battle) battle = { max: {}, hp: {}, id: {}, g: {}, ex: 0, gold: 0 };
       if (V.bat[0] !== 0xFF) { battle.gold = b16(V.bat, 1); battle.ex = b16(V.bat, 3); }
       f.forEach(function (e) {
+        if (battle.id[e.slot] !== e.id && base(e.id) === 174) battle.max[e.slot] = 0;      // 姿が変わった：HP の上限を数え直す
         if (e.hp > 0 && battle.max[e.slot] && !battle.hp[e.slot]) { tally(e.slot); battle.max[e.slot] = 0; }      // 倒した敵の枠に，呼ばれた敵が入った
         battle.id[e.slot] = e.id; battle.g[e.slot] = e.g; battle.hp[e.slot] = e.hp; if (e.hp > (battle.max[e.slot] || 0)) battle.max[e.slot] = e.hp; });
       for (var k in battle.hp) if (!f.some(function (e) { return e.slot === +k; })) battle.hp[k] = 0;
     } else if (battle) {
       var met = {};
-      for (var s in battle.id) if (battle.max[s]) { met[battle.id[s]] = 1; tally(s); }
+      for (var s in battle.id) if (battle.max[s]) { met[base(battle.id[s])] = 1; tally(s); }
       for (var m in met) save.seen[m] = (save.seen[m] || 0) + 1;
       persist(); battle = null; peek = false; B.battleEnd();
     }
@@ -258,7 +264,16 @@
     var g = DS.g; g.fillStyle = K.grad(g, 0, 0, 0, 42, [C.cover, C.cover2]); g.fillRect(0, 0, W, 42); g.fillStyle = C.gold; g.fillRect(0, 41, W, 0.9); K.card(4, 3, 312, 34, { c: C.paper, c2: C.paper2, r: 4, key: "hd" + C.key }); if (!loc) { B.serif("‥‥", 14, 12, 14, C.sub, "left", 60); return; }
     skyBox(V, 262, 5, 50, 30); if (phase >= 0) B.serif(PHASE_N[phase], 256, 13, 13, C.ink, "right", 60); B.serif(loc === "world" ? "せかいちず" : MAPN[V.map] || "まち・どうくつ など", 12, 8, 13, C.red, "left", 130); K.fitx("よこ", 12, 24, 9, C.sub, "left", 20); K.num(loc === "world" ? V.wx : sgn(V.px), 56, 24, 1, C.ink, { al: "right" }); K.fitx("たて", 66, 24, 9, C.sub, "left", 20); K.num(loc === "world" ? V.wy : sgn(V.py), 110, 24, 1, C.ink, { al: "right" });
   }
+  // 別の世界（$65≠0：地底，天空への道など，地上とは別の世界地図）：絵は撮っていないので，地上の地図に重ねずに位置だけを出す
+  function drawOther(V) {
+    var g = DS.g, x = 214, w = 102, a = DS.ext && playing(V) ? walkers(V) : []; B.cover(); B.frame(6, 6, 200, 200);
+    K.put("other", 6, 6, 200, 200, function (g) { g.fillStyle = K.rad(g, 100, 100, 20, 150, ["#2c3c5c", "#101830"]); g.fillRect(0, 0, 200, 200); });
+    B.serif("別の世界", 106, 60, 18, "#ffe9b0", "center", 180); K.fitx("ここは 地上の地図には のっていません", 106, 92, 10.5, "#dfe6f4", "center", 180); K.fitx("いまの位置　よこ " + V.wx + "　たて " + V.wy, 106, 112, 11, "#ffd860", "center", 180, true);
+    B.page(x, 3, w, 206, "side", 11); if (a.length) B.column(a, x + 6, 10, w - 12, 31.5); if (DS.ext && playing(V)) { B.rule(x + 6, 178, w - 12); K.num("G", x + 7, 180.6, 1, C.sub); K.num(gold(V), x + w - 7, 180.6, 1, "#8a6000", { al: "right" }); }
+    if (loc !== "world" && showWorld) B.plate("here", x + 6, 191, w - 12, 15.4, "いまの 場所へ");
+  }
   function drawWorld(V) {
+    if (V.wld) { drawOther(V); return; }
     if (zoom === 2) { drawBook1(V); return; }
     var g = DS.g, sk = sky(), mh = 195 - MY, px = V.wx, py = V.wy, N = 256, x, y;
     if (zoom === 1) {
@@ -317,9 +332,9 @@
   function drawStatus(V) {
     sheets(V, "st", function (r, m, x, w, many) {
       var y = 52, lh = many ? 12.6 : 14.2; if (r.guest) { K.wrap(r.cls, x, y, w, 10.5, C.red, 13); K.fitx("いっしょに 歩く人", x, y + 30, 8.6, C.sub, "left", w); return; }
-      B.serif(r.cls, x + w / 2, y - 1, 11, C.red, "center", w); y += 13; [["さいだいHP", r.mhp, C.green], ["さいだいMP", r.mmp, C.blue]].forEach(function (q) { K.fitx(q[0], x, y, 9, C.sub, "left", 44); K.num(q[1], x + w, y + 0.8, 1, q[2], { al: "right" }); y += 11; }); B.rule(x, y, w); y += 2;
+      B.serif(r.cls, x + w / 2, y - 1, 11, C.red, "center", w); y += 13; [["さいだいHP", r.mhp, C.green], ["さいだいMP", r.mmp, C.blue]].forEach(function (q) { K.fitx(q[0], x, y, 9, C.sub, "left", q[1] > 99 ? w - 26 : 44); K.num(q[1], x + w, y + 0.8, 1, q[2], { al: "right" }); y += 11; }); B.rule(x, y, w); y += 2;
       ["ちから", "すばやさ", "たいりょく", "かしこさ", "うんのよさ"].forEach(function (n, k) { K.fitx(n, x, y, 9.6, C.ink, "left", 44); K.num(r.ab[k], x + w, y + 1, 1, C.ink, { al: "right" }); y += lh - 2; }); B.rule(x, y, w); y += 2;
-      var p = power(r); if (p) [["こうげき", p.a, C.red], ["しゅび", p.d, C.blue]].forEach(function (q) { K.fitx(q[0], x, y + 1.6, 9.6, q[2], "left", 36, true); K.num(q[1], x + w, y + 0.6, 1.333, q[2], { al: "right" }); y += lh; }); if (y < (many ? 176 : 192)) { K.fitx("けいけん", x, y + 1.6, 9, C.sub, "left", 34); K.num(r.ex, x + w, y + (many ? 1.6 : 11), 1, "#8a6000", { al: "right" }); }
+      var p = power(r); if (p) [["こうげき", p.a, C.red], ["しゅび", p.d, C.blue]].forEach(function (q) { K.fitx(q[0], x, y + 1.6, 9.6, q[2], "left", 36, true); K.num(q[1], x + w, y + 0.6, 1.333, q[2], { al: "right" }); y += lh; }); if (y < (many ? 176 : 192)) { K.fitx("けいけん", x, y + 1.6, 9, C.sub, "left", many ? Math.min(34, w - DS.textW(String(r.ex)) - 2) : 34); K.num(r.ex, x + w, y + (many ? 1.6 : 11), 1, "#8a6000", { al: "right" }); }
     });
   }
   function drawItems(V) {
@@ -347,7 +362,7 @@
     var gs = [[], [], [], []], out = [], big = 0, able = party(V).filter(function (r) { return alive(r) && !r.guest; }).map(power); for (var s in battle.id) gs[battle.g[s]].push(+s);
     gs.forEach(function (l) {
       if (!l.length) return; var id = battle.id[l[0]], mn = D.ms && D.ms[id], av = 0; able.forEach(function (p) { if (p && mn) av += Math.max(0.5, (p.a - mn.def / 2) * 0.49); }); av = able.length ? av / able.length : 0;
-      out.push({ n: D.mons[id], spr: "m" + id, list: l.map(function (k) { var hp = battle.hp[k], h = hp > 0 && av > 0 ? Math.max(1, Math.ceil(hp / av)) : 0; big += h; return { hp: hp, max: Math.max(battle.max[k] || 0, hp), hits: h }; }) });
+      out.push({ n: D.mons[base(id)], spr: "m" + base(id), list: l.map(function (k) { var hp = battle.hp[k], h = hp > 0 && av > 0 ? Math.max(1, Math.ceil(hp / av)) : 0; big += h; return { hp: hp, max: Math.max(battle.max[k] || 0, hp), hits: h }; }) });
     });
     B.battle({ groups: out, members: walkers(V), kind: (loc || locate(V)) === "sub" ? "cave" : "field", time: sky(), big: big, note: battle.ex ? "けいけん " + battle.ex + " G " + battle.gold : "ふつうの こうげき" });
   }
@@ -393,12 +408,12 @@
     if (!DS.ext || !playing(V) || !loc && !battle) return { ok: false }; var a = party(V), its = {}, eq = "", full = false, w = loc === "world" || !loc, k = kindAt(V.map), nm = MAPN[V.map] || k || "ふしぎな場所";
     a.concat(wagon(V)).forEach(function (r) { UT.seen("who" + r.id); if (r.guest) return; if (r.items.length >= 8) full = true; r.items.forEach(function (it) { its[it.id] = (its[it.id] || 0) + 1; if (it.e) eq += r.id + ":" + it.id + ","; }); });
     return { ok: true, gold: gold(V), x: w ? V.wx : V.px, y: w ? V.wy : V.py, wrap: 256, items: its, eq: eq, full: full, msg: battle ? message(V) : V.bm && "", night: V.time >= 132 && V.time < 192, chap: misc(V, 0x615A), chapName: CHAPTER[misc(V, 0x615A)],
-      bt: battle ? Object.keys(battle.id).map(function (s) { return { k: +s, id: battle.id[s], hp: battle.hp[s] }; }) : null,
+      bt: battle ? Object.keys(battle.id).map(function (s) { return { k: +s, id: base(battle.id[s]), hp: battle.hp[s] }; }) : null,
       g: a.map(function (r) { return [r, 0]; }).concat(wagon(V).map(function (r) { return [r, 1]; })).map(function (q) { var r = q[0], n = nameOf(V, r); return { id: r.guest ? "g" + n : r.id, nm: n, lv: r.guest ? 1 : r.lv, ex: r.ex || 0, hp: r.hp, mhp: r.mhp || r.hp, mp: r.mp, mmp: r.mmp || r.mp, on: alive(r), ps: alive(r) && !!(r.st & 0x20), cls: 0, w: q[1], sp: r.guest ? [] : spellsOf(r).map(function (s) { return D.spells[s.id]; }) }; }),
-      pl: w ? { key: "w", name: "せかいちず", v: "w", kind: "world" } : { key: mapKey(V), name: nm, v: "m" + V.map, kind: { "しろ": "castle", "まち": "town", "とう": "tower", "ほこら": "hokora" }[k] || (MAPN[V.map] ? "town" : "cave") } };
+      pl: w ? { key: V.wld ? "w" + V.wld : "w", name: V.wld ? "別の世界" : "せかいちず", v: "w", kind: "world" } : { key: mapKey(V), name: nm, v: "m" + V.map, kind: { "しろ": "castle", "まち": "town", "とう": "tower", "ほこら": "hokora" }[k] || (MAPN[V.map] ? "town" : "cave") } };
   }
   var BOSS = { 174: 1, 175: 1, 176: 1, 177: 1, 178: 1, 179: 1, 180: 1, 181: 1, 182: 1, 183: 1, 184: 1, 185: 1, 186: 1, 187: 1, 188: 1, 190: 1, 191: 1, 193: 1, 194: 1 }, SLIME = { 0: 1, 4: 1, 5: 1, 10: 1, 20: 1, 48: 1, 92: 1, 94: 1, 117: 1, 151: 1, 168: 1, 171: 1 };
-  function foeOf(i) { return { n: B.kn((D.mons || [])[i] || "？"), spr: "m" + i }; }
+  function foeOf(i) { i = base(i); return { n: B.kn((D.mons || [])[i] || "？"), spr: "m" + i }; }
   function short(l) { return l.map(function (q) { return [q[0], foeOf(q[0]).n, q[1]]; }); }
   UT.start({ key: "dq4_utage", read: scan, boss: BOSS, slime: SLIME, heal: 83, item: function (n) { return B.kn((D.items || [])[n]) || "？"; }, gear: function (n) { return n < 81; }, keyItem: function (n) { return n >= 102 && n <= 126 && n !== 105 && n !== 116 && n !== 121; }, foe: foeOf, parts: { cover: B.cover, page: B.page, serif: B.serif, rule: B.rule, C: C, kn: B.kn, plate: B.plate },
     cells: UTD.cells({ boss: BOSS, heal: true, party: true, night: true, poison: true, sleep: true, call: true, metal: [92, 117, 168], foes: short([[6, 0], [7, 0], [9, 0], [10, 0], [3, 0], [13, 1], [20, 1], [32, 1], [36, 1], [80, 2], [116, 2], [103, 2]]) }), odai: UTD.odai({ slime: SLIME }) });
@@ -445,6 +460,7 @@
       else if (id === "pinadd") {
         if (!loc) return;
         if (n >= 30) { say("しるしは 30こ まで"); return; }
+        if (V.wld) { say("別の世界では しるしを 付けられません"); return; }
         save.pins.push({ x: V.wx, y: V.wy, m: loc === "world" ? -1 : V.map, s: loc === "world" ? 0 : V.sub, t: Date.now() });
         pinSel = n; pinPage = Math.floor(n / PER); persist(); say("しるしを つけました");
       }

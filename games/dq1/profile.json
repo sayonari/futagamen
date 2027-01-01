@@ -35,6 +35,7 @@
     { "id": "foe",    "type": "u8",     "size": 1, "addresses": { "default": "0x00E0" } },
     { "id": "foe_hp", "type": "u8",     "size": 1, "addresses": { "default": "0x00E2" } },
     { "id": "bwin",   "type": "u8",     "size": 1, "addresses": { "default": "0x060A" } },
+    { "id": "mwin",   "type": "u8",     "size": 1, "addresses": { "default": "0x0646" } },
     { "id": "w0_0",   "type": "u16_le", "size": 2, "addresses": { "default": "0x0669" } },
     { "id": "w0_1",   "type": "u16_le", "size": 2, "addresses": { "default": "0x066B" } },
     { "id": "w0_2",   "type": "u16_le", "size": 2, "addresses": { "default": "0x066D" } },

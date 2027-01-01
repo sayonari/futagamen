@@ -22,7 +22,7 @@
   function b64(s) { var q = atob(s), a = new Uint8Array(q.length); for (var i = 0; i < q.length; i++) a[i] = q.charCodeAt(i); return a; }
   function rgb(h) { return (0xFF000000 | parseInt(h.substr(5, 2), 16) << 16 | parseInt(h.substr(3, 2), 16) << 8 | parseInt(h.substr(1, 2), 16)) >>> 0; }
   function bcd(v) { return (v >> 4) * 10 + (v & 15); }
-  function live(V) { return V.sc === 4 && V.lv < 32 && !!TBL; }
+  function live(V) { return (V.sc === 4 || V.sc === 8) && V.lv < 32 && !!TBL; }      // 8＝ポーズ中
   function zone(V) { return V.lv < 32 ? ZONE[V.lv] : 0; }
   function camX(V) { return (V.cx0 | V.cx1 << 8) - 80; } function camY(V) { return (V.cy0 | V.cy1 << 8) - 72; }
   function mx(V) { return (V.x0 | V.x1 << 8) + 8; } function my(V) { return (V.y0 | V.y1 << 8) + 18; }
@@ -59,8 +59,8 @@
   }
   function update(V, first) {
     age++; var on = live(V); stay = on && last && last.lv === V.lv && last.on ? stay + 1 : 0; if (!on) who = null; if (on && cur && cur.lv !== V.lv) cur = null;
-    if (on && stay > 3 && (!cur || age % 5 === 0 || cur.mono !== save.mono)) read(V); if (on && tab === 0 && cur && age % 2 === 0) people(V);
-    if (last && !first && last.on && V.sc !== 4 && bcd(V.lives) < last.lives) { save.miss++; persist(); } last = { on: on, lv: V.lv, lives: on ? bcd(V.lives) : last ? last.lives : 0 };
+    if (V.sc === 4 && on && stay > 3 && (!cur || age % 5 === 0 || cur.mono !== save.mono)) read(V); if (V.sc === 4 && on && tab === 0 && cur && age % 2 === 0) people(V);
+    if (last && !first && last.on && !on && bcd(V.lives) < last.lives) { save.miss++; persist(); } last = { on: on, lv: V.lv, lives: on ? bcd(V.lives) : last ? last.lives : 0 };
   }
 
   // ---- 部品 ----
@@ -88,7 +88,7 @@
 
   // ---- 2．リュック ----
   function can(V, k) {
-    if (!live(V)) return "コースの 中で つかえます"; if (V.trans || V.hurt || V.got) return "いまは できません";
+    if (!live(V)) return "コースの 中で つかえます"; if (V.sc === 8 || V.trans || V.hurt || V.got) return "いまは できません";
     if (k[0] === "+") { if (save.bag.length >= MAX) return "リュックが いっぱい"; return k === "+f" ? V.pow === 3 ? "" : "ファイアマリオの 時だけ" : k === "+c" ? V.pow === 2 ? "" : "うさぎマリオの 時だけ" : k === "+m" ? V.pow === 1 ? "" : V.pow ? "さきに フラワーか ニンジンを しまってね" : "大きく なっていません" : bcd(V.lives) > 1 ? "" : "マリオの 数が たりません"; }
     return k === "m" && V.pow ? "もう 大きいよ" : k === "f" && V.pow === 3 || k === "c" && V.pow === 2 ? "もう 持っているよ" : k === "s" && (V.st0 || V.st1) ? "もう ひかっているよ" : k === "h" && bcd(V.lives) > 98 ? "もう いっぱい" : "";
   }

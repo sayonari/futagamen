@@ -1,0 +1,164 @@
+{
+ "id": "RVRS",
+ "name": "Reversi",
+ "platform": "NES",
+ "gameIds": [
+  "C5CD5650"
+ ],
+ "dataPoints": [
+  {
+   "id": "aif",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0002"
+   }
+  },
+  {
+   "id": "tgt",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0006"
+   }
+  },
+  {
+   "id": "bc",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0009"
+   }
+  },
+  {
+   "id": "bx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x000A"
+   }
+  },
+  {
+   "id": "by",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x000B"
+   }
+  },
+  {
+   "id": "bpass",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x000C"
+   }
+  },
+  {
+   "id": "bp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x000D"
+   }
+  },
+  {
+   "id": "en",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0014"
+   }
+  },
+  {
+   "id": "mode",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0021"
+   }
+  },
+  {
+   "id": "round",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0029"
+   }
+  },
+  {
+   "id": "wc",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003F"
+   }
+  },
+  {
+   "id": "wx",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0040"
+   }
+  },
+  {
+   "id": "wy",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0041"
+   }
+  },
+  {
+   "id": "wpass",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0042"
+   }
+  },
+  {
+   "id": "wp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0043"
+   }
+  },
+  {
+   "id": "board",
+   "type": "bytes",
+   "size": 64,
+   "addresses": {
+    "default": "0x0380"
+   }
+  },
+  {
+   "id": "ev",
+   "type": "bytes",
+   "size": 64,
+   "addresses": {
+    "default": "0x0440"
+   }
+  }
+ ],
+ "extPoints": [
+  {
+   "id": "frame",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x12041"
+   }
+  },
+  {
+   "id": "res",
+   "type": "bytes",
+   "size": 10,
+   "addresses": {
+    "default": "0x121E9"
+   }
+  }
+ ]
+}

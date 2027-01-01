@@ -140,6 +140,7 @@
     var rows = winRows(V), best = [], cur = [], r; if (!rows) return best;
     for (r = 1; r < 8; r += 2) {
       var l = pwLine(rows, r);
+      if (l && cur.length && cur[cur.length - 1].length !== 10) cur = [];      // 途中の行は必ず 10 文字．エンディングの王の言葉「あわせ／へいわ」を呪文と取りちがえていた
       if (l) cur.push(l); else cur = [];
       if (cur.length > best.length) best = cur.slice();
     }
@@ -288,7 +289,7 @@
   }
   function lead() { return "p0"; }
   function here(V) { return { x: V.map === 1 ? V.px : save.lastWorld.x, y: V.map === 1 ? V.py : save.lastWorld.y }; }
-  function heading(dx, dy, x, y, w) { var a = [], i; if (dy) a.push([dy < 0 ? "きた" : "みなみ", Math.abs(dy)]); if (dx) a.push([dx < 0 ? "にし" : "ひがし", Math.abs(dx)]); for (i = 0; i < a.length; i++) { var xx = a.length > 1 ? x + w * (0.27 + i * 0.5) : x + w / 2; B.serif(a[i][0], xx - 1, y, 9.6, C.sub, "right", 24); K.num(a[i][1], xx + 1, y + 1, 1.333, C.red); } }
+  function heading(dx, dy, x, y, w) { var a = [], i; if (dy) a.push([dy < 0 ? "きた" : "みなみ", Math.abs(dy)]); if (dx) a.push([dx < 0 ? "にし" : "ひがし", Math.abs(dx)]); for (i = 0; i < a.length; i++) { var xx = a.length > 1 ? x + w * (0.27 + i * 0.5) : x + w / 2; B.serif(a[i][0], xx - 1, y, 9.6, C.sub, "right", 24); var far = a[i][1] > 99; K.num(a[i][1], xx + 1, y + (far ? 2.6 : 1), far ? 0.9 : 1.333, C.red); } }      // 3 けた（ハーゴンの神殿のあたりなど）は，枠からはみ出さないように縮める
   function drawBook(V) {      // ぜんたい：見開きの世界地図と，3 人のページ
     var g = DS.g, h = here(V), known = V.map !== 1 && !!mapSize(V.map), x = 214, w = 102, u = 200 / 256, ms = party(V); cover(); B.frame(6, 6, 200, 200); if (DS.img.atlas && DS.img.atlas.width) g.drawImage(DS.img.atlas, 6, 6, 200, 200);
     B.layer("names" + lore(), 6, 6, 200, 200, function () { B.labels(icons(u, false), 0, 0, 200, 200); }); if ((V.flags & 2) && !(V.flags & 4)) ship(6 + (V.shipx + 0.5) * u, 6 + (V.shipy + 0.5) * u, 0.9);
