@@ -17,7 +17,7 @@
   function persist() { DS.save("ff3_ds", save); }
   function sw(V, n) { return V.sw && V.sw[n >> 3] >> (n & 7) & 1; }
   function battle(V) { return V.nmi === 0x57; }
-  function field(V) { return V.nmi === 0x2A && V.win === 0 && V.irq !== 0x30; }
+  function field(V) { return V.nmi === 0x2A && V.win === 0 && V.irq !== 0x30 && !!(V.kind | V.nx | V.ny | V.wx | V.wy | V.map); }      // すべて 0 は，電源を入れた直後（名前を決める前）
   function playing(V) { return seen && V.p1 && (V.p1[14] | V.p1[15] << 8) > 0; }      // 最大 HP．レベルは「−1」の値なので，はじめは 0
   function inTown(V) { return V.kind & 1; }
   function str(a) { var s = ""; for (var i = 0; i < a.length; i++) { if (a[i] < 0x20) continue; s += F3.text[a[i]] || ""; } return s.replace(/　+$/, ""); }

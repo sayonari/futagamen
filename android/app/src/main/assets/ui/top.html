@@ -49,6 +49,7 @@
 .note.t2 .cant{margin-top:15px;padding-top:12px}.note.t2 .cant h2{margin:0 0 2px}.note.t2 .cant li{font-size:17px;padding:3px 0 3px 28px}.note.t2 .cant li::before{top:8px}
 .note.t3 h1{font-size:26px;line-height:1.25}.note.t3 h2{margin:12px 0 2px}.note.t3 li{font-size:18px;line-height:1.26;padding:3px 0 3px 26px}.note.t3 li::before{top:7px}
 .note.t3 .cant{margin-top:10px;padding-top:9px}.note.t3 .cant h2{margin:0 0 1px}.note.t3 .cant li{font-size:17px;padding:1px 0 1px 26px}.note.t3 .cant li::before{top:5px}
+.note.t4 .in{top:84px;bottom:20px}.note.t4 .kindt{top:-50px}.note.t4 .kindt.g{top:-48px}.note.t4 h1{font-size:24px;line-height:1.2}.note.t4 h2{margin-top:8px}.note.t4 li{font-size:17px;line-height:1.24;padding:2px 0 2px 26px}.note.t4 li::before{top:5px}.note.t4 .cant{margin-top:8px;padding-top:7px}.note.t4 .cant h2{margin:0}.note.t4 .vr{margin-top:6px}.note.t4 .tch{padding-top:4px}
 /* 引き抜いて，ひらく */
 .wipe{position:absolute;left:0;top:0;width:1200px;height:720px;transform-origin:var(--x) 100%;animation:pull .15s ease-out both,open .2s .15s var(--ease) forwards}
 @keyframes pull{from{transform:scale(.055,0)}to{transform:scale(.055,1)}}@keyframes open{from{transform:scale(.055,1)}to{transform:scale(1,1)}}
@@ -77,7 +78,8 @@ function sheet(g,anim){
    (g._vr?'<p class="vr">'+esc(T('vers',{v:g._vr}))+'</p>':'')+
    (g._wn?'<div class="tch">'+esc(g._wn)+'</div>':g.writes?'<div class="tch">'+T('touchOk')+'</div>':'')+'</div></div><div class="fold"></div>'+(g._cr?'<div class="cred">'+esc(g._cr)+'</div>':'')+'</section>');
   art($('canvas',s),g,'bg');art($('.pic canvas',s),g,'art');return s}
-function fitNote(s){var n=$('.note',s),b=$('.in',n);for(var i=1;i<4&&b.scrollHeight>b.clientHeight;i++){n.classList.remove('many','t'+(i-1));n.classList.add('t'+i)}} // 入るまで詰める
+function fitNote(s){var n=$('.note',s),b=$('.in',n),u=$('ul',b),over=function(){return b.scrollHeight>b.clientHeight};for(var i=1;i<4&&over();i++){n.classList.remove('many','t'+(i-1));n.classList.add('t'+i)} // 入るまで詰める
+  if(over())n.classList.add('t4');while(over()&&u&&u.children.length>3)u.lastChild.remove()} // それでも入らないときは，「できること」を後ろから1つずつ減らす（文の途中では切らない．「まだできないこと」は必ず見せる）
 function setShot(s,g){clearTimeout(shotT);if(!g.shot)return;shotT=setTimeout(function(){var i=new Image();i.onload=function(){var c=$('.pic canvas',s);if(s.isConnected&&c)c.replaceWith(i)};i.src=g.shot},90)}
 function drop(l){l.forEach(function(e){e.remove()})}
 function show(g,still){

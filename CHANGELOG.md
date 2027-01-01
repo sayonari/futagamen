@@ -1,5 +1,12 @@
 # Changelog / 変更履歴
 
+## 0.7.1 (2027-01-01)
+
+- Fixed (Android): while lower screens were being prepared, the shelf jumped back to the selected game each time one was finished. It now stays where you scrolled, and the button chosen with the gamepad stays chosen. / 直した所（Android 版）：下画面の準備中，1本できるたびに，棚が選んでいるゲームの所へ戻っていました．送った位置のまま動かなくなり，パッドで選んでいたボタンも選ばれたままになります．
+- Fixed: in *Final Fantasy III*, the lower screen showed the world map while you were still naming the party. / 直した所：『ファイナルファンタジーIII』で，名前を決めている間に，下画面へ世界地図が出ていました．
+- Fixed (Android): long descriptions on the shelf ran off the bottom of the upper screen (*Dragon Quest V*, *Shiren the Wanderer*, *Sa-Ga* and others). / 直した所（Android 版）：棚の上画面で，長い説明が下にはみ出していました（『ドラゴンクエストV』『風来のシレン』『Sa・Ga』など）．
+- Browser version: the game chosen with the keyboard or gamepad stays chosen when a lower screen is finished. / ブラウザ版：下画面が1本できても，キーボードやパッドで選んでいたゲームが，選ばれたままになります．
+
 ## 0.7.0 (2027-01-01)
 
 - **Lower screens for twelve more classics:** *Dragon Quest V*, *Final Fantasy III*, *V* and *VI*, *EarthBound (MOTHER 2)*, *Shiren the Wanderer* (Super Famicom), *Dragon Quest Monsters: Terry's Wonderland*, *The Legend of Zelda: Link's Awakening* (DX and the original), *Metroid II*, *Makai Toushi Sa-Ga*, *Castlevania* (cartridge version) and *Downtown Nekketsu Monogatari*. Maps, treasure, enemy HP and weak points, hints in three steps, and things made just for each game: what two monsters will breed into in *Terry*, narrowing down unidentified items by shop price in *Shiren*, a map that *Metroid II* never had, and what every shop's food raises in *Nekketsu Monogatari*. / **名作12作品に，専用の下画面ができました：**『ドラゴンクエストV』『ファイナルファンタジーIII・V・VI』『MOTHER2』『風来のシレン』『ドラゴンクエストモンスターズ テリーのワンダーランド』『ゼルダの伝説 夢をみる島』（DX と白黒版），『メトロイドII』『魔界塔士 Sa・Ga』『悪魔城ドラキュラ』（カセット版），『ダウンタウン熱血物語』．地図，宝箱，敵の HP と弱点，3段階のヒントのほか，配合の結果が先に分かる（テリー），店の値段から未識別の道具をしぼれる（シレン），元のゲームに無い地図（メトロイドII），全部の店の食べ物で何が上がるか（熱血物語）など，ゲームごとの工夫も入れました．

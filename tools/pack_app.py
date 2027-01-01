@@ -23,6 +23,7 @@ def material(path):
 
 
 CAV = json.load(open(os.path.join(R, "docs", "caveats.json"), encoding="utf-8"))      # 「まだできないこと」．game.json に書くと素材の作り直しが起きるので，文だけを分けてある
+BLURB = json.load(open(os.path.join(R, "docs", "blurb.json"), encoding="utf-8"))      # 紹介の画面に入りきらない長い説明の，短い版（node web/test/appfit.cjs で測る）
 
 
 def entry(d, gid, st, original=False):
@@ -30,6 +31,7 @@ def entry(d, gid, st, original=False):
     for k in ("highlight", "features", "caveats", "caveatsEn", "writes", "kana", "kind", "titleEn", "highlightEn", "featuresEn", "guest", "author", "creditJa", "creditEn", "warnJa", "warnEn", "nc", "map", "panelFeatures", "panelFeaturesEn"):
         if k in st: e[k] = st[k]
         elif k in g: e[k] = g[k]
+    e.update(BLURB.get(gid, {}))
     if g.get("system", "fc") != "fc": e["system"] = g["system"]
     prof, th = os.path.join(d, "profile.json"), os.path.join(d, "theme")
     e["theme"] = os.path.exists(prof) and os.path.exists(os.path.join(th, "app.js"))

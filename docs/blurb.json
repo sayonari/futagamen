@@ -1,0 +1,69 @@
+{
+  "dq5": {
+    "highlight": "仲間になる まものと，その割合が，ひと目で分かる",
+    "highlightEn": "See which monsters can join you, and how likely it is",
+    "features": ["3つの世界と，町・洞くつ・塔 362 枚の地図．宝箱の中身つき", "戦いでは，敵 1 体ずつの HP，効く呪文，落とす物", "次に行く所のヒントを 3 段で．物語のひみつは封つき", "馬車の中まで 8 人の強さと，これから覚える技", "仲間になる 40 種の見わけと，図鑑 227 体", "たからの手帳：場所ごとの残りの数"],
+    "featuresEn": ["All three worlds and 362 maps, with what chests hold", "Every enemy's HP, the spells that work, and its drop", "Hints in three steps; story secrets stay sealed", "All eight allies, with the skills they will learn", "The 40 recruitable kinds, and a 227-monster book", "Treasure left in each place"]
+  },
+  "dqmterry": {
+    "highlight": "配合で何が生まれるかも，仲間になる割合も，先に分かる",
+    "highlightEn": "Know what breeding will make, and the odds of a monster joining you",
+    "features": ["戦いでは，敵 1 体ずつの HP と弱点，仲間になる割合．肉をあげた時の割合も", "はいごう：生まれるまもの，＋の数，上限レベル，特技", "なかま：強さと，これから覚える特技に足りない力", "とびら：32 のとびらの階ごとのまものと，ぬし", "ずかん：215 種の作り方，会える所，弱点"],
+    "featuresEn": ["Each foe's HP, weak points and joining odds, with or without meat", "Breed: the child, its plus value, level cap and skills", "Allies: stats, and what the next skills still need", "Gates: monsters on every floor of all 32, and the bosses", "Dex: recipes, places and weak points of 215 monsters"]
+  },
+  "saga1": {
+    "highlight": "肉を食べたら何に変わるかが，食べる前に絵で分かる",
+    "highlightEn": "See what your monster becomes before it eats the meat",
+    "features": ["ちず：本物の絵の地図 199 枚．出入口の行き先と宝箱", "とう：23 階の塔の絵．階をさわると，その先の世界", "なかま：4人の武器とわざの残り回数", "にく：150 ひきから なりたい姿を選ぶと，要る肉が分かる", "てき：1体ずつの HP，弱点，わざ", "しるべ：進み具合に合わせた，3段階のヒント"],
+    "featuresEn": ["Map: 199 real maps with exits and chests", "Tower: all 23 floors; tap one for the world beyond", "Party: uses left for weapons and skills", "Meat: pick from 150 forms to find the meat you need", "Foes: each one's HP, weakness and skills", "Guide: hints in three steps"]
+  },
+  "saga2": {
+    "highlight": "肉を食べたら何に変わるかが，食べる前に分かる",
+    "highlightEn": "See what your monster becomes before it eats the meat",
+    "features": ["なりたい魔物から，要る肉をさがすこともできる", "世界・町・洞くつの全体図 200 枚あまり．宝箱の中身と階段の行き先", "戦いでは，敵1体ずつの HP，弱点，わざ", "持ち物とわざの残り回数．へってくると赤くなる", "秘宝の数，宝箱の残り，魔物の図鑑", "くら：もちものを 32 こまで あずけられる"],
+    "featuresEn": ["Or pick a monster, and find which meat leads to it", "200+ full maps with chest contents and exits", "HP, weaknesses and skills of every enemy", "Uses left for items and skills, red when low", "Magi count, chests left, and a monster book", "Vault: store up to 32 items"]
+  },
+  "shiren": {
+    "highlight": "店の値段から，道具の正体をしぼれる",
+    "highlightEn": "Narrow down unidentified items from their shop prices",
+    "features": ["歩いた所だけが描かれる，大きな地図", "敵が見えると，名前・HP・特技と，気をつけること", "見わけ帳：見た値段をおぼえて，正体の候補をしぼる", "持ち物の説明．店の中では売り値も", "この階に出る敵と，出会った敵の図鑑 48 種", "満腹度は，あと何歩もつかで分かる"],
+    "featuresEn": ["A large map of only where you have walked", "Each foe's name, HP, special move and how to face it", "Notebook: remembers prices and narrows down items", "What each item does, and selling prices in shops", "Foes on this floor, and a book of 48 families", "Fullness shown as steps left"]
+  },
+  "dq3gb": {
+    "features": ["上と下の世界と，町・洞くつ・塔 328 枚の地図．階段の行き先つき", "すごろくの盤は全体図で，自分のいるマスが分かる", "戦いでは，敵 1 体ずつの HP と，あと何回くらいで倒せるか", "いまいる所に出る まもの と，図鑑 156 体", "たからの手帳：場所ごとの残りの数", "仲間 4 人の強さ・そうび・じゅもん・次のレベルまで"],
+    "highlightEn": "328 real maps, with every chest, pot and drawer listed",
+    "featuresEn": ["Both worlds, towns, caves and towers, with where stairs lead", "Whole board-game boards with your square on them", "Every enemy's HP, and about how many hits are left", "Monsters that appear here, and a 156-monster book", "Treasure left in each place", "Party stats, gear, spells and EXP to go"]
+  },
+  "drmariogb": {
+    "highlight": "ホールドと，6つ先までの さきよみ，問題集 100 問",
+    "features": ["ウイルスごとに，あと何こで消えるかが見える", "ホールド：落ちているカプセルを，1つ しまっておける", "「さきよみ」を入れると，6つ先まで見える", "しょほうせん：おすすめの置き場所（押した時だけ）", "決まった数のカプセルで全滅させる，自作の 100 問", "いちばん少ないカプセル数と時間，最高点の記録"],
+    "featuresEn": ["See how many more pills each virus needs", "Hold: keep one capsule for later", "Look ahead up to six capsules", "Prescription: a suggested spot, only when you ask", "100 original puzzles with a fixed set of capsules", "Records: fewest capsules, best time, high score"]
+  },
+  "kaeru": {
+    "highlight": "戦う前に，勝てるかどうかと，残るハートが分かる",
+    "highlightEn": "See whether you would win before you touch a foe",
+    "features": ["たたかい：テキごとに，残るハートと，勝つにはあと何が要るか", "ちず：島，城，町，どうくつが，それぞれつながった色つきの1枚に", "たから：宝箱 78 この中身と，場所ごとの残り", "テキのずかん：いまの強さで勝てるかを色で見せる", "ハートのビン：あまったハートをためておける"],
+    "featuresEn": ["Fight: hearts left after each foe, and what you still need", "Map: island, castle, towns and caves, each in one picture", "Chests: what is inside all 78, and how many are left", "Foe book: colored by whether you can win now", "Heart jar: put spare hearts aside for later"]
+  },
+  "dq12gb": {
+    "features": ["I と II を見分けて，175 枚の地図を出す．足もとの物も分かる", "戦いでは，あと何回くらいで倒せるかも", "いまいる所に出る まもの と，図鑑 122 体", "たからの手帳：場所ごとの残りの数", "仲間の強さ・そうび・じゅもん・次のレベルまで", "弱い まものよけ も選べる"],
+    "highlightEn": "Real maps with chests and stairs, plus live enemy HP",
+    "featuresEn": ["Tells I from II and shows 175 maps with hidden items", "About how many hits each enemy has left", "Monsters that appear here, and a 122-monster book", "Treasure left in each place", "Party stats, gear, spells and EXP to go", "An optional repel for weak monsters"]
+  },
+  "sailorgb": {
+    "highlight": "「つぎは どこ？」を押すと，行く所への道が光る",
+    "highlightEn": "One button lights the way to your next goal",
+    "features": ["町も学校も全体図に．扉の行き先が小さな絵で見える", "変身してからは，この先の敵と，かくれた道具の場所，番人の体力", "聞いた話と おまじないを，顔の絵つきで自動でメモ", "ハンバーガーゲーム：いま うつと何 Kcal か", "行ったステージから はじめる（押した時だけ）"],
+    "featuresEn": ["Whole maps, with a picture of where every door leads", "As Sailor Moon: foes ahead, hidden items, boss health", "Conversations and lucky charms are saved for you", "Burger game: how many Kcal a shot would score", "Start from any stage you have reached"]
+  },
+  "sailorrgb": {
+    "highlight": "「つぎは どこ？」を押すと，だれと話せばよいかまで分かる",
+    "highlightEn": "A guide that tells you where to go and who to talk to",
+    "features": ["歩く場面の全体図．出入口の行き先の絵と，いまいる人の顔つき", "たたかいの場面は，画面の外の足場まで見える", "ボスは，あと何発か", "カードの遊びの お手伝い：めくったカードをおぼえる", "聞いた話と，ルナのパスワードを自動でメモ"],
+    "featuresEn": ["Whole maps with exits and the faces of who is there", "Battle maps that show footholds beyond the screen", "Shots left on the boss", "Card game helper: remembers the cards you turned over", "Conversations and Luna's passwords are saved"]
+  },
+  "mother2": {
+    "highlightEn": "Town maps, and seconds left on your rolling HP",
+    "featuresEn": ["Maps of six towns with your position", "Your surroundings, with unopened gifts", "HP, PP, goods, ailments and EXP to go for each friend", "Enemy HP, and the PSI that works best", "Who learns which PSI and when, plus three-step hints"]
+  }
+}
