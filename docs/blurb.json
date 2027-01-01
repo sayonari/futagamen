@@ -65,5 +65,17 @@
   "mother2": {
     "highlightEn": "Town maps, and seconds left on your rolling HP",
     "featuresEn": ["Maps of six towns with your position", "Your surroundings, with unopened gifts", "HP, PP, goods, ailments and EXP to go for each friend", "Enemy HP, and the PSI that works best", "Who learns which PSI and when, plus three-step hints"]
+  },
+  "dq12sfc": {
+    "highlight": "I と II を自動で見分ける．敵の HP と，落とし穴の位置まで見える",
+    "highlightEn": "Knows I from II by itself. Shows enemy HP and even the pitfalls",
+    "features": ["2 つの世界と，町・洞くつ・塔 162 枚の地図．残った宝つき", "ロンダルキアへの洞くつは，落とし穴と，出した時だけ道すじ", "戦いでは，敵 1 体ずつの HP と，呪文の効く割合", "次のレベルまでと，これから覚える呪文", "次に行く所のヒントを 3 段で．紋章とカギの集まり具合", "出る まものと図鑑 122 体，場所ごとの残りの宝"],
+    "featuresEn": ["Both worlds and 162 maps, with the treasure left", "Pitfalls in the Cave to Rendarak, and the way if you ask", "Every enemy's HP and how often spells will work", "EXP to the next level and the spells still to come", "Hints in three steps, plus crests and keys", "Local monsters, a 122-monster book, treasure log"]
+  },
+  "dq3sfc": {
+    "highlight": "宝もメダルも，取り忘れが地図で分かる．転職の助けつき",
+    "highlightEn": "Maps mark every missed treasure and medal. Helps with class changes",
+    "features": ["世界と，町・洞くつ・塔 300 枚あまりの地図．宝の中身つき", "戦いでは，敵 1 体ずつの HP，効く呪文，落とす物", "転職の助け：覚え残しと，新しく覚える呪文の数", "仲間の性格と育ち方，次に覚える呪文", "取り忘れのメダルを場所ごとに．オーブや持ち物も", "ヒントを 3 段で．物語の驚きは封つき"],
+    "featuresEn": ["Over 300 maps, with what every chest and pot holds", "Every enemy's HP, the spells that work, and its drop", "Class changes: spells left and spells you would gain", "Personality, growth and the next spell to learn", "Missed medals by place, plus orbs and items", "Hints in three steps; surprises stay sealed"]
   }
 }

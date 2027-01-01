@@ -1,0 +1,33 @@
+{
+ "id": "dq3sfc",
+ "system": "sfc",
+ "title": "ドラゴンクエストIII そして伝説へ…（スーパーファミコン版）",
+ "rom": "dq3sfc.smc",
+ "crc": "13836BD2",
+ "profileId": "DQ3SFC",
+ "themeId": "Dq3SfcDS",
+ "titleEn": "Dragon Quest III (Super Famicom)",
+ "kana": "どらごんくえすと3すーぱーふぁみこん",
+ "kind": "rpg",
+ "writes": false,
+ "highlight": "町・洞くつ・塔 300 枚あまりの本物の地図に，宝もメダルも取り忘れの印．転職の前に，覚え残しの呪文がひと目で分かる",
+ "highlightEn": "Over 300 real maps with every missed treasure and mini medal marked, and a class-change helper that shows which spells you have yet to learn",
+ "features": [
+  "世界地図（あさ・ひる・ゆうがた・よるの色，船の場所）と，町・洞くつ・塔の全体図．階段の行き先，どのカギの扉か，宝箱・タンス・つぼの中身つき．取ると印が消える",
+  "戦いでは，敵 1 体ずつの HP と，効く呪文・効かない呪文，落とす物",
+  "転職の助け：今の職業の覚え残し，ぜんぶ覚えるレベル，転職で新しく増える呪文の数",
+  "仲間の性格と育ち方，次に覚える呪文とレベル，酒場で待つ人も",
+  "ちいさなメダルの取り忘れを場所ごとに．さわるとその地図へ．宝の手帳，6 つのオーブ，もちものも",
+  "次に行く所のヒントを，弱い順に 3 段．物語の驚きは，見ると決めた時だけ開く封つき",
+  "このあたりに出るまもの（夜だけの敵も）と，図鑑 150 体．すごろく場の全体図"
+ ],
+ "featuresEn": [
+  "World map in the colours of the hour with your ship on it, plus whole maps of towns, caves and towers: where stairs lead, which key each door needs and what every chest, drawer and pot holds; marks vanish once taken",
+  "In battle: every enemy's HP, which spells work and which do not, and its drop",
+  "Class-change helper: spells still to learn, the level that completes the class, and how many new spells each class would bring",
+  "Personality and growth, next spell and its level, and the friends waiting at the tavern",
+  "Missed mini medals by place; tap to open the map. Treasure log, the six orbs and all items",
+  "Three hints of growing strength for where to go next; story surprises stay sealed until you choose to open them",
+  "Monsters that appear right here, night-only ones included, a 150-monster book, and whole board-game maps"
+ ]
+}

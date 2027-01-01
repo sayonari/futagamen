@@ -1,0 +1,14 @@
+{"id": "FF4", "name": "Final Fantasy IV (J)", "platform": "SNES", "gameIds": ["CAA15E97"], "dataPoints": [
+  {"id": "bank", "type": "u8", "size": 1, "addresses": {"default": "0x7E0203"}},
+  {"id": "nmi", "type": "u8", "size": 1, "addresses": {"default": "0x7E0201"}},
+  {"id": "mode", "type": "u8", "size": 1, "addresses": {"default": "0x6000005"}},
+  {"id": "fade", "type": "u8", "size": 1, "addresses": {"default": "0x6000000"}},
+  {"id": "ev", "type": "u8", "size": 1, "addresses": {"default": "0x7E06B1"}},
+  {"id": "kind", "type": "u8", "size": 1, "addresses": {"default": "0x7E1700"}},
+  {"id": "under", "type": "u8", "size": 1, "addresses": {"default": "0x7E1701"}},
+  {"id": "map", "type": "u8", "size": 1, "addresses": {"default": "0x7E1702"}},
+  {"id": "ride", "type": "u8", "size": 1, "addresses": {"default": "0x7E1704"}},
+  {"id": "px", "type": "u8", "size": 1, "addresses": {"default": "0x7E1706"}},
+  {"id": "py", "type": "u8", "size": 1, "addresses": {"default": "0x7E1707"}},
+  {"id": "turn", "type": "u8", "size": 1, "addresses": {"default": "0x7E00D0"}}
+ ]}

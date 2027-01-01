@@ -14,7 +14,7 @@
 
 ## What it does
 
-- **Dedicated lower screens for 231 games** (129 Famicom, 46 Super Famicom, 56 Game Boy; the original games and the works by other authors are counted separately). What each one offers differs a lot: some have full maps and touch controls, some only show a few numbers. Each game's page in the app lists its features and what is known to be missing.
+- **Dedicated lower screens for 246 games** (133 Famicom, 57 Super Famicom, 56 Game Boy; the original games and the works by other authors are counted separately). What each one offers differs a lot: some have full maps and touch controls, some only show a few numbers. Each game's page in the app lists its features and what is known to be missing.
 - **Six original games** made for two screens, ready to play without any ROM of your own: *Kazemachi Keep* (tower defense and shooting), *Naraku no Urakata* (stage action), *Horidashi* (digging and exploring), *Zanzo Drive* (side-scrolling shooter), *FamilyBird3* (flap and fly) and *Nanaboshi Session* (rhythm, with a keyboard you can touch).
 - **30 homebrew games by other authors** (28 Famicom, 2 Game Boy), included unchanged with clear permission. Fourteen of them have a lower screen of their own. The Game Boy ones are *Tobu Tobu Girl* and *Tobu Tobu Girl Deluxe*. Each one shows its author and license. See [guests/CREDITS.md](guests/CREDITS.md).
 - **Any other ROM** (`.nes`, `.sfc`, `.smc`, `.gb`, `.gbc`) runs too. For Famicom games, the general lower screen **draws a map from the places you have walked**, and has notes, a clock, buttons and a value finder. The map suits scrolling and room-by-room games; it is not useful for puzzle games, and some scenes with moving backgrounds do not come out well.

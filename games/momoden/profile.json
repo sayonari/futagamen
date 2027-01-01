@@ -1,0 +1,372 @@
+{
+ "id": "MOMODEN",
+ "name": "Momotarou Densetsu (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "B5576820"
+ ],
+ "dataPoints": [
+  {
+   "id": "map",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x007F"
+   }
+  },
+  {
+   "id": "x",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0038"
+   }
+  },
+  {
+   "id": "y",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0039"
+   }
+  },
+  {
+   "id": "face",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003B"
+   }
+  },
+  {
+   "id": "vil",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0092"
+   }
+  },
+  {
+   "id": "stk",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0091"
+   }
+  },
+  {
+   "id": "dan",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004E"
+   }
+  },
+  {
+   "id": "klo",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0048"
+   }
+  },
+  {
+   "id": "khi",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0049"
+   }
+  },
+  {
+   "id": "mlo",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004A"
+   }
+  },
+  {
+   "id": "mhi",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004B"
+   }
+  },
+  {
+   "id": "mp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004C"
+   }
+  },
+  {
+   "id": "hp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004D"
+   }
+  },
+  {
+   "id": "atk",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x004F"
+   }
+  },
+  {
+   "id": "df",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0050"
+   }
+  },
+  {
+   "id": "spd",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0051"
+   }
+  },
+  {
+   "id": "pet",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0053"
+   }
+  },
+  {
+   "id": "tr",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0052"
+   }
+  },
+  {
+   "id": "ev",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00C6"
+   }
+  },
+  {
+   "id": "art",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00AF"
+   }
+  },
+  {
+   "id": "age",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0016"
+   }
+  },
+  {
+   "id": "tick",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0015"
+   }
+  },
+  {
+   "id": "old",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00C8"
+   }
+  },
+  {
+   "id": "bank",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00C4"
+   }
+  },
+  {
+   "id": "last",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00BC"
+   }
+  },
+  {
+   "id": "foe",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00CA"
+   }
+  },
+  {
+   "id": "bt",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0086"
+   }
+  },
+  {
+   "id": "ehp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00D9"
+   }
+  },
+  {
+   "id": "eatk",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00DA"
+   }
+  },
+  {
+   "id": "edf",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00DB"
+   }
+  },
+  {
+   "id": "espd",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00DC"
+   }
+  },
+  {
+   "id": "est",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00E7"
+   }
+  },
+  {
+   "id": "mst",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00E1"
+   }
+  },
+  {
+   "id": "num",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00B6"
+   }
+  },
+  {
+   "id": "talk",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00AD"
+   }
+  },
+  {
+   "id": "jz",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00C7"
+   }
+  },
+  {
+   "id": "walk",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00C1"
+   }
+  },
+  {
+   "id": "prg",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0100"
+   }
+  },
+  {
+   "id": "snd",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00FC"
+   }
+  },
+  {
+   "id": "house",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0066"
+   }
+  }
+ ],
+ "extPoints": [
+  {
+   "id": "vis",
+   "type": "bytes",
+   "size": 10,
+   "addresses": {
+    "default": "0x04C8"
+   }
+  },
+  {
+   "id": "inv",
+   "type": "bytes",
+   "size": 16,
+   "addresses": {
+    "default": "0x04D4"
+   }
+  },
+  {
+   "id": "box",
+   "type": "bytes",
+   "size": 4,
+   "addresses": {
+    "default": "0x04E5"
+   }
+  },
+  {
+   "id": "shop",
+   "type": "bytes",
+   "size": 20,
+   "addresses": {
+    "default": "0x04E9"
+   }
+  },
+  {
+   "id": "pw",
+   "type": "bytes",
+   "size": 64,
+   "addresses": {
+    "default": "0x0519"
+   }
+  }
+ ]
+}

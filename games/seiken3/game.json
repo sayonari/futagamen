@@ -1,0 +1,33 @@
+{
+ "id": "seiken3",
+ "system": "sfc",
+ "title": "聖剣伝説3",
+ "rom": "seiken3.smc",
+ "crc": "863ED0B8",
+ "profileId": "SEIKEN3",
+ "themeId": "Seiken3DS",
+ "titleEn": "Trials of Mana",
+ "kana": "せいけんでんせつ3",
+ "kind": "rpg",
+ "writes": false,
+ "highlight": "敵の弱点ときく魔法，次に覚える魔法，クラスの分かれ道，夜までの秒読み",
+ "highlightEn": "Enemy weaknesses, next spells to learn, class paths, and a countdown to night",
+ "features": [
+  "3人の HP・MP・必殺技ゲージと，毒や変身などの なおし方",
+  "近くの敵の HP と弱点．主には，いま使える よくきく魔法と 吸収・無効も出る",
+  "いまの場所の全体図と，世界の地図（出入り口の行き先・目当ての場所）",
+  "次に覚える魔法と，あといくつ 能力を上げればよいか",
+  "クラスチェンジの 光と闇を 並べてくらべる（最後のクラスは 封つき）",
+  "曜日と，夜・朝までの秒読み．リングと倉庫の 残り",
+  "主人公に合わせた 次の目当てを3段階で（見るときだけ開く）"
+ ],
+ "featuresEn": [
+  "HP, MP and tech gauge for all three, plus the cure for ailments",
+  "HP and weakness of nearby enemies; for bosses, your best spells and what they absorb",
+  "Full area maps and a world map with exits and goal markers",
+  "Spells yet to learn and how many stat points each still needs",
+  "Light and dark class paths side by side (final classes stay sealed until you open them)",
+  "Day of the week, a countdown to night or dawn, and item stock",
+  "The next goal in three levels of hints, matched to your hero"
+ ]
+}

@@ -1,0 +1,17 @@
+{"id": "FEMONSHO", "name": "Fire Emblem - Monshou no Nazo (J) (V1.1)", "platform": "SNES", "gameIds": ["A427B7E6"], "dataPoints": [
+  {"id": "turn", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0856"}},
+  {"id": "ch", "type": "u8", "size": 1, "addresses": {"default": "0x7E07DF"}},
+  {"id": "map", "type": "u8", "size": 1, "addresses": {"default": "0x7E07CE"}},
+  {"id": "set", "type": "u8", "size": 1, "addresses": {"default": "0x7E07D0"}},
+  {"id": "mw", "type": "u8", "size": 1, "addresses": {"default": "0x7E07D1"}},
+  {"id": "mh", "type": "u8", "size": 1, "addresses": {"default": "0x7E07D2"}},
+  {"id": "phase", "type": "u8", "size": 1, "addresses": {"default": "0x7E07D3"}},
+  {"id": "cx", "type": "u8", "size": 1, "addresses": {"default": "0x7E085E"}},
+  {"id": "cy", "type": "u8", "size": 1, "addresses": {"default": "0x7E085F"}},
+  {"id": "sel", "type": "u8", "size": 1, "addresses": {"default": "0x7E08E1"}},
+  {"id": "su", "type": "u8", "size": 1, "addresses": {"default": "0x7E08ED"}},
+  {"id": "tu", "type": "u8", "size": 1, "addresses": {"default": "0x7E08F2"}},
+  {"id": "br", "type": "u8", "size": 1, "addresses": {"default": "0x6000000"}},
+  {"id": "m5", "type": "u8", "size": 1, "addresses": {"default": "0x6000005"}},
+  {"id": "m7", "type": "u8", "size": 1, "addresses": {"default": "0x6000007"}}
+ ]}

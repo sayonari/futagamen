@@ -1,0 +1,27 @@
+{
+ "id": "ROCKMANX3",
+ "name": "Rockman X3 (J)",
+ "platform": "SNES",
+ "gameIds": [
+  "E476912B"
+ ],
+ "dataPoints": [
+  { "id": "sys", "type": "bytes", "size": 5, "addresses": { "default": "0x7E0038" } },
+  { "id": "mode", "type": "bytes", "size": 4, "addresses": { "default": "0x7E00D0" } },
+  { "id": "bright", "type": "u8", "size": 1, "addresses": { "default": "0x7E00B4" } },
+  { "id": "x", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E09DD" } },
+  { "id": "y", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E09E0" } },
+  { "id": "hp", "type": "u8", "size": 1, "addresses": { "default": "0x7E09FF" } },
+  { "id": "wpn", "type": "u8", "size": 1, "addresses": { "default": "0x7E0A0B" } },
+  { "id": "shots", "type": "u8", "size": 1, "addresses": { "default": "0x7E0A0D" } },
+  { "id": "who", "type": "u8", "size": 1, "addresses": { "default": "0x7E0A8E" } },
+  { "id": "xhp", "type": "u8", "size": 1, "addresses": { "default": "0x7E0A95" } },
+  { "id": "ride", "type": "u8", "size": 1, "addresses": { "default": "0x7E0CD3" } },
+  { "id": "cur", "type": "u8", "size": 1, "addresses": { "default": "0x7E1E81" } },
+  { "id": "page", "type": "u8", "size": 1, "addresses": { "default": "0x7E1E59" } },
+  { "id": "boss", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E1F1F" } },
+  { "id": "paused", "type": "u8", "size": 1, "addresses": { "default": "0x7E1F37" } },
+  { "id": "noswap", "type": "u8", "size": 1, "addresses": { "default": "0x7E1F45" } },
+  { "id": "inv", "type": "bytes", "size": 52, "addresses": { "default": "0x7E1FAE" } }
+ ]
+}

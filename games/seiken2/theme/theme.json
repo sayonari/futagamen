@@ -1,0 +1,2 @@
+{ "id": "Seiken2DS", "type": "theme", "targetProfileId": "SEIKEN2", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "聖剣伝説2 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "3人の体力とゲージ，近くの敵の体力と弱点，場所の全体図と世界の地図，武器と魔法の熟練度，鍛えられる武器，持ち物の残り，次の目当てを2画面目に表示する", "minAppVersion": 1 } }

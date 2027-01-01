@@ -1,0 +1,39 @@
+{
+ "id": "rockmanx3",
+ "system": "sfc",
+ "title": "ロックマンX3",
+ "rom": "rockmanx3.smc",
+ "crc": "E476912B",
+ "profileId": "ROCKMANX3",
+ "themeId": "RockmanX3DS",
+ "titleEn": "Mega Man X3",
+ "kana": "ろっくまんえっくす3",
+ "kind": "act",
+ "writes": true,
+ "highlight": "ボスに「あと何発」が見える戦いの頁と，宿敵の現れ方がわかる地図",
+ "highlightEn": "See how many hits a boss has left, and when your rivals will show up",
+ "features": [
+  "ボス戦では本物のHPと，武器ごとに「あと何発で たおせるか」．さわると持ち替え",
+  "全ステージの全体図と現在地．行く前のステージも見られる",
+  "ライフアップ・サブタンク・ライドアーマー・カプセルの場所と取り方",
+  "ビット・バイト・VAVAが いつ どこに出るか，とどめに使う武器",
+  "いつでも今のパスワード．ひかえておき，入力画面へ そのまま入れられる",
+  "ゼロとチップの注意，かくし要素のヒントは3段階"
+ ],
+ "featuresEn": [
+  "Boss fights show real HP and how many hits each weapon needs - tap to switch",
+  "Full maps of every stage with your position, even before you go",
+  "Where hearts, sub tanks, Ride Armors and capsules are, and how to get them",
+  "When and where Bit, Byte and Vile appear, and what to finish them with",
+  "A password for right now, any time - keep it and fill it in on the entry screen",
+  "Warnings about Zero and the chips, and three-step hints for secrets"
+ ],
+ "caveats": [
+  "自分の弾が画面にある間と，ゼロのとき・乗り物の上では，武器を持ち替えられない",
+  "こわした壁や，水の変化は 地図に出ない"
+ ],
+ "caveatsEn": [
+  "You cannot switch weapons while shots are out, as Zero, or in a Ride Armor",
+  "Broken walls and water do not change on the map"
+ ]
+}

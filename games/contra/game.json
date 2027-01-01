@@ -1,0 +1,40 @@
+{
+ "id": "contra",
+ "title": "魂斗羅",
+ "rom": "contra.nes",
+ "crc": "B27B8CF4",
+ "profileId": "CONTRA",
+ "themeId": "ContraDS",
+ "titleEn": "Contra (Japan)",
+ "kana": "こんとら",
+ "kind": "act",
+ "highlight": "次の武器は何か，どこに立てば当たるか，前にどこでやられたか",
+ "highlightEn": "What the next weapon is, where to stand to hit, and where you fell last time",
+ "features": [
+  "全部の面の本物の地図と，この先の武器カプセルの中身",
+  "基地の面で，的に当たる立ち位置としせい（立つ・ふせる・とぶ）",
+  "ボスまで あと何発と，攻め方のヒント3段階",
+  "前にたおれた所をおぼえて，手前で知らせる",
+  "武器ごとの効き目（はなれて・近くで）",
+  "練習用：武器の持ちかえ，はじめる面，武器をなくさない"
+ ],
+ "featuresEn": [
+  "Real maps of every stage, and what each weapon capsule ahead holds",
+  "In the 3D bases, where to stand and how to aim: stand, lie down or jump",
+  "Hits left on each boss, with three levels of hints",
+  "Remembers where you fell and warns you before you get there",
+  "How strong each weapon really is, far and near",
+  "Practice tools: switch weapons, pick the start stage, keep your weapon"
+ ],
+ "caveats": [
+  "はじめから終わりまで通しては遊んでいない．後ろの面とボスは，場面を作って確かめた",
+  "2人のときは，たおれた所の記録と練習の書きこみはしない",
+  "日本版だけ．海外版（Contra）では動かない"
+ ],
+ "caveatsEn": [
+  "Not played from start to finish. Later stages and bosses were checked in set-up scenes",
+  "With 2 players, falls are not recorded and practice tools are off",
+  "Japanese version only. The overseas Contra is not supported"
+ ],
+ "writes": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "GetsuFuumaDS",
+  "type": "theme",
+  "targetProfileId": "GETSUFUUMA",
+  "targetConsole": "NES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "月風魔伝 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "4つの島の世界地図と道あんない，3つの迷宮の地図と今の向き，40の面の全体図，武器の強さ，魔神まであと何発，呪文の控えを2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

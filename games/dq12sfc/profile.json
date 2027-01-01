@@ -1,0 +1,21 @@
+{ "id": "DQ12SFC", "name": "Dragon Quest I & II (JP, SNES)", "platform": "SNES", "gameIds": ["98BB6853"], "dataPoints": [
+  { "id": "map", "type": "u8", "size": 1, "addresses": { "default": "0x7E0021" } },
+  { "id": "sub", "type": "u8", "size": 1, "addresses": { "default": "0x7E0022" } },
+  { "id": "cx", "type": "u8", "size": 1, "addresses": { "default": "0x7E0058" } },
+  { "id": "cy", "type": "u8", "size": 1, "addresses": { "default": "0x7E005A" } },
+  { "id": "mode", "type": "u8", "size": 1, "addresses": { "default": "0x7E0070" } },
+  { "id": "txt", "type": "u8", "size": 1, "addresses": { "default": "0x7E0072" } },
+  { "id": "pc", "type": "u8", "size": 1, "addresses": { "default": "0x7E0CE6" } },
+  { "id": "st", "type": "bytes", "size": 154, "addresses": { "default": "0x7E0C00" } },
+  { "id": "inv", "type": "bytes", "size": 40, "addresses": { "default": "0x7E0CBE" } },
+  { "id": "flag", "type": "bytes", "size": 52, "addresses": { "default": "0x7E0CEA" } },
+  { "id": "nm", "type": "bytes", "size": 36, "addresses": { "default": "0x7E0156" } },
+  { "id": "shipx", "type": "u8", "size": 1, "addresses": { "default": "0x7E0DDD" } },
+  { "id": "shipy", "type": "u8", "size": 1, "addresses": { "default": "0x7E0DDE" } },
+  { "id": "fn", "type": "u8", "size": 1, "addresses": { "default": "0x7E0EDC" } },
+  { "id": "fid", "type": "bytes", "size": 7, "addresses": { "default": "0x7E0F2B" } },
+  { "id": "fgr", "type": "bytes", "size": 7, "addresses": { "default": "0x7E0F3D" } },
+  { "id": "fdf", "type": "bytes", "size": 7, "addresses": { "default": "0x7E0FE2" } },
+  { "id": "fhp", "type": "bytes", "size": 7, "addresses": { "default": "0x7E0FE9" } },
+  { "id": "fmx", "type": "bytes", "size": 7, "addresses": { "default": "0x7E0FF7" } }
+ ] }

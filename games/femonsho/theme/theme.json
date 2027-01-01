@@ -1,0 +1,2 @@
+{ "id": "FemonshoDS", "type": "theme", "targetProfileId": "FEMONSHO", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "紋章の謎 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "マップ全体と敵の攻撃が届く所，味方が止まると危ない所，戦いの見こみ，味方の育ち，村・宝・増援の手がかりを2画面目に表示する", "minAppVersion": 1 } }

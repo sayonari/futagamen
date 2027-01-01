@@ -1,0 +1,29 @@
+{
+ "id": "ff4",
+ "system": "sfc",
+ "title": "ファイナルファンタジーIV",
+ "rom": "ff4.smc",
+ "crc": "CAA15E97",
+ "profileId": "FF4",
+ "themeId": "Ff4DS",
+ "titleEn": "Final Fantasy IV",
+ "kana": "ふぁいなるふぁんたじー4",
+ "kind": "rpg",
+ "writes": false,
+ "highlight": "敵の弱点とカウンター，いまの仲間が次に覚える魔法，かくし通路と宝の取り残し",
+ "highlightEn": "Enemy weaknesses and counters, each hero's next spells, secret paths and missed chests",
+ "features": [
+  "地上・地底・月の地図と，町・洞窟の全体図（まだ取っていない宝箱，かくし通路は 見たいときだけ）",
+  "入れ替わる仲間の強さ，次に覚える魔法と，離れる前の装備のそなえ",
+  "戦っている敵の HP・弱点・ぬすめる物と，何をすると反撃してくるか",
+  "15 の召喚獣の集め具合と，まれに落とす敵の居場所",
+  "次の目当てを3段階で（見るときだけ開く）と，行った所の宝の取り残し，より道"
+ ],
+ "featuresEn": [
+  "Maps of the overworld, underground and moon, plus towns and caves (chests and secret paths only when you want them)",
+  "How strong your changing party is, which spells come next, and what to unequip before someone leaves",
+  "Enemy HP, weaknesses, items to steal, and what makes them counter",
+  "All 15 summons, and where the rare droppers live",
+  "The next goal in three levels of hints, chests you left behind, and side trips"
+ ]
+}

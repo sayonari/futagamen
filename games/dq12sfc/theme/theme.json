@@ -1,0 +1,16 @@
+{
+  "id": "Dq12SfcDS",
+  "type": "theme",
+  "targetProfileId": "DQ12SFC",
+  "targetConsole": "SNES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "ドラゴンクエストI・II（スーパーファミコン） 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "世界と町・洞くつの全体図，宝の中身，敵の HP と 効く呪文，次に 覚える 呪文，3段のヒント",
+    "minAppVersion": 1
+  }
+}

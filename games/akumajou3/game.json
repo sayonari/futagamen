@@ -1,0 +1,38 @@
+{
+ "id": "akumajou3",
+ "title": "悪魔城伝説",
+ "rom": "akumajou3.nes",
+ "crc": "E349AF38",
+ "profileId": "AKUMAJOUDENSETSU",
+ "themeId": "AkumajouDensetsuDS",
+ "titleEn": "Akumajou Densetsu (Castlevania III)",
+ "kana": "あくまじょうでんせつ",
+ "kind": "act",
+ "highlight": "どの道を選ぶか，肉はどの壁か，合言葉は何だったか．もう迷わない",
+ "highlightEn": "Which road to take, which wall hides the meat, and what your code was",
+ "features": [
+  "分かれ道の全体図．ボスと，仲間に会える所",
+  "全135部屋の本物の地図と，先へ進む出口の矢印",
+  "ロウソクと かくし壁の中身（肉・1UP・連射の石）",
+  "ボスまで あと何発",
+  "仲間4人の得意なことと，サブウェポンの効き目",
+  "合言葉を自動で写して，入れる画面で見せる"
+ ],
+ "featuresEn": [
+  "A map of every branching road, with bosses and where allies join",
+  "Real maps of all 135 rooms, with arrows to the way forward",
+  "What every candle and hidden wall holds: meat, 1UPs, multi-shots",
+  "Hits left on each boss",
+  "What each of the four heroes is good at, and what sub-weapons do",
+  "Copies your password and shows it when you need to enter it"
+ ],
+ "caveats": [
+  "はじめから終わりまで通しては遊んでいない．後ろの面とボス戦は，場面を作って確かめた",
+  "日本版だけ．海外版（Castlevania III）では動かない"
+ ],
+ "caveatsEn": [
+  "Not played from start to finish. Later stages and boss fights were checked in set-up scenes",
+  "Japanese version only. Castlevania III is not supported"
+ ],
+ "writes": false
+}

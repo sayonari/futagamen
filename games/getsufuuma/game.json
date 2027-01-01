@@ -1,0 +1,36 @@
+{
+ "id": "getsufuuma",
+ "title": "月風魔伝",
+ "rom": "getsufuuma.nes",
+ "crc": "49123146",
+ "profileId": "GETSUFUUMA",
+ "themeId": "GetsuFuumaDS",
+ "titleEn": "Getsu Fuuma Den",
+ "kana": "げつふうまでん",
+ "kind": "act",
+ "highlight": "迷宮で もう迷わない．地図と いまの向きと，つぎに曲がる方が分かる",
+ "highlightEn": "Never lost in the 3D mazes: a map, your heading and the next turn",
+ "features": [
+  "4つの島の世界地図．店・ほこら・迷宮をさわると，そこまでの道を引く",
+  "3つの迷宮の地図と いまの向き．つぎに曲がる方まで出る",
+  "アクション面の全体図と，まだ取っていない宝",
+  "武器の強さをくらべ，魔神まで あと何発かを出す",
+  "全部の店の品物・ねだん・使い道",
+  "ふっかつの じゅもんを ひとりでに写す"
+ ],
+ "featuresEn": [
+  "World map of all four isles. Tap a shop, shrine or maze to get a route",
+  "Maps of the three mazes with your heading and the next turn",
+  "Whole action stages with treasure you have not taken",
+  "Compares weapon power and counts hits left on demon lords",
+  "Every shop's goods, prices and uses",
+  "Copies your password automatically"
+ ],
+ "caveats": [
+  "はじめから終わりまで通しては遊んでいない．後ろの島と魔神の戦いは，場面を作って確かめた"
+ ],
+ "caveatsEn": [
+  "Not played from start to finish. Later isles and boss fights were checked in set-up scenes"
+ ],
+ "writes": false
+}

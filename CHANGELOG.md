@@ -1,5 +1,25 @@
 # Changelog / 変更履歴
 
+## 0.8.0 (2027-01-01)
+
+- **New lower screens for fifteen classics:** *Final Fantasy IV*, *Dragon Quest I & II* and *III* (Super Famicom), *Secret of Mana (Seiken Densetsu 2)*, *Trials of Mana (Seiken Densetsu 3)*, *Romancing SaGa 2*, *Fire Emblem: Mystery of the Emblem*, *Mega Man X2* and *X3*, *Panel de Pon*, *Contra* (Famicom), *Contra III (Contra Spirits)*, *Akumajou Densetsu (Castlevania III, Japanese version)*, *Getsu Fuuma Den* and *Momotarou Densetsu*. / **名作15本に，新しい下画面：**『ファイナルファンタジーIV』，スーパーファミコンの『ドラゴンクエストI・II』と『III』，『聖剣伝説2』『聖剣伝説3』『ロマンシング サ・ガ2』『ファイアーエムブレム 紋章の謎』『ロックマンX2』『X3』『パネルでポン』，ファミコンの『魂斗羅』，『魂斗羅スピリッツ』『悪魔城伝説』『月風魔伝』『桃太郎伝説』．
+  - *Final Fantasy IV*: what each enemy does back when you hit it, and a warning before someone leaves with their gear. / 何をすると何を返してくるか．仲間が装備ごと離れる前の知らせ（見ると決めた時だけ開きます）．
+  - *Dragon Quest I & II*: one cartridge, two games. The lower screen knows which one you are playing, and shows the pitfalls in the Cave to Rendarak. / どちらを遊んでいるかを見分けて切り替わります．ロンダルキアへの洞くつは，落とし穴の位置つき．
+  - *Dragon Quest III*: missed mini medals by place, help with class changes, and whole board-game maps. / 取り忘れのメダル，転職の助け，すごろく場の全体図．
+  - *Secret of Mana*: HP and weak points of the three nearest enemies, and skill levels of every weapon and spirit. / 近くの敵3体の HP と弱点，武器と精霊の熟練度．
+  - *Trials of Mana*: which stat each new spell still needs, and in what order you will learn them. / 次の魔法に足りない能力と，覚える順番．
+  - *Romancing SaGa 2*: who can spark which technique, with the odds, and when the next era is near. / 誰がどの技をひらめくかの見込みと，時代がうつる目安．
+  - *Fire Emblem*: before you end a move, see which enemies can reach that square and how likely the unit is to fall. / そこに止まると，どの敵が届き，どのくらい危ないかが，動かす前に分かります．
+  - *Mega Man X2 / X3*: maps of every stage, hits left for each weapon, and where the X-Hunters or Bit, Byte and Vile will appear. Tap to switch weapons. / 全部の面の地図，武器ごとの「あと何発」，ハンターやビット・バイト・VAVA の現れる所．さわって持ち替えもできます．
+  - *Panel de Pon*: three-step hints for the board you are looking at, and puzzles solved on the spot, one step at a time. / いまの盤面の手がかりを3段階で．パズルもその場で解いて，少しずつ教えます．
+  - *Akumajou Densetsu*: all 135 rooms, what hides in the walls, and hits left on each boss. / 全135部屋の地図，壁の中身，ボスまで「あと何発」．
+  - *Getsu Fuuma Den*: maps of the 3D mazes with your heading and the next turn. / 3D の迷宮の地図と，いまの向き，次に曲がる方．
+  - *Contra* and *Contra III*: weapons and dangers ahead, where to stand in the base stages, and a route to each target in the overhead stages. / この先の武器と危ない所，基地の面の立ち位置，見下ろしの面では目標までの道．
+  - *Momotarou Densetsu*: copies the long password by itself, then shows the next letter and how to move the cursor when you type it. / 長い「天の声」を自動で控え，入れるときは次の字とキーの動かし方まで出ます．
+- Fixed: in the *Dragon Quest* lower screens, HP numbers touched the portraits. / 直した所：『ドラゴンクエスト』の下画面で，HP の数字が顔の絵に触れていました．
+- As before, later stages were checked by setting up states, not by playing each game from start to finish. Reports are welcome. / これまでと同じく，後半は場面を作って確かめた物で，始めから終わりまで通して遊んだ確認ではありません．気づいた点を教えてください．
+- Some games prepare their maps and pictures again once after updating. / 更新のあと，地図や絵の準備が，もう一度だけ動くゲームがあります．
+
 ## 0.7.1 (2027-01-01)
 
 - Fixed (Android): while lower screens were being prepared, the shelf jumped back to the selected game each time one was finished. It now stays where you scrolled, and the button chosen with the gamepad stays chosen. / 直した所（Android 版）：下画面の準備中，1本できるたびに，棚が選んでいるゲームの所へ戻っていました．送った位置のまま動かなくなり，パッドで選んでいたボタンも選ばれたままになります．

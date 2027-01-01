@@ -1,0 +1,2 @@
+{ "id": "Rs2DS", "type": "theme", "targetProfileId": "RS2", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "ロマンシング サ・ガ2 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "町と洞窟の地図と宝箱，世界と地方の地図，技のひらめきの見込み，敵の守りと強さの段階，時代のうつる目安，仲間・陣形・開発，いま行ける所の候補を2画面目に表示する", "minAppVersion": 1 } }

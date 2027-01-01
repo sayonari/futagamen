@@ -1,0 +1,39 @@
+{
+ "id": "rockmanx2",
+ "system": "sfc",
+ "title": "ロックマンX2",
+ "rom": "rockmanx2.smc",
+ "crc": "29BD3348",
+ "profileId": "ROCKMANX2",
+ "themeId": "RockmanX2DS",
+ "titleEn": "Mega Man X2",
+ "kana": "ろっくまんえっくす2",
+ "kind": "act",
+ "writes": true,
+ "highlight": "ボスに「あと何発」が見える戦いの頁と，ハンターの居場所の地図",
+ "highlightEn": "See how many hits a boss has left, and where the X-Hunters are",
+ "features": [
+  "ボス戦では本物のHPと，武器ごとに「あと何発で たおせるか」．さわると持ち替え",
+  "全ステージの全体図と現在地．行く前のステージも見られる",
+  "ライフアップ・サブタンク・カプセル・ハンターのとびらの場所と取り方",
+  "カウンターハンター3人の居場所と，いまのステージをクリアすると どこへ動くか",
+  "いつでも今のパスワード．ひかえておき，入力画面へ そのまま入れられる",
+  "8人のボスの弱点・おすすめの順番．かくし要素のヒントは3段階"
+ ],
+ "featuresEn": [
+  "Boss fights show real HP and how many hits each weapon needs - tap to switch",
+  "Full maps of every stage with your position, even before you go",
+  "Where hearts, sub tanks, capsules and hunter doors are, and how to get them",
+  "Where the three X-Hunters are, and where they move if you clear this stage",
+  "A password for right now, any time - keep it and fill it in on the entry screen",
+  "Boss weaknesses, a suggested order, and three-step hints for secrets"
+ ],
+ "caveats": [
+  "自分の弾が画面にある間は，武器の持ち替えを待つ",
+  "こわした壁や，水・溶岩の変化は 地図に出ない"
+ ],
+ "caveatsEn": [
+  "Weapon changes wait until your shots have left the screen",
+  "Broken walls, water and lava do not change on the map"
+ ]
+}

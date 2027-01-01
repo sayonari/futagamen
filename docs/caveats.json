@@ -1124,5 +1124,141 @@
    "In courses with more than nine rooms, only the first nine are listed",
    "The lower screen does nothing in mini-game rooms"
   ]
+ },
+ "ff4": {
+  "caveats": [
+   "はじめから終わりまで通しては遊んでいない．先の場所は，場面を作って確かめた",
+   "日本版の 1.1 だけ．1.0，イージータイプ，北米版には対応しない",
+   "途中で姿が変わるボスは，はじめの姿のまま出る",
+   "英語の表示でも，敵や品物の名前は日本語のまま"
+  ],
+  "caveatsEn": [
+   "Not played from start to finish. Later places were checked in set-up scenes",
+   "Japanese v1.1 only. v1.0, Easy Type and the North American version are not supported",
+   "Bosses that change form keep their first picture",
+   "In English, enemy and item names stay in Japanese"
+  ]
+ },
+ "dq12sfc": {
+  "caveats": [
+   "はじめから終わりまで通しては遊んでいない．先の場所は，場面を作って確かめた",
+   "II の呪文の効く割合は，I と同じ仕組みとみて出している",
+   "どくなどの状態は出ない（「しに」だけ）",
+   "寄り道の順によっては，次の目当てが1つ前のまま出る"
+  ],
+  "caveatsEn": [
+   "Not played from start to finish. Later places were checked in set-up scenes",
+   "Spell odds in II assume the same rules as I",
+   "Poison and other ailments are not shown, only death",
+   "The next goal can lag one step behind if you take side trips"
+  ]
+ },
+ "dq3sfc": {
+  "caveats": [
+   "はじめから終わりまで通しては遊んでいない．先の場所は，場面を作って確かめた",
+   "呪文の効き方は，めやす．メラで試すと，少しずれることがあった",
+   "一部の道具で上がった能力は，攻撃力・守備力の計算に入っていない"
+  ],
+  "caveatsEn": [
+   "Not played from start to finish. Later places were checked in set-up scenes",
+   "Spell odds are a guide. Tests with one spell were slightly off",
+   "Stat boosts from some items are not counted in attack and defence"
+  ]
+ },
+ "seiken2": {
+  "caveats": [
+   "はじめから終わりまで通しては遊んでいない．先の場所は，場面を作って確かめた",
+   "道案内が，まだ通れない出口を指すことがある",
+   "壁など，背景に描かれるボスは姿が出ない",
+   "英語の表示でも，ふつうの敵と防具の名前は日本語のまま"
+  ],
+  "caveatsEn": [
+   "Not played from start to finish. Later places were checked in set-up scenes",
+   "The route may point to an exit you cannot use yet",
+   "Bosses drawn as scenery, such as walls, have no picture",
+   "In English, common enemy and armour names stay in Japanese"
+  ]
+ },
+ "panepon": {
+  "caveats": [
+   "2人用では，てがかりと記録は止まる",
+   "れんさの見通しは，落ちる時間の差で まれに外れる",
+   "VS は，EASY の はじめの対戦だけで確かめた"
+  ],
+  "caveatsEn": [
+   "Hints and records are off in two-player games",
+   "Chain forecasts are rarely off because of fall timing",
+   "VS mode was checked only in the first EASY match"
+  ]
+ },
+ "romasaga2": {
+  "caveats": [
+   "はじめから終わりまで通しては遊んでいない．先の場所は，場面を作って確かめた",
+   "七英雄などの大きなボスの戦いは，まだ確かめていない",
+   "手引きは今行ける所の候補で，順番を決める物ではない",
+   "英語の名前は，公式の訳と違うことがある"
+  ],
+  "caveatsEn": [
+   "Not played from start to finish. Later places were checked in set-up scenes",
+   "Fights with the Seven Heroes have not been checked yet",
+   "The guide lists places you can go now, not a fixed order",
+   "English names may differ from the official ones"
+  ]
+ },
+ "rockmanx2": {
+  "caveats": [
+   "はじめから終わりまで通しては遊んでいない．先の場所は，場面を作って確かめた",
+   "取り方や条件の説明は，実際に通して確かめていない所がある",
+   "地図は手前の背景だけで，壊した壁や水の変化は出ない",
+   "自分の弾が画面にある間は，武器の持ち替えを待つ"
+  ],
+  "caveatsEn": [
+   "Not played from start to finish. Later places were checked in set-up scenes",
+   "Some notes on how to get items have not been tried in play",
+   "Maps show the front layer only, not broken walls or changing water",
+   "Switching weapons waits while your shots are on screen"
+  ]
+ },
+ "rockmanx3": {
+  "caveats": [
+   "はじめから終わりまで通しては遊んでいない．先の場所は，場面を作って確かめた",
+   "取り方や条件の説明は，実際に通して確かめていない所がある",
+   "地図は手前の背景だけで，壊した壁や水の変化は出ない",
+   "自分の弾が画面にある間と，ゼロのとき・乗り物の上では，武器を持ち替えられない"
+  ],
+  "caveatsEn": [
+   "Not played from start to finish. Later places were checked in set-up scenes",
+   "Some notes on how to get items have not been tried in play",
+   "Maps show the front layer only, not broken walls or changing water",
+   "You cannot switch weapons while your shots are on screen, as Zero, or in a ride armor"
+  ]
+ },
+ "seiken3": {
+  "caveats": [
+   "はじめから終わりまで通しては遊んでいない．先の場所は，場面を作って確かめた",
+   "フラミーで飛んでいる間の画面は，まだ実際の飛行では確かめていない",
+   "背景に描かれる主は姿が出ず，精霊の札になる",
+   "魔法の MP は出ない"
+  ],
+  "caveatsEn": [
+   "Not played from start to finish. Later places were checked in set-up scenes",
+   "The screen while riding Flammie has not been checked in real flight",
+   "Bosses drawn as scenery are shown as a spirit badge",
+   "MP costs of spells are not shown"
+  ]
+ },
+ "femonsho": {
+  "caveats": [
+   "はじめから終わりまで通しては遊んでいない．先の章は，場面を作って確かめた",
+   "倒れる割合は，届く敵が全員その人をねらう場合の多めの見込み",
+   "敵が扉やはね橋を開けて来る道は，入っていない",
+   "闘技場は場所だけ．1.0 版の ROM には対応しない"
+  ],
+  "caveatsEn": [
+   "Not played from start to finish. Later chapters were checked in set-up scenes",
+   "The risk of falling assumes every enemy in reach attacks that unit",
+   "Paths opened by doors or drawbridges are not counted",
+   "Arenas are only marked. The v1.0 cartridge is not supported"
+  ]
  }
 }

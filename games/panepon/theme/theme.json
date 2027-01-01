@@ -1,0 +1,2 @@
+{ "id": "PaneponDS", "type": "theme", "targetProfileId": "PANEPON", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "パネルでポン 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "れんさの てがかり・パズルの解き方・けいこ帳・記録・パスワードの控えを2画面目に表示する", "minAppVersion": 1 } }

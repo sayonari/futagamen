@@ -1,0 +1,31 @@
+{
+ "id": "seiken2",
+ "system": "sfc",
+ "title": "聖剣伝説2",
+ "rom": "seiken2.smc",
+ "crc": "B8049E3C",
+ "profileId": "SEIKEN2",
+ "themeId": "Seiken2DS",
+ "titleEn": "Secret of Mana",
+ "kana": "せいけんでんせつ2",
+ "kind": "rpg",
+ "writes": false,
+ "highlight": "敵の弱点ときく魔法，3人のゲージ，場所の全体図，次の目当て",
+ "highlightEn": "Enemy weaknesses and the spells to use, party gauges, full maps, next goal",
+ "features": [
+  "3人の HP・MP・ゲージ・ため と，状態の異常の なおし方",
+  "近くの敵の HP と弱点．主には，いま使える よくきく魔法も出る",
+  "いまの場所の全体図と，フラミーで飛ぶ世界の地図（残りの宝箱・店・出入り口）",
+  "武器と魔法の熟練度，いま鍛えられる武器，まだ取っていないオーブ",
+  "リングコマンドを開かずに 持ち物の残り．もっと強い防具があれば 知らせる",
+  "次の目当てを3段階で（見るときだけ開く．3段目で 進む出口も 光る）"
+ ],
+ "featuresEn": [
+  "HP, MP, gauge and charge level for all three, plus how to cure ailments",
+  "HP and weakness of nearby enemies, and the best spells you have for bosses",
+  "Full area maps and the world map for Flammie (chests left, shops, exits)",
+  "Weapon and magic skills, weapons ready to forge, and orbs you missed",
+  "Item stock without opening the ring, and a hint when you carry better armor",
+  "The next goal in three levels of hints, opened only when you ask (the last one lights the exit to take)"
+ ]
+}

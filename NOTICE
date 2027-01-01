@@ -116,3 +116,8 @@ Games by other authors (guests/)
     https://github.com/suzukiplan/battle-marine-fc
   Cosmic Shooter (NES) by SUZUKI PLAN: Program, graphics and sound: SUZUKI PLAN. (C)2018, SUZUKI PLAN. GNU GPL version 3. Sound effects only, no music. Included unchanged.
     https://github.com/suzukiplan/stg-for-nes
+
+Data used by a lower screen
+  The table of place numbers and place names in games/seiken3 is based on Darth-Matango, MIT License, Copyright (c) 2019 k-aki.
+    https://github.com/ArkadiNovikov/Darth-Matango
+    The license text is in games/seiken3/theme/LICENSE-places.txt.

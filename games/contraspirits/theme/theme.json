@@ -1,0 +1,16 @@
+{
+  "id": "ContraSpiritsDS",
+  "type": "theme",
+  "targetProfileId": "CONTRASPIRITS",
+  "targetConsole": "SNES",
+  "screenTarget": "secondary",
+  "pollingInterval": 100,
+  "hideOverlay": true,
+  "meta": {
+    "name": "魂斗羅スピリッツ 2画面",
+    "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)",
+    "version": "0.1.0",
+    "description": "見下ろしの面の全体図と目標までの道，横の面の本物の地図と武器，ボスまであと何発，倒れた場所の予告を2画面目に表示する",
+    "minAppVersion": 1
+  }
+}

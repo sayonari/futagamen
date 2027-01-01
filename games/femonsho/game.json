@@ -1,0 +1,31 @@
+{
+ "id": "femonsho",
+ "system": "sfc",
+ "title": "ファイアーエムブレム 紋章の謎",
+ "rom": "femonsho.smc",
+ "crc": "A427B7E6",
+ "profileId": "FEMONSHO",
+ "themeId": "FemonshoDS",
+ "titleEn": "Fire Emblem: Mystery of the Emblem",
+ "kana": "ふぁいあーえむぶれむ もんしょうのなぞ",
+ "kind": "rpg",
+ "writes": false,
+ "highlight": "ここに止まると倒れる割合，敵の届く範囲，戦いの見こみ",
+ "highlightEn": "Risk of falling on every tile, enemy reach, battle forecasts",
+ "features": [
+  "マップの全体図．味方を選ぶと，行ける所が「安全・ねらわれる・倒れるかも」で色分けされる",
+  "敵の届く範囲（全部・とぶ敵・まほう・弓・カーソルの敵）と，持ち物・落とす物",
+  "戦いの見こみ：命中，傷，必殺，2回攻撃から，たおす割合と倒れる割合まで",
+  "味方の伸びやすさと上がり具合，武器の残り，クラスチェンジ，そばに居ると強い相手",
+  "村と宝箱の取り忘れ，村へ向かう とうぞくまでの残りターン，星のかけら",
+  "増援の番と場所，説得できる敵（3段階），宝と村の中みは，さわったときだけ開く"
+ ],
+ "featuresEn": [
+  "Full map: pick an ally and every tile they can reach is marked safe, targeted or deadly",
+  "Enemy reach (all, fliers, magic, bows, or the foe under the cursor), their gear and drops",
+  "Battle forecasts from hit, damage, crit and double attacks down to the chance to kill or fall",
+  "Growth rates and luck so far, weapon uses left, promotions and support partners",
+  "Villages and chests left, turns until a thief reaches a village, and star shards",
+  "Reinforcement turns, foes you can talk to (three steps) and loot stay sealed until you tap"
+ ]
+}

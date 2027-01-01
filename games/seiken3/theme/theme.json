@@ -1,0 +1,2 @@
+{ "id": "Seiken3DS", "type": "theme", "targetProfileId": "SEIKEN3", "targetConsole": "SNES", "screenTarget": "secondary", "interval": 4, "hideOverlay": true,
+  "meta": { "name": "聖剣伝説3 2画面", "author": "西村良太／さよなりω (Ryota Nishimura / Sayonari)", "version": "0.1.0", "description": "3人の体力と必殺技ゲージ，近くの敵の体力と弱点，いまの場所の全体図と世界の地図，曜日と夜までの秒読み，次に覚える魔法，クラスチェンジの助け，リングの持ち物，次の目当てを2画面目に表示する", "minAppVersion": 1 } }

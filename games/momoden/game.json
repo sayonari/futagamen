@@ -1,0 +1,36 @@
+{
+ "id": "momoden",
+ "title": "桃太郎伝説",
+ "rom": "momoden.nes",
+ "crc": "B5576820",
+ "profileId": "MOMODEN",
+ "themeId": "MomodenDS",
+ "titleEn": "Momotaro Densetsu",
+ "kana": "ももたろうでんせつ",
+ "kind": "rpg",
+ "highlight": "天の声を ひとりでに写し，入れる画面で つぎの字と 打ちまちがいを教える",
+ "highlightEn": "Copies your password by itself, then guides you letter by letter as you type it in",
+ "features": [
+  "天の声を自動で控える．神社へ行かなくても いまの声が見える",
+  "世界・村・洞窟の全体図と，洞窟もぬける道あんない",
+  "鬼の体力，あと何発，何回たえられるか，気をつける技",
+  "店の品をいまの装備とくらべ，強くなる物が分かる",
+  "次の段までの心と，8つの術の仙人の場所・修行の条件",
+  "3段階の目当て，5つの宝，寄り道，鬼ずかん"
+ ],
+ "featuresEn": [
+  "Saves passwords automatically. Your current one is always shown, no shrine needed",
+  "Full maps of the world, villages and caves, with routes that pass through caves",
+  "Oni HP, sword hits left, hits you can take and moves to beware of",
+  "Compares shop goods with your gear and marks what is better",
+  "Spirit to the next level, and where and how to learn all eight arts",
+  "Three-step hints, the five treasures, side trips and an oni book"
+ ],
+ "caveats": [
+  "はじめから終わりまで通しては遊んでいない．後ろの村・洞窟・鬼は，場面を作って確かめた"
+ ],
+ "caveatsEn": [
+  "Not played from start to finish. Later villages, caves and oni were checked in set-up scenes"
+ ],
+ "writes": false
+}

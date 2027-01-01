@@ -1,0 +1,29 @@
+{
+ "id": "romasaga2",
+ "system": "sfc",
+ "title": "ロマンシング サ・ガ2",
+ "rom": "romasaga2.smc",
+ "crc": "54A585BC",
+ "profileId": "RS2",
+ "themeId": "Rs2DS",
+ "titleEn": "Romancing SaGa 2",
+ "kana": "ろまんしんぐさが2",
+ "kind": "rpg",
+ "writes": false,
+ "highlight": "だれが どの武器で 何を ひらめくか，その見込みと ちょうどよい相手",
+ "highlightEn": "Who can spark which tech with which weapon, the odds, and the right foe for it",
+ "features": [
+  "いまの武器から ひらめく技と 1回ごとの見込み，ちょうどよい相手の探し方，技道場の そろい具合",
+  "敵のHP・守りの弱い所・使ってくる技（見切れるか）と，戦った回数で決まる 敵の強さの段階",
+  "町・洞窟の全体図と 宝箱，ゲームの巻物で見る 世界と 16の地方",
+  "時代が うつる目安，仲間にできる 32の人たち，陣形，武器・防具・術の 開発の進み具合",
+  "いま行ける所の候補を3段階の手がかりで（見るときだけ開く），取り返しのつかない分かれ道の注意（封つき）"
+ ],
+ "featuresEn": [
+  "Techs you can spark with your current weapon, the odds per use, the best foes, and your dojo collection",
+  "Enemy HP, soft spots and moves (can you evade them?), plus how battle count raises enemy ranks",
+  "Full maps of towns and caves with chests, and the in-game scroll maps of the world and 16 regions",
+  "When the era will skip ahead, 32 classes you can recruit, formations, and weapon, armor and spell research",
+  "Places you can go now with three levels of hints, and sealed warnings about choices you cannot undo"
+ ]
+}

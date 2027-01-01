@@ -1,0 +1,31 @@
+{
+ "id": "panepon",
+ "system": "sfc",
+ "title": "パネルでポン",
+ "rom": "panepon.smc",
+ "crc": "14D70786",
+ "profileId": "PANEPON",
+ "themeId": "PaneponDS",
+ "titleEn": "Panel de Pon",
+ "kana": "ぱねるでぽん",
+ "kind": "puz",
+ "writes": false,
+ "highlight": "いま何れんさ できるか，パズルの解き方，パスワードの控え",
+ "highlightEn": "Chain hints, a live puzzle solver and a password notebook",
+ "features": [
+  "てがかり：いま 1 回の入れ替えで 何れんさ・何こ消しが できるか（あるかどうか → このあたり → ここ，の 3 段階）",
+  "パズル：いまの盤面から解き方を その場で計算．3 段階で教える．解いた問題に しるしが付く",
+  "けいこ帳：れんさ・アクティブれんさの 見本を動かして見る．自分でも動かせる．いまの盤面も写せる",
+  "つぎに せり上がる列，1 分あたりに消した数，あいての れんさと とどく おじゃま",
+  "れんさ・同時消し・スコアの記録と，パスワードの控えが 電源を切っても残る",
+  "出会った 世界の ようせいの 絵が あつまる"
+ ],
+ "featuresEn": [
+  "Hints: can one swap start a chain or combo? Three steps, from a nudge to the exact spot",
+  "Puzzle mode: solutions worked out live from your board, in three steps, with solved marks",
+  "Notebook: watch chain and active-chain examples, play them yourself, or copy your board",
+  "Next rising row, panels cleared per minute, the rival's chain and incoming garbage",
+  "Chains, combos, scores and passwords are kept even after power-off",
+  "Collect portraits of the fairies whose worlds you visit"
+ ]
+}

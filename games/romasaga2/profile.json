@@ -1,0 +1,11 @@
+{"id": "RS2", "name": "Romancing SaGa 2 (J)", "platform": "SNES", "gameIds": ["54A585BC"], "dataPoints": [
+  {"id": "nmi", "type": "u16_le", "size": 2, "addresses": {"default": "0x7E0220"}},
+  {"id": "bank", "type": "u8", "size": 1, "addresses": {"default": "0x7E0222"}},
+  {"id": "fade", "type": "u8", "size": 1, "addresses": {"default": "0x7E13B0"}},
+  {"id": "map", "type": "u16_le", "size": 2, "addresses": {"default": "0x7EF600"}},
+  {"id": "place", "type": "u8", "size": 1, "addresses": {"default": "0x7EFC1E"}},
+  {"id": "pos", "type": "u16_le", "size": 2, "addresses": {"default": "0x7FA024"}},
+  {"id": "region", "type": "u8", "size": 1, "addresses": {"default": "0x7FA4D2"}},
+  {"id": "year", "type": "u16_le", "size": 2, "addresses": {"default": "0x7EF8AC"}},
+  {"id": "total", "type": "u16_le", "size": 2, "addresses": {"default": "0x7EF8AE"}}
+ ]}

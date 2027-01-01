@@ -1,0 +1,41 @@
+{
+ "id": "contraspirits",
+ "system": "sfc",
+ "title": "魂斗羅スピリッツ",
+ "rom": "contraspirits.smc",
+ "crc": "B8CFE377",
+ "profileId": "CONTRASPIRITS",
+ "themeId": "ContraSpiritsDS",
+ "titleEn": "Contra Spirits (Contra III)",
+ "kana": "こんとらすぴりっつ",
+ "kind": "act",
+ "highlight": "見下ろしの面で，つぎの目標はどっち？ 道と向きがいつでも見える",
+ "highlightEn": "Which way to the next target? The top-down stages finally show you",
+ "features": [
+  "見下ろしの面の全体図．いちばん近い目標までの道と，進む向き",
+  "横の面の本物の地図と，飛んでくるカプセルの中身",
+  "19のボスまで あと何発と，攻め方のヒント3段階",
+  "前にたおれた所をおぼえて，手前で知らせる",
+  "2つの武器の効き目（はなれて・近くで）",
+  "練習用：武器の持ちかえ，はじめる面，武器をなくさない"
+ ],
+ "featuresEn": [
+  "A full map of the top-down stages, with the route and heading to the nearest target",
+  "Real maps of the side-view stages, and what each flying capsule holds",
+  "Hits left on 19 bosses, with three levels of hints",
+  "Remembers where you fell and warns you before you get there",
+  "How strong each weapon really is, far and near",
+  "Practice tools: switch weapons, pick the start stage, keep your weapons"
+ ],
+ "caveats": [
+  "はじめから終わりまで通しては遊んでいない．後ろの面とボスは，場面を作って確かめた",
+  "道案内は1人のときのため．2人のときは，たおれた所の記録と練習の書きこみはしない",
+  "日本版だけ．海外版（Contra III・Super Probotector）では動かない"
+ ],
+ "caveatsEn": [
+  "Not played from start to finish. Later stages and bosses were checked in set-up scenes",
+  "The route guide is for 1 player. With 2 players, falls are not recorded and practice tools are off",
+  "Japanese version only. Contra III and Super Probotector are not supported"
+ ],
+ "writes": true
+}

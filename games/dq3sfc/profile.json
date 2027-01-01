@@ -1,0 +1,14 @@
+{ "id": "DQ3SFC", "name": "Dragon Quest III (JP, SFC)", "platform": "SNES", "gameIds": ["13836BD2"], "dataPoints": [
+  { "id": "map", "type": "u16_le", "size": 2, "addresses": { "default": "0x7E99F9" } },
+  { "id": "grp", "type": "u8", "size": 1, "addresses": { "default": "0x7E98AF" } },
+  { "id": "x", "type": "u16_le", "size": 2, "addresses": { "default": "0x7EC725" } },
+  { "id": "y", "type": "u16_le", "size": 2, "addresses": { "default": "0x7EC765" } },
+  { "id": "lay", "type": "u8", "size": 1, "addresses": { "default": "0x7EC6E5" } },
+  { "id": "off", "type": "bytes", "size": 40, "addresses": { "default": "0x7E9A61" } },
+  { "id": "ride", "type": "u8", "size": 1, "addresses": { "default": "0x7EDB05" } },
+  { "id": "scene", "type": "u8", "size": 1, "addresses": { "default": "0x7E99D9" } },
+  { "id": "sv", "type": "bytes", "size": 512, "addresses": { "default": "0x7E3500" } },
+  { "id": "bag", "type": "bytes", "size": 512, "addresses": { "default": "0x7E3725" } },
+  { "id": "ch", "type": "bytes", "size": 1200, "addresses": { "default": "0x7E3925" } },
+  { "id": "bt", "type": "bytes", "size": 936, "addresses": { "default": "0x7E2000" } }
+ ] }

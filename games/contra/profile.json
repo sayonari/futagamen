@@ -1,0 +1,386 @@
+{
+ "id": "CONTRA",
+ "name": "Contra (Japan)",
+ "platform": "NES",
+ "gameIds": [
+  "B27B8CF4"
+ ],
+ "dataPoints": [
+  {
+   "id": "mode",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0018"
+   }
+  },
+  {
+   "id": "sub",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0019"
+   }
+  },
+  {
+   "id": "demo",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x001C"
+   }
+  },
+  {
+   "id": "two",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0022"
+   }
+  },
+  {
+   "id": "pause",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0025"
+   }
+  },
+  {
+   "id": "rt",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x002C"
+   }
+  },
+  {
+   "id": "rt2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x002D"
+   }
+  },
+  {
+   "id": "lv",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0030"
+   }
+  },
+  {
+   "id": "loop",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0031"
+   }
+  },
+  {
+   "id": "lives",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0032"
+   }
+  },
+  {
+   "id": "lives2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0033"
+   }
+  },
+  {
+   "id": "clr",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0037"
+   }
+  },
+  {
+   "id": "go1",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0038"
+   }
+  },
+  {
+   "id": "go2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0039"
+   }
+  },
+  {
+   "id": "cont",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003A"
+   }
+  },
+  {
+   "id": "win",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x003B"
+   }
+  },
+  {
+   "id": "up",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x003C"
+   }
+  },
+  {
+   "id": "loc",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0040"
+   }
+  },
+  {
+   "id": "scr",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0064"
+   }
+  },
+  {
+   "id": "off",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0065"
+   }
+  },
+  {
+   "id": "adv",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0073"
+   }
+  },
+  {
+   "id": "cores",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0086"
+   }
+  },
+  {
+   "id": "st",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0090"
+   }
+  },
+  {
+   "id": "st2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0091"
+   }
+  },
+  {
+   "id": "wp",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00AA"
+   }
+  },
+  {
+   "id": "wp2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00AB"
+   }
+  },
+  {
+   "id": "inv",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00B0"
+   }
+  },
+  {
+   "id": "ctrl",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00FF"
+   }
+  },
+  {
+   "id": "vs",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00FC"
+   }
+  },
+  {
+   "id": "hs",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x00FD"
+   }
+  },
+  {
+   "id": "oam",
+   "type": "bytes",
+   "size": 256,
+   "addresses": {
+    "default": "0x0200"
+   }
+  },
+  {
+   "id": "y",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x031A"
+   }
+  },
+  {
+   "id": "y2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x031B"
+   }
+  },
+  {
+   "id": "x",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0334"
+   }
+  },
+  {
+   "id": "x2",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0335"
+   }
+  },
+  {
+   "id": "ey",
+   "type": "bytes",
+   "size": 16,
+   "addresses": {
+    "default": "0x0324"
+   }
+  },
+  {
+   "id": "ex",
+   "type": "bytes",
+   "size": 16,
+   "addresses": {
+    "default": "0x033E"
+   }
+  },
+  {
+   "id": "er",
+   "type": "bytes",
+   "size": 16,
+   "addresses": {
+    "default": "0x04B8"
+   }
+  },
+  {
+   "id": "et",
+   "type": "bytes",
+   "size": 16,
+   "addresses": {
+    "default": "0x0528"
+   }
+  },
+  {
+   "id": "hp",
+   "type": "bytes",
+   "size": 16,
+   "addresses": {
+    "default": "0x0578"
+   }
+  },
+  {
+   "id": "v1",
+   "type": "bytes",
+   "size": 16,
+   "addresses": {
+    "default": "0x05B8"
+   }
+  },
+  {
+   "id": "v4",
+   "type": "bytes",
+   "size": 16,
+   "addresses": {
+    "default": "0x05E8"
+   }
+  },
+  {
+   "id": "pal",
+   "type": "bytes",
+   "size": 32,
+   "addresses": {
+    "default": "0x07C0"
+   }
+  },
+  {
+   "id": "hi",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x07E0"
+   }
+  },
+  {
+   "id": "score",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x07E2"
+   }
+  },
+  {
+   "id": "from",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x07EA"
+   }
+  },
+  {
+   "id": "chr",
+   "type": "bytes",
+   "size": 8,
+   "addresses": {
+    "default": "0x07F0"
+   }
+  }
+ ]
+}
