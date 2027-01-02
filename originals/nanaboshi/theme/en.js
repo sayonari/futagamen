@@ -1,12 +1,12 @@
-// 下画面の英語．「七星セッション」 GPL-3.0-or-later
+// 下画面の英語．「七つの星の楽団」 GPL-3.0-or-later
 window.DS_EN = {
-  "やさしい": "Easy", "ふつう": "Normal", "むずかしい": "Hard", "ゆっくり": "Slow", "はやい": "Fast",
-  "ゲームにつないでいます": "Connecting to the game", "コンボ": "COMBO", "おそい": "Late", "やめる？": "Quit?", "おてほん": "Demo",
-  "じゆうに弾いて！ どの鍵も曲に合う": "Jam! Every key fits the song", "おてほんの演奏です": "This is a demo performance", "星が線に重なる所を見よう": "Watch the stars meet the line",
-  "星が線に重なったら，鍵にさわる": "Touch a key when its star meets the line", "上の円盤は，矢印のほうへこする": "Scratch the disc the way the arrow points", "上の画面のボタンでも弾けます": "The console buttons work too",
-  "曲をえらぶ": "Choose a song", "さわる場所のとおりに音が出ます": "Every key plays its own note", "難しさ": "Level", "速さ": "Speed", "遅れ": "Delay", "自動で合わせる": "Auto-tune", "自分で決める": "Manual",
-  "おてほんを見る": "Watch a demo", "自分で弾く": "I will play", "はじめる": "START", "モーツァルトの曲の編曲　テンポ #": "After Mozart   Tempo #", "パッヘルベルの曲の編曲　テンポ #": "After Pachelbel   Tempo #", "グリーグの曲の編曲　テンポ #〜": "After Grieg   Tempo # and up", "テンポ #": "Tempo #",
-  "七つの鍵盤と，円盤": "Seven keys and a disc", "さわって はじめる": "Touch to start", "できた！": "Clear!", "もうすこし": "Almost!", "いちばん長いコンボ": "Best combo", "得点": "Score",
-  "さわった時のずれ": "Your timing", "鍵盤にさわって弾くと，ここに出ます": "Play with your fingers to see this", "平均 +# コマ　補正 #": "Average +# frames   Offset #", "平均 -# コマ　補正 #": "Average -# frames   Offset #", "平均 # コマ　補正 #": "Average # frames   Offset #", "平均 +# コマ　補正 -#": "Average +# frames   Offset -#", "平均 -# コマ　補正 -#": "Average -# frames   Offset -#", "平均 # コマ　補正 -#": "Average # frames   Offset -#",
-  "もう一度": "Again"
+  "ベース": "Bass", "ハイハット": "Hi-hat", "バスドラム": "Kick", "和音": "Chords", "スネア": "Snare", "きらきら": "Sparkle", "こだま": "Echo",
+  "{}が 加わった！": "{} joins in!", "{}が 抜けた": "{} drops out", "七つ星，そろった！": "All seven stars!", "おてほんの演奏": "Demo performance", "星にさわると，楽器が入る・抜ける": "Touch a star to add or mute its part", "じゆうに弾こう！": "Jam time! Play anything!", "やめる？": "Quit?", "前奏": "Intro: the whole band",
+  "七つの星の楽団": "The Seven-Star Band", "さわって はじめる": "Touch to start", "ゲームにつないでいます": "Connecting to the game",
+  "やさしい": "Easy", "ふつう": "Normal", "むずかしい": "Hard", "ゆっくり": "Slow", "はやい": "Fast", "むずかしさ": "Level", "まだ弾いていない": "Not played yet", "うまく弾くと星がともり，楽器が増える": "Play well: stars light up and instruments join",
+  "速さ": "Speed", "おてほんを見る": "Watch a demo", "自分で弾く": "I will play", "はじめる": "START", "モーツァルトの曲の編曲": "After Mozart", "パッヘルベルの曲の編曲": "After Pachelbel", "グリーグの曲の編曲": "After Grieg",
+  "おてほん": "Demo", "できた！": "Clear!", "もうすこし": "Almost!", "コンボ": "COMBO", "最大コンボ": "Max combo", "自己ベスト": "Best", "ベスト": "Best", "はじめての記録": "First record", "自己ベスト更新！": "New best!", "区間ごとの正確さ": "Accuracy by section (%)", "自己ベストとの差の移り変わり": "Gap to your best, through the song", "得点の移り変わり（次からは，自己ベストとの差）": "Score through the song (next time: gap to best)",
+  "はじめ": "Intro", "Aメロ": "Verse", "Aメロ1": "Verse 1", "Aメロ2": "Verse 2", "Aメロ3": "Verse 3", "Bメロ": "Bridge", "Bメロ2": "Bridge 2", "Cメロ": "Break", "サビ": "Chorus", "サビ1": "Chorus 1", "サビ2": "Chorus 2", "大サビ": "Finale", "大サビ1": "Finale 1", "大サビ2": "Finale 2", "転調": "Key up", "間奏": "Interlude", "ジャム": "Jam", "おわり": "Outro",
+  "リフ1": "Riff 1", "リフ2": "Riff 2", "リフ3": "Riff 3", "ソロ": "Solo", "主題1": "Theme 1", "主題2": "Theme 2", "主題3": "Theme 3", "主題4": "Theme 4", "中間": "Middle", "変奏1": "Var. 1", "変奏2": "Var. 2", "変奏3": "Var. 3", "変奏4": "Var. 4", "忍び足": "Tiptoe", "早足": "Walk", "駆け足": "Jog", "全力": "Run", "暴走1": "Rush 1", "暴走2": "Rush 2",
+  "あと # 音": "# to go", "もう一度": "Again", "曲をえらぶ": "Songs"
 };

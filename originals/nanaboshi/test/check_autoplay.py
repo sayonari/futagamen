@@ -21,13 +21,13 @@ wavk = os.path.join(OUT, tag + '_keys.wav')
 watch = os.path.join(OUT, tag + '.watch')
 apu = os.path.join(OUT, tag + '.apu')
 A = SYM
-wl = [A['song_f'], A['v_step'] + 1, A['v_step'] + 2, A['v_step'] + 3, A['song_on']]
+wl = [A['song_f'], A['v_step'] + 1, A['v_step'] + 2, A['v_soft'] + 1, A['v_soft'] + 2, A['own3'], A['v_step'] + 3, A['song_on']]      # キー音は声 1・2（と，借りているときの声3）
 txt = run(['--frames', frames, '--input', scr, '--wav', wav, '--apulog', apu, '--stats',
            '--watch', ','.join('%04X' % a for a in wl) + ':' + watch,
            '--dump', '%d:%s' % (PLAY_START + m['end'] - 20, os.path.join(OUT, tag + '.ram')),
            '--shot', '%d:%s' % (PLAY_START + 700, os.path.join(OUT, tag + '_play.ppm')),
            '--shot', '%d:%s' % (frames - 5, os.path.join(OUT, tag + '_result.ppm'))])
-run(['--frames', frames, '--input', scr, '--wav', wavk, '--mute', 'p1,tri,noise,dmc'])
+run(['--frames', frames, '--input', scr, '--wav', wavk, '--mute', 'p1,tri,noise,dmc,m5b'])
 st = stats(txt)
 ok = True
 
@@ -42,6 +42,8 @@ def check(name, cond, detail=''):
 songf = 0
 on_frames = []          # (song_f, voice)
 playing = False
+took = -1
+soft = [0, 0, 0, 1]          # こだまを鳴らしている声は数えない
 f0 = None
 for line in open(watch):
     fr, sl, addr, old, new = line.split()
@@ -57,7 +59,13 @@ for line in open(watch):
             songf += 256
         if f0 is None and new == 1:
             f0 = fr
-    elif playing and A['v_step'] < addr <= A['v_step'] + 3 and new == 0 and f0 is not None and fr > PLAY_START:
+    elif A['v_soft'] < addr <= A['v_soft'] + 2:
+        soft[addr - A['v_soft']] = new
+    elif addr == A['own3']:
+        soft[3] = 1 - new
+        if new and playing and f0 is not None:          # 借りた瞬間に1つ数える（同じコマに和音の音が入っていると v_step の変化としては見えない）
+            on_frames.append((fr - f0 + 1, 3)); took = fr
+    elif playing and A['v_step'] < addr <= A['v_step'] + 3 and not soft[addr - A['v_step']] and not (addr == A['v_step'] + 3 and took == fr) and new == 0 and f0 is not None and fr > PLAY_START:
         on_frames.append((fr - f0 + 1, addr - A['v_step']))
 # 譜面から期待される発音（パルス系キー音）
 kst = m['kstab']

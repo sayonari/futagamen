@@ -1,6 +1,6 @@
 ;==============================================================================
 ; サウンドドライバ（NMI/IRQ 文脈で動く．メインスレッドからは依頼配列 ks_req/ks_off のみ）
-;  声 0: 2A03 パルス1（伴奏）  声 1: 2A03 パルス2  声 2,3: MMC5 パルスA,B（キー音3声）
+;  声 0: 2A03 パルス1（きらきら）  声 1: 2A03 パルス2・声 2: MMC5 パルスA（キー音2声と，そのこだま）  声 3: MMC5 パルスB（和音．キー音が3つ重なるときだけ貸す）
 ;  三角=ベース  ノイズ=伴奏ハット/スネア＋キー音スクラッチ（キー音優先）  DMC=伴奏ドラム＋キー音ドラム（後着優先）
 ;==============================================================================
 snd_init:
@@ -53,12 +53,17 @@ snd_stop:
 	sta nz_hold
 	sta nz_mode
 	sta tri_gate
+	sta tri_base
+	sta own3
+	sta pd_gate
 	sta tri_on
 	sta tri_dhi
 	sta tri_snd
 	ldx #3
 .v:	lda #0
 	sta v_state,x
+	sta v_soft,x
+	sta ec_on,x
 	sta v_vol,x
 	sta v_vph,x
 	lda #$FF
@@ -174,7 +179,70 @@ snd_tick:
 	jsr ks_trigger
 .r3:	dex
 	bpl .rq
-	; --- 各声の更新
+	; --- こだま（自分の弾いた音が，少し遅れて小さく返る）
+	ldx #3
+.ec:	lda ec_on,x
+	beq .en
+	lda <song_f
+	cmp ec_t,x
+	bne .en
+	lda #0
+	sta ec_on,x
+	lda <snd_part
+	and #$40
+	beq .en
+	ldy #2			; いま弾いている音が使っていない声で
+	lda v_state,y
+	cmp #1
+	bne .eg
+	dey
+	lda v_state,y
+	cmp #1
+	beq .en
+.eg:	lda #1
+	sta v_soft,y
+	sta v_state,y
+	lda ec_note,x
+	sta v_note,y
+	lda ec_inst,x
+	sta v_inst,y
+	lda #0
+	sta v_step,y
+	sta v_time,y
+	sta v_vph,y
+	lda #10
+	sta v_gate,y
+	lda #$FF
+	sta v_lane,y
+	ldy #6
+	jsr part_hit
+.en:	dex
+	bpl .ec
+	; --- 和音の声：貸している間も控えを進め，キー音が鳴り終わったら続きを鳴らす
+	lda pd_gate
+	beq .pg
+	dec pd_gate
+.pg:	lda own3
+	beq .pz
+	lda v_state+3
+	bne .pz
+	sta own3
+	lda #$FF
+	sta v_lane+3
+	lda pd_gate
+	beq .pz
+	sta v_gate+3
+	lda pd_inst
+	sta v_inst+3
+	lda pd_note
+	sta v_note+3
+	lda #0
+	sta v_step+3
+	sta v_time+3
+	sta v_vph+3
+	lda #1
+	sta v_state+3
+.pz:	; --- 各声の更新
 	ldx #3
 .vu:	jsr voice_upd
 	dex
@@ -182,7 +250,22 @@ snd_tick:
 	jsr tri_upd
 	jmp noise_upd
 
-; 伴奏（パルス1 の薄/厚，三角）: X=トラック i0=音 i1=引数
+; パート Y が鳴らしてよければ，回数を数えて A≠0．消えていれば A=0（Z）．X は保存
+part_hit:
+	lda part_bit,y
+	and <snd_part
+	beq .r
+	lda io_pcnt,y
+	clc
+	adc #1
+	sta io_pcnt,y
+	lda #1
+.r:	rts
+part_bit:	.db $01,$02,$04,$08,$10,$20,$40
+tr_voice:	.db 3,0			; トラック → 声
+tr_part:	.db 3,5			; トラック → パート
+
+; 伴奏（和音，きらきら，三角）: X=トラック i0=音 i1=引数
 seq_tonal:
 	lda <i0
 	cmp #$FF
@@ -204,27 +287,44 @@ seq_tonal:
 	rts
 .note:	cpx #2
 	beq .tri
-	; 厚み: レベル1 → トラック0，レベル2 → トラック1，レベル0 → 鳴らさない
-	txa
-	clc
-	adc #1
-	cmp <snd_level
-	bne .ret
-	lda tr_inst,x
-	sta v_inst
+	; 星が消えていても進めておき，音量だけを voice_upd で消す → 途中でともしても，すぐ加わる
+	cpx #0
+	bne .nv
+	lda tr_inst
+	sta pd_inst
 	lda <i0
-	sta v_note
+	sta pd_note
 	lda <i1
-	sta v_gate
+	sta pd_gate
+	lda own3		; 貸している間は控えるだけ
+	beq .nv
+	ldy #3
+	jmp part_hit
+.nv:	ldy tr_voice,x
+	lda tr_inst,x
+	sta v_inst,y
+	lda <i0
+	sta v_note,y
+	lda <i1
+	sta v_gate,y
 	lda #0
-	sta v_step
-	sta v_time
-	sta v_vph
+	sta v_step,y
+	sta v_time,y
+	sta v_vph,y
 	lda #1
-	sta v_state
-	rts
+	sta v_state,y
+	ldy tr_part,x
+	jmp part_hit
 .tri:	lda <i0			; 三角波: ここでは状態だけ入れる（レジスタは tri_upd が毎フレーム書く）
+	asl a			; bit7 = 土台の音
+	lda #0
+	rol a
+	sta tri_base
+	lda <i0
+	and #$7F
 	sta tri_note
+	ldy #0
+	jsr part_hit
 	lda <i1
 	sta tri_gate
 	lda #0
@@ -244,15 +344,39 @@ seq_drum:
 .n1:	cmp #$FD
 	beq .x
 	cpx #4
-	beq dmc_play
+	bne .nd
+	tay
+	lda dmc_part,y
+	tay
+	jsr part_hit
+	beq .x
+	lda <i0
+	jmp dmc_play
+.nd:	and #$7F
 	cmp #$40
 	bcs .tdrum		; $40 以上 = 三角波の打楽器
-	ldy nz_key
-	bne .x			; キー音のノイズが鳴っている間は伴奏ノイズを出さない
-	ldy #0
-	jmp noise_start
-.tdrum:	and #$3F
 	tay
+	lda nz_part,y
+	tay
+	jsr part_hit
+	beq .tick
+	lda <i0
+	and #$7F
+.nz:	ldy nz_key
+	bne .x			; キー音のノイズが鳴っている間は伴奏ノイズを出さない
+	jmp noise_start
+.tick:	lda <i0			; 消えているパートでも，拍の頭（bit7）だけは小さく刻む
+	bpl .x
+	lda #0
+	beq .nz
+.tdrum:	and #$3F
+	sta <i1
+	tay
+	lda tk_part,y
+	tay
+	jsr part_hit
+	beq .x
+	ldy <i1
 	lda tdrum_lo,y
 	sta tri_dlo
 	lda tdrum_hi,y
@@ -387,50 +511,83 @@ ks_trigger:
 	rts
 .pulse:	sta <i0			; 音色
 	stx <i3
+	lda <i1
+	sta io_note
+	lda <snd_part		; こだまを予約
+	and #$40
+	beq .noec
+	ldx ec_w
+	lda <i1
+	sta ec_note,x
+	lda <i0
+	sta ec_inst,x
+	clc
+	lda <song_f
+	adc <ec_dly
+	sta ec_t,x
+	lda #1
+	sta ec_on,x
+	inx
+	txa
+	and #3
+	sta ec_w
+	ldx <i3
+.noec:
 	; 同じレーンが鳴らしている声があれば使い回す
 	ldy lane_voice,x
 	beq .pick
 	txa
 	cmp v_lane,y
 	beq .got
-.pick:	; 空いている声 → 無ければ「押しっぱなしでない」最も古い声 → それも無ければ最も古い声
-	ldy #3
+.pick:	; 声 1・2 から：空き → こだま → 古いほう（押しっぱなしと，今のフレームの音は，なるべく奪わない）
+	ldy #2
 .f1:	lda v_state,y
 	beq .got
-	lda v_vol,y
-	beq .got
+	lda v_soft,y
+	bne .got
 	dey
 	bne .f1
-	lda #0
-	sta <i2
-	ldy #0
-	ldx #3
-.f2:	lda v_gate,x
-	bne .f2a
-	lda v_state,x
+	; 2つとも押さえられている → 和音の声を借りる（ジャムの連打では借りない）
+	lda <jam_on
+	bne .old
+	lda v_state+1
 	cmp #1
-	beq .f3			; 押しっぱなしの声は奪わない
-.f2a:	lda v_time,x
-	beq .f3			; 今のフレームで鳴らし始めた声は奪わない
-	cmp <i2
-	bcc .f3
-	sta <i2
-	txa
-	tay
-.f3:	dex
-	bne .f2
-	cpy #0
-	bne .got
+	bne .old
+	lda v_state+2
+	cmp #1
+	bne .old
 	ldy #3
-	lda v_time+2
-	cmp v_time+3
-	bcc .g2
-	dey
-.g2:	lda v_time,y
-	cmp v_time+1
-	bcs .got
-	ldy #1
+	lda own3
+	beq .brw
+	lda v_state+3
+	cmp #1
+	beq .old
+.brw:	lda #1
+	sta own3
+	bne .got
+.old:	ldy #1
+	lda v_time+1
+	cmp v_time+2
+	bcs .g1			; Y=古いほう
+	iny
+.g1:	lda v_time,y
+	beq .g2
+	lda v_gate,y
+	bne .got
+	lda v_state,y
+	cmp #1
+	bne .got
+.g2:	tya			; もう片方へ．ただし，それが今のフレームの音なら戻る
+	eor #3
+	tay
+	lda v_time,y
+	bne .got
+	tya
+	eor #3
+	tay
 .got:	ldx <i3
+	lda #0
+	sta v_soft,y
 	txa
 	sta v_lane,y
 	tya
@@ -591,12 +748,33 @@ voice_upd:
 .nov:	inc v_time,x
 	bne .t1
 	dec v_time,x
-.t1:	lda v_env,x
+.t1:	lda v_vol,x
+	cpx #0
+	beq .p5
+	cpx #3
+	beq .p3
+	ldy v_soft,x
+	beq .vok
+	lsr a
+	jmp .vok
+.p5:	lda <snd_part		; きらきらの星
+	and #$20
+	beq .vok
+	lda v_vol
+	jmp .vok
+.p3:	lda own3
+	bne .p3k		; 貸しているときはキー音：星に関係なく鳴らす
+	lda <snd_part		; 和音の星
+	and #$08
+	beq .vok
+.p3k:	lda v_vol+3
+.vok:	sta <i4
+	lda v_env,x
 	and #$30
 	asl a
 	asl a
 	ora #$30
-	ora v_vol,x
+	ora <i4
 	sta <i4			; レジスタ0: デューティ・音量
 	cpx #1
 	beq .w1
@@ -787,8 +965,12 @@ tri_upd:
 .nv:	inc tri_time
 	bne .g
 	dec tri_time
-.g:	inc <sx1
-	dec tri_gate
+.g:	lda <snd_part		; ベースの星．消えていても土台の音は鳴らす
+	and #1
+	ora tri_base
+	beq .g0
+	inc <sx1
+.g0:	dec tri_gate
 	bne .drum
 	lda #0
 	sta tri_on

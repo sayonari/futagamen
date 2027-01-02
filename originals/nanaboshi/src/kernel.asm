@@ -328,7 +328,7 @@ irq_generic:
 ;------------------------------------------------------------------------------
 ; パッド読み（NMI と IRQ から呼ぶ．1フレームに最大5回）
 ;  DPCM 再生中のビット落ち対策: パッドごとに2回読んで一致を確認（不一致なら3回目）
-;  $4016/$4017 は bit0|bit1 の OR（ファミコン拡張端子のコントローラーにも対応）
+;  使うのは 1P だけ．$4016 は bit0|bit1 の OR（ファミコン拡張端子のコントローラーにも対応）
 ;------------------------------------------------------------------------------
 rd_pad1:
 	lda #1
@@ -343,20 +343,6 @@ rd_pad1:
 	bcc .l
 	lda <i4
 	rts
-rd_pad2:
-	lda #1
-	sta $4016
-	sta <i4
-	lsr a
-	sta $4016
-.l:	lda $4017
-	and #3
-	cmp #1
-	rol <i4
-	bcc .l
-	lda <i4
-	rts
-
 pad_poll:
 	jsr rd_pad1
 	sta <i0
@@ -368,98 +354,35 @@ pad_poll:
 	cmp <i0
 	bne .p2			; 3回目も不一致 → 今回は前の値のまま
 .ok1:	sta <pad1
-.p2:	lda <keymode
-	beq .sev
-	jsr solo_calc
-	jmp .merge
-.sev:	jsr rd_pad2
-	sta <i0
-	jsr rd_pad2
-	cmp <i0
-	beq .ok2
-	sta <i0
-	jsr rd_pad2
-	cmp <i0
-	bne .calc
-.ok2:	sta <pad2
-.calc:	; --- レーンのビットへ変換
+.p2:	; --- レーンのビットへ：左→1 下→2 B→3 A→4 SELECT→0（円盤）
 	lda <pad1
-	and #$0C
-	sta <i1			; 円盤の向き
-	cmp #1
-	lda #0
-	rol a			; 円盤が動いていれば bit0
+	and #$06
 	sta <i0
 	lda <pad1
-	and #$02		; 鍵1 = P1 左
+	and #$C0
+	lsr a
+	lsr a
+	lsr a
 	ora <i0
 	sta <i0
 	lda <pad1
-	and #$C0		; 鍵2 = P1 B, 鍵3 = P1 A
-	lsr a
-	lsr a
-	lsr a
-	lsr a
-	ora <i0
-	sta <i0
-	lda <pad2
-	and #$02		; 鍵4 = P2 左
-	asl a
-	asl a
-	asl a
-	ora <i0
-	sta <i0
-	lda <pad2
-	and #$08		; 鍵5 = P2 上
-	asl a
-	asl a
-	ora <i0
-	sta <i0
-	lda <pad2
-	and #$C0		; 鍵6 = P2 B, 鍵7 = P2 A
-	ora <i0
-	sta <i0
-.merge:	jsr touch_held
+	and #$20
+	beq .nd
+	inc <i0
+.nd:	jsr touch_held
 	; --- エッジ
 	lda <lanes_now
 	eor #$FF
 	and <i0
-	and #$FE
-	sta <i2			; 鍵の押下エッジ
-	lda <scr_now
-	eor #$FF
-	and <i1
-	sta <i3			; 円盤の新しい向き（往復は向きが変わるたびに1回）
+	sta <i2
 	lda #0
 	sta <tk_e
-	lda <keymode
-	beq .ne
-	lda <so_edge		; 長押しの帯を守っている鍵でも，押し直しは押下に数える
-	ora <i2
-	sta <i2
-.ne:	lda <in_nmi		; 下画面の書き込みはコマの切れ目にしか入らないので，見るのは NMI の1回だけ
+	lda <in_nmi		; 下画面の書き込みはコマの切れ目にしか入らないので，見るのは NMI の1回だけ
 	beq .nt
 	jsr touch_edge
-.nt:	lda <i3
-	beq .nos
-	lda <i2
-	ora #1
-	sta <i2
-	lda <i3
-	sta <press_dir
-.nos:	lda <i0
+.nt:	lda <i0
 	sta <lanes_now
-	lda <i1
-	sta <scr_now
-	jsr solo_keep
-	lda <i2
-	ora <lane_trig
-	sta <lane_trig
-	lda <i3
-	ora <scr_trig
-	sta <scr_trig
 	lda <pad1
-	and #$31		; START・SELECT・右
 	tax
 	eor <sys_now
 	stx <sys_now
@@ -473,7 +396,12 @@ pad_poll:
 .in1:	lda <i2
 	beq .dn
 	sta <pp_mask
-	lda <i3
+	lsr a
+	bcc .nsc
+	lda <scr_dir		; 円盤：押すたびに音の向きを替える（手で往復させた感じ）
+	eor #$0C
+	sta <scr_dir
+.nsc:	lda <scr_dir
 	sta <pp_dir
 	lda #3			; 即発音は1回の読みにつき3音まで（1音 約620サイクル．IRQ の間隔 32 ラインに収める）
 	sta <pp_n
@@ -481,6 +409,7 @@ pad_poll:
 .lane:	lsr <pp_mask
 	bcc .next
 	inc press_cnt,x
+	inc io_snd,x
 	lda <tk_e		; 触った鍵は，指が触れてから届くまでの遅れを引いて数える
 	beq .pf
 	and tk_bit,x
@@ -525,7 +454,7 @@ pad_poll:
 	sta <kt_imm
 	jsr ks_trigger
 .next:	inx
-	cpx #8
+	cpx #5
 	bne .lane
 .done:	rts
 
@@ -558,7 +487,6 @@ ppu_off:
 	sta <ras_n
 	sta <scr_mode
 	sta <input_on
-	sta <keymode
 	jmp oam_clear
 
 ppu_on:
@@ -569,8 +497,6 @@ ppu_on:
 	lda #0
 	sta <vbuf_len
 	sta vbuf
-	sta <lane_trig
-	sta <scr_trig
 	sta <sys_trig
 	sta <nmi_lock
 	jmp frame_end

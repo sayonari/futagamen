@@ -3,7 +3,7 @@ import os, pickle, sys
 R = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", ".."); sys.path.insert(0, os.path.join(R, "tools"))
 from nesrun import Nes, ROOT
 G = sys.argv[1] if len(sys.argv) > 1 else "bmgb"; O = os.path.join(ROOT, ".cache", G); os.makedirs(O, exist_ok=True); n = Nes(game=G); put = lambda f: pickle.dump(n.save_state(), open(os.path.join(O, f + ".st"), "wb"))
-P = {"bmgb": "w900 start60 start120 down20 down20 a150 a120", "bmgb2": "w900 start60 start120 down30 a150 a150", "bmgb3": "w900 start60 start120 down30 a150 a150"}[G]
+P = {"bmgb": "w900 start60 start120 down20 down20 a300 a400", "bmgb2": "w900 start60 start120 down30 a300 a400", "bmgb3": "w900 start60 start120 down30 a300 a400"}[G]
 KEY = {1: "right", 2: "left", 4: "up", 8: "down", 16: "a", 32: "b", 64: "select", 128: "start"}
 
 

@@ -29,15 +29,15 @@ events = {}     # (frame, scanline) -> [(pad, bit, on)]
 presses = []
 
 
-def add(fr, sl, lane, on, down=False):
-    pad, bit = SCR_DOWN if down else LANE[lane]
+def add(fr, sl, lane, on):
+    pad, bit = LANE[lane]
     events.setdefault((fr, sl), []).append((pad, bit, on))
 
 
 last_skip = {}
 k = 0
 for x in chart:
-    if x['typ'] not in (0, 1, 2, 3, 5):
+    if x['typ'] not in (0, 1, 5):
         continue
     lane, T = x['lane'], x['f']
     d = OFFS[k % len(OFFS)]
@@ -51,15 +51,11 @@ for x in chart:
         exp['miss'] += 1
         last_skip[lane] = T
         continue
-    wrong = x['typ'] in (2, 3) and k % 4 == 0
-    down = (x['typ'] == 3) != wrong if x['typ'] in (2, 3) else False
     if d >= 4:
         last_skip[lane] = T
     g = 'shine' if abs(d) <= 2 else 'good' if abs(d) <= 4 else 'ok'
     if x['typ'] == 5:
         g = 'shine'
-    if wrong:
-        g = 'ok'
     exp[g] += 1
     fr = F0 + T + d
     rel = fr + 3
@@ -69,8 +65,8 @@ for x in chart:
             exp['miss'] += 1
         else:
             rel = F0 + T + x['len'] + 2
-    add(fr, sl, lane, True, down)
-    add(rel, sl, lane, False, down)
+    add(fr, sl, lane, True)
+    add(rel, sl, lane, False)
     presses.append((fr, sl, lane))
 # 入力スクリプトへ
 state = {1: 0, 2: 0}

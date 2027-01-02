@@ -6,7 +6,12 @@ G = sys.argv[1] if len(sys.argv) > 1 else "popndis"; O = os.path.join(ROOT, ".ca
 P = {"popndis": "w900 start60 start120 down30 down30 a150 a300 right150 a200", "popnani": "w900 start120 down60 down60 a150 a150 a150"}[G]
 for q in P.split():
     k = q.rstrip("0123456789"); w = int(q[len(k):]); n.run(w) if k == "w" else n.press(k, 5, w)
+    if k == "w": boot = n.save_state()
 put("psel")
+if G == "popndis":      # マジカルモード（かんたんな形）の曲選びも残す
+    keep = n.save_state(); n.load_state(boot)
+    for q in P.replace("right150 ", "").split()[1:]: n.press(q.rstrip("0123456789"), 5, int(q.lstrip("abcdefghijklmnopqrstuvwxyz")))
+    put("msel"); n.load_state(keep)
 for f in range(1200):
     n.pad = 0; n.hold("a") if f % 90 < 5 else None; n.run(1)
     if n.peek(0xC94C)[0]: break

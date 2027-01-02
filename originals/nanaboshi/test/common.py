@@ -10,9 +10,7 @@ META = json.load(open(os.path.join(R, 'build', 'songs.json')))
 # パッドのビット（nesemu の入力スクリプト）: bit0=A 1=B 2=Select 3=Start 4=Up 5=Down 6=Left 7=Right
 P1 = dict(A=1, B=2, SELECT=4, START=8, UP=16, DOWN=32, LEFT=64, RIGHT=128)
 # レーン → (パッド番号, ビット)
-LANE = {0: (1, P1['UP']), 1: (1, P1['LEFT']), 2: (1, P1['B']), 3: (1, P1['A']),
-        4: (2, P1['LEFT']), 5: (2, P1['UP']), 6: (2, P1['B']), 7: (2, P1['A'])}
-SCR_DOWN = (1, P1['DOWN'])
+LANE = {0: (1, P1['SELECT']), 1: (1, P1['LEFT']), 2: (1, P1['DOWN']), 3: (1, P1['B']), 4: (1, P1['A'])}      # 1P だけ
 PLAY_START = 400         # この入力手順で START を押すフレーム
 
 
@@ -26,9 +24,8 @@ def nav(song=0, diff=0, speed=0, auto=True):
         ev.append((f, P1['LEFT'], 0)); f += 12
     for _ in range(speed):
         ev.append((f, P1['B'], 0)); f += 12
-    ev.append((f, 0, P1['A'])); f += 12          # 鍵7：自動演奏（はじめは4ボタン）
-    if not auto:
-        ev.append((f, 0, P1['A'])); f += 12      # もう一度：7鍵
+    if auto:
+        ev.append((f, P1['RIGHT'], 0)); f += 12      # 右：おてほん
     assert f < PLAY_START
     ev.append((PLAY_START, P1['START'], 0))
     out = []

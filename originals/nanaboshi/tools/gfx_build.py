@@ -21,9 +21,9 @@ os.makedirs(B, exist_ok=True)
 CHR_PAGES = 128                    # 512KB
 PG_LANE, PG_FONT, PG_TITLE, PG_SPR0, PG_SPR1, PG_STAGE0 = 0, 8, 9, 10, 11, 12
 
-# 共通 BG パレット: 0=奇数鍵(シアン) 1=偶数鍵(アンバー) 2=円盤(マゼンタ) 3=曲ごと
+# 共通 BG パレット: 0=左手の2列(シアン) 1=右手の2列(アンバー) 2=円盤(マゼンタ) 3=曲ごと
 BG_PAL = [[0x0F, 0x0C, 0x2C, 0x30], [0x0F, 0x07, 0x27, 0x37], [0x0F, 0x04, 0x24, 0x34], [0x0F, 0x02, 0x12, 0x22]]
-SP_PAL = [[0x0F, 0x30, 0x2C, 0x0C], [0x0F, 0x37, 0x27, 0x17], [0x0F, 0x3A, 0x2A, 0x0A], [0x0F, 0x36, 0x16, 0x06]]
+SP_PAL = [[0x0F, 0x30, 0x2C, 0x0C], [0x0F, 0x37, 0x27, 0x17], [0x0F, 0x3A, 0x2A, 0x0A], [0x0F, 0x36, 0x15, 0x05]]
 
 pages = [bytearray(4096) for _ in range(CHR_PAGES)]
 
@@ -33,10 +33,16 @@ def put_tile(page, idx, px):
 
 
 # ---------------------------------------------------------------- レーン
+# 右半分 16 セルの割り当て：左(3) 下(3) 円盤(4) B(3) A(3)．コントローラーの並びと同じで，円盤＝SELECT が真ん中
+# 色の区切り（2セル）とも合う：左手の2列=パレット0，円盤=2，右手の2列=1
+LANE_COL = [6, 0, 3, 10, 13]       # レーン 0=円盤 1=左 2=下 3=B 4=A の左端のセル（右半分の中）
+LANE_W = [4, 3, 3, 3, 3]
+LANE_PAL = [0, 0, 0, 2, 2, 1, 1, 1]  # 2セルごと
 NOTE_H = 5
-STY_TAP, STY_HOLD, STY_UP, STY_DN = 0, 1, 2, 3
-T_EMPTY, T_JAM, T_BODY, T_ENDA, T_STYLE0, STY_STRIDE = 0, 2, 4, 6, 8, 40
-OFF_A, OFF_B, OFF_C = 0, 14, 30
+STY_TAP, STY_HOLD, STY_DISC = 0, 1, 2
+# タイルは左・中・右の3枚1組（円盤は中を2回使って4セル）
+T_EMPTY, T_JAM, T_BODY, T_ENDA, T_STYLE0, STY_STRIDE = 0, 2, 4, 7, 12, 60
+OFF_A, OFF_B, OFF_C = 0, 21, 45
 
 
 def lane_bg(L, x, jam):
@@ -49,39 +55,38 @@ def lane_bg(L, x, jam):
     return 0
 
 
-NOTE_ROWS = {  # 下の行から上へ．各行 13px (x=2..14)
-    STY_TAP: ["1111111111111", "2222222222222", "2222222222222", "3222222222223", "0333333333330"],
-    STY_HOLD: ["1111111111111", "2222222222222", "3333333333333", "3222222222223", "0333333333330"],
-    STY_UP: ["3300000000033", "2330000000332", "0233300033320", "0002333332000", "0000023200000"],
-    STY_DN: ["0000023200000", "0002333332000", "0233300033320", "2330000000332", "3300000000033"],
+NOTE_ROWS = {  # 下の行から上へ．左7px（x=1..7）・中8px・右7px（x=16..22）
+    STY_TAP: [("0111111", "11111111", "1111111"), ("0222222", "22222222", "2222222"), ("0222222", "22222222", "2222222"),
+              ("0322222", "22222222", "2222223"), ("0033333", "33333333", "3333330")],
+    STY_HOLD: [("0111111", "11111111", "1111111"), ("0222222", "22222222", "2222222"), ("0333333", "33333333", "3333333"),
+               ("0322222", "22222222", "2222223"), ("0033333", "33333333", "3333330")],
+    STY_DISC: [("0001111", "11111111", "1111000"), ("0122222", "22222222", "2222210"), ("1223322", "33223322", "3322321"),
+               ("0122222", "22222222", "2222210"), ("0003333", "33333333", "3333000")],
 }
 
 
 def lane_content(style, o, jam=False, body_from=None, body_to=None):
-    """コンテンツ座標（下から上へ L=0..39）の 40x16 配列．ノート下端は L=8+o"""
-    c = np.zeros((40, 16), dtype=np.uint8)
+    """コンテンツ座標（下から上へ L=0..39）の 40x24 配列．ノート下端は L=8+o"""
+    c = np.zeros((40, 24), dtype=np.uint8)
     for L in range(40):
-        for x in range(16):
+        for x in range(24):
             c[L, x] = lane_bg(L, x, jam)
     if body_from is not None:
         for L in range(max(0, body_from), min(40, body_to)):
-            c[L, 4:13] = 2
-            c[L, 4] = 1
-            c[L, 12] = 1
-            c[L, 8] = 3
+            c[L, 6:18] = 2
+            c[L, 6] = 1
+            c[L, 17] = 1
+            c[L, 11:13] = 3
     if style is not None:
-        rows = NOTE_ROWS[style]
-        for j, r in enumerate(rows):
-            for i, ch in enumerate(r):
-                v = int(ch)
-                if v or style in (STY_TAP, STY_HOLD):
-                    c[8 + o + j, 2 + i] = v
+        for j, r in enumerate(NOTE_ROWS[style]):
+            for i, ch in enumerate("".join(r)):
+                c[8 + o + j, 1 + i] = int(ch)
     return c
 
 
 def cut_cell(content, k, cell):
-    """微スクロール k のとき，セル cell(0=A,1=B,2=C) に見える 8x16（上が行0）"""
-    out = np.zeros((8, 16), dtype=np.uint8)
+    """微スクロール k のとき，セル cell(0=A,1=B,2=C) に見える 8x24（上が行0）"""
+    out = np.zeros((8, 24), dtype=np.uint8)
     for r in range(8):
         ln = cell * 8 + 7 - r
         out[r] = content[ln + k]
@@ -92,33 +97,33 @@ def build_lanes():
     for k in range(8):
         pg = PG_LANE + k
 
-        def put2(idx, cell16):
-            put_tile(pg, idx, cell16[:, 0:8])
-            put_tile(pg, idx + 1, cell16[:, 8:16])
-        put2(T_EMPTY, cut_cell(lane_content(None, 0), k, 1))
-        put2(T_JAM, cut_cell(lane_content(None, 0, jam=True), k, 1))
-        put2(T_BODY, cut_cell(lane_content(None, 0, body_from=0, body_to=40), k, 1))
-        put2(T_ENDA, cut_cell(lane_content(None, 0, body_from=0, body_to=16), k, 1))
-        for s in (STY_TAP, STY_HOLD, STY_UP, STY_DN):
+        def put(idx, cell, n=3):
+            for i in range(n):
+                put_tile(pg, idx + i, cell[:, i * 8:i * 8 + 8])
+        put(T_EMPTY, cut_cell(lane_content(None, 0), k, 1), 2)
+        put(T_JAM, cut_cell(lane_content(None, 0, jam=True), k, 1), 2)
+        put(T_BODY, cut_cell(lane_content(None, 0, body_from=0, body_to=40), k, 1))
+        put(T_ENDA, cut_cell(lane_content(None, 0, body_from=0, body_to=16), k, 1))
+        for s in (STY_TAP, STY_HOLD, STY_DISC):
             base = T_STYLE0 + s * STY_STRIDE
             for o in range(8):
                 c = lane_content(s, o, body_from=(8 + o + NOTE_H if s == STY_HOLD else None), body_to=40)
                 if o < 7:
-                    put2(base + OFF_A + o * 2, cut_cell(c, k, 0))
-                put2(base + OFF_B + o * 2, cut_cell(c, k, 1))
+                    put(base + OFF_A + o * 3, cut_cell(c, k, 0))
+                put(base + OFF_B + o * 3, cut_cell(c, k, 1))
                 if o >= 4:
-                    put2(base + OFF_C + (o - 4) * 2, cut_cell(c, k, 2))
+                    put(base + OFF_C + (o - 4) * 3, cut_cell(c, k, 2))
 
 
 # ---------------------------------------------------------------- フォント/パネル
-P_LINE, P_KEY, P_DISC, P_GAUGE0, P_GAUGE1, P_VBAR, P_HBAR, P_SOL1, P_SOL2, P_SOL3, P_FLOOR = 0x80, 0x82, 0x88, 0x8E, 0x8F, 0x91, 0x92, 0x93, 0x94, 0x95, 0xA0
+P_LINE, P_GAUGE0, P_GAUGE1, P_VBAR, P_HBAR, P_SOL1, P_SOL2, P_SOL3, P_STAR0, P_STAR1, P_FLOOR, P_KEY, P_DISC = 0x80, 0x8E, 0x8F, 0x91, 0x92, 0x93, 0x94, 0x95, 0x9C, 0x9D, 0xA0, 0xB0, 0xD4
 
 
 def build_font():
     for ch in FONT:
         if 0x20 <= ord(ch) < 0x80:
             put_tile(PG_FONT, ord(ch), glyph_tile(ch))
-    # 判定ライン（レーン幅16px）
+    # 判定ライン（左端のセル・それ以外のセル）
     ln = np.zeros((8, 16), dtype=np.uint8)
     ln[0, :] = 3
     ln[1, :] = 3
@@ -128,29 +133,38 @@ def build_font():
     ln[0:2, 0] = 3
     put_tile(PG_FONT, P_LINE, ln[:, :8])
     put_tile(PG_FONT, P_LINE + 1, ln[:, 8:])
-    # 鍵（16x24）
-    key = np.zeros((24, 16), dtype=np.uint8)
-    for y in range(2, 22):
-        for x in range(2, 15):
-            key[y, x] = 2
-    key[2, 2:15] = 3
-    key[2:22, 2] = 3
-    key[21, 2:15] = 1
-    key[2:22, 14] = 1
-    key[17:20, 4:13] = 1
-    for r in range(3):
-        put_tile(PG_FONT, P_KEY + r * 2, key[r * 8:r * 8 + 8, :8])
-        put_tile(PG_FONT, P_KEY + r * 2 + 1, key[r * 8:r * 8 + 8, 8:])
-    # 円盤（16x24 の楕円）
-    disc = np.zeros((24, 16), dtype=np.uint8)
-    for y in range(24):
-        for x in range(16):
-            d = ((x - 7.5) / 7.3) ** 2 + ((y - 11.5) / 10.5) ** 2
-            if d < 1:
-                disc[y, x] = 2 if d > 0.72 else (1 if (d > 0.12 and int(d * 14) % 2 == 0) else 2 if d > 0.12 else 3)
-    for r in range(3):
-        put_tile(PG_FONT, P_DISC + r * 2, disc[r * 8:r * 8 + 8, :8])
-        put_tile(PG_FONT, P_DISC + r * 2 + 1, disc[r * 8:r * 8 + 8, 8:])
+    # 鍵（24x24）：ボタンの印を大きく描く．面は色0＝押すと後ろのスプライトの光が透ける
+    arrow = ["0000011000000", "0000111000000", "0001111000000", "0011111111111", "0111111111111", "1111111111111", "0111111111111", "0011111111111", "0001111000000", "0000111000000", "0000011000000"]
+    left = np.array([[int(c) for c in r] for r in arrow], dtype=np.uint8)
+    for n, face in enumerate((left, np.rot90(left), np.kron(glyph('B')[:7, :5], np.ones((2, 2), dtype=np.uint8)), np.kron(glyph('A')[:7, :5], np.ones((2, 2), dtype=np.uint8)))):
+        key = np.zeros((24, 24), dtype=np.uint8)
+        key[1:23, 2:23] = 2
+        key[4:20, 4:20] = 0
+        key[1, 3:22] = 3
+        key[21:23, 2:23] = 1
+        h, w = face.shape
+        y0, x0 = 11 - h // 2, 12 - w // 2
+        key[y0:y0 + h, x0:x0 + w][face > 0] = 3
+        for i in range(9):
+            put_tile(PG_FONT, P_KEY + n * 9 + i, key[i // 3 * 8:i // 3 * 8 + 8, i % 3 * 8:i % 3 * 8 + 8])
+    # 円盤（32x32．まん中に SEL の字）
+    disc = np.zeros((32, 32), dtype=np.uint8)
+    for y in range(32):
+        for x in range(32):
+            d = ((x - 15.5) ** 2 + (y - 15.5) ** 2) ** 0.5
+            if d < 15.6:
+                disc[y, x] = 3 if d > 14.4 else 2 if d > 12.6 else 1 if int(d) % 2 == 0 and d > 9 else 0
+    disc[11:21, 5:27] = 0
+    for i, ch in enumerate("SEL"):
+        g = glyph(ch)[:7, :5]
+        disc[12:19, 7 + i * 6:12 + i * 6][g > 0] = 3
+    for i in range(16):
+        put_tile(PG_FONT, P_DISC + i, disc[i // 4 * 8:i // 4 * 8 + 8, i % 4 * 8:i % 4 * 8 + 8])
+    # 七つの星（まだ・ともった）
+    for idx, on in ((P_STAR0, 0), (P_STAR1, 1)):
+        art = ["00010000", "00010000", "00111000", "11111110", "01111100", "00111000", "01101100", "01000100"]
+        t = np.array([[int(c) for c in r] for r in art], dtype=np.uint8)
+        put_tile(PG_FONT, idx, t * (3 if on else 1))
     g0 = np.zeros((8, 8), dtype=np.uint8)
     g0[1:7, 1:7] = 1
     g1 = np.zeros((8, 8), dtype=np.uint8)
@@ -215,8 +229,7 @@ def build_sprites():
                     im[y, x] = 3
         put_spr(SPR_BEAM + f * 2, im)
     kl = np.zeros((16, 8), dtype=np.uint8)
-    kl[1:14, 0:8] = 2
-    kl[2:13, 1:7] = 1
+    kl[:, :] = 2                    # 中間の明るさ．白いボタンの印が読める
     put_spr(SPR_KEYLIGHT, kl)
     for i, ch in enumerate(SPR_CHARS):
         g = glyph(ch)
@@ -329,24 +342,23 @@ def screen_play():
     puts(nt, 20, 1, "NORI")
     for c in range(16):
         nt[21][c] = P_GAUGE0
-    for lane in range(8):
-        cc = 16 + lane * 2
-        nt[23][cc] = P_LINE
-        nt[23][cc + 1] = P_LINE + 1
-        base = P_DISC if lane == 0 else P_KEY
-        for r in range(3):
-            nt[24 + r][cc] = base + r * 2
-            nt[24 + r][cc + 1] = base + r * 2 + 1
+    for i in range(7):
+        nt[20][8 + i] = P_STAR0
+    for lane, (c0, w) in enumerate(zip(LANE_COL, LANE_W)):
+        for c in range(w):
+            nt[23][16 + c0 + c] = P_LINE + (c > 0)
+            for r in range(4 if lane == 0 else 3):
+                nt[24 + r][16 + c0 + c] = P_DISC + r * 4 + c if lane == 0 else P_KEY + (lane - 1) * 9 + r * 3 + c
     for c in range(0, 16):
         nt[23][c] = P_HBAR
     puts(nt, 24, 1, "SHINE 000")
     puts(nt, 25, 1, "GOOD  000")
     puts(nt, 26, 1, "OK    000")
     puts(nt, 27, 1, "MISS  000")
-    lane_pal = [2, 0, 1, 0, 1, 0, 1, 0]
+    puts(nt, 28, 1, "HOLD START:END")
     for by in range(15):
         for bx in range(8):
-            at[by][8 + bx] = lane_pal[bx]
+            at[by][8 + bx] = LANE_PAL[bx]
     for bx in range(0, 8):
         at[10][bx] = 1
     return nt, at
@@ -366,7 +378,7 @@ def screen_title(logo):
     for r, row in enumerate(logo):
         for c, t in enumerate(row):
             nt[1 + r][c] = t
-    puts(nt, 15, 6, "7 KEYS + DISC RHYTHM")
+    puts(nt, 15, 6, "4 KEYS + DISC RHYTHM")
     puts(nt, 18, 10, "PUSH  START")
     for r in range(21, 28):
         for c in range(32):
@@ -393,8 +405,8 @@ def screen_select():
     puts(nt, 22, 17, "ADJUST")
     puts(nt, 24, 3, "PLAY")
     puts(nt, 26, 2, "UP/DOWN:MUSIC  LEFT:LEVEL")
-    puts(nt, 27, 2, "B:SPEED  A:ADJUST")
-    puts(nt, 28, 2, "RIGHT:MODE  START:PLAY")
+    puts(nt, 27, 2, "B:SPEED A:ADJUST RIGHT:DEMO")
+    puts(nt, 28, 2, "START:PLAY HOLD SELECT:TITLE")
     stars(nt, 5, list(range(4, 19)))
     for by in range(15):
         for bx in range(16):
@@ -413,9 +425,10 @@ def screen_result():
     puts(nt, 14, 8, "MISS")
     puts(nt, 16, 8, "MAX COMBO")
     puts(nt, 18, 8, "SCORE")
-    puts(nt, 21, 8, "RANK")
+    puts(nt, 20, 8, "STARS")
+    puts(nt, 22, 8, "RANK")
     puts(nt, 26, 9, "PUSH  START")
-    stars(nt, 9, list(range(4, 8)) + [23, 24, 25, 27])
+    stars(nt, 9, list(range(4, 8)) + [25, 27])
     for by in range(15):
         for bx in range(16):
             at[by][bx] = 1 if by < 2 else 0 if by < 10 else 1 if by < 12 else 2
@@ -443,7 +456,7 @@ def main():
         for k, v in dict(PG_LANE=PG_LANE, PG_FONT=PG_FONT, PG_TITLE=PG_TITLE, PG_SPR0=PG_SPR0, PG_SPR1=PG_SPR1,
                          T_EMPTY=T_EMPTY, T_JAM=T_JAM, T_BODY=T_BODY, T_ENDA=T_ENDA, T_STYLE0=T_STYLE0,
                          STY_STRIDE=STY_STRIDE, OFF_A=OFF_A, OFF_B=OFF_B, OFF_C=OFF_C,
-                         P_LINE=P_LINE, P_KEY=P_KEY, P_DISC=P_DISC, P_GAUGE0=P_GAUGE0, P_GAUGE1=P_GAUGE1,
+                         P_STAR0=P_STAR0, P_STAR1=P_STAR1, P_GAUGE0=P_GAUGE0, P_GAUGE1=P_GAUGE1,
                          SPR_BEAM=SPR_BEAM, SPR_KEYLIGHT=SPR_KEYLIGHT, SPR_LETTER0=SPR_LETTER0, SPR_STAR=SPR_STAR,
                          NUM_STAGES=len(tab)).items():
             f.write('%s\t.equ\t%d\n' % (k, v))
@@ -458,6 +471,13 @@ def main():
     with open(os.path.join(B, 'stage_tab.asm'), 'w') as f:
         f.write('pal_bg:\n%s\n' % dbs(bytes(sum(BG_PAL, []))))
         f.write('pal_sp:\n%s\n' % dbs(bytes(sum(SP_PAL, []))))
+        f.write('lane_col:\t.db ' + ','.join(str(c) for c in LANE_COL) + '\n')
+        f.write('lane_x:\t.db ' + ','.join(str(128 + c * 8 + w * 4 - 4) for c, w in zip(LANE_COL, LANE_W)) + '\n')      # 列のまん中に置くスプライトの横位置
+        ex = [sum(LANE_PAL[c * 2 + i] * (1 << (i * 2)) * 17 for i in (0, 1)) for c in range(4)]
+        f.write('exattr:\t.db ' + ','.join('$%02X' % v for v in ex) + '\n')
+        sep = [0 if c in LANE_COL else 1 for c in range(16)]
+        f.write('row_bg:\t.db ' + ','.join(str(T_EMPTY + v) for v in sep) + '\n')
+        f.write('row_jam:\t.db ' + ','.join(str(T_JAM + v) for v in sep) + '\n')
         f.write('stage_page:\t.db ' + ','.join(str(t[1]) for t in tab) + '\n')
         f.write('stage_nfrm:\t.db ' + ','.join(str(t[2]) for t in tab) + '\n')
         f.write('stage_divt:\t.db ' + ','.join(str(t[5]) for t in tab) + '\n')

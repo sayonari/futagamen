@@ -10,20 +10,20 @@
  "kana": "びーとまにあがっちゃみっくすつー",
  "kind": "etc",
  "writes": true,
- "highlight": "上の画面より ずっと先の音符が見える．苦手なキーは おまかせ",
- "highlightEn": "Read four bars ahead, and let the game play your weak keys",
+ "highlight": "いま・自己ベスト・目標が競う，動くスコアグラフ．コンボも判定も差も，ひと目で",
+ "highlightEn": "Race your best on a live score graph, with combo, judgements and the gap at a glance",
  "features": [
-  "上の画面に まだ出ていない音符を，4小節ぶん先まで見せる",
-  "曲の全体の山と，いまの正確さ・自分のいちばんとの差",
-  "1曲ぶんの譜面を1枚に．よく間違える小節に色が付く",
-  "曲ごとの いちばん良い正確さ・つながりを残す",
-  "むずかしいキーだけ ゲームにまかせて練習できる"
+  "いま・自己ベスト・目標の3本の棒が，曲の進みに合わせて伸びる．目標は MAX・AAA・AA・A・前回から",
+  "自己ベストとの差を大きく表示．追い抜いた瞬間も，このまま行くと取れる段階も分かる",
+  "コンボ，GREAT〜POOR の数，正確さ，キーごとの出来，早い・遅い，ゲージの動き",
+  "曲が終わると，段階・ベストとの差・差とゲージの動き・キーごとの出来を1枚に",
+  "1曲ぶんの譜面と，4小節先まで見る「さきよみ」で練習．むずかしいキーは おまかせ"
  ],
  "featuresEn": [
-  "See notes up to four bars ahead, long before the top screen",
-  "The shape of the whole song, live accuracy and your gap to your best",
-  "A full sheet of every song, coloured where you slip most",
-  "Keeps your best accuracy and combo for each song",
-  "Hand the hard keys to the game and practise the rest"
+  "Three bars race as the song plays: you, your best and a target (MAX, AAA, AA, A or your last run)",
+  "Your gap to your best in big digits, with every overtake and the rank you are on pace for",
+  "Combo, every judgement, accuracy, results by key, early or late, and the gauge over time",
+  "A one-page summary after each song: rank, gap to your best, how the race went, and each key",
+  "Practise with full song sheets and a four-bar look-ahead, or hand the hard keys to the game"
  ]
 }

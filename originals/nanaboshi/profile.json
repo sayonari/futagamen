@@ -3,7 +3,7 @@
  "name": "NANABOSHI SESSION",
  "platform": "NES",
  "gameIds": [
-  "A5F62AD2"
+  "73F68800"
  ],
  "dataPoints": [
   {
@@ -51,7 +51,7 @@
    "type": "u16_le",
    "size": 2,
    "addresses": {
-    "default": "0x002A"
+    "default": "0x0026"
    }
   },
   {
@@ -59,7 +59,7 @@
    "type": "u16_le",
    "size": 2,
    "addresses": {
-    "default": "0x0072"
+    "default": "0x006D"
    }
   },
   {
@@ -67,7 +67,7 @@
    "type": "u8",
    "size": 1,
    "addresses": {
-    "default": "0x005E"
+    "default": "0x005A"
    }
   },
   {
@@ -75,7 +75,7 @@
    "type": "u8",
    "size": 1,
    "addresses": {
-    "default": "0x005F"
+    "default": "0x005B"
    }
   },
   {
@@ -83,7 +83,7 @@
    "type": "u8",
    "size": 1,
    "addresses": {
-    "default": "0x0060"
+    "default": "0x005C"
    }
   },
   {
@@ -91,7 +91,7 @@
    "type": "u8",
    "size": 1,
    "addresses": {
-    "default": "0x0081"
+    "default": "0x007B"
    }
   },
   {
@@ -99,7 +99,7 @@
    "type": "u8",
    "size": 1,
    "addresses": {
-    "default": "0x0087"
+    "default": "0x0081"
    }
   },
   {
@@ -107,7 +107,7 @@
    "type": "u8",
    "size": 1,
    "addresses": {
-    "default": "0x005D"
+    "default": "0x0059"
    }
   },
   {
@@ -115,15 +115,15 @@
    "type": "u8",
    "size": 1,
    "addresses": {
-    "default": "0x0061"
+    "default": "0x005D"
    }
   },
   {
-   "id": "level",
+   "id": "gaugef",
    "type": "u8",
    "size": 1,
    "addresses": {
-    "default": "0x003F"
+    "default": "0x005E"
    }
   },
   {
@@ -131,7 +131,7 @@
    "type": "u8",
    "size": 1,
    "addresses": {
-    "default": "0x005B"
+    "default": "0x0057"
    }
   },
   {
@@ -139,7 +139,7 @@
    "type": "u16_le",
    "size": 2,
    "addresses": {
-    "default": "0x0074"
+    "default": "0x006F"
    }
   },
   {
@@ -147,7 +147,7 @@
    "type": "u16_le",
    "size": 2,
    "addresses": {
-    "default": "0x0076"
+    "default": "0x0071"
    }
   },
   {
@@ -155,13 +155,13 @@
    "type": "u8",
    "size": 1,
    "addresses": {
-    "default": "0x0022"
+    "default": "0x0021"
    }
   },
   {
    "id": "hold",
    "type": "bytes",
-   "size": 8,
+   "size": 5,
    "addresses": {
     "default": "0x0720"
    }
@@ -175,11 +175,67 @@
    }
   },
   {
-   "id": "cnt",
+   "id": "snd",
    "type": "bytes",
    "size": 8,
    "addresses": {
-    "default": "0x0108"
+    "default": "0x0131"
+   }
+  },
+  {
+   "id": "note",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0139"
+   }
+  },
+  {
+   "id": "sect",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x013A"
+   }
+  },
+  {
+   "id": "star",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x013B"
+   }
+  },
+  {
+   "id": "beat",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x013C"
+   }
+  },
+  {
+   "id": "part",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x013D"
+   }
+  },
+  {
+   "id": "pcnt",
+   "type": "bytes",
+   "size": 7,
+   "addresses": {
+    "default": "0x013E"
+   }
+  },
+  {
+   "id": "tog",
+   "type": "u8",
+   "size": 1,
+   "addresses": {
+    "default": "0x0106"
    }
   }
  ]

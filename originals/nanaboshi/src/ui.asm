@@ -18,8 +18,8 @@ menu_music:
 	sta <ptr
 	lda #HIGH(menu_hdr)
 	sta <ptr+1
-	lda #2
-	sta <snd_level
+	lda #$37		; 題名の曲は1本の旋律なので，和音とこだまは鳴らさない
+	sta <snd_part
 	jsr snd_start
 	lda #150		; 助走を飛ばす
 	sta <song_f
@@ -185,6 +185,8 @@ select_enter:
 	bne .sl
 	lda #PG_FONT
 	sta <ras_page0
+	lda #$80
+	sta <quit_t
 	jsr ppu_on
 	jsr sel_draw
 	jsr frame_end
@@ -203,20 +205,20 @@ select_enter:
 	beq .t4
 	jmp .i7
 .t4:	jmp title_enter
-.pd:	lda <scr_trig
-	ora <lane_trig
-	ora <sys_trig
+.pd:	lda #$20		; SELECT は演奏中の円盤なので，題名へ戻るのは長押しだけ
+	jsr quit_chk
+	bcc .nq
+	jmp title_enter
+.nq:	lda <sys_trig
 	bne .some
 	jmp .idle
-.some:
-	lda <scr_trig
-	and #$08
+.some:	and #$08
 	beq .i1
 	dec <sel_song
 	bpl .i1
 	lda #NUM_SONGS-1
 	sta <sel_song
-.i1:	lda <scr_trig
+.i1:	lda <sys_trig
 	and #$04
 	beq .i2
 	inc <sel_song
@@ -225,7 +227,7 @@ select_enter:
 	bcc .i2
 	lda #0
 	sta <sel_song
-.i2:	lda <lane_trig
+.i2:	lda <sys_trig
 	and #$02
 	beq .i3
 	inc <sel_diff
@@ -234,8 +236,8 @@ select_enter:
 	bcc .i3
 	lda #0
 	sta <sel_diff
-.i3:	lda <lane_trig
-	and #$04
+.i3:	lda <sys_trig
+	and #$40
 	beq .i4
 	inc <sel_speed
 	lda <sel_speed
@@ -243,44 +245,29 @@ select_enter:
 	bcc .i4
 	lda #0
 	sta <sel_speed
-.i4:	lda <lane_trig
-	and #$08
-	beq .i4b
+.i4:	lda <sys_trig
+	and #$80
+	beq .i5
 	inc <sel_ofs
 	lda <sel_ofs
 	cmp #7
-	bcc .i4b
-	lda #0
-	sta <sel_ofs
-.i4b:	lda <lane_trig
-	and #$80
-	beq .i4c
-	ldx #1			; 鍵7: 自動演奏 ⇔ 7鍵
-	lda <sel_mode
-	cmp #2
-	beq .k7
-	inx
-.k7:	stx <sel_mode
-.i4c:	lda <sys_trig
-	and #$01
-	beq .i5
-	inc <sel_mode		; 右: 4ボタン → 7鍵 → 自動演奏
-	lda <sel_mode
-	cmp #3
 	bcc .i5
 	lda #0
-	sta <sel_mode
+	sta <sel_ofs
 .i5:	lda <sys_trig
-	and #$10
+	and #$01
 	beq .i6
-	jmp play_enter
+	inc <sel_mode
+	lda <sel_mode
+	cmp #2
+	bcc .i6
+	lda #0
+	sta <sel_mode
 .i6:	lda <sys_trig
-	and #$20
+	and #$10
 	beq .i7
-	jmp title_enter
+	jmp play_enter
 .i7:	lda #0
-	sta <scr_trig
-	sta <lane_trig
 	sta <sys_trig
 	jsr sel_draw
 .idle:	jsr frame_end
@@ -479,15 +466,15 @@ result_enter:
 	bne .rk
 .hit:	lda #$22
 	sta PPUADDR
-	lda #$B4
+	lda #$D4
 	sta PPUADDR
 	lda rank_ch,x
 	sta PPUDATA
-	; ノリ（ゲージ 32 以上で CLEAR）
+	; 星が4つ以上ともっていれば CLEAR
 	lda #LOW(txt_clear)
 	ldx #HIGH(txt_clear)
-	ldy <gauge
-	cpy #32
+	ldy <nstar
+	cpy #4
 	bcs .cl
 	lda #LOW(txt_fail)
 	ldx #HIGH(txt_fail)
@@ -501,7 +488,21 @@ result_enter:
 	lda #HIGH(txt_autoplay)
 	sta <ptr2+1
 	jsr puts_d
-.na:	lda #PG_FONT
+.na:	lda #$22		; 七つの星（行20 列20）
+	sta PPUADDR
+	lda #$94
+	sta PPUADDR
+	lda io_star
+	sta <t0
+	ldx #7
+.st:	lda #P_STAR0
+	lsr <t0
+	bcc .st0
+	lda #P_STAR1
+.st0:	sta PPUDATA
+	dex
+	bne .st
+	lda #PG_FONT
 	sta <ras_page0
 	jsr menu_music
 	jsr ppu_on
@@ -523,6 +524,6 @@ res_lo:		.db $14,$54,$94,$D4,$14
 res_ofs:	.db cnt_shine-score, cnt_good-score, cnt_ok-score, cnt_miss-score, max_combo-score
 rank_k:		.db 15,13,11,8
 rank_ch:	.db "SABCD"
-txt_clear:	.db $22,$EB,10,"* CLEAR! *"
-txt_fail:	.db $22,$EC,8,"FAILED.."
+txt_clear:	.db $23,$0B,10,"* CLEAR! *"
+txt_fail:	.db $23,$0C,8,"FAILED.."
 txt_autoplay:	.db $20,$AB,10,"(AUTOPLAY)"

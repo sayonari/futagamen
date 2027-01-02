@@ -6,14 +6,14 @@ exrow_lo:	.db $10,$30,$50,$70,$90,$B0,$D0,$F0,$10,$30,$50,$70,$90,$B0,$D0,$F0
 	.db $10,$30,$50,$70,$90,$B0,$D0,$F0,$10,$30,$50,$70,$90,$B0
 exrow_hi:	.db $5C,$5C,$5C,$5C,$5C,$5C,$5C,$5C,$5D,$5D,$5D,$5D,$5D,$5D,$5D,$5D
 	.db $5E,$5E,$5E,$5E,$5E,$5E,$5E,$5E,$5F,$5F,$5F,$5F,$5F,$5F
-style_base:	.db T_STYLE0, T_STYLE0+STY_STRIDE, T_STYLE0+STY_STRIDE*2, T_STYLE0+STY_STRIDE*3
-typ_style:	.db 0,1,2,3,0,0			; 種別 → 見た目（タップ/長押し/↑/↓/-/スライド）
+style_base:	.db T_STYLE0, T_STYLE0+STY_STRIDE, T_STYLE0+STY_STRIDE*2
+typ_style:	.db 0,1,0,0,0,0			; 種別 → 見た目（タップ/長押し/-/-/-/スライド）．円盤は 2
+mul3:		.db 0,3,6,9,12,15,18,21
 lane_bit:	.db $01,$02,$04,$08,$10,$20,$40,$80
 tint_base:	.db $0C,$07,$04
 tint_beat:	.db $1C,$17,$14
 diff_name:	.db "EASY  ","NORMAL","HARD  "
 speed_name:	.db "X1.0","X1.5","X2.0"
-exattr:		.db $22,$11,$11,$11
 
 ;------------------------------------------------------------------------------
 play_enter:
@@ -22,12 +22,26 @@ play_enter:
 	sta io_scene
 	ldx #0
 	stx <autoplay
-	stx <keymode
+	stx io_star
+	stx io_sect
+	stx io_beat
+	stx io_part
+	stx <sec_i
+	stx <nstar
+	stx <star_drawn
+	stx <f_on
+	stx <f_off
+	stx <snd_part
+	stx <gauge
+	stx <gauge_f
+	lda tk_tog
+	sta tk_tseen
+	lda #$80
+	sta <quit_t
+	lda #8
+	sta <scr_dir
 	lda <sel_mode
-	bne .km1
-	inc <keymode
-.km1:	cmp #2
-	bne .km2
+	beq .km2
 	inc <autoplay
 .km2:	lda #1
 	sta <snd_lock
@@ -97,7 +111,6 @@ play_enter:
 	inx
 	dey
 	bne .al2
-	jsr solo_label
 	; --- 曲バンクへ切替
 	lda <sel_song
 	asl a
@@ -139,6 +152,26 @@ play_enter:
 	sta <total_notes
 	lda $801C,x
 	sta <total_notes+1
+	lda $802F,x
+	sta <gain
+	lda $8030,x
+	sta <gain+1
+	lsr a			; GOOD = gain - gain/4
+	sta <t1
+	lda <gain
+	ror a
+	lsr <t1
+	ror a
+	sta <t0
+	sec
+	lda <gain
+	sbc <t0
+	sta <gain_h
+	lda <gain+1
+	sbc <t1
+	sta <gain_h+1
+	lda $8035
+	sta <ec_dly
 	; ステージ
 	ldx <stage_id
 	lda stage_page,x
@@ -211,8 +244,6 @@ play_enter:
 	sta <chart_done
 	sta <jam_draw
 	sta <jam_on
-	sta <combo_bin
-	sta <combo_bin+1
 	sta <judge_timer
 	sta <pts
 	sta <pts+1
@@ -231,10 +262,6 @@ play_enter:
 	sta <scr_ring
 	lda #29
 	sta <draw_ring
-	lda #24
-	sta <gauge
-	lda #1
-	sta <snd_level
 	ldx <sel_speed
 	lda SPEED_TAB,x
 	sta <scr_v
@@ -312,7 +339,7 @@ play_loop:
 	sta <now+1
 	stx <now
 	jsr judge_all
-	jsr solo_assign
+	jsr star_chk
 	jsr sustain_check
 	jsr hud_update
 	jsr stage_anim
@@ -341,9 +368,9 @@ play_loop:
 .cont:	lda tk_act
 	cmp #3
 	beq .abort
-	lda <sys_trig
-	and #$10
-	bne .abort
+	lda #$10
+	jsr quit_chk
+	bcs .abort
 	jsr frame_end
 	jmp play_loop
 .end:	jsr ppu_off
@@ -414,20 +441,20 @@ draw_one_row:
 	sta <ptr2+1
 	; 1. 地
 	ldx #15
-.fill:	txa
-	and #1
-	ldy <jam_draw
-	beq .f2
-	ora #T_JAM
-.f2:	sta rowbuf,x
+	lda <jam_draw
+	bne .fj
+.fill:	lda row_bg,x
+	sta rowbuf,x
 	dex
 	bpl .fill
-	; 2. 長押しの帯と，前の行からの持ち越し（C セル）
-	ldx #7
-.cb:	txa
-	asl a
-	tay
-	lda carry_t,x
+	bmi .f9
+.fj:	lda row_jam,x
+	sta rowbuf,x
+	dex
+	bpl .fj
+.f9:	; 2. 長押しの帯と，前の行からの持ち越し（C セル）
+	ldx #4
+.cb:	lda carry_t,x
 	sta <t0
 	lda #0
 	sta carry_t,x
@@ -444,10 +471,7 @@ draw_one_row:
 	bne .put
 .nb:	lda <t0
 	beq .c3
-.put:	sta rowbuf,y
-	clc
-	adc #1
-	sta rowbuf+1,y
+.put:	jsr put_cells
 .c3:	dex
 	bpl .cb
 	; 3. この行に下端があるノート
@@ -517,41 +541,61 @@ draw_one_row:
 .r2:	inc <nrow
 	rts
 
+; 3タイル（左・中・右）をレーン X の幅に置く．円盤だけは中を2回で4セル
+put_cells:
+	ldy lane_col,x
+	sta rowbuf,y
+	clc
+	adc #1
+	sta rowbuf+1,y
+	dex
+	bpl .k			; レーン 0（円盤）のときだけ負になる
+	iny
+	sta rowbuf+1,y
+.k:	inx
+	adc #1
+	sta rowbuf+2,y
+	rts
+
 draw_note:			; t1=o t2=レーン t3=種別
+	ldy #2
+	ldx <t2
+	beq .sty		; 円盤
 	ldx <t3
-	lda typ_style,x
-	tax
-	lda style_base,x
+	ldy typ_style,x
+.sty:	lda style_base,y
 	sta <t4
-	lda <t2
-	asl a
-	tax			; 列
-	lda <t1
-	asl a
+	ldx <t2
+	ldy <t1
+	lda mul3,y
 	clc
 	adc <t4
-	sta <t5			; base + o*2
+	sta <t5			; base + o*3
 	adc #OFF_B
-	sta rowbuf,x
-	adc #1
-	sta rowbuf+1,x
+	jsr put_cells
 	lda <t1
 	cmp #7
 	bcs .noa
-	txa
-	tay
+	ldy lane_col,x
 	lda <t5
 	sta [ptr2],y
 	iny
 	adc #1
 	sta [ptr2],y
-.noa:	ldx <t2
-	lda <t1
+	iny
+	dex
+	bpl .k2
+	sta [ptr2],y
+	iny
+.k2:	inx
+	adc #1
+	sta [ptr2],y
+.noa:	lda <t1
 	cmp #4
 	bcc .noc
 	lda <t5
 	clc
-	adc #OFF_C-8
+	adc #OFF_C-12
 	sta carry_t,x
 .noc:	lda <t3
 	cmp #T_HOLD
@@ -776,23 +820,12 @@ lane_head:
 	lda q_typ,y
 	cmp #T_SLIDE
 	beq .shine
-	cmp #T_UP
-	bne .d1
-	lda <press_dir
-	and #$08
-	beq .ok
-	bne .grade
-.d1:	cmp #T_DN
-	bne .grade
-	lda <press_dir
-	and #$04
-	beq .ok
-.grade:	lda <t0
+	lda <t0
 	cmp #WIN_SHINE+1
 	bcc .shine
 	cmp #WIN_GOOD+1
 	bcc .good
-.ok:	lda #J_OK
+	lda #J_OK
 	bne .j
 .good:	lda #J_GOOD
 	bne .j
@@ -851,9 +884,10 @@ post_req:			; Y=待ち行列の位置 → NMI に発音を頼む
 	clc
 	adc #1
 	sta ks_req,x
+	inc io_snd,x
 	rts
 
-jam_arm:			; ジャム区間: 鍵1-7 は音階表から鳴らす
+jam_arm:			; ジャム区間: 鍵1-4 は音階表から鳴らす
 	lda <jam_zone
 	asl a
 	asl a
@@ -862,7 +896,7 @@ jam_arm:			; ジャム区間: 鍵1-7 は音階表から鳴らす
 	sbc <jam_zone
 	sta <jam_base
 	lda #$80
-	ldx #7
+	ldx #4
 .l:	sta armed_q,x
 	dex
 	bne .l
@@ -969,12 +1003,20 @@ judge:
 	sta combo
 	sta combo+1
 	sta combo+2
-	sec
+	ldx #3			; MISS は SHINE 3つ分
+.ms:	sec
+	lda <gauge_f
+	sbc <gain
+	sta <gauge_f
 	lda <gauge
-	sbc #5
-	bcs .g1
+	sbc <gain+1
+	sta <gauge
+	bcs .ms2
 	lda #0
-.g1:	sta <gauge
+	sta <gauge
+	sta <gauge_f
+.ms2:	dex
+	bne .ms
 	jmp .lv
 .hit:	ldy #combo-score
 	jsr inc3
@@ -995,14 +1037,25 @@ judge:
 	lda combo+2
 	sta max_combo+2
 .mcx:	ldx <judge_kind
-	clc
+	cpx #J_OK		; OK は増えも減りもしない
+	beq .g3
+	ldy #0
+	cpx #J_SHINE
+	beq .g1
+	ldy #gain_h-gain
+.g1:	clc
+	lda <gauge_f
+	adc gain,y
+	sta <gauge_f
 	lda <gauge
-	adc gain-1,x
-	cmp #64
+	adc gain+1,y
+	cmp #63
 	bcc .g2
+	lda #0
+	sta <gauge_f
 	lda #63
 .g2:	sta <gauge
-	clc
+.g3:	clc
 	lda <pts
 	adc ptsv-1,x
 	sta <pts
@@ -1019,73 +1072,15 @@ judge:
 	sta flash,x
 	lda <judge_kind
 	sta flash_pal,x
-.lv:	; 厚み: ゲージ 0-15 → 0（ベースとドラムだけ）, 16-39 → 1, 40- → 2
-	ldx <snd_level		; 境界で行き来しないよう，上がる値と下がる値をずらす（16/40 で上がり，12/34 で下がる）
-	lda <gauge
-	cpx #0
-	bne .l1
-	cmp #16
-	bcc .l2
-	inx
-	bne .l2
-.l1:	cpx #1
-	bne .l3
-	cmp #12
-	bcs .l1u
-	dex
-	beq .l2
-.l1u:	cmp #40
-	bcc .l2
-	inx
-	bne .l2
-.l3:	cmp #34
-	bcs .l2
-	dex
-.l2:	stx <snd_level
+.lv:
 	ldx <t6
 	ldy <t7
 	rts
 cnt_ofs:	.db cnt_shine-score, cnt_good-score, cnt_ok-score, cnt_miss-score
 hud_bit:	.db $08,$10,$20,$40
-gain:		.db 2,1,0
 ptsv:		.db 4,3,1
 scv:		.db 1,7,3		; SHINE +100, GOOD +70, OK +30
 scp:		.db 3,4,4
-
-inc3:				; score+Y から3桁の数を +1（999 で止まる）
-	lda score+2,y
-	clc
-	adc #1
-	cmp #10
-	bcc .s2
-	lda score+1,y
-	adc #0
-	cmp #10
-	bcc .s1
-	lda score,y
-	cmp #9
-	bcs .ret
-	adc #1
-	sta score,y
-	lda #0
-.s1:	sta score+1,y
-	lda #0
-.s2:	sta score+2,y
-.ret:	rts
-
-score_add:			; A=加える数(1-9) Y=桁位置(0=10万の位 … 5=1の位)
-.l:	clc
-	adc score,y
-	cmp #10
-	bcc .st
-	sbc #10
-	sta score,y
-	lda #1
-	dey
-	bpl .l
-	rts
-.st:	sta score,y
-	rts
 
 ;------------------------------------------------------------------------------
 ; HUD（VRAM バッファ経由）
@@ -1198,15 +1193,10 @@ hud_gauge:			; ゲージ 16 マス（変わったときだけ）
 ; ステージアニメ・拍の明滅
 ;------------------------------------------------------------------------------
 stage_anim:
-	; 円盤を回している間はコマ送りが速くなる／逆回しになる
-	lda <scr_now
-	and #$08
-	bne .fwd
-	lda <scr_now
-	and #$04
-	bne .back
-	lda holding		; 自動演奏の回し続け
-	bne .fwd
+	; 円盤を押している間はコマ送りが速くなる
+	lda <lanes_now
+	lsr a
+	bcs .fwd
 	inc <stage_cnt
 	lda <stage_cnt
 	cmp <stage_div
@@ -1219,12 +1209,6 @@ stage_anim:
 	bcc .set
 	lda #0
 	sta <stage_f
-	beq .set
-.back:	dec <stage_f
-	bpl .set
-	ldx <stage_n
-	dex
-	stx <stage_f
 .set:	clc
 	lda <stage_base
 	adc <stage_f
@@ -1258,6 +1242,7 @@ stage_anim:
 	sta <beat_acc+1
 	lda #4
 	sta <beat_timer
+	inc io_beat
 .tint:	ldx #2
 .tl:	lda tint_base,x
 	ldy <beat_timer
@@ -1269,22 +1254,22 @@ stage_anim:
 	lda <beat_timer
 	beq .t3
 	dec <beat_timer
-.t3:	; ノリが低いとステージが暗く，高いと拍で光る
+.t3:	; 星が無いとステージが暗く，5つ以上なら拍で光る
 	lda palbuf+13
 	sta <tint+3
 	lda palbuf+14
 	sta <tint+4
 	lda palbuf+15
 	sta <tint+5
-	lda <snd_level
+	lda <nstar
 	bne .t4
 	lda palbuf+13
 	sta <tint+4
 	lda palbuf+14
 	sta <tint+5
 	rts
-.t4:	cmp #2
-	bne .t5
+.t4:	cmp #5
+	bcc .t5
 	lda <beat_timer
 	cmp #3
 	bcc .t5
@@ -1294,11 +1279,12 @@ stage_anim:
 
 ;------------------------------------------------------------------------------
 ; スプライト（8x16）: 光の柱・鍵のランプ・判定の文字・JAM 表示
-;  同じ走査線に並ぶのは最大8個（レーンごとに1個）になるよう高さを分けてある
+;  同じ走査線に並ぶのは最大8個：柱は列ごとに1個，鍵の光は列ごとに2個（4鍵＋円盤を全部押したときだけ，円盤の光を省く）
 ;------------------------------------------------------------------------------
 sprites:
 	ldy #0
-	ldx #7
+	sty <t5			; 鍵の光の数
+	ldx #4
 .b:	lda flash,x
 	beq .k
 	dec flash,x
@@ -1323,13 +1309,7 @@ sprites:
 	lda #0
 .pc:	sta OAM+2,y
 	sta OAM+6,y
-	txa
-	asl a
-	asl a
-	asl a
-	asl a
-	clc
-	adc #132
+	lda lane_x,x
 	sta OAM+3,y
 	sta OAM+7,y
 	tya
@@ -1339,43 +1319,51 @@ sprites:
 .k:	lda <lanes_now
 	and lane_bit,x
 	beq .n
+	lda <t5
+	cmp #4
+	bcs .n
+	inc <t5
 	lda #195
 	sta OAM,y
+	sta OAM+4,y
 	lda #SPR_KEYLIGHT
 	sta OAM+1,y
-	lda #1
+	sta OAM+5,y
+	lda light_pal,x		; 背景の後ろ：鍵の面（色0）だけが光り，ボタンの印は前に残る
 	sta OAM+2,y
-	txa
-	asl a
-	asl a
-	asl a
-	asl a
-	clc
-	adc #132
+	sta OAM+6,y
+	sec
+	lda lane_x,x
+	sbc #4
 	sta OAM+3,y
-	iny
-	iny
-	iny
-	iny
+	clc
+	adc #8
+	sta OAM+7,y
+	tya
+	clc
+	adc #8
+	tay
 .n:	dex
-	bpl .b
+	bmi .bx
+	jmp .b
+.bx:
 	; 判定の文字
 	lda <judge_timer
 	beq .jam
 	dec <judge_timer
 	ldx <judge_kind
+	lda word_x-1,x
+	sta <t0
 	lda word_ofs-1,x
 	tax
-	lda #170
-	sta <t0
 .w:	lda words,x
 	beq .jam
 	sta OAM+1,y
 	lda <judge_timer
 	cmp #41
-	lda #104
+	lda #134		; 下の端は150ライン目まで（151 からの光の柱と重ねない）
 	bcc .wy
-	lda #100
+	lda #130
 .wy:	sta OAM,y
 	stx <t2
 	ldx <judge_kind
@@ -1434,13 +1422,3 @@ sprites:
 	ldy <t0
 .e:	sty <oam_i
 	rts
-
-LT	.func SPR_LETTER0+(\1-'A')*2
-words:
-word_shine:	.db LT('S'),LT('H'),LT('I'),LT('N'),LT('E'),0
-word_good:	.db LT('G'),LT('O'),LT('O'),LT('D'),0
-word_ok:	.db LT('O'),LT('K'),0
-word_miss:	.db LT('M'),LT('I'),LT('S'),LT('S'),0
-word_jam:	.db LT('J'),LT('A'),LT('M'),SPR_LETTER0+36*2,0
-word_ofs:	.db 0, word_good-words, word_ok-words, word_miss-words
-word_pal:	.db 1,2,0,3

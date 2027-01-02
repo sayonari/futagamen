@@ -9,7 +9,15 @@ MML（自作書式）:
   oN > <  lN  qN(ゲート 1-8)  @名前(音色，後ろに空白)  [ceg]4=和音  | は無視
  キー音トラックのみ:
   ~音=長押し  !音=ゴースト(自動で鳴る)  ?音=お手本(オートプレイ時のみ鳴る)  {..}=スライド  =N音=レーン指定
-  S=円盤(向き自由) U=円盤↑ D=円盤↓ Z=円盤回し続け(長さ)  K=キック N=スネア T=タム高 Y=タム低
+  S U D Z=円盤（4鍵の版では区別なく「1回押す」．SELECT には向きが無く，押し続けるとその手の鍵が弾けないので，保つ音も1回押すだけにする）  K=キック N=スネア T=タム高 Y=タム低
+
+譜面（4鍵＋円盤）: SONG['chart'] = {セクション: (やさしい, ふつう, むずかしい)}．chart の無い曲は組み込まない
+  key の音（円盤・お手本・ゴーストを除く）を時刻の順に，空白で区切った1語ずつで書く．| は小節の区切りで，小節ごとに数を確かめる（音の無い小節は書かない）
+    1=左 2=下 3=B 4=A   -=見えない（自動で鳴る）   和音は低いほうから並べる（音より数字が少なければ，低い音は自動で鳴る．多ければ，ゴースト ! のハモリも弾かせる）
+  やさしい・ふつうは，小節ごとに「@残す16分の位置」でも書ける（例 @0,6,12）．列は「むずかしい」の指づかいに合わせ，間隔の決まりに触れる所だけ，
+  旋律の上がり下がりを保てる一番近い列へずらす．@0,6=3 のように列を指定，@8* で和音を2つとも残せる
+  円盤は SCR の行から，下の DISC_* を守れるものだけを自動で見せる．守れないものは自動で鳴る
+  鍵の置き方が LANE_GAP・HAND_GAP に反していたら，組み立てを止める
 
 2026-12-27 追加（音色の列・ピッチ列などの拡張）:
   SONG の項目: swing=0.5（8分の跳ね．0.667 で三連）, kit='lab'（ドラムのステップ文字を fcm_instruments.DEFAULT_KIT で解釈），
@@ -17,6 +25,10 @@ MML（自作書式）:
   max_silence=秒（曲の中の意図した全休止の長さの上限．検査がこの長さまでの無音を許す．既定 0）
   セクションの項目に beats（1小節の拍数．既定 4．2/4 や 5/4 の小節を挟める）
   セクションの項目: tk（三角波へ割り込む打楽器．noi と同じストリームに混ぜて出力），steps（ステップ記法の1小節の分割数），transpose（半音）
+  7つのパートを聞き分けられるようにする項目（2027-01-02）:
+    sparkle=dict(inst=音色, pat=[0,1,2,3], div=24, low=76)  きらきら（p1b）を，その場の和音の分散へ書き換える．リズムは p1b のまま，div tick より長い音は割る．keep=1 なら音はそのままで音色だけ
+    pad=音色   和音（p1a）の音色．和音・きらきらが空で低音がある区間には，その場の和音から補う
+    hat / snare / kick = 数   ハイハット・スネア・バスドラムのノイズの音量に足す
   音色: 旧来の10種（LEGACY）＋ fcm_instruments.PULSE（名前が重なるものは旧来を優先）．使われた音色だけを ROM に入れる
   三角波: tri トラックで @tri @tstac @tpop @tscoop @tfall @tvib が使える
 """
@@ -30,7 +42,14 @@ B = os.path.join(ROOT, 'build')
 FPS = 60.0988
 TPQ = 48
 LEAD = 150
-MINGAP = 12          # 同一レーンの最小間隔（フレーム）: 速度x1 で 24px
+# 手の都合の仮定（フレーム，60 で1秒．やさしい・ふつう・むずかしい）．左の親指=左・下，右の親指=B・A，SELECT はどちらかの親指が行って戻る
+LANE_GAP = (22, 12, 12)      # 同じ鍵をもう一度押すまで（長押しは離してから）
+HAND_GAP = (22, 11, 5)       # 同じ親指で別の鍵へ移るまで
+DISC_GAP = (33, 22, 16)      # SELECT を押す親指が，前後に何も弾かない時間（0.55 / 0.37 / 0.27 秒）
+DISC_OTHER = (33, 11, 0)     # そのとき反対の手が空けておく時間（0=鍵と SELECT の同時押しがある）
+DISC_REP = (180, 90, 22)     # 円盤から次の円盤まで
+STAR_FULL = 0.4              # 譜面の音のこの割合を SHINE で弾くと，星が7つともる
+SLIP = 1                     # フレームへの丸めで縮む分は許す
 TAIL = 150
 QWIN = 135           # 速度x1 での先読み（27行=108フレーム）＋判定の猶予．この区間に同一レーン16件まで
 
@@ -260,6 +279,12 @@ class Song:
         if lab:
             def noise_tab(c):
                 nm = LAB.DEFAULT_KIT['noi'][c]
+                k = part_of(nm)
+                g = sp.get({1: 'hat', 2: 'kick', 4: 'snare'}[k], 0)
+                if g:                              # 音量を足した変種を作る（名前に +n を付ける）
+                    nn = '%s+%d' % (nm, g)
+                    LAB.NOISE.setdefault(nn, dict(seq=[(min(15, v + g) if v > 2 else v, pd, md) for v, pd, md in LAB.NOISE[nm]['seq']]))
+                    nm = nn
                 return LABNOISE_ID.setdefault(nm, 6 + len(LABNOISE_ID))
             ntab = _Lazy(noise_tab, LAB.DEFAULT_KIT['noi'])
             ttab = {c: 0x40 + TRIDRUM_ID[nm] for c, nm in LAB.DEFAULT_KIT['tk'].items()}
@@ -270,6 +295,7 @@ class Song:
         self.swing_pair = TPQ if sp.get('swing_unit', 8) == 8 else TPQ // 2
         self.jams = []
         self.marks = []
+        self.secs = []
         for name in sp['seq'].split():
             sec = sp['sections'][name]
             bpm = sec.get('bpm', bpm)
@@ -309,11 +335,13 @@ class Song:
                 assert len(sc) == 7, 'jam scale は7音'
                 self.jams.append(dict(t0=tick + int(j['beat'] * TPQ), t1=tick + int((j['beat'] + j['beats']) * TPQ),
                                       scale=[e['midi'] for e in sc], inst=j.get('inst', 'bell')))
+            self.secs.append((name, tick, tick + L))
             tick += L
         self.total_ticks = tick
         for k in tracks:
             tracks[k].sort(key=lambda e: e['t'])
         self.tracks = tracks
+        self.enrich()
         # tick → frame
         self._seg = []
         f = float(LEAD)
@@ -322,6 +350,125 @@ class Song:
             t1 = self.tempo[i + 1][0] if i + 1 < len(self.tempo) else tick
             f += (t1 - t0) * self._seg[-1][2]
         self.end_frame = int(round(f)) + TAIL
+
+    def chords(self):
+        """半小節ごとの和音の推定: 低音・和音・旋律に出る音を長さで数え，いちばん合う三和音（長・短・sus4）を選ぶ → [(始め, 終わり, 構成音 [根音から])]"""
+        out = []
+        for name, t0, t1 in self.secs:
+            t = t0
+            while t < t1:
+                e1 = min(t1, t + 96)
+                w = [0.0] * 12
+                bass = None
+                for trk, k in (('tri', 1.0), ('p1a', 1.2), ('p1b', 0.8), ('key', 0.7)):
+                    for e in self.tracks[trk]:
+                        d = min(e1, e['t'] + e['dur']) - max(t, e['t'])
+                        if d > 0 and e.get('midi') is not None and e['inst'] not in ():
+                            w[e['midi'] % 12] += k * d
+                            if trk == 'tri' and bass is None:
+                                bass = e['midi'] % 12
+                if bass is None:
+                    out.append((t, e1, None))
+                else:
+                    best = None
+                    for r in range(12):
+                        for tones, pen in (((0, 4, 7), 0), ((0, 3, 7), 0), ((0, 5, 7), 10)):
+                            pcs = [(r + x) % 12 for x in tones]
+                            sc = sum(w[x] for x in pcs) - 0.5 * sum(w[x] for x in range(12) if x not in pcs) + (30 if r == bass else 8 if bass in pcs else -30) - pen
+                            if best is None or sc > best[0]:
+                                best = (sc, pcs)
+                    out.append((t, e1, best[1]))
+                t = e1
+        return out
+
+    def enrich(self):
+        """きらきら・和音のパートを，ほかのパートと聞き分けられる形にする（旋律には触らない）"""
+        sp, T = self.spec, self.tracks
+        if sp.get('menu') or not ('sparkle' in sp or 'pad' in sp):
+            return
+        ch = self.chords()
+        at = lambda t: next(c for a, b, c in ch if a <= t < b)
+        sk = sp.get('sparkle', {})
+        proto = dict(gate=None, kind='p', hold=False, ghost=False, demo=False, slide=False, lane=None, chord=1)
+        # 和音の無い区間を補う
+        for name, t0, t1 in self.secs:
+            if not any(t0 <= e['t'] < t1 for e in T['tri']):
+                continue
+            if not any(t0 <= e['t'] < t1 for e in T['p1a']):
+                last = 64
+                for a, b, c in ch:
+                    if t0 <= a < t1 and c:
+                        last = min((m for m in range(57, 73) if m % 12 in c[1:]), key=lambda m: abs(m - last))
+                        T['p1a'].append(dict(proto, t=a, dur=b - a, midi=last, inst='pad', q=8))
+            if not any(t0 <= e['t'] < t1 for e in T['p1b']):
+                for a, b, c in ch:
+                    if t0 <= a < t1 and c:
+                        T['p1b'].append(dict(proto, t=a, dur=b - a, midi=72, inst='pluck', q=6, fill=True))
+        if 'pad' in sp:
+            for e in T['p1a']:
+                e['inst'] = sp['pad']
+        out = []
+        for e in sorted(T['p1b'], key=lambda e: e['t']):
+            if not sk or sk.get('keep') and not e.get('fill'):
+                out.append(dict(e, inst=sk.get('inst', e['inst'])))
+                continue
+            div = sk.get('div', 24)
+            n = max(1, int(e['dur'] // div))
+            for i in range(n):
+                t = e['t'] + i * (e['dur'] // n)
+                c = at(t)
+                if not c:
+                    continue
+                low = sk.get('low', 76)
+                lad = [m for m in range(low, low + 26) if m % 12 in c]
+                r = next(i for i, m in enumerate(lad) if m % 12 in (c[0], c[1]))         # 根音か3度から
+                pat = sk.get('pat', [0, 1, 2, 3])
+                sec0 = max(a for nm, a, b in self.secs if a <= t)
+                out.append(dict(e, t=t, dur=e['dur'] // n, midi=lad[r + pat[((t - sec0) // div) % len(pat)]], inst=sk.get('inst', 'pluck'), q=max(e['q'], 6)))
+        T['p1b'] = out
+        T['p1a'].sort(key=lambda e: e['t'])
+        T['p1b'].sort(key=lambda e: e['t'])
+
+    def level(self, diff):
+        """難しさの数字 1-9（全曲同じ物差し）: 5秒の窓ごとに，音の数＋同じ手の素早い動き＋16分の続き＋円盤＋2つ押し を足し，忙しいほうから3割の平均を区切る"""
+        last, prev, w = {}, None, []
+        for f, l in sorted((x['f'], x['lanei']) for x in self.charts[diff] if x['typ'] in (T_TAP, T_HOLD, T_SLIDE)):
+            v = 1.0
+            if l:
+                h = (l - 1) // 2
+                p = last.get(h)
+                if p and 0 < f - p[0] < 14:
+                    v += .6 if p[1] != l else .4
+                if p and p[0] == f:
+                    v += .2
+                last[h] = (f, l)
+                if prev == f:
+                    v -= .5
+            else:
+                v += .9
+            if prev is not None and 0 < f - prev < 8:
+                v += .25
+            prev = f
+            w.append((f, v))
+        ws = sorted((sum(v for f, v in w if a <= f < a + 300) / 5 for a in range(LEAD, self.end_frame - 300, 60)), reverse=True)
+        k = max(1, len(ws) * 3 // 10)
+        x = sum(ws[:k]) / k
+        return 1 + sum(x >= c for c in (1.8, 2.25, 2.95, 3.5, 3.9, 4.6, 5.4, 6.2))
+
+    def base_ticks(self, trk):
+        """星が全部消えていても鳴らす「土台」の音の tick．tri=1・3拍の頭から1拍の中の最初の音，noi=拍の頭"""
+        out = set()
+        for name, t0, t1 in self.secs:
+            step = TPQ
+            if trk == 'tri':                 # 低音がまばらな区間では1拍目だけ（ベースの星をともしたときに違いが出るように）
+                n = sum(1 for e in self.tracks[trk] if t0 <= e['t'] < t1)
+                step = 96 if n * 96 > (t1 - t0) * 1.01 else 192
+            t = t0
+            while t < t1:
+                c = [e['t'] for e in self.tracks[trk] if t <= e['t'] < t + TPQ and (trk == 'tri' or e['t'] == t)]
+                out |= set(c[:1])
+                t += step
+        return out
 
     def frame(self, tick):
         seg = self._seg[0]
@@ -352,6 +499,7 @@ class Song:
             out.extend([dt, a, b])
             prev = fr
         evs = self.tracks[trk]
+        base = self.base_ticks('tri') if tri else set()
         log = []
         for k, e in enumerate(evs):
             fr = self.frame(e['t'])
@@ -375,7 +523,7 @@ class Song:
                     gate = min(gate, LAB.TRI[ins]['maxlen'])
                 idx = e['midi'] - 21
             assert 0 <= idx < 88, (self.title, trk, e)
-            emit(fr, idx, gate)
+            emit(fr, idx | (0x80 if e['t'] in base else 0), gate)
             log.append((fr, e['midi'], gate))
         out.extend([0, 0xFF, 0])
         return out, log
@@ -384,13 +532,14 @@ class Song:
         out = []
         prev = 0
         log = []
+        base = self.base_ticks(trk) if trk == 'noi' else set()
         for e in self.tracks[trk]:
             fr = self.frame(e['t'])
             dt = fr - prev
             while dt > 255:
                 out.extend([255, 0xFD])
                 dt -= 255
-            out.extend([dt, e['id']])
+            out.extend([dt, e['id'] | (0x80 if e['t'] in base and e['id'] < 0x40 else 0)])
             prev = fr
             log.append((fr, e['id']))
         out.extend([0, 0xFF])
@@ -399,7 +548,6 @@ class Song:
     # ---- 譜面
     def build_charts(self):
         sp = self.spec
-        grids = sp.get('grid', (48, 24))          # EASY, NORMAL で残す格子（tick）
         self.kstab = []
         ksidx = {}
 
@@ -412,33 +560,19 @@ class Song:
         # ジャムの音階
         self.jamtab = []
         for j in self.jams:
-            self.jamtab.append([ks(KIND_PULSE | INST_ID[j['inst']], m - 33) for m in j['scale']])
+            sc = [j['scale'][k] for k in (0, 2, 3, 5)]          # 7音のうち4音（根音・3度・5度・オクターブ．どれを続けて押しても濁らない）
+            self.jamtab.append([ks(KIND_PULSE | INST_ID[j['inst']], m - 33) for m in sc + sc[:3]])
         charts = []
         for diff in range(3):
             notes = []
             keyev = self.tracks['key']
-            # 和音グループ
-            groups = {}
-            for e in keyev:
-                groups.setdefault((e['t'], e['kind'] == 'p'), []).append(e)
+            lanes = self.read_chart(diff)
             for e in keyev:
                 fr = self.frame(e['t'])
                 fe = self.frame(e['t'] + e['dur'])
                 kind = e['kind']
-                keep = True
-                if diff < 2 and not e['demo']:
-                    g = grids[diff]
-                    if e['t'] % g:
-                        keep = False
-                    if kind == 'p' and e['chord'] > 1:
-                        grp = sorted(groups[(e['t'], True)], key=lambda x: -x['midi'])
-                        maxn = 1 if diff == 0 else 2
-                        if grp.index(e) >= maxn:
-                            keep = False
-                    if e['hold'] and kind != 'Z':
-                        keep = True if e['t'] % 24 == 0 else keep
-                    if kind == 'Z':
-                        keep = True
+                disc = kind in 'SUDZ'
+                lane = 0 if disc else lanes.get(id(e))
                 typ = T_TAP
                 if kind == 'p':
                     snd = ks(KIND_PULSE | INST_ID[e['inst'] or 'lead'], e['midi'] - 33)
@@ -451,26 +585,19 @@ class Song:
                 elif kind in 'SUDZ':
                     snd = ks(KIND_NOISE, 0)
                     gate = 8
-                    if kind == 'U':
-                        typ = T_UP if diff > 0 else T_TAP
-                    elif kind == 'D':
-                        typ = T_DN if diff > 0 else T_TAP
-                    elif kind == 'Z':
-                        typ = T_HOLD
+                    if kind == 'Z':            # 鳴る長さは前のまま．見せ方だけ1回押しにする
                         gate = min(255, fe - fr)
                 else:
                     snd = ks(KIND_DMC, self.keydrum[kind])
                     gate = 8
                 if e['demo']:
                     typ = T_DEMO
-                elif e['ghost'] or not keep:
+                elif lane is None or disc and e['ghost']:
                     typ = T_GHOST
-                    if e['hold'] and kind == 'Z':
-                        typ = T_GHOST
-                notes.append(dict(f=fr, typ=typ, snd=snd, len=gate, kind=kind, midi=e['midi'], lane=e['lane'], tick=e['t'],
+                notes.append(dict(f=fr, typ=typ, snd=snd, len=gate, kind=kind, midi=e['midi'], lane=lane, tick=e['t'],
                                   hold_end=fr + gate if typ == T_HOLD else fr))
             notes.sort(key=lambda x: (x['f'], x['midi'] or 0))
-            self.assign_lanes(notes)
+            self.place(notes, diff)
             for zi, j in enumerate(self.jams):
                 notes.append(dict(f=self.frame(j['t0']), typ=T_JAMON, snd=zi, len=0, lanei=0, kind='j', midi=None))
                 notes.append(dict(f=self.frame(j['t1']), typ=T_JAMOFF, snd=0, len=0, lanei=0, kind='j', midi=None))
@@ -480,86 +607,152 @@ class Song:
         self.charts = charts
         assert len(self.kstab) <= 255, len(self.kstab)
 
-    def assign_lanes(self, notes):
-        last = [-999] * 8          # レーンごとの最終使用フレーム（見えるノートのみ）
-        hist = [[] for _ in range(8)]   # レーンごとの全イベント時刻（待ち行列 16 件のあふれ防止）
+    def read_chart(self, diff):
+        """手書きの譜面 → {音の id: レーン}（見えない音は入れない）"""
+        out, soft = {}, []
+        hard = self.read_chart(2) if diff < 2 else None
+        for name, t0, t1 in self.secs:
+            bar = int(round(self.spec['sections'][name].get('beats', 4) * TPQ))
+            groups, ghosts = {}, {}
+            for e in self.tracks['key']:
+                if t0 <= e['t'] < t1 and e['kind'] not in 'SUDZ' and not e['demo']:
+                    if e['ghost']:
+                        ghosts.setdefault(e['t'], []).append(e)
+                    else:
+                        groups.setdefault((e['t'] - t0) // bar, {}).setdefault(e['t'], []).append(e)
+            if not groups:
+                continue
+            rows = [r.split() for r in self.spec['chart'][name][diff].split('|')]
+            where = '%s / %s / 難しさ %d' % (self.title, name, diff)
+            if len(rows) != len(groups):
+                raise SystemExit('%s: 譜面 %d 小節 ≠ 音のある小節 %d' % (where, len(rows), len(groups)))
+            for toks, b in zip(rows, sorted(groups)):
+                gs, w = groups[b], '%s %d小節目' % (where, b + 1)
+                ts = sorted(gs)
+                if toks and toks[0][0] == '@':
+                    keep = {}
+                    for x in toks[0][1:].split(','):
+                        x, _, ln = x.partition('=')
+                        both = x.endswith('*')
+                        at = [t for t in ts if abs((t - t0 - b * bar) / 12.0 - float(x.rstrip('*'))) < 0.1]
+                        if not at:
+                            raise SystemExit('%s: 位置 %s に音が無い' % (w, x))
+                        keep[at[0]] = (both, int(ln or 0))
+                    for t, (both, ln) in keep.items():
+                        g = sorted(gs[t], key=lambda e: e['midi'] or 0)
+                        h = [e for e in g if id(e) in hard]
+                        for e in (h[-2:] if both else h[-1:]):
+                            soft.append((e, hard[id(e)], ln))
+                    continue
+                if len(toks) != len(ts):
+                    raise SystemExit('%s: 譜面 %d 語 ≠ 音 %d 個' % (w, len(toks), len(ts)))
+                for tok, t in zip(toks, ts):
+                    if tok == '-':
+                        continue
+                    g = gs[t] + (ghosts.get(t, [])[:1] if len(tok) > len(gs[t]) else [])        # 数字が多ければ，ゴーストのハモリも弾かせる
+                    g = sorted(g, key=lambda e: e['midi'] or 0)
+                    if not (set(tok) <= set('1234') and len(tok) <= len(g) and list(tok) == sorted(set(tok))):
+                        raise SystemExit('%s: %r（音 %d 個）' % (w, tok, len(g)))
+                    for c, e in zip(tok, g[-len(tok):]):
+                        out[id(e)] = int(c)
+                        if diff < 2:
+                            soft.append((e, int(c), int(c)))
+        if diff < 2:
+            out = self.fit(soft, diff)
+        return out
 
-        def load(l, f):
-            return sum(1 for t in hist[l] if f - t < QWIN)
-        ref = None
-        prev_p, prev_lane = None, 4
-        i = 0
-        problems = 0
-        while i < len(notes):
-            j = i
-            grp = []
-            while j < len(notes) and notes[j]['f'] == notes[i]['f']:
-                grp.append(notes[j])
-                j += 1
-            i = j
-            used = set()
-            mel = [x for x in grp if x['kind'] == 'p']
-            for x in grp:
-                if x['kind'] in 'SUDZ':
-                    x['lanei'] = 0
-                    if x['typ'] not in (T_GHOST, T_DEMO):
-                        if x['f'] - last[0] < MINGAP:
-                            x['typ'] = T_GHOST
-                            problems += 1
-                        else:
-                            last[0] = x['hold_end']
-            for x in sorted(grp, key=lambda x: (x['midi'] or 0)):
-                if x['kind'] in 'SUDZ':
-                    continue
-                if x['kind'] == 'p':
-                    p = x['midi']
-                    if ref is None:
-                        ref = p
-                    tgt = 4 + (p - ref) / 2.0
-                    if prev_p is not None and len(mel) == 1:
-                        if p > prev_p and tgt <= prev_lane:
-                            tgt = prev_lane + 1
-                        elif p < prev_p and tgt >= prev_lane:
-                            tgt = prev_lane - 1
-                        elif p == prev_p:
-                            tgt = prev_lane
-                    tgt = int(round(min(7, max(1, tgt))))
-                else:
-                    tgt = {'K': 1, 'N': 7, 'T': 5, 'Y': 3}[x['kind']]
-                if x['lane']:
-                    tgt = x['lane']
-                visible = x['typ'] not in (T_GHOST, T_DEMO)
-                if not visible:
-                    # 見えない音（自動で鳴る）も，同時刻の他の音や長押し中のレーンとは別のレーン番号にする
-                    c0 = [l for l in range(1, 8) if l not in used and x['f'] >= last[l]] or [l for l in range(1, 8) if l not in used] or [tgt]
-                    x['lanei'] = min(c0, key=lambda l: (load(l, x['f']) >= 10, abs(l - tgt), l))
-                    used.add(x['lanei'])
-                    hist[x['lanei']].append(x['f'])
-                    continue
-                cand = [l for l in range(1, 8) if l not in used and x['f'] - last[l] >= MINGAP]
-                if len(mel) > 1 and x['kind'] == 'p':
-                    lo = max(used) if used else 0
-                    c2 = [l for l in cand if l > lo]
-                    cand = c2 or cand
-                if not cand:
-                    x['typ'] = T_GHOST
-                    x['lanei'] = tgt
-                    problems += 1
-                    continue
-                l = min(cand, key=lambda l: (abs(l - tgt), l))
-                x['lanei'] = l
-                used.add(l)
-                hist[l].append(x['f'])
-                last[l] = x['hold_end']
-                if x['kind'] == 'p':
-                    prev_lane = l
-            if mel:
-                top = max(x['midi'] for x in mel)
-                prev_p = top if len(mel) == 1 else None
-                ref = ref + (sum(x['midi'] for x in mel) / len(mel) - ref) * 0.12
-                # 基準が離れすぎたら寄せる
-                if abs(top - ref) > 9:
-                    ref += (top - ref) * 0.3
+    def fit(self, notes, diff):
+        """列の割り当て：望みの列（むずかしいの指づかい）からのずれと，旋律の向きの食い違いが最も小さい並びを，間隔の決まりの中で探す"""
+        groups = {}
+        for e, want, fix in notes:
+            groups.setdefault(e['t'], []).append((e, want, fix))
+        beams = [(0.0, (-999,) * 4, None, None, ())]          # 費用，列ごとに空くフレーム，前の音の高さ，前の列，選んだ列
+        for t in sorted(groups):
+            g = sorted(groups[t], key=lambda x: x[0]['midi'] or 0)
+            f = self.frame(t)
+            new = {}
+            for cost, free, pp, pl, hist in beams:
+                cands = [(a,) for a in range(4)] if len(g) == 1 else [(a, b) for a in range(4) for b in range(a + 1, 4)]
+                for c in cands:
+                    if any(fix and fix - 1 != l for (e, w, fix), l in zip(g, c)):
+                        continue
+                    bad = False
+                    for l in c:
+                        m = l ^ 1                                    # 同じ手のもう1つの鍵
+                        if f - free[l] < LANE_GAP[diff] - SLIP * (diff == 0) or f - free[m] < HAND_GAP[diff] - SLIP * (diff == 0):
+                            bad = True
+                    if bad:
+                        continue
+                    k = cost + sum(abs(l + 1 - w) * (1.0 if (l > 1) == (w > 2) else 1.15) for (e, w, fix), l in zip(g, c))
+                    p = g[-1][0]['midi']
+                    if p and pp:
+                        d = c[-1] - pl
+                        k += 1.2 * ((p > pp and d <= 0) or (p < pp and d >= 0)) + 0.4 * (p == pp and d != 0)
+                    fr = list(free)
+                    for (e, w, fix), l in zip(g, c):
+                        fr[l] = self.frame(e['t'] + e['dur']) if e['hold'] else f
+                    key = (tuple(fr), c[-1])
+                    if key not in new or new[key][0] > k:
+                        new[key] = (k, tuple(fr), p, c[-1], hist + (c,))
+            if not new:
+                raise SystemExit('%s / 難しさ %d: %s の音を置ける列が無い（前の音 %s）' % (self.title, diff, self.where(t), [self.where(x) for x in sorted(groups) if x < t][-3:]))
+            beams = sorted(new.values(), key=lambda x: x[0])[:400]
+        out = {}
+        for t, c in zip(sorted(groups), beams[0][4] if groups else ()):
+            for (e, w, fix), l in zip(sorted(groups[t], key=lambda x: x[0]['midi'] or 0), c):
+                out[id(e)] = l + 1
+        return out
+
+    def where(self, tick):
+        for name, t0, t1 in self.secs:
+            if t0 <= tick < t1:
+                b = int(round(self.spec['sections'][name].get('beats', 4) * TPQ))
+                return '%s-%d:%g' % (name, (tick - t0) // b + 1, round((tick - t0) % b / 12.0, 2))
+
+    def place(self, notes, diff):
+        """レーンを決め，手の都合の規則を守っているか調べる．見えない音はレーン 5-7（画面に無い）へ"""
+        auto = (T_GHOST, T_DEMO)
+        keys = [x for x in notes if x['kind'] not in 'SUDZ' and x['typ'] not in auto]
+        hand = lambda l: (l - 1) // 2
+        bad = []
+        for a in range(len(keys)):
+            for b in range(a + 1, len(keys)):
+                x, y = keys[a], keys[b]
+                if y['f'] - x['f'] > 300:
+                    break
+                d = y['f'] - x['hold_end']
+                same = x['lane'] == y['lane']
+                if same and d < LANE_GAP[diff] - SLIP * (diff == 0) or not same and hand(x['lane']) == hand(y['lane']) and y['f'] != x['f'] and d < HAND_GAP[diff] - SLIP * (diff == 0):
+                    bad.append('%s %d→%d %dF' % (self.where(x['tick']), x['lane'], y['lane'], d))
+        if bad:
+            raise SystemExit('%s / 難しさ %d: 弾けない並び %s' % (self.title, diff, bad))
+        last = -9999
+        shown = hidden = 0
+        for x in notes:
+            if x['kind'] not in 'SUDZ' or x['typ'] in auto:
+                continue
+
+            def clear(h, gap):          # 手 h が，この円盤の前後 gap フレームに何もしていないか（長押しの間も「している」に数える）
+                return all(y['hold_end'] + gap - SLIP <= x['f'] or y['f'] - gap + SLIP >= x['f'] for y in keys if hand(y['lane']) == h)
+
+            def quiet(h, gap):          # 反対の手：押し始めだけを見る（長押しは続けていてよい）
+                return gap == 0 or all(abs(y['f'] - x['f']) >= gap - SLIP for y in keys if hand(y['lane']) == h)
+            free = [h for h in (0, 1) if clear(h, DISC_GAP[diff]) and (clear if diff == 0 else quiet)(1 - h, DISC_OTHER[diff])]
+            if free and x['f'] - last >= DISC_REP[diff] - SLIP:
+                x['lanei'] = 0
+                last = x['f']
+                shown += 1
+            else:
+                x['typ'] = T_GHOST
+                hidden += 1
+        self.disc = getattr(self, 'disc', []) + ['%d/%d' % (shown, shown + hidden)]
+        hist = [[] for _ in range(8)]
+        for x in notes:
+            if x['typ'] in auto:
+                x['lanei'] = min((5, 6, 7), key=lambda l: (x['f'] in hist[l][-1:], sum(1 for t in hist[l] if x['f'] - t < QWIN), l))
+                hist[x['lanei']].append(x['f'])
+            elif x['kind'] not in 'SUDZ':
+                x['lanei'] = x['lane']
         # 待ち行列（1レーン16件）に収まるか: 最も遅い速度での先読み区間に入る件数を数える
         worst = 0
         for l in range(8):
@@ -570,7 +763,19 @@ class Song:
                     j0 += 1
                 worst = max(worst, k - j0 + 1)
         assert worst <= 15, ('待ち行列あふれ', self.title, worst)
-        return problems
+
+    def first_note(self):
+        """旋律が始まるフレーム（円盤・お手本・ゴーストは数えない）．ここまでは星に関係なく全パートを鳴らす"""
+        return self.frame(min(e['t'] for e in self.tracks['key'] if e['kind'] not in 'SUDZ' and not e['demo'] and not e['ghost'])) - 1
+
+    def stars(self):
+        """七つの区間（SONG['parts']）が終わるフレーム x7"""
+        t, out = 0, []
+        for nm, bars in self.spec['parts']:
+            t += bars * 4 * TPQ
+            out.append(self.frame(t - 1e-6))
+        assert len(out) == 7 and abs(t - self.total_ticks) < 1, (self.title, '区間の合計 %g 小節 ≠ 曲 %g 小節' % (t / 192.0, self.total_ticks / 192.0))
+        return out
 
     def chart_bytes(self, notes):
         out = []
@@ -587,8 +792,17 @@ class Song:
         return out
 
 
+def part_of(nm):
+    """打楽器の名前 → パート（1 ハイハット 2 バスドラム 4 スネア・タム）"""
+    return 2 if 'kick' in nm else 4 if any(w in nm for w in ('snare', 'tom', 'rim', 'clap', 'zap')) else 1
+
+
 def db(b, per=16):
     return '\n'.join('\t.db ' + ','.join('$%02X' % x for x in b[i:i + per]) for i in range(0, len(b), per))
+
+
+# 曲えらびの並び（ファイル名の頭）：入門の曲から，LV の低い順
+ORDER = ['s1', 's9', 's7', 'sa', 'sc', 's8', 's4', 's2', 'sb', 's6', 's3', 's5']
 
 
 def load_specs():
@@ -598,7 +812,7 @@ def load_specs():
         m = importlib.util.module_from_spec(sp)
         sp.loader.exec_module(m)
         specs.append((os.path.basename(path), m.SONG))
-    return specs
+    return sorted(specs, key=lambda x: ORDER.index(x[0][:2]) if x[0][:2] in ORDER else -1)
 
 
 def main():
@@ -606,6 +820,10 @@ def main():
     specs = load_specs()
     songs = [(fn, s) for fn, s in specs if not s.get('menu')]
     menus = [(fn, s) for fn, s in specs if s.get('menu')]
+    wait = [fn for fn, s in songs if 'chart' not in s]
+    songs = [(fn, s) for fn, s in songs if 'chart' in s]
+    specs = [(fn, s) for fn, s in specs if fn not in wait]
+    print('4鍵の譜面がまだ無い曲（組み込まない）:', ' '.join(wait))
     # 使われている音色を集めて番号を振る（旧来の10種は従来どおり 0-9）
     used = list(LEGACY)
     for fn, spec in specs:
@@ -634,19 +852,21 @@ def main():
         streams['noi'], logs['noi'] = s.drum_stream('noi')
         streams['dmc'], logs['dmc'] = s.drum_stream('dmc')
         beat = int(round(3600.0 * FPS / 60.0 / spec['bpm'] * 256))
-        counts = [sum(1 for x in c if x['typ'] in (T_TAP, T_HOLD, T_UP, T_DN, T_SLIDE)) for c in s.charts]
+        counts = [sum(1 for x in c if x['typ'] in (T_TAP, T_HOLD, T_SLIDE)) for c in s.charts]
         H = ['; 自動生成: %s (%s)' % (spec['title'], fn),
              '\t.dw %sp1a,%sp1b,%stri,%snoi,%sdmc' % ((pfx,) * 5),
              '\t.dw %sch0,%sch1,%sch2' % ((pfx,) * 3),
              '\t.dw %skskind,%sksval,%sjamtab' % ((pfx,) * 3),
              '\t.dw %d' % s.end_frame, '\t.dw %d' % beat, '\t.db %d' % spec.get('stage', idx),
-             '\t.dw %d,%d,%d' % tuple(counts)]
+             '\t.dw %d,%d,%d' % tuple(counts),
+             '\t.dw ' + ','.join(str(f) for f in s.stars()),
+             '\t.dw ' + ','.join(str(int(round(63 * 256 / (STAR_FULL * c)))) for c in counts), '\t.db %d' % spec.get('echo', int(round(beat / 256.0 * 0.75))), '\t.dw %d' % s.first_note()]
         blocks = [(pfx + t, streams[t]) for t in ('p1a', 'p1b', 'tri', 'noi', 'dmc')]
         blocks += [(pfx + 'ch%d' % d, s.chart_bytes(s.charts[d])) for d in range(3)]
         blocks += [(pfx + 'kskind', [k for k, v in s.kstab]), (pfx + 'ksval', [v for k, v in s.kstab]),
                    (pfx + 'jamtab', [v for z in s.jamtab for v in z] or [0])]
         parts = [H, []]
-        used = [33, 0]
+        used = [56, 0]
         for nm, data in blocks:
             w = 0 if used[0] + len(data) <= 8100 else 1
             used[w] += len(data)
@@ -656,7 +876,8 @@ def main():
         open(os.path.join(B, 'song_%db.asm' % idx), 'w').write('\n'.join(parts[1]) + '\n')
         size = sum(used)
         title = spec['title'].upper()[:15]
-        lst.append((title, spec.get('levels', (1, 4, 7)), counts, s.end_frame))
+        lv = [s.level(d) for d in range(3)]
+        lst.append((title, lv, counts, s.end_frame))
         # 検査用メタ
         # 同時発音数（パルス系キー音）
         poly = 0
@@ -667,10 +888,10 @@ def main():
                 act.append(x['f'] + x['len'])
                 poly = max(poly, len(act))
         hidden = [sum(1 for x in c if x['typ'] == T_GHOST) for c in s.charts]
-        print('%-16s frames=%5d (%.1fs) notes E/N/H=%s ghosts=%s kstab=%d poly=%d size=%d' % (title, s.end_frame, s.end_frame / FPS, counts, hidden, len(s.kstab), poly, size))
+        print('LV %s ' % '/'.join(map(str, lv)) + '%-16s frames=%5d (%.1fs) notes E/N/H=%s ghosts=%s disc=%s kstab=%d poly=%d size=%d' % (title, s.end_frame, s.end_frame / FPS, counts, hidden, s.disc, len(s.kstab), poly, size))
         meta['songs'].append(dict(title=title, max_silence=spec.get('max_silence', 0), end=s.end_frame, kstab=s.kstab, jamtab=s.jamtab,
                                   charts=[[dict(f=x['f'], typ=x['typ'], lane=x['lanei'], snd=x['snd'], len=x['len']) for x in c] for c in s.charts],
-                                  backing=logs, marks=[(s.frame(t), n) for t, n in s.marks]))
+                                  backing=logs, marks=[(s.frame(t), n) for t, n in s.marks], stars=s.stars(), first=s.first_note(), parts=[p[0] for p in spec['parts']], lv=lv, file=fn[:2], disc=s.disc))
     L = []
     for i in range(len(songs)):
         L += ['\t.bank %d' % (2 + i * 2), '\t.org $8000', '\t.include "build/song_%da.asm"' % i, '\t.bank %d' % (3 + i * 2), '\t.org $A000', '\t.include "build/song_%db.asm"' % i]
@@ -757,6 +978,9 @@ def main():
     # ノイズの打楽器（番号 6 から．0-5 は sound.asm に直接書いてある旧来のもの）
     ln = sorted(LABNOISE_ID, key=LABNOISE_ID.get)
     L += ['nzx_lo:'] + ['\t.db LOW(nzx_%d)' % i for i in range(len(ln))] + ['\t.db 0'] + ['nzx_hi:'] + ['\t.db HIGH(nzx_%d)' % i for i in range(len(ln))] + ['\t.db 0']
+    L += tab('nz_part', [1, 1, 4, 1, 1, 1] + [part_of(k) for k in ln])
+    L += tab('tk_part', [part_of(k) for k in dn])
+    L += tab('dmc_part', [2, 4, 4, 4, 2, 4, 4, 4, 2, 4, 4, 4, 4])
     L += tab('nzx_mode', [0x80 if LAB.NOISE[k]['seq'][0][2] else 0 for k in ln] + [0])
     for i, k in enumerate(ln):
         L.append('nzx_%d:\t; %s\n' % (i, k) + db([(v << 4) | pd for v, pd, md in LAB.NOISE[k]['seq']] + [0xFF]))

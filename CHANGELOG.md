@@ -1,5 +1,16 @@
 # Changelog / 変更履歴
 
+## 0.10.0 (2027-01-02)
+
+- **Nanaboshi Session, our own music game, has been remade so you can play it with one controller.** / **自作の音楽ゲーム『七星セッション』を，コントローラー1つで遊べる形に作り直しました．**
+  - Four keys and a disc: Left, Down, B, A and SELECT, one button per lane. All 12 songs have new charts in three difficulties, and the songs are now roughly in order of difficulty. / 4鍵＋円盤（十字キーの左・下，B，A，SELECT）で，列とボタンが1対1です．全12曲の譜面を3つの難しさで作り直し，曲もだいたい易しい順に並べました．
+  - On the lower screen, seven stars light up as you play well, each adding an instrument. Tap a star to take its part out or bring it back. / 下画面では，うまく弾くと七つの星がともり，楽器が1つずつ増えます．星にさわると，その楽器を抜いたり戻したりできます．
+  - Playing by touching keys on the lower screen has been removed, and records from the old charts are not carried over. / 下画面の鍵盤をさわって弾く遊び方はなくなりました．前の譜面の記録は引き継ぎません．
+- **Five rhythm games have a new lower screen: a live score graph.** *beatmania GB*, *beatmania GB2 GOTCHAMIX*, *beatmania GB GOTCHAMIX 2*, *pop'n music GB Animation Melody* and *pop'n music GB Disney Tunes*. / **音楽ゲーム5本の下画面を，動くスコアグラフに作り直しました．**『ビートマニアGB』『ビートマニアGB2 ガッチャミックス』『ビートマニアGB ガッチャミックス2』『ポップンミュージックGB アニメーションメロディ』『ポップンミュージックGB ディズニーチューンズ』です．
+  - Your score, your best and your target grow side by side as the song plays, with the gap in large numbers. / いまの点，自己ベスト，目標の3本の棒が曲に合わせて伸び，差を大きく出します．
+  - Combo, the count of each judgment, early or late, accuracy for each button, and a summary when the song ends. / コンボ，判定ごとの数，早い・遅い，ボタンごとの出来，曲が終わったときのまとめも出ます．
+  - The demo that plays when the title screen is left alone is no longer counted as your record in the two *pop'n music* games. / ポップンミュージック2本で，題名画面を放っておくと流れるデモの点が，自分の記録に入ってしまう不具合を直しました．
+
 ## 0.9.2 (2027-01-02)
 
 - **We checked the credits and descriptions of every included homebrew game against its original source, and corrected them.** / **収録している同人ゲームの作者表示と紹介文を，1本ずつ原典と照合して直しました．**

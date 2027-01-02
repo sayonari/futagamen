@@ -10,20 +10,20 @@
  "kana": "ぽっぷんみゅーじっくでぃずにーちゅーんず",
  "kind": "etc",
  "writes": true,
- "highlight": "5秒 先の音符が見える．ボタンを減らして片手ずつ練習",
- "highlightEn": "Read five seconds ahead, and practise one hand at a time",
+ "highlight": "いま・自己ベスト・目標が競う，動くスコアグラフ．コンボも判定も差も，ひと目で",
+ "highlightEn": "Race your best on a live score graph, with combo, judgements and the gap at a glance",
  "features": [
-  "上の画面に まだ出ていない音符を，5秒 先まで見せる",
-  "曲の全体の山と，いまの正確さ・自分のいちばんとの差",
-  "1曲ぶんの譜面を1枚に．よく間違える所に色が付く",
-  "曲ごとの いちばん良い正確さ・つながりを残す",
-  "ボタンごとに音符を休ませて，片手ずつ練習できる"
+  "いま・自己ベスト・目標の3本の棒が，曲の進みに合わせて伸びる．目標は MAX・AAA・AA・A・前回から",
+  "自己ベストとの差を大きく表示．追い抜いた瞬間も，このまま行くと取れる段階も分かる",
+  "コンボ，GREAT・GOOD・BAD の数，正確さ，ボタンごとの出来，早い・遅い，ゲージの動き",
+  "曲が終わると，段階・ベストとの差・差とゲージの動き・ボタンごとの出来を1枚に",
+  "1曲ぶんの譜面と，5秒先まで見る「さきよみ」で練習．音符を休ませて片手ずつも"
  ],
  "featuresEn": [
-  "See notes up to five seconds ahead, long before the top screen",
-  "The shape of the whole song, live accuracy and your gap to your best",
-  "A full sheet of every song, coloured where you slip most",
-  "Keeps your best accuracy and combo for each song",
-  "Rest any button's notes and practise one hand at a time"
+  "Three bars race as the song plays: you, your best and a target (MAX, AAA, AA, A or your last run)",
+  "Your gap to your best in big digits, with every overtake and the rank you are on pace for",
+  "Combo, GREAT, GOOD and BAD counts, accuracy, results by button, early or late, and the gauge",
+  "A one-page summary after each song: rank, gap to your best, how the race went, and each button",
+  "Practise with full song sheets and a five-second look-ahead, or rest buttons to play one hand"
  ]
 }

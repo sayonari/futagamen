@@ -1,5 +1,5 @@
 ;==============================================================================
-; NANABOSHI SESSION（七星セッション）-- 7鍵＋円盤のオリジナル音楽ゲーム
+; NANABOSHI SESSION（七星セッション）-- 4鍵＋円盤のオリジナル音楽ゲーム
 ;   ファミコン / MMC5（縦スプリット・走査線IRQ・拡張パルス2ch）
 ;   PRG 256KB（8KB x32）/ CHR 512KB（4KB x128）
 ;   アセンブラ: nesasm 3.6（--raw で PRG のみ出力し tools/mkrom.py が結合）
@@ -21,8 +21,6 @@ PPUDATA		.equ $2007
 ; 譜面イベント種別
 T_TAP		.equ 0
 T_HOLD		.equ 1
-T_UP		.equ 2
-T_DN		.equ 3
 T_DEMO		.equ 4
 T_SLIDE		.equ 5
 T_GHOST		.equ 6
@@ -39,6 +37,8 @@ J_MISS		.equ 4
 WIN_SHINE	.equ 2		; ±フレーム
 WIN_GOOD	.equ 4
 WIN_OK		.equ 7
+
+QUIT_HOLD	.equ 40		; 戻るボタン（演奏中の START，曲えらびの SELECT）を押し続けるフレーム数
 
 BANK_UI		.equ 0
 BANK_SONG0	.equ 2
@@ -78,13 +78,9 @@ ppu_mask	.rs 1
 pal_dirty	.rs 1
 vbuf_len	.rs 1
 pad1		.rs 1
-pad2		.rs 1
-lanes_now	.rs 1		; bit0=円盤 bit1-7=鍵1-7
-scr_now		.rs 1		; $08=上 $04=下
-sys_now		.rs 1		; $20=SELECT $10=START
-lane_trig	.rs 1		; 押下エッジの累積（メインが消す）
-scr_trig	.rs 1
-sys_trig	.rs 1
+lanes_now	.rs 1		; bit0=円盤 bit1=左 bit2=下 bit3=B bit4=A
+sys_now		.rs 1		; 前に読んだパッドの値（$80=A $40=B $20=SELECT $10=START 8=上 4=下 2=左 1=右）
+sys_trig	.rs 1		; 押下エッジの累積（メインが消す．曲えらびなどの画面用）
 input_on	.rs 1		; 1=プレイ中の手動入力（IRQ で即発音）
 song_on		.rs 1
 song_f		.rs 2		; 曲頭からのフレーム数
@@ -100,7 +96,7 @@ ras_page0	.rs 1
 ; --- サウンド（割り込み側）
 kskind_ptr	.rs 2
 ksval_ptr	.rs 2
-snd_level	.rs 1		; 伴奏の厚み 0-2
+snd_part	.rs 1		; 鳴らすパート（bit0 ベース 1 ハイハット 2 バスドラム 3 和音 4 スネア 5 きらきら 6 こだま）
 kt_snd		.rs 1
 kt_len		.rs 1
 kt_hold		.rs 1
@@ -130,8 +126,8 @@ autoplay	.rs 1
 sel_song	.rs 1
 sel_diff	.rs 1
 sel_speed	.rs 1		; 0-2 → 2,3,4 px/f
-gauge		.rs 1		; 0-63
-combo_bin	.rs 2
+gauge		.rs 1		; 0-63（9 ごとに星が1つ）
+gauge_f		.rs 1		; その小数
 judge_kind	.rs 1
 judge_timer	.rs 1
 hud_dirty	.rs 1		; bit0=スコア bit1=コンボ bit2=ゲージ bit3..6=判定数(SHINE..MISS)
@@ -149,7 +145,6 @@ pts		.rs 2		; 評価点（SHINE4/GOOD3/OK1）
 total_notes	.rs 2
 jam_ptr		.rs 2
 oam_i		.rs 1
-press_dir	.rs 1
 ui_cursor	.rs 1
 ui_t		.rs 1
 last_cells	.rs 1
@@ -159,15 +154,18 @@ judge_ofs	.rs 1
 jam_base	.rs 1
 sx0		.rs 1		; サウンド用一時変数（割り込み文脈）
 sx1		.rs 1
-keymode		.rs 1		; 1=4ボタンの遊び方（プレイ中だけ）
-sel_mode	.rs 1		; 0=4ボタン 1=7鍵 2=自動演奏
+quit_t		.rs 1		; 戻るボタンを押し続けている時間（$80=離すまで受けない）
+sel_mode	.rs 1		; 0=自分で弾く 1=自動演奏
+scr_dir		.rs 1		; 円盤を押すたびに $08/$04 と入れ替わる（音の上がり・下がり）
+sec_i		.rs 1		; 七つの区切りの何番目か
+nstar		.rs 1		; ともった星の数 0-7
+star_drawn	.rs 1
+f_on		.rs 1		; 下画面で星に触って，入れたパート・抜いたパート（弾いてともった・消えたのと同じになったら忘れる）
+f_off		.rs 1
+gain		.rs 2		; SHINE 1つで増える量（8.8）
+gain_h		.rs 2		; GOOD の分（その4分の3）
+ec_dly		.rs 1		; こだまが返るまで（フレーム）
 tk_e		.rs 1		; この読みで触った鍵
-so_prev		.rs 1
-so_edge		.rs 1
-so_lat		.rs 4
-so_msk		.rs 4
-so_hold		.rs 2
-so_r		.rs 8
 ZP_END		.rs 0
 
 ;------------------------------------------------------------------------------
@@ -176,9 +174,9 @@ ZP_END		.rs 0
 OAM		.equ $0200
 	.rsset $0100			; 下画面との受け渡し（スタックは $01FF から下へ数十バイトしか使わない）
 io_sig		.rs 4		; "NBS1"
-tk_held		.rs 1		; 触っている鍵（bit1-7）
-tk_dir		.rs 1		; 回している円盤の向き（$08=上 $04=下 0=触っていない）
-tk_tdir		.rs 1		; 最後に円盤をはじいた向き
+tk_held		.rs 1		; 触っている鍵（bit1-4）
+tk_dir		.rs 1		; 円盤に触っていれば 0 以外（向きの区別は無い）
+tk_tog		.rs 1		; 星に触るたびに，その bit を反転する（bit0-6）
 tk_ofs		.rs 1		; 触る遅れの補正（フレーム．判定だけに効く）
 tk_cnt		.rs 8		; 触った回数（鍵ごとに +1）
 tk_seen		.rs 8
@@ -192,6 +190,14 @@ io_scene	.rs 1		; 0=題名 1=選曲 2=プレイ 3=結果
 io_lag		.rs 1
 io_seq		.rs 1		; 判定の通し番号
 io_ring		.rs 16		; 判定 [種類<<4|鍵, ずれ（符号つきフレーム）] x 8
+io_snd		.rs 8		; 鳴った回数（0 円盤，1-4 鍵，5-7 見えない自動の音）．押した音も，自動演奏の音も数える
+io_note		.rs 1		; 最後に鳴ったキー音の高さ（0=A1(MIDI 33)）
+io_sect		.rs 1		; 七つの区切りの何番目か（0-6，7=終わり）
+io_star		.rs 1		; 弾いてともった星（bit0-6）
+io_beat		.rs 1		; 拍の番号（曲の頭から．拍ごとに +1）
+io_part		.rs 1		; いま鳴るパート（bit0-6）
+io_pcnt		.rs 7		; パートごとの，音を出した回数
+tk_tseen	.rs 1
 	.rsset $0300			; レーンごとのノート待ち行列（16件 x 8レーン）
 q_tlo		.rs 128
 q_thi		.rs 128
@@ -267,6 +273,17 @@ tri_dlo		.rs 1		; 三角波の打楽器（周期の列へのポインタ．上�
 tri_dhi		.rs 1
 tri_dpos	.rs 1
 nz_mode		.rs 1		; ノイズの短周期モード（$80）
+v_soft		.rs 4		; 1=こだま（音量は半分．キー音に声をゆずる）
+tri_base	.rs 1		; いまの低音は，ベースの星が消えていても鳴らす土台の音
+ec_on		.rs 4		; こだまの待ち
+ec_t		.rs 4
+ec_note		.rs 4
+ec_inst		.rs 4
+ec_w		.rs 1
+own3		.rs 1		; 1=声3（和音）をキー音が借りている
+pd_inst		.rs 1		; 和音の控え（返してもらったときに続きから鳴らす）
+pd_note		.rs 1
+pd_gate		.rs 1
 	.rsset $0680
 vbuf		.rs 96
 	.rsset $06E0
@@ -308,9 +325,9 @@ play_code_end:
 	.org $CC00			; DPCM キット3（band）
 	.incbin "build/dpcm3.bin"
 	.org $D420			; キット3 は $D400 まで
-	.include "src/solo.asm"
-solo_code_end:
-	.if solo_code_end > $D800
+	.include "src/state.asm"
+state_code_end:
+	.if state_code_end > $D800
 	.fail
 	.endif
 	.org $D800			; DPCM キット2（$C000 以降・64 バイト境界に置く必要がある）
@@ -329,6 +346,10 @@ dpcm_data:
 	.include "src/sound.asm"
 	.include "build/inst.asm"
 	.include "build/period.asm"
+snd_code_end:
+	.if snd_code_end > $FFFA
+	.fail
+	.endif
 
 	.org $FFFA
 	.dw NMI

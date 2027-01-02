@@ -1,1 +1,1 @@
-{"id":"NanaboshiDS","type":"theme","targetProfileId":"NBSS","targetConsole":"NES","screenTarget":"secondary","pollingInterval":33,"interval":2,"hideOverlay":true,"meta":{"name":"七星セッション・鍵盤と円盤","author":"Nanaboshi","version":"1.0.0","description":"触って弾ける七つの鍵盤と円盤","minAppVersion":1}}
+{"id":"NanaboshiDS","type":"theme","targetProfileId":"NBSS","targetConsole":"NES","screenTarget":"secondary","pollingInterval":33,"interval":2,"hideOverlay":true,"meta":{"name":"七星セッション・七つの星の楽団","author":"Nanaboshi","version":"2.0.0","description":"うまく弾くと星がともり，楽器が加わる","minAppVersion":1}}
