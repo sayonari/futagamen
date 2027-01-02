@@ -246,7 +246,7 @@
     g.save(); g.translate(194, 160 + Math.sin(t * 1.8) * 5); ghostArt(82, 2, t); g.restore();
     txt("GHOSTS AND GRAVES", 108, 38, 17, CREAM, "center", 186, "#12304a"); txt("墓守の芝生", 108, 62, 13, "#ffe08a", "center", 200, "#12304a"); var e = .65 + .35 * Math.sin(t * 2.4); g.globalAlpha = e; txt(V("scr") === 7 || !V("scr") ? "墓地の門が開くのを待っています" : "さわって はじめる", 160, 220, 13, "#fff", "center", 260, INK); g.globalAlpha = 1; hot("start", 0, 0, 320, 240); credit("rgba(255,255,255,.9)");
   }
-  function sceneEnd(t) { sceneTitle(t); rr(40, 84, 240, 56, 10); fill("rgba(255,255,255,.9)"); line(INK, 1.4); txt("700問 ぜんぶ解いた！", 160, 104, 17, INK, "center", 220); txt("墓地に 静かな朝が来た．おつかれさま", 160, 125, 10.5, INK, "center", 220); hits = []; hot("next", 0, 0, 320, 240); }
+  function sceneEnd(t) { sceneTitle(t); rr(40, 84, 240, 56, 10); fill("rgba(255,255,255,.9)"); line(INK, 1.4); txt("700問 ぜんぶ解いた！", 160, 104, 17, INK, "center", 220); txt("おつかれさまでした", 160, 125, 10.5, INK, "center", 220); hits = []; hot("next", 0, 0, 320, 240); }
 
   function draw(g_, v, tick) {
     g = g_; hits = []; T = now(); var s = V("scr"); g.fillStyle = MINT; g.fillRect(0, 0, 320, 240);
