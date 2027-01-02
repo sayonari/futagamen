@@ -89,10 +89,13 @@ def main():
     shutil.rmtree(APP, ignore_errors=True); os.makedirs(os.path.join(APP, "packs")); st = {s["id"]: s for s in json.load(open(os.path.join(R, "docs", "status.json")))}
     os.makedirs(os.path.join(APP, "ui")); shutil.copy(os.path.join(R, "lib", "automap", "automap.js"), os.path.join(APP, "ui"))      # 自動地図の下画面
     ix = []
+    apart = []      # 自作のうち，フタガメン（GPLv3）とは条件の違う別の作品
     for gid in originals():
         d = gid; gid = json.load(open(os.path.join(R, "originals", d, "game.json")))["id"]
         e, g = entry(os.path.join(R, "originals", d), gid, {}, True); ix.append(e); os.makedirs(os.path.join(APP, "roms"), exist_ok=True)
-        rom = os.path.join(R, "originals", d, g["rom"]); shutil.copy(rom, os.path.join(APP, "roms", gid + ".nes"))
+        rom = os.path.join(R, "originals", d, g["rom"]); shutil.copy(rom, os.path.join(APP, "roms", gid + (".nes" if g.get("system", "fc") == "fc" else "." + g["system"]))); rb = open(rom, "rb").read()
+        assert g.get("system", "fc") == "fc" or romkind.allowed(rb) and romkind.crc(rb, g["system"]) == g["crc"] and e["crc"] == [g["crc"]], gid + "：ROM と game.json・profile.json の版が違う"
+        if g.get("creditLong"): apart.append((os.path.join(R, "originals", d), g))
     more = ["\n\n\nほかの作者の作品 / Games by other authors\n別々の作品を，それぞれの条件のまま，並べて収録しています．非営利の条件の作品は，有料で配るときは外してください．\nSeparate works, included unchanged under their own licenses. Remove the non-commercial ones if you charge money.\n"]
     for d in originals("guests"):      # ほかの作者の作品：1バイトも変えず，条件の全文も一緒に入れる
         p = os.path.join(R, "guests", d); gid = json.load(open(os.path.join(p, "game.json")))["id"]; e, g = entry(p, gid, {}); ix.append(e); rom = os.path.join(p, g["rom"]); rb = open(rom, "rb").read(); s = g.get("system", "fc"); assert romkind.crc(rb, "all") == g["crc"], gid; e["crc"] = [romkind.crc(rb, s)]      # guests の crc はファイル全体．アプリは，ファミコンだけ見出し 16 バイトを除いた中身の指紋
@@ -103,6 +106,8 @@ def main():
         for f in sorted(os.listdir(p)):      # 条件の全文．GPLv3 の本文はアプリの分と同じなので，1つにまとめる
             if not f.startswith(("LICENSE", "SOURCE", "THIRD-PARTY")): continue
             x = open(os.path.join(p, f), encoding="utf-8").read(); more.append("\n---- %s ----\n" % f + ("（GNU GPL version 3．全文は，このページの上のほうにあります / full text: see above）\n" if re.search(r"GNU GENERAL PUBLIC LICENSE\s+Version 3", x[:400]) else x))
+    if apart: more.append("\n\n\n条件の違う自作の作品 / Original works under separate terms\n")
+    for p, g in apart: more.append("\n\n" + "=" * 60 + "\n%s\n\n%s" % (g["titleEn"], open(os.path.join(p, "LICENSE"), encoding="utf-8").read()))
     open(os.path.join(APP, "guests.txt"), "w", encoding="utf-8").write("".join(more))
     for gid in gamelib.games():
         e, g = entry(os.path.join(R, "games", gid), gid, st.get(gid, {})); ix.append(e); ix += variants(e, gid, APP)

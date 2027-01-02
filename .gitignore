@@ -43,3 +43,4 @@ node_modules/
 !guests/*/*.nes
 !guests/tobu/tobu.gb
 !guests/tobudx/tobudx.gb
+!originals/dogra/dist/dogra.sfc

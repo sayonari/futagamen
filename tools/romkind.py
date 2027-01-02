@@ -2,8 +2,8 @@
 名前を変えても見つかるように，拡張子ではなく見出しを見る．ロゴの絵そのものは持たず，指紋だけを持つ"""
 import hashlib, re, zlib
 
-# 同梱してよいゲームボーイの ROM は，この2本だけ（作者の公式の配布物と SHA-1 が同じ物）．増やすときは guests/README.md の基準で確かめてから，ここにも足す
-ALLOW = {"8a8f3c1f21f903ea5a7df8fc8b0a6aa5a602e150": "guests/tobu/tobu.gb", "fe6eef70d48dda741f7ad3b6cc5e753e8cd13239": "guests/tobudx/tobudx.gb"}
+# ファミコン以外で同梱してよい ROM は，この3本だけ（ゲームボーイの2本は作者の公式の配布物と SHA-1 が同じ物．dogra は自作で，公開サイトの第 1.0 版と同じ物）．増やすときは guests/README.md の基準で確かめてから，ここにも足す
+ALLOW = {"8a8f3c1f21f903ea5a7df8fc8b0a6aa5a602e150": "guests/tobu/tobu.gb", "fe6eef70d48dda741f7ad3b6cc5e753e8cd13239": "guests/tobudx/tobudx.gb", "bf49cc3a2a2d69073cb2cfb39a47e86f4e45d6b9": "originals/dogra/dist/dogra.sfc"}
 EXT = re.compile(r"\.(nes|fds|unf|unif|gb|gbc|sgb|sfc|smc|fig|swc)$", re.I)      # ROM の拡張子
 
 

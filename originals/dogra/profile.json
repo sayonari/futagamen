@@ -1,0 +1,570 @@
+{
+ "id": "DOGR",
+ "name": "ドグラ・マグラ",
+ "platform": "SNES",
+ "gameIds": [
+  "A3C3977E"
+ ],
+ "dataPoints": [
+  {
+   "id": "ds_mode",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8B94"
+   }
+  },
+  {
+   "id": "ds_q",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8142"
+   }
+  },
+  {
+   "id": "ds_p0",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8144"
+   }
+  },
+  {
+   "id": "ds_p1",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8146"
+   }
+  },
+  {
+   "id": "ds_p2",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8148"
+   }
+  },
+  {
+   "id": "ds_p3",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E814A"
+   }
+  },
+  {
+   "id": "ds_ack",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E813C"
+   }
+  },
+  {
+   "id": "ds_res",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E813E"
+   }
+  },
+  {
+   "id": "src_line",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7EA018"
+   }
+  },
+  {
+   "id": "txt_id",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8B8E"
+   }
+  },
+  {
+   "id": "last_who",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8B90"
+   }
+  },
+  {
+   "id": "talk_on",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8B8A"
+   }
+  },
+  {
+   "id": "fld_on",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E84B4"
+   }
+  },
+  {
+   "id": "menu_ok",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8836"
+   }
+  },
+  {
+   "id": "moving",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E87C2"
+   }
+  },
+  {
+   "id": "hero",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E886C"
+   }
+  },
+  {
+   "id": "fld_room",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E84BA"
+   }
+  },
+  {
+   "id": "cam_x",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E84B6"
+   }
+  },
+  {
+   "id": "room_w",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E083E"
+   }
+  },
+  {
+   "id": "frames",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E0834"
+   }
+  },
+  {
+   "id": "chap",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7EA012"
+   }
+  },
+  {
+   "id": "cur_grp",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E9C68"
+   }
+  },
+  {
+   "id": "ncard",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E9EBC"
+   }
+  },
+  {
+   "id": "play_t",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7EA00E"
+   }
+  },
+  {
+   "id": "play_end",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8848"
+   }
+  },
+  {
+   "id": "lost",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7EA010"
+   }
+  },
+  {
+   "id": "en_id",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E80D2"
+   }
+  },
+  {
+   "id": "en_hp",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E80D4"
+   }
+  },
+  {
+   "id": "en_hpm",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E80D6"
+   }
+  },
+  {
+   "id": "en_sk",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E80D8"
+   }
+  },
+  {
+   "id": "en_hit",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E80E2"
+   }
+  },
+  {
+   "id": "en_gone",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E80E6"
+   }
+  },
+  {
+   "id": "pd_on",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E810A"
+   }
+  },
+  {
+   "id": "pd_x",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E810C"
+   }
+  },
+  {
+   "id": "bt_turn",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E80F2"
+   }
+  },
+  {
+   "id": "bt_who",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8110"
+   }
+  },
+  {
+   "id": "cp_ok",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E80F6"
+   }
+  },
+  {
+   "id": "ask_y",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8B98"
+   }
+  },
+  {
+   "id": "step",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7EA0DE"
+   }
+  },
+  {
+   "id": "loops",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7EA014"
+   }
+  },
+  {
+   "id": "ti_sel",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E812A"
+   }
+  },
+  {
+   "id": "cur_on",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8B96"
+   }
+  },
+  {
+   "id": "ds_kn",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E814E"
+   }
+  },
+  {
+   "id": "ds_kq",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8150"
+   }
+  },
+  {
+   "id": "ds_kt",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E815C"
+   }
+  },
+  {
+   "id": "ds_kf",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E815E"
+   }
+  },
+  {
+   "id": "pk_use",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8972"
+   }
+  },
+  {
+   "id": "bt_mi",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8118"
+   }
+  },
+  {
+   "id": "mk_vo",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E96AA"
+   }
+  },
+  {
+   "id": "mk_cb",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E96AE"
+   }
+  },
+  {
+   "id": "mk_hits",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E96CE"
+   }
+  },
+  {
+   "id": "n_id",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E9BD4"
+   }
+  },
+  {
+   "id": "c8_min",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7EA084"
+   }
+  },
+  {
+   "id": "c8_mitate",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7EA08A"
+   }
+  },
+  {
+   "id": "c8_hud",
+   "type": "u16_le",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E97FE"
+   }
+  },
+  {
+   "id": "me",
+   "type": "bytes",
+   "size": 12,
+   "addresses": {
+    "default": "0x7E9BE4"
+   }
+  },
+  {
+   "id": "hp",
+   "type": "bytes",
+   "size": 12,
+   "addresses": {
+    "default": "0x7E9BF0"
+   }
+  },
+  {
+   "id": "hpm",
+   "type": "bytes",
+   "size": 12,
+   "addresses": {
+    "default": "0x7E9BFC"
+   }
+  },
+  {
+   "id": "nen",
+   "type": "bytes",
+   "size": 12,
+   "addresses": {
+    "default": "0x7E9C08"
+   }
+  },
+  {
+   "id": "nenm",
+   "type": "bytes",
+   "size": 12,
+   "addresses": {
+    "default": "0x7E9C14"
+   }
+  },
+  {
+   "id": "lv",
+   "type": "bytes",
+   "size": 12,
+   "addresses": {
+    "default": "0x7E9C20"
+   }
+  },
+  {
+   "id": "bag",
+   "type": "bytes",
+   "size": 36,
+   "addresses": {
+    "default": "0x7E9C38"
+   }
+  },
+  {
+   "id": "grp",
+   "type": "bytes",
+   "size": 12,
+   "addresses": {
+    "default": "0x7E9C5C"
+   }
+  },
+  {
+   "id": "g_fn",
+   "type": "bytes",
+   "size": 4,
+   "addresses": {
+    "default": "0x7E9C6A"
+   }
+  },
+  {
+   "id": "g_x",
+   "type": "bytes",
+   "size": 4,
+   "addresses": {
+    "default": "0x7E9C6E"
+   }
+  },
+  {
+   "id": "g_y",
+   "type": "bytes",
+   "size": 4,
+   "addresses": {
+    "default": "0x7E9C72"
+   }
+  },
+  {
+   "id": "ob_x",
+   "type": "bytes",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E8184"
+   }
+  },
+  {
+   "id": "ob_y",
+   "type": "bytes",
+   "size": 2,
+   "addresses": {
+    "default": "0x7E81A4"
+   }
+  },
+  {
+   "id": "ds_k",
+   "type": "bytes",
+   "size": 8,
+   "addresses": {
+    "default": "0x7E8152"
+   }
+  },
+  {
+   "id": "n_see",
+   "type": "bytes",
+   "size": 4,
+   "addresses": {
+    "default": "0x7E9BD6"
+   }
+  }
+ ]
+}

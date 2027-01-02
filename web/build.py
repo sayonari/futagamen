@@ -35,7 +35,7 @@ def main():
         if f != "sw.js" and not f.startswith("."): shutil.copy(os.path.join(W, "src", f), OUT)
     # 下画面のプログラムと対応表：pack_app.py と同じ関数で作る（書き出し先だけ替える）
     pack_app.APP = OUT; ix = []; own = []; os.makedirs(os.path.join(OUT, "roms")); os.makedirs(os.path.join(OUT, "shots"))
-    sysof = {}; guests = []; found = [(False, os.path.join(R, "originals", d)) for d in pack_app.originals()]; gd = arg("--guests", os.path.join(R, "guests"))
+    sysof = {}; guests = []; apart = []; found = [(False, os.path.join(R, "originals", d)) for d in pack_app.originals()]; gd = arg("--guests", os.path.join(R, "guests"))
     for d in sorted(os.listdir(gd)) if os.path.isdir(gd) else []:      # ほかの作者の作品（許諾のある物だけが置かれる）
         try: json.load(open(os.path.join(gd, d, "game.json"), encoding="utf-8"))["rom"]; found.append((True, os.path.join(gd, d)))
         except (OSError, ValueError, KeyError): continue
@@ -46,8 +46,10 @@ def main():
             if miss: print("  そろっていないので入れない：guests/%s（%s）" % (d, "，".join(miss))); continue
         elif not (os.path.exists(os.path.join(p, "theme", "index.html")) and os.path.exists(os.path.join(p, "profile.json"))): print("  作りかけなので入れない：" + d); continue
         e, _ = pack_app.entry(p, gid, {}, True)
-        if guest:
-            guests.append(gid); e["original"] = False; e["guest"] = True; e["credit"] = {k: g[k] for k in ("author", "creditJa", "creditEn", "creditLong", "creditLongEn", "license", "licenseUrl", "homeUrl", "sourceUrl", "nc", "nd", "warnJa", "warnEn", "version") if g.get(k)}
+        if guest: guests.append(gid); e["original"] = False; e["guest"] = True
+        if not guest and g.get("creditLong"): apart.append(gid)      # 自作でも，条件を別に書いてある物は，ほかの作者の作品と同じ形で見せる
+        if guest or gid in apart:
+            e["credit"] = {k: g[k] for k in ("author", "creditJa", "creditEn", "creditLong", "creditLongEn", "license", "licenseUrl", "homeUrl", "sourceUrl", "nc", "nd", "warnJa", "warnEn", "version") if g.get(k)}
             tx = [f for f in list(dict.fromkeys(g.get("licenseFiles", []) + sorted(os.listdir(p)))) if os.path.isfile(os.path.join(p, f)) and (f in g.get("licenseFiles", []) or f.upper().startswith(("LICENSE", "SOURCE")))]      # 条件の全文とソースの案内は，一緒に入れて画面から開けるようにする
             for f in tx: os.makedirs(os.path.join(OUT, "credits", gid), exist_ok=True); shutil.copy(os.path.join(p, f), os.path.join(OUT, "credits", gid, f))
             if tx: e["credit"]["texts"] = tx
@@ -66,7 +68,7 @@ def main():
             if not re.search(r"\.(js|css|html|json)$", f): continue
             s = open(p, encoding="utf-8").read(); t = s
             for a, c in rl["HERE"].get(src.get(gid, "") + q, []): t = re.sub(a, c, t)
-            for a, c in rl["COMMON"]: t = re.sub(a, c, t)
+            for a, c in rl["COMMON"] if gid not in apart else []: t = re.sub(a, c, t)      # 原作の文章が入っている物は，言い換えない
             if f == "index.html" and q == f:
                 if LINK not in t: t = re.sub(r"<script", lambda m: LINK + m[0], t, count=1)      # いちばん先のプログラムより前
             if t != s: open(p, "w", encoding="utf-8").write(t)
@@ -87,13 +89,14 @@ def main():
     for d, _, fs in os.walk(OUT):
         for f in fs: p = os.path.join(d, f); files[os.path.relpath(p, OUT).replace(os.sep, "/")] = hashlib.sha256(open(p, "rb").read()).hexdigest()[:16]
     ver = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:12]; p = os.path.join(OUT, "index.html"); s = open(p, encoding="utf-8").read().replace("@VER@", ver); open(p, "w", encoding="utf-8").write(s); files["index.html"] = hashlib.sha256(s.encode()).hexdigest()[:16]      # 画面にも版を書いておき，係の版と違えば読み直す
-    first = [p for p in sorted(files) if "/" not in p or p.startswith(("ui/", "core/", "shots/", "roms/", "packs/index.json")) or any(p.startswith("packs/%s/" % g) for g in own)]
+    heavy = ["roms/" + sysof[g] for g in own if os.path.getsize(os.path.join(OUT, "roms", sysof[g])) > 2 << 20]; late = tuple(heavy + ["packs/%s/" % g for g in own if "roms/" + sysof[g] in heavy])      # 大きな物は，はじめに読まない（手の空いたとき，または遊ぶときに読む）
+    first = [p for p in sorted(files) if not p.startswith(late or ("//",)) and ("/" not in p or p.startswith(("ui/", "core/", "shots/", "roms/", "packs/index.json")) or any(p.startswith("packs/%s/" % g) for g in own))]
     s = open(os.path.join(W, "src", "sw.js"), encoding="utf-8").read().replace("@VER@", ver).replace("/*FILES*/{}", json.dumps(files, separators=(",", ":"), sort_keys=True)).replace("/*CORE*/[]", json.dumps(first, separators=(",", ":"))); open(os.path.join(OUT, "sw.js"), "w", encoding="utf-8").write(s)
     ng = []
     for f in sorted(glob.glob(os.path.join(OUT, "*.js")) + glob.glob(os.path.join(OUT, "builder", "*.js"))):      # 文法の誤り
         b = open(f, "rb").read(); r = subprocess.run(["node", "--check", "--input-type=" + ("module" if re.search(rb"^(import|export) ", b, re.M) else "commonjs"), "-"], input=b, capture_output=True)
         if r.returncode: ng.append("文法の誤り：%s  %s" % (os.path.basename(f), r.stderr.decode().strip().split("\n")[-3:]))
-    ng += check(own, guests, rl); size = lambda q: sum(os.path.getsize(os.path.join(OUT, p)) for p in q) / 1e6
+    ng += check(own, guests, rl, apart); size = lambda q: sum(os.path.getsize(os.path.join(OUT, p)) for p in q) / 1e6
     print("書き出し %d 個，%.1f MB（はじめに読む分 %.1f MB，素材づくり %.1f MB）版 %s → %s\nゲーム %d 本（自作 %d）" % (len(files) + 1, size(files), size(first), size([p for p in files if p.startswith("builder/")]), ver, OUT, len(ix), len(own)))
     print("検査：" + ("合格" if not ng else "不合格 %d 件" % len(ng))); [print("  × " + x) for x in ng[:60]]; sys.exit(1 if ng else 0)
 
@@ -139,7 +142,7 @@ Licenses of Pyodide (with Python, NumPy and Pillow) are in builder/vendor/pyodid
     return top + "".join("%2d. %s\n" % (i + 1, k) for i, (k, _) in enumerate(al)) + "".join("\n\n%s\n%s\n%s\n%s\n" % (bar, k, bar, v) for k, v in al)
 
 
-def check(own, guests, rl):
+def check(own, guests, rl, apart=()):
     """市販ソフトに由来する物と，手元の情報が入っていないか"""
     ng = []; crcs = {}; have = set()
     for gid in gamelib.games(): crcs[json.load(open(os.path.join(R, "games", gid, "game.json"), encoding="utf-8")).get("crc", "").upper()] = gid; crcs.update((x["crc"], gid) for x in [*usver.versions(os.path.join(R, "games"), gid)[1], usver.load(os.path.join(R, "games"), gid)] if x)
@@ -178,9 +181,9 @@ def check(own, guests, rl):
                 continue
             if q == "licenses.txt" or q in ("core/mesen.js", "core/sfc.js", "core/gb.js"): s2 = "" if q == "licenses.txt" else re.sub(r"/home/web_user", "", s)
             else: s2 = s.replace(SOURCE, "")
-            if q == "packs/index.json": s2 = json.dumps([e for e in json.loads(s) if not e.get("guest")], ensure_ascii=False)      # ほかの作者の表示は，作者の書いたとおりに出す
+            if q == "packs/index.json": s2 = json.dumps([e for e in json.loads(s) if not e.get("guest") and not e.get("creditLong") and not e.get("credit")], ensure_ascii=False)      # ほかの作者の表示は，作者の書いたとおりに出す
             for name, pat in rl["PRIVATE"]:
-                if name == "メールアドレス" and q in ("core/mesen.js", "core/sfc.js", "core/gb.js") or name == "氏名・アカウント" and q in ("credits.js", "ui/text.js") or q.startswith("credits/"): continue      # 作者の表示は，そのための場所にだけ
+                if name == "メールアドレス" and q in ("core/mesen.js", "core/sfc.js", "core/gb.js") or name == "氏名・アカウント" and q in ("credits.js", "ui/text.js") or q.startswith("credits/") or name in ("内輪の語", "氏名・アカウント") and q in ["packs/%s/%s" % (g, f) for g in apart for f in ("data.js", "honbun.js")]: continue      # 作者の表示は，そのための場所にだけ
                 for m in re.finditer(pat, s2.replace("はるな先生", "")):      # ゲームの登場人物
                     if name == "鍵・合言葉": continue
                     ng.append("%s：%s:%d  %s" % (name, q, s2.count("\n", 0, m.start()) + 1, m[0][:50])); break

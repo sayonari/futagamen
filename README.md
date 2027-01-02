@@ -15,7 +15,7 @@
 ## What it does
 
 - **Dedicated lower screens for 247 games** (134 Famicom, 57 Super Famicom, 56 Game Boy; the original games and the works by other authors are counted separately). What each one offers differs a lot: some have full maps and touch controls, some only show a few numbers. Each game's page in the app lists its features and what is known to be missing.
-- **Six original games** made for two screens, ready to play without any ROM of your own: *Kazemachi Keep* (tower defense and shooting), *Naraku no Urakata* (stage action), *Horidashi* (digging and exploring), *Zanzo Drive* (side-scrolling shooter), *FamilyBird3* (flap and fly) and *Nanaboshi Session* (a music game where playing well brings in more instruments).
+- **Seven original games**, ready to play without any ROM of your own: *[Dogra Magra](https://sayonari.github.io/dogra-magra/)* (a Super Famicom RPG of the whole Yumeno Kyusaku novel, in Japanese), *Kazemachi Keep* (tower defense and shooting), *Naraku no Urakata* (stage action), *Horidashi* (digging and exploring), *Zanzo Drive* (side-scrolling shooter), *FamilyBird3* (flap and fly) and *Nanaboshi Session* (a music game where playing well brings in more instruments).
 - **25 homebrew games by other authors** (23 Famicom, 2 Game Boy), included unchanged with clear permission. Eleven of them have a lower screen of their own. The Game Boy ones are *Tobu Tobu Girl* and *Tobu Tobu Girl Deluxe*. Each one shows its author and license. See [guests/CREDITS.md](guests/CREDITS.md).
 - **Any other ROM** (`.nes`, `.sfc`, `.smc`, `.gb`, `.gbc`) runs too. For Famicom games, the general lower screen **draws a map from the places you have walked**, and has notes, a clock, buttons and a value finder. The map suits scrolling and room-by-room games; it is not useful for puzzle games, and some scenes with moving backgrounds do not come out well.
 - Save states, automatic resume, battery saves, fast forward, button mapping, square pixels or 4:3, Japanese and English.
@@ -36,7 +36,7 @@
 
 ## Streaming and videos
 
-**Yes, please stream it! You are completely free to use Futagamen in streams and videos.** Live streams, let's plays, clips, articles and screenshots are all fine. No permission needed, and monetized content is fine too. The same goes for our six original games, including their art and music. Credit is not required, but a link would make us happy.
+**Yes, please stream it! You are completely free to use Futagamen in streams and videos.** Live streams, let's plays, clips, articles and screenshots are all fine. No permission needed, and monetized content is fine too. The same goes for our seven original games, including their art and music. Credit is not required, but a link would make us happy.
 
 When you show a commercial game, please follow the rules of the company that owns it. For the included games by other authors, see their own terms in [guests/CREDITS.md](guests/CREDITS.md).
 
@@ -121,7 +121,7 @@ A game is one folder: a table of memory addresses, a small JavaScript program th
 | `core/` | Scripts to fetch Mesen, Supafaust and SameBoy, and our changes to them |
 | `lib/ds.js` | The library every lower screen uses |
 | `games/<id>/` | One folder per supported game. `NOTES.md` (Japanese) records addresses and how each was checked |
-| `originals/` | The original games, with source |
+| `originals/` | The original games, with source (`dogra` is a separate work: ROM and lower screen only, not under the GPL) |
 | `tools/` | Build and analysis tools |
 
 ## How this was made
@@ -138,6 +138,6 @@ Futagamen is free software under the **GNU General Public License, version 3 or 
 
 ## Trademarks
 
-**Futagamen is free, and will never ask for money.** The app itself is GPLv3. The games by other authors in `guests/` are separate works under their own licenses, shown in the app and in `guests/CREDITS.md`. **If you sell this app or any part of it, remove the games marked non-commercial (`"nc": true`) first**; see `guests/README.md`. If you are an author and want your game removed, please open an issue and we will take it out.
+**Futagamen is free, and will never ask for money.** The app itself is GPLv3. *Dogra Magra* in `originals/dogra/` is a separate work, not under the GPL; see the `LICENSE` there. The games by other authors in `guests/` are separate works under their own licenses, shown in the app and in `guests/CREDITS.md`. **If you sell this app or any part of it, remove the games marked non-commercial (`"nc": true`) first**; see `guests/README.md`. If you are an author and want your game removed, please open an issue and we will take it out.
 
 This is an unofficial fan project. It is not affiliated with, or endorsed by, Nintendo, any game publisher, Anbernic, or the authors of Mesen, Supafaust, SameBoy or EmuLnk. Game titles and product names are trademarks of their owners and are used only to say what the software works with.

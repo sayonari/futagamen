@@ -78,7 +78,8 @@ function sheet(g,anim){
    (g._vr?'<p class="vr">'+esc(T('vers',{v:g._vr}))+'</p>':'')+
    (g._wn?'<div class="tch">'+esc(g._wn)+'</div>':g.writes?'<div class="tch">'+T('touchOk')+'</div>':'')+'</div></div><div class="fold"></div>'+(g._cr?'<div class="cred">'+esc(g._cr)+'</div>':'')+'</section>');
   art($('canvas',s),g,'bg');art($('.pic canvas',s),g,'art');return s}
-function fitNote(s){var n=$('.note',s),b=$('.in',n),u=$('ul',b),over=function(){return b.scrollHeight>b.clientHeight};for(var i=1;i<4&&over();i++){n.classList.remove('many','t'+(i-1));n.classList.add('t'+i)} // 入るまで詰める
+function fitNote(s){var n=$('.note',s),b=$('.in',n),u=$('ul',b),k=$('.kindt',b),z=parseFloat(getComputedStyle(k).fontSize);while(z>11&&k.getBoundingClientRect().right>n.getBoundingClientRect().right-12*n.getBoundingClientRect().width/n.offsetWidth)k.style.fontSize=--z+'px'; // 右上の種類の行は，はみ出す分だけ字を小さくする
+  var over=function(){return b.scrollHeight>b.clientHeight};for(var i=1;i<4&&over();i++){n.classList.remove('many','t'+(i-1));n.classList.add('t'+i)} // 入るまで詰める
   if(over())n.classList.add('t4');while(over()&&u&&u.children.length>3)u.lastChild.remove()} // それでも入らないときは，「できること」を後ろから1つずつ減らす（文の途中では切らない．「まだできないこと」は必ず見せる）
 function setShot(s,g){clearTimeout(shotT);if(!g.shot)return;shotT=setTimeout(function(){var i=new Image();i.onload=function(){var c=$('.pic canvas',s);if(s.isConnected&&c)c.replaceWith(i)};i.src=g.shot},90)}
 function drop(l){l.forEach(function(e){e.remove()})}

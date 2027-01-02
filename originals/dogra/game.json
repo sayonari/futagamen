@@ -1,0 +1,56 @@
+{
+ "id": "dogra",
+ "system": "sfc",
+ "title": "ドグラ・マグラ",
+ "rom": "dist/dogra.sfc",
+ "crc": "A3C3977E",
+ "profileId": "DOGR",
+ "themeId": "DograDS",
+ "original": true,
+ "writes": true,
+ "kana": "どぐらまぐら",
+ "kind": "rpg",
+ "titleEn": "Dogra Magra",
+ "highlight": "下の画面が「もう一冊の本」になる．いまの場面の原文を縦書きで追い，札を糸で結び，荷を指で渡す",
+ "features": [
+  "いまの台詞に当たる原文を，縦書き・ルビつきで追いかける（全文を収録）",
+  "手帳の札を並べ，食い違う札どうしを糸で結ぶ．対審の札も指で選べる",
+  "人物の糸：誰がそう言ったのかを，線ごとに書く",
+  "面々の荷を，引きずって渡す・使う・置く",
+  "院内の図と，二組の居場所",
+  "上の画面だけでも，終わりまで遊べる"
+ ],
+ "highlightEn": "The lower screen becomes a second book: follow the original text, tie clues together, hand items over by touch",
+ "featuresEn": [
+  "Follows the original novel, in vertical type with ruby",
+  "Lay out your clues and tie contradictions together with thread",
+  "A web of people: every line says who claims it",
+  "Drag items to hand over, use or leave behind",
+  "A plan of the hospital and where both parties are",
+  "The top screen alone is enough"
+ ],
+ "author": {
+  "ja": "西村良太（さよなりω）",
+  "en": "Ryota Nishimura (Sayonari ω)"
+ },
+ "creditJa": "ゲーム：西村良太（さよなりω）　原作：夢野久作　本文：青空文庫",
+ "creditEn": "Game: Ryota Nishimura (Sayonari ω). Novel: Yumeno Kyusaku. Text: Aozora Bunko",
+ "creditLong": "原作　夢野久作『ドグラ・マグラ』（1935）．著作権の保護期間は終わっています．本文　青空文庫（底本「夢野久作全集9」ちくま文庫、筑摩書房．入力：砂場清隆，校正：ドグラマグラを世に出す会）．青空文庫は，このゲームの制作には関わっていません．プログラム・絵・音楽は，生成 AI を使って制作しました．字の形　東雲フォント，美咲フォント，GNU Unifont．このゲーム（ROM と下画面）は，フタガメンのプログラムとは別の作品で，並べて収録しています．",
+ "creditLongEn": "Based on the novel Dogra Magra by Yumeno Kyusaku (1935), now in the public domain. Text from Aozora Bunko, which was not involved in making this game. Code, art and music were made with generative AI. Letterforms: Shinonome, Misaki and GNU Unifont. The game (ROM and lower screen) is a separate work, included alongside the Futagamen program.",
+ "license": {
+  "ja": "無料で公開している作品（フタガメンの GPLv3 とは別）",
+  "en": "Free to play; separate from Futagamen's GPLv3"
+ },
+ "homeUrl": "https://sayonari.github.io/dogra-magra/",
+ "version": "1.0",
+ "warnJa": "原作には，今日では不適切とされる差別的な表現や，死や暴力の描写があります．昭和十年の作品として，言葉を言い換えずに収めました．強く光る場面や，画面が大きく歪む場面もあります．気分が悪くなったら，すぐに休んでください．",
+ "warnEn": "Japanese only. The 1935 novel contains discriminatory language, death and violence, kept as written. Some scenes flash brightly or distort the whole screen. Please stop if you feel unwell.",
+ "caveats": [
+  "言葉は日本語だけ",
+  "ゲームの版が変わると，途中保存は使えなくなる（ゲームの中の記録は残る）"
+ ],
+ "caveatsEn": [
+  "The game and its lower screen are in Japanese only",
+  "Save states stop working when the game is updated (in-game saves are kept)"
+ ]
+}

@@ -1,0 +1,15 @@
+ドグラ・マグラ（スーパーファミコン用 同人 RPG） 第 1.0 版
+
+ゲーム　西村良太（さよなりω）
+原作　　夢野久作『ドグラ・マグラ』（1935）．著作権の保護期間は終わっています．
+本文　　青空文庫．底本「夢野久作全集9」ちくま文庫、筑摩書房．入力：砂場清隆，校正：ドグラマグラを世に出す会．
+　　　　青空文庫は，このゲームの制作には関わっていません．
+字の形　東雲フォント，美咲フォント，GNU Unifont．
+プログラム・絵・音楽は，生成 AI を使って制作しました．
+
+このゲーム（dist/dogra.sfc）と，その下画面（theme/）は，フタガメンのプログラムとは別の作品です．並べて収録しているだけで，
+フタガメンの GNU GPL version 3 の対象ではありません．無料で公開しています．
+紹介とダウンロード： https://sayonari.github.io/dogra-magra/
+
+This game (dist/dogra.sfc) and its lower screen (theme/) are a separate work, included alongside Futagamen.
+They are not covered by Futagamen's GNU GPL version 3. The game is published free of charge at the address above.

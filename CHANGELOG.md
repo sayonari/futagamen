@@ -1,5 +1,12 @@
 # Changelog / 変更履歴
 
+## 0.11.0 (2027-01-03)
+
+- **The role-playing game *Dogra Magra* is now included, in the app and in the browser, with no ROM needed.** It turns the whole 1935 novel by Yumeno Kyusaku into a game for the Super Famicom: 13 chapters and 3 nights, about 12 hours. In Japanese only. / **RPG『ドグラ・マグラ』を，アプリ版にもブラウザ版にも入れました．ROM を用意しなくても，すぐ遊べます．** 夢野久作の小説（1935）を，始めから終わりまで遊べるスーパーファミコン用のゲームにした物です．十三の章と三つの夜，一巡りおよそ12時間です．
+  - The lower screen becomes a second book. It follows the original text of each scene in vertical type, and you can tie clues together with thread and hand items over by touch. / 下の画面は「もう一冊の本」になります．いまの台詞に当たる原文を縦書きで追い，手帳の札を糸で結び，持ち物を指で渡せます．
+  - The top screen alone is enough to play to the end. A notice about its content appears before you first play. / 上の画面だけでも，終わりまで遊べます．はじめて遊ぶ前に，内容についての案内が出ます．
+  - It is a separate work, not under the GPL. Its own site: https://sayonari.github.io/dogra-magra/ / フタガメンの GPL とは別の作品です．紹介のサイト：https://sayonari.github.io/dogra-magra/
+
 ## 0.10.0 (2027-01-02)
 
 - **Nanaboshi Session, our own music game, has been remade so you can play it with one controller.** / **自作の音楽ゲーム『七星セッション』を，コントローラー1つで遊べる形に作り直しました．**
