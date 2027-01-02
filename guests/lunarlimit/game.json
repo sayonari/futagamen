@@ -11,21 +11,21 @@
   "kind": "stg",
   "kana": "るなりみっと",
   "writes": true,
-  "highlight": "月を動かして，四方から来る敵を撃つシューティング",
+  "highlight": "地球を動かし，まわりの月を回して，四方の敵を撃つ",
   "features": [
     "弾は自動．ねらう向きをA・Bで回す",
     "敵は画面の外の四方から来る",
     "シールド，ボム，連射の道具",
     "波が進むほど，敵と弾がふえる",
-    "1回が短く，くり返し遊べる"
+    "ゲーム作りの大会 Ludum Dare に出た作品"
   ],
-  "highlightEn": "Move the moon and blast enemies from every side",
+  "highlightEn": "Move the Earth, turn the Moon and blast enemies all around",
   "featuresEn": [
     "Shots fire on their own. Turn your aim with A and B",
     "Enemies fly in from off screen on every side",
     "Shield, bomb and rapid-fire items",
     "More enemies and bullets with every wave",
-    "Short rounds you can play again and again"
+    "Made for the Ludum Dare game jam"
   ],
   "panel": true,
   "panelFeatures": [
@@ -40,8 +40,8 @@
   ],
   "creditJa": "作：Pubby　曲・音：MovieMovies1　MIT ＋ CC BY 4.0（変更なし）",
   "creditEn": "By Pubby, sound by MovieMovies1. MIT + CC BY 4.0 (unchanged)",
-  "creditLong": "作者 Pubby．プログラムと絵は MIT License（Copyright (c) 2016 Pubby）．曲と効果音は MovieMovies1（Copyright (c) 2016）で，CC BY 4.0．一部のファイルは Damien Yerrick さんの作で，表示を残せば自由に使える条件．変更なしで収録．",
-  "creditLongEn": "By Pubby. Code and graphics: MIT License (Copyright (c) 2016 Pubby). Music and sounds: Copyright (c) 2016 MovieMovies1, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Some files by Damien Yerrick under a permissive notice license. Included unchanged.",
+  "creditLong": "作者 Pubby．プログラムと絵は MIT License（Copyright (c) 2016 Pubby）．曲と効果音は MovieMovies1（Copyright (c) 2016）で，CC BY 4.0．一部のファイルは Damien Yerrick さんの作で，表示を残せば自由に使える条件．音の再生部品 FamiTone2 は Shiru（公有）．変更なしで収録．",
+  "creditLongEn": "By Pubby. Code and graphics: MIT License (Copyright (c) 2016 Pubby). Music and sounds: Copyright (c) 2016 MovieMovies1, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Some files by Damien Yerrick under a permissive notice license. FamiTone2 sound library by Shiru (public domain). Included unchanged.",
   "license": "MIT ＋ CC-BY-4.0",
   "licenseUrl": "https://github.com/pubby/lunarlimit/blob/master/LICENSE.txt",
   "homeUrl": "https://github.com/pubby/lunarlimit",

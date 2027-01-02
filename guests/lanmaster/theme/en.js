@@ -5,5 +5,5 @@ window.DS_EN = {
   "つづける": "Resume", "この面を やり直す": "Restart level", "題名へもどる": "Main menu", "この面の合言葉　#": "Pass code  #", "この面の合言葉　----": "Pass code  ----", "合言葉は #面から": "Pass codes start at level #", "ぜんぶ つながった！": "All online!", "クリア": "CLEAR", "つぎへ": "Next", "時間ぎれ": "Time is out", "題名へ": "Title",
   "合言葉は帳面に控えました．題名の画面から この面を また始められます": "The pass code is saved. Pick this level on the title screen to try again.", "題名の画面から また始められます": "Start again from the title screen.", "配線を 運びこんでいます": "Bringing in the cables...", "準備しています": "Getting ready",
   "合言葉を 上の画面で入れてください": "Enter the pass code on the upper screen", "十字ボタンで選び，A で決める": "Use the pad, then press A", "やめる": "Cancel", "どこから 始めますか": "Where to start?", "着いた面の合言葉は 自動で控えます": "Pass codes are saved for you", "合言葉の自動入力は 自前アプリで使えます": "Auto pass code needs the Futagamen app", "効果音": "Sound", "音楽": "Music", "合言葉を 入れています": "Entering the pass code",
-  "#面 ぜんぶ つながった！": "All # levels online!", "世界じゅうのパソコンが ありがとう と言っています": "Every computer in the world says thank you."
+  "#面 ぜんぶ つながった！": "All # levels online!", "おつかれさまでした": "Well done."
 };

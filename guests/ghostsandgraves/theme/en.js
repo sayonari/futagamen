@@ -20,5 +20,5 @@ window.DS_EN = {
   "いちばん下の列は 特別": "The last row", "各世界の#問めからは，変わった決まりの問題がならぶ": "From No. # on, each world has puzzles with special rules.",
   "数字のいくつかが ? になる．ほかの数字から 考えよう": "Some numbers turn into ?. Work it out from the others.", "掘った印が付けられない．頭の中で 考える上級者向け": "You cannot dig. Keep it all in your head.", "時間が # になる前に 解ききろう": "Finish before the clock reaches #.",
   "さあ はじめよう": "Off you go", "世界は#，問題は ぜんぶで#": "# worlds, # puzzles in all.",
-  "#問 ぜんぶ解いた！": "All # solved!", "墓地に 静かな朝が来た．おつかれさま": "Morning comes to the quiet cemetery."
+  "#問 ぜんぶ解いた！": "All # solved!", "おつかれさまでした": "Well done."
 };

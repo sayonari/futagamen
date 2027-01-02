@@ -29,58 +29,6 @@
   "checked": "2026-12-28"
  },
  {
-  "id": "witchnwiz",
-  "title": "ウィッチ・アンド・ウィズ（大会版）",
-  "titleEn": "Witch n' Wiz (NESDev Compo edition)",
-  "author": "Matt Hughson",
-  "year": "2021",
-  "license": "MIT",
-  "licenseUrl": "https://github.com/mhughson/mbh-A53-witchnwiz/blob/master/LICENSE",
-  "homeUrl": "https://mhughson.itch.io/witch-n-wiz",
-  "sourceUrl": "https://github.com/mhughson/mbh-A53-witchnwiz",
-  "version": "v1.0.0-nesdevcompo",
-  "commit": "b93519a179c7d6397e899c18a61da7c9156a78ee",
-  "crc": "BDDD6CBA",
-  "changed": false,
-  "creditJa": "作：Matt Hughson　絵：Kenneth Fejer ほか　曲：Tuï　MIT",
-  "creditEn": "By Matt Hughson, art by Kenneth Fejer et al., music by Tuï. MIT",
-  "creditLong": "設計・プログラム Matt Hughson．絵 Kenneth Fejer，Haller Zoltan．曲・効果音 Tuï．マッパー28 の部品 norill．MIT．作者が MIT で公開した大会版だけを収録しており，製品版（有料）は含まない．",
-  "creditLongEn": "Design and code: Matt Hughson. Art: Kenneth Fejer, Haller Zoltan. Music and sound: Tuï. Mapper 28 API: norill. MIT. This is only the competition edition the author released under MIT; the full commercial game is not included.",
-  "licenseFiles": [
-   "LICENSE"
-  ],
-  "evidence": "LICENSE「MIT License Copyright (c) 2022 Matthew Hughson」．README「the version ... entered into the NESDev competition ... It is *not* the full retail version」",
-  "map": "none",
-  "mapNote": "部屋ごとの固定画面．つなげて見せる地図にならない",
-  "checked": "2026-12-28"
- },
- {
-  "id": "minekart",
-  "title": "マインカート・マッドネス",
-  "titleEn": "Minekart Madness",
-  "author": "Matt Hughson",
-  "year": "2022",
-  "license": "MIT",
-  "licenseUrl": "https://github.com/mhughson/mbh-cart/blob/master/LICENSE",
-  "homeUrl": "https://mhughson.itch.io/minekart-madness",
-  "sourceUrl": "https://github.com/mhughson/mbh-cart",
-  "version": "v1.0",
-  "commit": "70f7fc710c1135c07e62927af6653b1373e47faa",
-  "crc": "165519C7",
-  "changed": false,
-  "creditJa": "作：Matt Hughson　絵：Haller Zoltan　曲：Tuï　MIT",
-  "creditEn": "By Matt Hughson, art by Haller Zoltan, music by Tuï. MIT",
-  "creditLong": "設計・プログラム Matt Hughson．絵 Haller Zoltan（公式の頁では Zolionline の名）．曲・効果音 Tuï．マッパー28 の部品 norill．MIT．",
-  "creditLongEn": "Design and code: Matt Hughson. Art: Haller Zoltan (Zolionline). Music and sound: Tuï. Mapper 28 API: norill. MIT.",
-  "licenseFiles": [
-   "LICENSE"
-  ],
-  "evidence": "LICENSE「MIT License Copyright (c) 2022 Matthew Hughson」．ROM の題名前の画面と itch.io の頁の作者名",
-  "map": "none",
-  "mapNote": "1面1画面",
-  "checked": "2026-12-28"
- },
- {
   "id": "guntner",
   "title": "ガントナー",
   "titleEn": "GunTneR",
@@ -133,39 +81,11 @@
   "checked": "2026-12-28"
  },
  {
-  "id": "thwaite",
-  "title": "スウェイト",
-  "titleEn": "Thwaite",
-  "author": "Damian Yerrick",
-  "year": "2018",
-  "license": "GPL-3.0-or-later",
-  "licenseUrl": "https://github.com/pinobatch/thwaite-nes/blob/v0.04/README.md#legal",
-  "homeUrl": "https://pineight.com/nes/",
-  "sourceUrl": "https://github.com/pinobatch/thwaite-nes",
-  "version": "v0.04",
-  "commit": "ccd27ccbe3e201755b86c1b5f932b2e11ba74110",
-  "crc": "521FC13B",
-  "changed": false,
-  "creditJa": "作：Damian Yerrick　GPLv3 以降",
-  "creditEn": "By Damian Yerrick. GPLv3 or later",
-  "creditLong": "プログラム・絵・曲 Damian Yerrick．一部の曲 Ludwig van Beethoven．試験 Jeroen，Shiru，NovaSquirrel．GPL-3.0 以降．",
-  "creditLongEn": "Program, graphics and music: Damian Yerrick. Extra music: Ludwig van Beethoven. Testers: Jeroen, Shiru, NovaSquirrel. GPL-3.0-or-later.",
-  "warnJa": "点滅する表現があります．光の点滅で体調が悪くなったことのある方は遊ばないでください．",
-  "warnEn": "This game contains flickering images. Do not play if you are sensitive to flashing lights.",
-  "licenseFiles": [
-   "LICENSE"
-  ],
-  "evidence": "README の Legal 節「you can redistribute it and/or modify it under the terms of the GNU General Public License ... either version 3 of the License, or (at your option) any later version」",
-  "map": "none",
-  "mapNote": "固定画面",
-  "checked": "2026-12-28"
- },
- {
   "id": "croom",
   "title": "コンセントレーション・ルーム",
   "titleEn": "Concentration Room",
   "author": "Damian Yerrick",
-  "year": "2018",
+  "year": "2010",
   "license": "GPL-3.0-or-later",
   "licenseUrl": "https://github.com/pinobatch/croom-nes/blob/v0.02a/README.md#legal",
   "homeUrl": "https://pineight.com/nes/",
@@ -174,15 +94,15 @@
   "commit": "209e628564ab890d05c188e7c84f80217088aa5a",
   "crc": "A27936DB",
   "changed": false,
-  "creditJa": "作：Damian Yerrick　GPLv3 以降（ROM 配布の特例つき）",
-  "creditEn": "By Damian Yerrick. GPLv3+ with an exception for exact ROM copies",
-  "creditLong": "作者 Damian Yerrick．GPL-3.0 以降．作者が公開した ROM をそのまま配る場合は，ソースなしでもよいという特例がある．",
-  "creditLongEn": "By Damian Yerrick. GPL-3.0-or-later, with a special exception allowing exact copies of the published ROM without source code.",
+  "creditJa": "作：Damian Yerrick　絵：Yerrick，Sara Crickard　GPLv3 以降（ROM の特例）",
+  "creditEn": "By Damian Yerrick, art also by Sara Crickard. GPLv3+ (ROM exception)",
+  "creditLong": "プログラム Damian Yerrick．絵 Damian Yerrick，Sara Crickard（ゲーム内の表示）．対戦相手の人物の絵とせりふは Sara，物語の案は Shiru（作者の開発日誌）．GPL-3.0 以降．作者が公開した ROM をそのまま配る場合は，ソースなしでもよいという特例がある．",
+  "creditLongEn": "Program: Damian Yerrick. Graphics: Damian Yerrick and Sara Crickard (in-game credits). Opponents drawn and their dialogue written by Sara; story based on a pitch by Shiru (development diary). GPL-3.0-or-later, with a special exception allowing exact copies of the published ROM without source code.",
   "licenseFiles": [
    "LICENSE",
    "README-original.md"
   ],
-  "evidence": "README の Legal 節「As a special exception, you may copy and distribute exact copies of the program, as published by Damian Yerrick, in iNES or UNIF executable form without source code.」",
+  "evidence": "README の Legal 節「As a special exception, you may copy and distribute exact copies of the program, as published by Damian Yerrick, in iNES or UNIF executable form without source code.」．絵の作者は，ゲーム内の表示「Graphics by Damian Yerrick and Sara Crickard」",
   "map": "none",
   "mapNote": "固定画面",
   "checked": "2026-12-28"
@@ -203,8 +123,8 @@
   "changed": false,
   "creditJa": "作：Anthony Bongers　Unlicense（公有）",
   "creditEn": "By Anthony Bongers. Unlicense (public domain)",
-  "creditLong": "作者 Anthony Bongers．Unlicense（公有に置く宣言）．音の再生部品は FamiStudio Sound Engine（Mathieu Gauthier）．",
-  "creditLongEn": "By Anthony Bongers. Released under the Unlicense. Sound engine: FamiStudio Sound Engine by Mathieu Gauthier.",
+  "creditLong": "作者 Anthony Bongers．パズル『Tents and Trees』をファミコン向けに作り直した作品（作者の説明）．Unlicense（公有に置く宣言）．音の再生部品は FamiStudio Sound Engine（Mathieu Gauthier）．",
+  "creditLongEn": "By Anthony Bongers. An NES demake of the puzzle game Tents And Trees. Released under the Unlicense. Sound engine: FamiStudio Sound Engine by Mathieu Gauthier.",
   "licenseFiles": [
    "LICENSE"
   ],
@@ -229,8 +149,8 @@
   "changed": false,
   "creditJa": "作：Shiru　公有（パブリックドメイン）",
   "creditEn": "By Shiru. Public domain",
-  "creditLong": "プログラム・絵・曲 Shiru．公有．試験 Gibson，0xabad1dea，Brad，Alone Coder，mbrenaman．",
-  "creditLongEn": "Code, graphics and music: Shiru. Public domain. Testing: Gibson, 0xabad1dea, Brad, Alone Coder, mbrenaman.",
+  "creditLong": "プログラム・絵・曲 Shiru．公有．試験 Gibson，0xabad1dea，Brad，Alone Coder，mbrenaman．2015年の修正の提供 rainwarrior．Gamos『NetWalk』（1996）に似た遊び（作者の開発記録）．",
+  "creditLongEn": "Code, graphics and music: Shiru. Public domain. Testing: Gibson, 0xabad1dea, Brad, Alone Coder, mbrenaman. 2015 fix provided by rainwarrior. A NetWalk-like game (NetWalk by Gamos, 1996), according to the author's notes.",
   "licenseFiles": [
    "LICENSE.md"
   ],
@@ -255,8 +175,8 @@
   "changed": false,
   "creditJa": "作：Shiru　公有（パブリックドメイン）",
   "creditEn": "By Shiru. Public domain",
-  "creditLong": "プログラム・絵・曲 Shiru．公有．試験 Alone Coder，B00daW，Pinball Wizzard，MrFTBN．",
-  "creditLongEn": "Code, graphics and music: Shiru. Public domain. Testing: Alone Coder, B00daW, Pinball Wizzard, MrFTBN.",
+  "creditLong": "プログラム・絵・曲 Shiru．公有．試験 Alone Coder，B00daW，Pinball Wizzard，MrFTBN．BK-0010 と ZX Spectrum にあった昔の芝刈りゲームを手本にした作品（作者の開発記録）．",
+  "creditLongEn": "Code, graphics and music: Shiru. Public domain. Testing: Alone Coder, B00daW, Pinball Wizzard, MrFTBN. Modelled on a classic lawn mower game for the BK-0010 and ZX Spectrum, according to the author's notes.",
   "licenseFiles": [
    "LICENSE.md"
   ],
@@ -281,8 +201,8 @@
   "changed": false,
   "creditJa": "作：PinWizz（Alexei Bespalko），Shiru　CC BY",
   "creditEn": "By PinWizz (Alexei Bespalko) and Shiru. CC BY",
-  "creditLong": "絵・見た目の設計・文 PinWizz（Alexei Bespalko），プログラム・遊びの設計・音 Shiru．CC BY（作者は版の番号を書いていない．題名画面の表示は「CC BY 2011 PINWIZZ & SHIRU」）．変更なしで収録．",
-  "creditLongEn": "Visual design, graphics and text: PinWizz (Alexei Bespalko). Code, gameplay and sound: Shiru. Creative Commons Attribution (the authors give no version number; the title screen says \"CC BY 2011 PINWIZZ & SHIRU\"). Included unchanged.",
+  "creditLong": "絵・見た目の設計・文 PinWizz（Alexei Bespalko），プログラム・遊びの設計・音・絵の一部（終わりの画面の背景など） Shiru．CC BY（作者は版の番号を書いていない．題名画面の表示は「CC BY 2011 PINWIZZ & SHIRU」）．変更なしで収録．",
+  "creditLongEn": "Visual design, graphics and text: PinWizz (Alexei Bespalko). Code, gameplay, sound and a minor part of the graphics (including the ending screen background): Shiru. Creative Commons Attribution (the authors give no version number; the title screen says \"CC BY 2011 PINWIZZ & SHIRU\"). Included unchanged.",
   "licenseFiles": [
    "LICENSE-CC-BY-3.0-reference.txt",
    "LICENSE.md"
@@ -308,8 +228,8 @@
   "changed": false,
   "creditJa": "作：Brad Smith（rainwarrior）　CC BY 4.0",
   "creditEn": "By Brad Smith (rainwarrior). CC BY 4.0",
-  "creditLong": "作者 Brad Smith（rainwarrior）．CC BY 4.0．変更なしで収録．公式の頁の箱の絵（Penelope Fedorko 作）は条件が別なので使っていない．",
-  "creditLongEn": "By Brad Smith (rainwarrior). CC BY 4.0. Included unchanged. The cover art by Penelope Fedorko on the official page is not used here.",
+  "creditLong": "作者 Brad Smith（rainwarrior）．もとになった作品 Justin Smith『Desert Golfing』（2014，ゲーム内の表示）．CC BY 4.0．変更なしで収録．公式の頁の箱の絵（Penelope Fedorko 作）は条件が別なので使っていない．",
+  "creditLongEn": "By Brad Smith (rainwarrior). Derived from the original game Desert Golfing by Justin Smith, 2014 (in-game credits). CC BY 4.0. Included unchanged. The cover art by Penelope Fedorko on the official page is not used here.",
   "licenseFiles": [
    "LICENSE-CC-BY-4.0.txt",
    "LICENSE.md",
@@ -336,8 +256,8 @@
   "changed": false,
   "creditJa": "作：Brandon Thacker　曲：Grayson Solis　MIT",
   "creditEn": "By Brandon Thacker, music by Grayson Solis. MIT",
-  "creditLong": "プログラム・設計・絵 Brandon Thacker．曲・効果音 Grayson Solis．絵の助言 grigoreen．開発の手伝い OpenAI Codex（作者の表示）．MIT．",
-  "creditLongEn": "Programming, design and art: Brandon Thacker. Music and sound: Grayson Solis. Art consulting: grigoreen. Development assistance: OpenAI Codex (as credited by the author). MIT.",
+  "creditLong": "プログラム・設計・絵 Brandon Thacker．曲・効果音 Grayson Solis．絵の助言 grigoreen．開発の手伝い OpenAI Codex（作者の表示）．開発の道具 NESFab（pubby）．MIT．",
+  "creditLongEn": "Programming, design and art: Brandon Thacker. Music and sound: Grayson Solis. Art consulting: grigoreen. Development assistance: OpenAI Codex (as credited by the author). Built with NESFab by pubby. MIT.",
   "warnJa": "1人用では，円盤が相手側の右半分で止まると CPU が動かなくなることがあります（原作の不具合）．中断の画面からやめられます．",
   "warnEn": "Known issue in the original: in one-player games the CPU may stop when the puck rests on the right half of its side. You can leave from the pause menu.",
   "licenseFiles": [
@@ -418,8 +338,8 @@
   "creditEn": "By Dinesh Richard. MIT",
   "creditLong": "プログラム・絵・曲・効果音 Dinesh Richard．MIT．音の再生部品は FamiStudio Sound Engine（Mathieu Gauthier）．",
   "creditLongEn": "Program, graphics, music and sound: Dinesh Richard. MIT. Sound engine: FamiStudio Sound Engine by Mathieu Gauthier.",
-  "warnJa": "画面の文字はタミル語です．南インドの伝統行事（牛追い）を題材にしています．",
-  "warnEn": "The on-screen text is in Tamil. The game is about a traditional South Indian bull-taming festival.",
+  "warnJa": "画面の文字はタミル語です．タミルの伝統競技ジャッリカットゥ（牛のこぶにつかまって押さえる）を題材にしています．",
+  "warnEn": "The on-screen text is in Tamil. The game is about Jallikattu, the ancient Tamil sport of bull-taming.",
   "licenseFiles": [
    "LICENSE"
   ],
@@ -471,8 +391,8 @@
   "nc": true,
   "creditJa": "作：Vector 35 の5人　コード GPLv3／素材 CC BY-NC-SA 4.0（非営利）",
   "creditEn": "By five people at Vector 35. Code GPLv3 / assets CC BY-NC-SA 4.0",
-  "creditLong": "© 2015 Peter LaFosse, Andrew Lamoureux, Alex Taylor, Rusty Wagner, Jordan Wiens．プログラム・絵 LaFosse，Wagner，Wiens．表紙の絵 Lamoureux．曲 Taylor．効果音 Taylor，Wagner．コードは GPL-3.0 以降，絵・面・曲・効果音は CC BY-NC-SA 4.0．非営利に限る．変更なしで収録．",
-  "creditLongEn": "© 2015 Peter LaFosse, Andrew Lamoureux, Alex Taylor, Rusty Wagner, and Jordan Wiens, Some Rights Reserved. Code: GPL-3.0-or-later. Graphics, level design, music and sound: CC BY-NC-SA 4.0 (non-commercial use only). Included unchanged.",
+  "creditLong": "© 2015 Peter LaFosse, Andrew Lamoureux, Alex Taylor, Rusty Wagner, Jordan Wiens．プログラム・絵 LaFosse，Wagner，Wiens．ゲームの土台 Wagner．表紙の絵 Lamoureux．曲 Taylor．効果音 Taylor，Wagner．コードは GPL-3.0 以降，絵・面・曲・効果音は CC BY-NC-SA 4.0．非営利に限る．変更なしで収録．",
+  "creditLongEn": "© 2015 Peter LaFosse, Andrew Lamoureux, Alex Taylor, Rusty Wagner, and Jordan Wiens, Some Rights Reserved. Programming and art: LaFosse, Wagner, Wiens. Game engine: Wagner. Cover art: Lamoureux. Music: Taylor. Sound effects: Taylor, Wagner. Code: GPL-3.0-or-later. Graphics, level design, music and sound: CC BY-NC-SA 4.0 (non-commercial use only). Included unchanged.",
   "licenseFiles": [
    "LICENSE-CC-BY-NC-SA-4.0.txt",
    "LICENSE-GPL-3.0.txt",
@@ -591,8 +511,8 @@
   "changed": false,
   "creditJa": "作：Taylor Woll（boingoing）　MIT（変更なし）",
   "creditEn": "By Taylor Woll (boingoing). MIT (unchanged)",
-  "creditLong": "作者 Taylor Woll（boingoing）．MIT License（Copyright (c) Taylor Woll）．Doug Fraker さん（nesdoug）の部品（MIT License，Copyright (c) 2018 Doug Fraker）と，Shiru さんの公有の部品（neslib，FamiTone2，効果音の見本）を使っている．変更なしで収録．",
-  "creditLongEn": "By Taylor Woll (boingoing). MIT License (Copyright (c) Taylor Woll). Uses library code by Doug Fraker / nesdoug (MIT License, Copyright (c) 2018 Doug Fraker) and public domain parts by Shiru (neslib, FamiTone2, sample sound effects). Included unchanged.",
+  "creditLong": "作者 Taylor Woll（boingoing）．MIT License（Copyright (c) Taylor Woll）．Doug Fraker さん（nesdoug）の部品（MIT License，Copyright (c) 2018 Doug Fraker）と，Shiru さんの公有の部品（neslib，FamiTone2，効果音の見本）を使っている．Windows の『JezzBall』を手本に作り始めた作品（作者の説明）．変更なしで収録．",
+  "creditLongEn": "By Taylor Woll (boingoing). MIT License (Copyright (c) Taylor Woll). Uses library code by Doug Fraker / nesdoug (MIT License, Copyright (c) 2018 Doug Fraker) and public domain parts by Shiru (neslib, FamiTone2, sample sound effects). Began as an implementation of JezzBall for the NES. Included unchanged.",
   "licenseFiles": [
    "LICENSE",
    "LICENSE-nesdoug.txt"
@@ -618,8 +538,8 @@
   "changed": false,
   "creditJa": "作：Pubby　曲・音：MovieMovies1　MIT ＋ CC BY 4.0（変更なし）",
   "creditEn": "By Pubby, sound by MovieMovies1. MIT + CC BY 4.0 (unchanged)",
-  "creditLong": "作者 Pubby．プログラムと絵は MIT License（Copyright (c) 2016 Pubby）．曲と効果音は MovieMovies1（Copyright (c) 2016）で，CC BY 4.0．一部のファイルは Damien Yerrick さんの作で，表示を残せば自由に使える条件．変更なしで収録．",
-  "creditLongEn": "By Pubby. Code and graphics: MIT License (Copyright (c) 2016 Pubby). Music and sounds: Copyright (c) 2016 MovieMovies1, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Some files by Damien Yerrick under a permissive notice license. Included unchanged.",
+  "creditLong": "作者 Pubby．プログラムと絵は MIT License（Copyright (c) 2016 Pubby）．曲と効果音は MovieMovies1（Copyright (c) 2016）で，CC BY 4.0．一部のファイルは Damien Yerrick さんの作で，表示を残せば自由に使える条件．音の再生部品 FamiTone2 は Shiru（公有）．変更なしで収録．",
+  "creditLongEn": "By Pubby. Code and graphics: MIT License (Copyright (c) 2016 Pubby). Music and sounds: Copyright (c) 2016 MovieMovies1, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Some files by Damien Yerrick under a permissive notice license. FamiTone2 sound library by Shiru (public domain). Included unchanged.",
   "licenseFiles": [
    "LICENSE",
    "LICENSE-CC-BY-4.0.txt"

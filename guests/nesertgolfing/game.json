@@ -10,26 +10,26 @@
   "players": "1-4",
   "kind": "spo",
   "kana": "ねざーとごるふぃんぐ",
-  "highlight": "砂漠をどこまでも打ち進む，静かで終わりのないゴルフ",
+  "highlight": "砂漠を横へ打ち進む，1人から4人のゴルフ",
   "features": [
     "遊ぶたびに変わるコース",
-    "雨や夕暮れの移ろう景色",
+    "昼と夜，雨や雪が移り変わる",
     "操作は向きと強さだけ",
     "4人で順番に回れる",
-    "時間を忘れるゆったりした遊び"
+    "『Desert Golfing』をもとにした作品"
   ],
-  "highlightEn": "A calm, endless round of golf across the desert",
+  "highlightEn": "Golf across the desert, for one to four players",
   "featuresEn": [
     "A new course every time",
-    "Weather and light keep changing",
+    "Day, night, rain and snow come and go",
     "Just aim and power",
     "Up to four players in turns",
-    "Easy to lose yourself in"
+    "Based on the game Desert Golfing"
   ],
   "creditJa": "作：Brad Smith（rainwarrior）　CC BY 4.0",
   "creditEn": "By Brad Smith (rainwarrior). CC BY 4.0",
-  "creditLong": "作者 Brad Smith（rainwarrior）．CC BY 4.0．変更なしで収録．公式の頁の箱の絵（Penelope Fedorko 作）は条件が別なので使っていない．",
-  "creditLongEn": "By Brad Smith (rainwarrior). CC BY 4.0. Included unchanged. The cover art by Penelope Fedorko on the official page is not used here.",
+  "creditLong": "作者 Brad Smith（rainwarrior）．もとになった作品 Justin Smith『Desert Golfing』（2014，ゲーム内の表示）．CC BY 4.0．変更なしで収録．公式の頁の箱の絵（Penelope Fedorko 作）は条件が別なので使っていない．",
+  "creditLongEn": "By Brad Smith (rainwarrior). Derived from the original game Desert Golfing by Justin Smith, 2014 (in-game credits). CC BY 4.0. Included unchanged. The cover art by Penelope Fedorko on the official page is not used here.",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://github.com/bbbradsmith/NESertGolfing/blob/1.5/readme.md#license",
   "homeUrl": "https://rainwarrior.itch.io/nesert-golfing",

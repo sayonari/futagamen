@@ -10,21 +10,21 @@
   "players": "1-4",
   "kind": "act",
   "kana": "ここばとる2",
-  "highlight": "にわとりの群れにまぎれた相手を見抜いて倒す，生き残り戦",
+  "highlight": "20羽のにわとりが入り乱れる中で，最後の1羽を目指す",
   "features": [
-    "人が動かす鳥はどれかを見抜く",
-    "自分も群れのふりをして近づく",
-    "1試合が短くて何度も遊べる",
-    "最大4人で遊べる作り",
-    "にぎやかなにわとり20羽"
+    "近づいて，A か B で攻撃",
+    "攻撃の動きの間は，攻撃を受けない",
+    "ほかの鳥も，近い相手をねらってくる",
+    "1人から4人まで遊べる",
+    "やられると，その時の順位が出る"
   ],
-  "highlightEn": "Find the real rivals in a flock of roosters",
+  "highlightEn": "Twenty roosters, one winner: be the last one standing",
   "featuresEn": [
-    "Spot which bird is a real player",
-    "Blend in, then strike",
-    "Quick rounds",
-    "Made for up to four players",
-    "Twenty noisy roosters"
+    "Get close and attack with A or B",
+    "You cannot be hit during your own attack",
+    "The other birds hunt too",
+    "For one to four players",
+    "See your rank when you go down"
   ],
   "creditJa": "作：Rodrigo Dornelles（PsyWave Games）　GPLv3",
   "creditEn": "By Rodrigo Dornelles (PsyWave Games). GPLv3",

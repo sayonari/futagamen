@@ -1,5 +1,12 @@
 # Changelog / 変更履歴
 
+## 0.9.2 (2027-01-02)
+
+- **We checked the credits and descriptions of every included homebrew game against its original source, and corrected them.** / **収録している同人ゲームの作者表示と紹介文を，1本ずつ原典と照合して直しました．**
+  - Names that were missing have been added, including Sara Crickard, who drew art for *Concentration Room*. / 抜けていたお名前を足しました（『Concentration Room』の絵の Sara Crickard さんなど）．
+  - Descriptions that were wrong have been rewritten, such as *Lunar Limit*, *Coco Battle Royale II* and *NESert Golfing*. / 誤っていた紹介文を書き直しました（『Lunar Limit』『ココバトル2』『NESert Golfing』など）．
+- Three homebrew games are no longer included: *Thwaite*, because its music does not fit our rules for included works, and *Witch n' Wiz* and *Minekart Madness*, to respect the wishes of the author of a component inside them. There is no problem with the licenses of these games. Futagamen now includes 25 works by other authors. / 同人ゲーム3本の収録をやめました．『Thwaite』は，曲がこちらの収録の基準に合わないためです．『Witch n' Wiz』と『Minekart Madness』は，中に使われている部品の作者のご希望に沿うためです．どの作品も，使用条件に問題はありません．ほかの作者の作品は 25 本になりました．
+
 ## 0.9.1 (2027-01-02)
 
 - Two of the included homebrew games were removed at their author's request. Futagamen now includes 28 works by other authors. Nothing else has changed. / 収録していた同人ゲームのうち2本を，作者のご希望により外しました．ほかの作者の作品は 28 本になりました．ほかに変わった所はありません．

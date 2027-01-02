@@ -10,15 +10,15 @@
   "players": "1",
   "kind": "act",
   "kana": "ゔぁーでぃゔぁーさる",
-  "highlight": "突進をかわし，疲れた牛のこぶにつかまる．南インドの祭り",
+  "highlight": "突進をかわし，疲れた牛のこぶにつかまる．タミルの伝統競技",
   "features": [
-    "伝統の祭りジャッリカットゥが題材",
+    "伝統競技ジャッリカットゥが題材",
     "かわして待ち，一瞬で飛びつく",
     "合図どおりに押す緊張の5連続",
     "だんだん手ごわくなる25頭",
     "タミル語で作られた作品"
   ],
-  "highlightEn": "Dodge the charge, then hold on: a South Indian festival",
+  "highlightEn": "Dodge the charge, then hold on: a traditional Tamil sport",
   "featuresEn": [
     "Based on the tradition of Jallikattu",
     "Dodge, wait, then leap",
@@ -38,8 +38,8 @@
   "commit": "",
   "romOriginalName": "vaadivasal.nes",
   "changed": false,
-  "warnJa": "画面の文字はタミル語です．南インドの伝統行事（牛追い）を題材にしています．",
-  "warnEn": "The on-screen text is in Tamil. The game is about a traditional South Indian bull-taming festival.",
+  "warnJa": "画面の文字はタミル語です．タミルの伝統競技ジャッリカットゥ（牛のこぶにつかまって押さえる）を題材にしています．",
+  "warnEn": "The on-screen text is in Tamil. The game is about Jallikattu, the ancient Tamil sport of bull-taming.",
   "map": "none",
   "checked": "2026-12-28",
   "licenseFiles": [

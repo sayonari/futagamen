@@ -1,4 +1,4 @@
-# ほかの作者の作品（28本）
+# ほかの作者の作品（25本）
 
 ここにある作品は，フタガメンの作者が作った物ではありません．それぞれの作者が，下の条件で公開している作品を，**1バイトも変えずに**並べて入れています．フタガメンの作者やフタガメンとの提携，作者による推薦を示す物ではありません．
 
@@ -17,11 +17,8 @@
 | 作品 | 作者 | 条件 | 公式の頁 | ソース | 変更 |
 |---|---|---|---|---|---|
 | Annalog（アナログ） | Matthew D. Steele | [GPL-3.0-or-later](https://github.com/mdsteele/annalog/blob/v1.0.0/LICENSE) | [公式](https://mdsteele.itch.io/annalog) | [ソース](https://github.com/mdsteele/annalog) v1.0.0 | なし |
-| Witch n' Wiz (NESDev Compo edition)（ウィッチ・アンド・ウィズ（大会版）） | Matt Hughson | [MIT](https://github.com/mhughson/mbh-A53-witchnwiz/blob/master/LICENSE) | [公式](https://mhughson.itch.io/witch-n-wiz) | [ソース](https://github.com/mhughson/mbh-A53-witchnwiz) v1.0.0-nesdevcompo | なし |
-| Minekart Madness（マインカート・マッドネス） | Matt Hughson | [MIT](https://github.com/mhughson/mbh-cart/blob/master/LICENSE) | [公式](https://mhughson.itch.io/minekart-madness) | [ソース](https://github.com/mhughson/mbh-cart) v1.0 | なし |
 | GunTneR（ガントナー） | Langel Bookbinder（LoBlast） | [CC-BY-SA-4.0](https://github.com/langel/guntner/blob/v1.3/LICENSE) | [公式](https://loblast.itch.io/guntner) | [ソース](https://github.com/langel/guntner) v1.3 | なし |
 | VOID LANCER（ヴォイドランサー） | VOID LANCER contributors（Riyoway） | [MIT](https://github.com/Riyoway/void-lancer-nes/blob/v1.0.0/LICENSE) | [公式](https://github.com/Riyoway/void-lancer-nes) | [ソース](https://github.com/Riyoway/void-lancer-nes) v1.0.0 | なし |
-| Thwaite（スウェイト） | Damian Yerrick | [GPL-3.0-or-later](https://github.com/pinobatch/thwaite-nes/blob/v0.04/README.md#legal) | [公式](https://pineight.com/nes/) | [ソース](https://github.com/pinobatch/thwaite-nes) v0.04 | なし |
 | Concentration Room（コンセントレーション・ルーム） | Damian Yerrick | [GPL-3.0-or-later](https://github.com/pinobatch/croom-nes/blob/v0.02a/README.md#legal) | [公式](https://pineight.com/nes/) | [ソース](https://github.com/pinobatch/croom-nes) v0.02a | なし |
 | Ghosts And Graves（ゴースト・アンド・グレイブス） | Anthony Bongers | [Unlicense](https://github.com/AnthonyBongers/GhostsAndGraves/blob/release_1.0.3/LICENSE) | [公式](https://github.com/AnthonyBongers/GhostsAndGraves) | [ソース](https://github.com/AnthonyBongers/GhostsAndGraves) 1.0.3 | なし |
 | Lan Master（ランマスター） | Shiru | [Public Domain](https://shiru.untergrund.net/files/src/lan_master_src.zip) | [公式](https://shiru.untergrund.net/software.shtml) | [ソース](https://shiru.untergrund.net/files/src/lan_master_src.zip) 2015年の修正版 | なし |
@@ -56,24 +53,6 @@ By Matthew D. Steele, published by The Retro Room Games. Music: Jon Moran, Matth
 - 根拠：README の License 節「Annalog is licensed under the GNU GPL, version 3 ... or (at your option) any later version」，LICENSE 全文，src/**/*.info.toml の素材ごとの条件
 - CRC32：FA06BBF5
 
-### Witch n' Wiz (NESDev Compo edition)
-設計・プログラム Matt Hughson．絵 Kenneth Fejer，Haller Zoltan．曲・効果音 Tuï．マッパー28 の部品 norill．MIT．作者が MIT で公開した大会版だけを収録しており，製品版（有料）は含まない．
-
-Design and code: Matt Hughson. Art: Kenneth Fejer, Haller Zoltan. Music and sound: Tuï. Mapper 28 API: norill. MIT. This is only the competition edition the author released under MIT; the full commercial game is not included.
-
-- 画面用の短い表示：作：Matt Hughson　絵：Kenneth Fejer ほか　曲：Tuï　MIT ／ By Matt Hughson, art by Kenneth Fejer et al., music by Tuï. MIT
-- 根拠：LICENSE「MIT License Copyright (c) 2022 Matthew Hughson」．README「the version ... entered into the NESDev competition ... It is *not* the full retail version」
-- CRC32：BDDD6CBA
-
-### Minekart Madness
-設計・プログラム Matt Hughson．絵 Haller Zoltan（公式の頁では Zolionline の名）．曲・効果音 Tuï．マッパー28 の部品 norill．MIT．
-
-Design and code: Matt Hughson. Art: Haller Zoltan (Zolionline). Music and sound: Tuï. Mapper 28 API: norill. MIT.
-
-- 画面用の短い表示：作：Matt Hughson　絵：Haller Zoltan　曲：Tuï　MIT ／ By Matt Hughson, art by Haller Zoltan, music by Tuï. MIT
-- 根拠：LICENSE「MIT License Copyright (c) 2022 Matthew Hughson」．ROM の題名前の画面と itch.io の頁の作者名
-- CRC32：165519C7
-
 ### GunTneR
 作者 Langel Bookbinder（LoBlast）．作品全体が CC BY-SA 4.0．変更なしで収録．
 
@@ -92,74 +71,64 @@ By Riyoway (copyright notice: VOID LANCER contributors). The author states that 
 - 根拠：LICENSE「MIT License Copyright (c) 2026 VOID LANCER contributors」．README「No graphics, music, code, maps, or names are ripped from commercial games.」
 - CRC32：F0BB7B90
 
-### Thwaite
-プログラム・絵・曲 Damian Yerrick．一部の曲 Ludwig van Beethoven．試験 Jeroen，Shiru，NovaSquirrel．GPL-3.0 以降．
-
-Program, graphics and music: Damian Yerrick. Extra music: Ludwig van Beethoven. Testers: Jeroen, Shiru, NovaSquirrel. GPL-3.0-or-later.
-
-- 画面用の短い表示：作：Damian Yerrick　GPLv3 以降 ／ By Damian Yerrick. GPLv3 or later
-- 根拠：README の Legal 節「you can redistribute it and/or modify it under the terms of the GNU General Public License ... either version 3 of the License, or (at your option) any later version」
-- CRC32：521FC13B
-- 遊ぶ前の案内：点滅する表現があります．光の点滅で体調が悪くなったことのある方は遊ばないでください．
-
 ### Concentration Room
-作者 Damian Yerrick．GPL-3.0 以降．作者が公開した ROM をそのまま配る場合は，ソースなしでもよいという特例がある．
+プログラム Damian Yerrick．絵 Damian Yerrick，Sara Crickard（ゲーム内の表示）．対戦相手の人物の絵とせりふは Sara，物語の案は Shiru（作者の開発日誌）．GPL-3.0 以降．作者が公開した ROM をそのまま配る場合は，ソースなしでもよいという特例がある．
 
-By Damian Yerrick. GPL-3.0-or-later, with a special exception allowing exact copies of the published ROM without source code.
+Program: Damian Yerrick. Graphics: Damian Yerrick and Sara Crickard (in-game credits). Opponents drawn and their dialogue written by Sara; story based on a pitch by Shiru (development diary). GPL-3.0-or-later, with a special exception allowing exact copies of the published ROM without source code.
 
-- 画面用の短い表示：作：Damian Yerrick　GPLv3 以降（ROM 配布の特例つき） ／ By Damian Yerrick. GPLv3+ with an exception for exact ROM copies
-- 根拠：README の Legal 節「As a special exception, you may copy and distribute exact copies of the program, as published by Damian Yerrick, in iNES or UNIF executable form without source code.」
+- 画面用の短い表示：作：Damian Yerrick　絵：Yerrick，Sara Crickard　GPLv3 以降（ROM の特例） ／ By Damian Yerrick, art also by Sara Crickard. GPLv3+ (ROM exception)
+- 根拠：README の Legal 節「As a special exception, you may copy and distribute exact copies of the program, as published by Damian Yerrick, in iNES or UNIF executable form without source code.」．絵の作者は，ゲーム内の表示「Graphics by Damian Yerrick and Sara Crickard」
 - CRC32：A27936DB
 
 ### Ghosts And Graves
-作者 Anthony Bongers．Unlicense（公有に置く宣言）．音の再生部品は FamiStudio Sound Engine（Mathieu Gauthier）．
+作者 Anthony Bongers．パズル『Tents and Trees』をファミコン向けに作り直した作品（作者の説明）．Unlicense（公有に置く宣言）．音の再生部品は FamiStudio Sound Engine（Mathieu Gauthier）．
 
-By Anthony Bongers. Released under the Unlicense. Sound engine: FamiStudio Sound Engine by Mathieu Gauthier.
+By Anthony Bongers. An NES demake of the puzzle game Tents And Trees. Released under the Unlicense. Sound engine: FamiStudio Sound Engine by Mathieu Gauthier.
 
 - 画面用の短い表示：作：Anthony Bongers　Unlicense（公有） ／ By Anthony Bongers. Unlicense (public domain)
 - 根拠：LICENSE「This is free and unencumbered software released into the public domain.」
 - CRC32：A14EA54A
 
 ### Lan Master
-プログラム・絵・曲 Shiru．公有．試験 Gibson，0xabad1dea，Brad，Alone Coder，mbrenaman．
+プログラム・絵・曲 Shiru．公有．試験 Gibson，0xabad1dea，Brad，Alone Coder，mbrenaman．2015年の修正の提供 rainwarrior．Gamos『NetWalk』（1996）に似た遊び（作者の開発記録）．
 
-Code, graphics and music: Shiru. Public domain. Testing: Gibson, 0xabad1dea, Brad, Alone Coder, mbrenaman.
+Code, graphics and music: Shiru. Public domain. Testing: Gibson, 0xabad1dea, Brad, Alone Coder, mbrenaman. 2015 fix provided by rainwarrior. A NetWalk-like game (NetWalk by Gamos, 1996), according to the author's notes.
 
 - 画面用の短い表示：作：Shiru　公有（パブリックドメイン） ／ By Shiru. Public domain
 - 根拠：LICENSE.md に引用
 - CRC32：8AF59FF8
 
 ### Lawn Mower
-プログラム・絵・曲 Shiru．公有．試験 Alone Coder，B00daW，Pinball Wizzard，MrFTBN．
+プログラム・絵・曲 Shiru．公有．試験 Alone Coder，B00daW，Pinball Wizzard，MrFTBN．BK-0010 と ZX Spectrum にあった昔の芝刈りゲームを手本にした作品（作者の開発記録）．
 
-Code, graphics and music: Shiru. Public domain. Testing: Alone Coder, B00daW, Pinball Wizzard, MrFTBN.
+Code, graphics and music: Shiru. Public domain. Testing: Alone Coder, B00daW, Pinball Wizzard, MrFTBN. Modelled on a classic lawn mower game for the BK-0010 and ZX Spectrum, according to the author's notes.
 
 - 画面用の短い表示：作：Shiru　公有（パブリックドメイン） ／ By Shiru. Public domain
 - 根拠：LICENSE.md に引用
 - CRC32：5ED924F3
 
 ### Zooming Secretary
-絵・見た目の設計・文 PinWizz（Alexei Bespalko），プログラム・遊びの設計・音 Shiru．CC BY（作者は版の番号を書いていない．題名画面の表示は「CC BY 2011 PINWIZZ & SHIRU」）．変更なしで収録．
+絵・見た目の設計・文 PinWizz（Alexei Bespalko），プログラム・遊びの設計・音・絵の一部（終わりの画面の背景など） Shiru．CC BY（作者は版の番号を書いていない．題名画面の表示は「CC BY 2011 PINWIZZ & SHIRU」）．変更なしで収録．
 
-Visual design, graphics and text: PinWizz (Alexei Bespalko). Code, gameplay and sound: Shiru. Creative Commons Attribution (the authors give no version number; the title screen says "CC BY 2011 PINWIZZ & SHIRU"). Included unchanged.
+Visual design, graphics and text: PinWizz (Alexei Bespalko). Code, gameplay, sound and a minor part of the graphics (including the ending screen background): Shiru. Creative Commons Attribution (the authors give no version number; the title screen says "CC BY 2011 PINWIZZ & SHIRU"). Included unchanged.
 
 - 画面用の短い表示：作：PinWizz（Alexei Bespalko），Shiru　CC BY ／ By PinWizz (Alexei Bespalko) and Shiru. CC BY
 - 根拠：LICENSE.md に引用
 - CRC32：947972D0
 
 ### NESert Golfing
-作者 Brad Smith（rainwarrior）．CC BY 4.0．変更なしで収録．公式の頁の箱の絵（Penelope Fedorko 作）は条件が別なので使っていない．
+作者 Brad Smith（rainwarrior）．もとになった作品 Justin Smith『Desert Golfing』（2014，ゲーム内の表示）．CC BY 4.0．変更なしで収録．公式の頁の箱の絵（Penelope Fedorko 作）は条件が別なので使っていない．
 
-By Brad Smith (rainwarrior). CC BY 4.0. Included unchanged. The cover art by Penelope Fedorko on the official page is not used here.
+By Brad Smith (rainwarrior). Derived from the original game Desert Golfing by Justin Smith, 2014 (in-game credits). CC BY 4.0. Included unchanged. The cover art by Penelope Fedorko on the official page is not used here.
 
 - 画面用の短い表示：作：Brad Smith（rainwarrior）　CC BY 4.0 ／ By Brad Smith (rainwarrior). CC BY 4.0
 - 根拠：LICENSE.md に引用
 - CRC32：F3C0D46F
 
 ### Air Hockey
-プログラム・設計・絵 Brandon Thacker．曲・効果音 Grayson Solis．絵の助言 grigoreen．開発の手伝い OpenAI Codex（作者の表示）．MIT．
+プログラム・設計・絵 Brandon Thacker．曲・効果音 Grayson Solis．絵の助言 grigoreen．開発の手伝い OpenAI Codex（作者の表示）．開発の道具 NESFab（pubby）．MIT．
 
-Programming, design and art: Brandon Thacker. Music and sound: Grayson Solis. Art consulting: grigoreen. Development assistance: OpenAI Codex (as credited by the author). MIT.
+Programming, design and art: Brandon Thacker. Music and sound: Grayson Solis. Art consulting: grigoreen. Development assistance: OpenAI Codex (as credited by the author). Built with NESFab by pubby. MIT.
 
 - 画面用の短い表示：作：Brandon Thacker　曲：Grayson Solis　MIT ／ By Brandon Thacker, music by Grayson Solis. MIT
 - 根拠：LICENSE「MIT License Copyright (c) 2025 Brandon Thacker」．README「The game is licensed under the MIT License」．itch.io の頁の「All of the code for this game is available free and open source here」
@@ -192,7 +161,7 @@ Program, graphics, music and sound: Dinesh Richard. MIT. Sound engine: FamiStudi
 - 画面用の短い表示：作：Dinesh Richard　MIT ／ By Dinesh Richard. MIT
 - 根拠：LICENSE「MIT License Copyright (c) 2025 Dinesh Richard」．README「the game itself remains MIT」．android/NOTICE.md「you may also use the game ROM and assets on their own under the MIT licence」
 - CRC32：AF0C7B80
-- 遊ぶ前の案内：画面の文字はタミル語です．南インドの伝統行事（牛追い）を題材にしています．
+- 遊ぶ前の案内：画面の文字はタミル語です．タミルの伝統競技ジャッリカットゥ（牛のこぶにつかまって押さえる）を題材にしています．
 
 ### Coco Battle Royale II (Japanese edition)
 作者 Rodrigo Dornelles（PsyWave Games）．GPL-3.0．部品として neslib・FamiTone2（Shiru），4人用の操作の読み取り（Micro Mages の作者が公開した部品）を使用．
@@ -204,9 +173,9 @@ By Rodrigo Dornelles (PsyWave Games). GPL-3.0. Uses neslib and FamiTone2 by Shir
 - CRC32：E17701EA
 
 ### Pwn Adventure Z
-© 2015 Peter LaFosse, Andrew Lamoureux, Alex Taylor, Rusty Wagner, Jordan Wiens．プログラム・絵 LaFosse，Wagner，Wiens．表紙の絵 Lamoureux．曲 Taylor．効果音 Taylor，Wagner．コードは GPL-3.0 以降，絵・面・曲・効果音は CC BY-NC-SA 4.0．非営利に限る．変更なしで収録．
+© 2015 Peter LaFosse, Andrew Lamoureux, Alex Taylor, Rusty Wagner, Jordan Wiens．プログラム・絵 LaFosse，Wagner，Wiens．ゲームの土台 Wagner．表紙の絵 Lamoureux．曲 Taylor．効果音 Taylor，Wagner．コードは GPL-3.0 以降，絵・面・曲・効果音は CC BY-NC-SA 4.0．非営利に限る．変更なしで収録．
 
-© 2015 Peter LaFosse, Andrew Lamoureux, Alex Taylor, Rusty Wagner, and Jordan Wiens, Some Rights Reserved. Code: GPL-3.0-or-later. Graphics, level design, music and sound: CC BY-NC-SA 4.0 (non-commercial use only). Included unchanged.
+© 2015 Peter LaFosse, Andrew Lamoureux, Alex Taylor, Rusty Wagner, and Jordan Wiens, Some Rights Reserved. Programming and art: LaFosse, Wagner, Wiens. Game engine: Wagner. Cover art: Lamoureux. Music: Taylor. Sound effects: Taylor, Wagner. Code: GPL-3.0-or-later. Graphics, level design, music and sound: CC BY-NC-SA 4.0 (non-commercial use only). Included unchanged.
 
 - 画面用の短い表示：作：Vector 35 の5人　コード GPLv3／素材 CC BY-NC-SA 4.0（非営利） ／ By five people at Vector 35. Code GPLv3 / assets CC BY-NC-SA 4.0
 - 根拠：LICENSE.md，tiles/LICENSE.md，audio/LICENSE.md．非営利の説明の原文「Note that the primary use of the software must be commercial to trigger this clause. A commercial entity may use the software under circumstances where the use is not primarily commercial.」
@@ -236,23 +205,14 @@ Full texts: guests/<id>/ (LICENSE, SOURCE.md).
   Annalog
     By Matthew D. Steele, music by Jon Moran et al. GPLv3
     https://mdsteele.itch.io/annalog
-  Witch n' Wiz (NESDev Compo edition)
-    By Matt Hughson, art by Kenneth Fejer et al., music by Tuï. MIT
-    https://mhughson.itch.io/witch-n-wiz
-  Minekart Madness
-    By Matt Hughson, art by Haller Zoltan, music by Tuï. MIT
-    https://mhughson.itch.io/minekart-madness
   GunTneR
     By Langel Bookbinder (LoBlast). CC BY-SA 4.0
     https://loblast.itch.io/guntner
   VOID LANCER
     By Riyoway (VOID LANCER contributors). MIT
     https://github.com/Riyoway/void-lancer-nes
-  Thwaite
-    By Damian Yerrick. GPLv3 or later
-    https://pineight.com/nes/
   Concentration Room
-    By Damian Yerrick. GPLv3+ with an exception for exact ROM copies
+    By Damian Yerrick, art also by Sara Crickard. GPLv3+ (ROM exception)
     https://pineight.com/nes/
   Ghosts And Graves
     By Anthony Bongers. Unlicense (public domain)
@@ -316,9 +276,9 @@ By Tangram Games, original soundtrack by potato-tan. Code: MIT (Copyright (c) 20
 - CRC32：16650A8B　SHA-1：fe6eef70d48dda741f7ad3b6cc5e753e8cd13239（公式の itch.io で配られている物と同じ）
 
 ### JezNES
-作者 Taylor Woll（boingoing）．MIT License（Copyright (c) Taylor Woll）．Doug Fraker さん（nesdoug）の部品（MIT License，Copyright (c) 2018 Doug Fraker）と，Shiru さんの公有の部品（neslib，FamiTone2，効果音の見本）を使っている．変更なしで収録．
+作者 Taylor Woll（boingoing）．MIT License（Copyright (c) Taylor Woll）．Doug Fraker さん（nesdoug）の部品（MIT License，Copyright (c) 2018 Doug Fraker）と，Shiru さんの公有の部品（neslib，FamiTone2，効果音の見本）を使っている．Windows の『JezzBall』を手本に作り始めた作品（作者の説明）．変更なしで収録．
 
-By Taylor Woll (boingoing). MIT License (Copyright (c) Taylor Woll). Uses library code by Doug Fraker / nesdoug (MIT License, Copyright (c) 2018 Doug Fraker) and public domain parts by Shiru (neslib, FamiTone2, sample sound effects). Included unchanged.
+By Taylor Woll (boingoing). MIT License (Copyright (c) Taylor Woll). Uses library code by Doug Fraker / nesdoug (MIT License, Copyright (c) 2018 Doug Fraker) and public domain parts by Shiru (neslib, FamiTone2, sample sound effects). Began as an implementation of JezzBall for the NES. Included unchanged.
 
 - 画面用の短い表示：作：Taylor Woll（boingoing）　MIT（変更なし） ／ By Taylor Woll (boingoing). MIT (unchanged)
 - 根拠：GitHub の License.txt（MIT の全文）．README の Thanks に出てくる部品：nesdoug さんの公開物は MIT（License.txt），Shiru さんの neslib・FamiTone2 は公有．README と作者の頁に，AI についての断りは見当たらない．README の History にあるとおり，遊び方は Windows の JezzBall を手本にしているが，名前・絵・音・文は作者自身の物
@@ -326,9 +286,9 @@ By Taylor Woll (boingoing). MIT License (Copyright (c) Taylor Woll). Uses librar
 - CRC32：F466367B（公式の配布物と同じ）
 
 ### Lunar Limit
-作者 Pubby．プログラムと絵は MIT License（Copyright (c) 2016 Pubby）．曲と効果音は MovieMovies1（Copyright (c) 2016）で，CC BY 4.0．一部のファイルは Damien Yerrick さんの作で，表示を残せば自由に使える条件．変更なしで収録．
+作者 Pubby．プログラムと絵は MIT License（Copyright (c) 2016 Pubby）．曲と効果音は MovieMovies1（Copyright (c) 2016）で，CC BY 4.0．一部のファイルは Damien Yerrick さんの作で，表示を残せば自由に使える条件．音の再生部品 FamiTone2 は Shiru（公有）．変更なしで収録．
 
-By Pubby. Code and graphics: MIT License (Copyright (c) 2016 Pubby). Music and sounds: Copyright (c) 2016 MovieMovies1, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Some files by Damien Yerrick under a permissive notice license. Included unchanged.
+By Pubby. Code and graphics: MIT License (Copyright (c) 2016 Pubby). Music and sounds: Copyright (c) 2016 MovieMovies1, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Some files by Damien Yerrick under a permissive notice license. FamiTone2 sound library by Shiru (public domain). Included unchanged.
 
 - 画面用の短い表示：作：Pubby　曲・音：MovieMovies1　MIT ＋ CC BY 4.0（変更なし） ／ By Pubby, sound by MovieMovies1. MIT + CC BY 4.0 (unchanged)
 - 根拠：GitHub の LICENSE.txt「Pubby doesn’t care what you do with these files. Do whatever the hell you want, but if you really want a license then you can use these: Copyright (c) 2016 Pubby under MIT license」「Music and sounds copyright (c) 2016 MovieMovies1 under CC by 4.0」．作者の頁（pubby.games）と GitHub に，AI についての断りは見当たらない
