@@ -1,5 +1,9 @@
 # Changelog / 変更履歴
 
+## 0.9.1 (2027-01-02)
+
+- Two of the included homebrew games were removed at their author's request. Futagamen now includes 28 works by other authors. Nothing else has changed. / 収録していた同人ゲームのうち2本を，作者のご希望により外しました．ほかの作者の作品は 28 本になりました．ほかに変わった所はありません．
+
 ## 0.9.0 (2027-01-02)
 
 - **New lower screen: *Sweet Home*** (Famicom). / **新しい下画面：『スウィートホーム』**（ファミコン）．
