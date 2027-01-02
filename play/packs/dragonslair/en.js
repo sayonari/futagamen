@@ -1,0 +1,6 @@
+window.DS_EN = {
+  "最高到達": "Furthest", "プレイ回数": "Games", "やられた回数": "Deaths", "遊んだ時間": "Time", "記録帳": "Records", "最近のゲーム": "Recent", "到達": "Reached", "ミス": "Miss", "面べつの記録": "Stages", "挑戦": "Tries", "クリア": "Clears", "最高得点": "Best", "最速クリア": "Fastest", "時間": "Time",
+  "はね橋": "Drawbridge", "城の廊下": "Castle hall", "城の奥 #": "Deep castle #", "ゲーム": "Game", "－": "-", "城への道": "The road", "骸骨の数": "Bones", "きろく": "Records", "姫は ドラゴンの城に…": "The princess waits in the lair...", "行く手には わなだらけ": "Traps lie ahead",
+  "いのちの火": "Life flame", "おしずかに…": "Hush...", "消えそうだ！": "Fading fast!", "だんだん へるぞ": "It burns down", "あとがない": "Last life", "金貨 #": "Gold #", "金貨 -": "Gold -", "短剣": "Dagger", "おの": "Axe", "火の玉": "Fireball", "ここに 旗を": "Plant a flag", "ここまで たおれた数 #": "Fallen # times so far", "さっきは 火が 消えた": "The flame went out", "さっきは わなか 敵に…": "A trap or a foe...",
+  "騎士ダーク ここに 眠る": "Here lies Dirk the Daring", "まだ 一度も たおれていない": "Not fallen once yet", "無傷": "Unhurt", "# 回": "x#", "城へ いどんだ": "Quests", "たおれた": "Fallen", "火が 消えて": "Flame burned out", "さまよった時間": "Time spent", "最近の 冒険": "Recent quests", "これから はじまる": "The tale begins", "# 回 たおれた": "Fell # times", "ハイスコア": "High score", "得点": "Score", "まだ記録がありません": "None yet"
+};

@@ -1,0 +1,23 @@
+window.DS_EN = {
+  "あそぶ": "Play", "ボス": "Bosses", "階べつ": "Floors", "きろく": "Records", "スパルタンX": "Kung Fu", "#周め #F": "Loop # #F",
+  "棒の 男": "Stick man", "ブーメランの 男": "Boomerang man", "大男": "Giant", "魔術師": "Magician", "ミスターX": "Mr. X", "しゃがみ パンチ": "Crouch punch", "立って キック": "Standing kick", "しゃがみ キック": "Crouch kick",
+  "くっついて 足もとを うつ．はなれると 棒が とどく": "Stay close and hit low. His stick reaches far", "とんでくる 高さを 見て よけ，近づいたら キック": "Watch the height, dodge, then kick up close", "ふところに 入り，しゃがんだまま うつ": "Get in close and stay down while you hit", "ほかの わざは 効かない．しゃがんで うつ": "Nothing else works. Duck and punch", "上は よく ふせがれる．足を けりつづける": "He blocks high. Keep kicking his legs",
+  "つかみ男": "Gripper", "小人": "Tom Tom", "ナイフ男": "Knife man", "毒ガ": "Moth", "玉": "Ball", "竜の玉": "Dragon ball", "竜": "Dragon", "つぼ": "Pot", "ヘビ": "Snake", "ナイフ": "Knife", "ブーメラン": "Boomerang",
+  "デモ中": "Demo", "START で はじまる": "Press START", "#階へ！": "To floor #!", "左へ すすむ": "Go left", "右へ すすむ": "Go right", "#階 クリア！": "Floor # clear!", "のこりの 体力と 時間が 点になる": "Health and time left give points", "ゲームオーバー": "Game over", "また いどもう": "Try again", "やられた…": "Ouch...", "のこり #": "# left",
+  "ふりほどけ！": "Shake them off!", "左右を すばやく こうごに": "Left, right, fast!", "しゃがめ！": "Duck!", "とべ！": "Jump!", "上の ナイフ": "High knife", "下の ナイフ": "Low knife", "上の ブーメラン": "High boomerang", "下の ブーメラン": "Low boomerang", "上に なげる！": "High throw!", "下に なげる！": "Low throw!", "しゃがんで よける": "Duck under it", "とんで よける": "Jump over it", "いそげ！": "Hurry!", "時間が なくなる": "Time is running out", "しゃがんで うつ": "Duck and hit", "小人は 背が 低い": "Tom Toms are short", "左を むいて うて": "Hit left", "右を むいて うて": "Hit right", "つかみ男が 近い": "Gripper is near", "ナイフ男が 近い": "Knife man is near", "毒ガが 近い": "Moth is near", "玉が 近い": "Ball is near", "竜の玉が 近い": "Dragon ball is near", "竜が 近い": "Dragon is near", "つぼが 近い": "Pot is near", "ヘビが 近い": "Snake is near", "左へ すすめ": "Go left", "右へ すすめ": "Go right",
+  "ボスは 棒の 男": "Boss: stick man", "ボスは ブーメランの 男": "Boss: boomerang", "ボスは 大男": "Boss: giant", "ボスは 魔術師": "Boss: magician", "ボスは ミスターX": "Boss: Mr. X",
+  "ボスまで": "To boss", "# 画面": "# screens", "たおした！": "Beaten!", "じぶん": "You", "のこり時間": "Time left", "#周め": "Loop #", "たおした": "Beaten", "ミス#": "Lost #",
+  "ハイスコア": "High score", "たおした 敵": "Foes beaten", "左右から 来る 敵は，上の 画面に 出る 前に この 図に 見える": "This view shows foes before they reach the top screen", "たおした敵": "Beaten", "1ゲームで": "In a game", "大きな点": "Big scores",
+  "ハイスコア": "High score",
+  "最高到達": "Furthest",
+  "プレイ回数": "Games played",
+  "やられた回数": "Deaths",
+  "遊んだ時間": "Time played",
+  "記録帳": "Records",
+  "最近のゲーム": "Recent games",
+  "到達": "Reached",
+  "まだ記録がありません": "No records yet",
+  "挑戦": "Tries",
+  "面べつの記録": "Stage records",
+  "得点": "Score", "最高得点": "Best score", "最速クリア": "Best time", "最速": "Best", "最高": "Best", "クリア": "Clears", "ミス": "Lost", "時間": "Time", "じぶんの最高": "Your best", "いちばん先": "Farthest", "あそんだ # 回　#": "# plays, #", "とどいた所": "Reached", "遊んだゲームが ここに ならびます": "Your games will be listed here"
+};

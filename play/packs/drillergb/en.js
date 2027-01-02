@@ -1,0 +1,8 @@
+window.DS_EN = {
+  "ほる": "Dig", "きろく": "Records", "まっています": "Waiting", "ふかさ": "Depth", "レベル #": "Level #", "のこり #": "Lives #", "さいこう": "Best", "いちばん 深い": "Deepest", "お試し#m": "Trial #m", "本気で#m": "Real #m", "とことん": "Endless", "×#　カプセル #": "X #  Capsules #",
+  "エア": "Air", "やく # 秒": "About #s", "ためる": "Bank", "つかう": "Use", "ほると どうなる": "If you dig", "ゆか": "Floor", "#こ": "#", "×#回": "X #hits", "とれる": "Get it", "あたまの上！": "Overhead!", "くずれる": "Collapse", "へいき": "Safe", "ぐらぐら！": "Shaking!",
+  "エアカプセル": "Air capsule", "右へ #": "Right #", "左へ #": "Left #", "下へ #": "Down #", "上へ #": "Up #", "×を #こ こわす": "Through # X", "×は よけられる": "No X blocks", "この近くには": "None in", "ありません": "sight",
+  "#m　{}　さいそく！": "#m  {}  Fastest!", "ゲーム中に つかえます": "Usable in play", "ポーズ中は できません": "Not while paused", "いまは できません": "Not right now", "ボンベは # 本まで": "Up to # tanks", "エア #% から ためられます": "Needs #% air or more", "#% ためました": "Banked #%", "ボンベは からです": "No tanks left", "いまは いっぱいです": "Air is full", "#% もどしました": "Got #% back",
+  "#m ごとの さいそく": "Fastest per # m", "ちょうせんの 勲章": "Challenge medals", "カプセル ぜんぶで #こ": "# capsules in all", "勲章「{}」！": "Medal: {}!",
+  "×なしで #m": "No-X #m", "×を # つも こわさずに #m": "#2m without breaking an X", "むきずで #m": "Unhurt #m", "ミスなしで #m": "#m without a miss", "カプセル #こ": "# capsules", "# 回で カプセル # こ": "#2 capsules in one run", "はやほり": "Speed dig", "#m を # 分 # 秒より 早く": "#1 m under #2:#3", "ぎりぎり": "Close call", "エア #% 以下で カプセル": "Capsule at #% air or less", "#m ゴール": "#m goal", "お試し#m を クリア": "Clear Trial #m", "本気で#m を クリア": "Clear Real #m", "ボンベいらず": "No tanks", "ボンベを つかわずに #m": "#m without tanks"
+};

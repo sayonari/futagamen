@@ -1,0 +1,16 @@
+/* 英語の辞書（lib/ds.js の DS.tr）．キーは日本語，# は数字 */
+window.DS_EN = {
+  "たんけん": "Explore", "ちず": "Map", "せかい": "Worlds", "きろく": "Record", "ワイワイワールド": "WAI WAI WORLD",
+  "コナミマン": "Konami Man", "コナミレディ": "Konami Lady", "ゴエモン": "Goemon", "シモン": "Simon", "フウマ": "Fuma", "マイキー": "Mikey", "モアイ": "Moai", "コング": "Kong",
+  "ビームガン": "Beam Gun", "レーザーガン": "Laser Gun", "小判": "Gold Coins", "十字架": "Cross", "しゅりけん": "Shuriken", "パチンコ": "Slingshot", "イオンリング": "Ion Ring", "岩": "Rocks",
+  "マントが あれば 空を とべる": "Can fly with the cape", "キセルで たたく": "Hits with a pipe", "ムチが 遠くまで とどく": "The whip reaches far", "剣で 白い ブロックを こわせる": "The sword breaks white blocks", "体が 小さい": "Small body", "頭つきで 白い ブロックを こわす．力は #ばい": "Headbutts break white blocks. Double power", "ジャンプが 高い．力は #ばい": "High jump. Double power",
+  "海": "Sea", "江戸": "Edo", "地獄": "Underworld", "城": "Castle", "都市": "City", "島": "Island", "# {}": "# {}", "面# {}  部屋#": "St.# {}  Room #", "面#": "St.#",
+  "みがわり": "Stand-in", "マント": "Cape", "よろい": "Armor", "力の 品": "Power charm", "たおれたとき #回だけ 全回復": "Full health once when you fall", "コナミマンと レディが とべる．Aを おしつづける": "Man and Lady fly: keep holding A", "受ける ダメージが 半分": "Halves the damage you take", "こうげきの 力が #ばい": "Doubles your attack power", "持っている": "You have it",
+  "ゲームが はじまると 使える": "Start the game first", "まだ 助けていない 仲間": "Not rescued yet", "{}は たおれている．きちで なおす": "{} is down. Heal at the base", "いまは {}": "{} is active now", "こうたいは 面の中だけ": "Swap only inside a stage", "ここでは こうたい できない": "No swapping here", "スタートの 画面を とじてから": "Close the START screen first", "いまは こうたい できない": "Cannot swap right now", "#人目が 使っている": "Player # is using them", "こうたい中": "Swapping", "こうたい できなかった": "The swap failed", "{}に こうたい！": "Swapped to {}!", "こうたい できる 人が いない": "Nobody to swap to", "ひとつ 前の 人が いない": "No previous character",
+  "カギ": "Key", "弾 #": "# ammo", "全回復": "Full heal", "回復": "Heal", "ボス": "BOSS", "きちへ 帰る": "Base", "スロット": "Slots", "トランプ": "Cards", "サイコロ": "Dice", "帰る": "Return", "帰": "R",
+  "START で はじまる": "Press START", "#人の 仲間を 助けだそう": "Rescue all # friends", "きち": "Base", "さいごの 戦い": "Final battle", "# 回復と 話　# 行き先　# さいごの 戦い": "# heal, talk  # travel  # final battle", "ピンチ！": "Danger!", "顔を さわって こうたい": "Tap a face to swap",
+  "ボスだ！": "Boss!", "たおすと フウマが 出てくる": "Beat it and Fuma appears", "たおすと カギを 落とす": "It drops the key", "フウマを 助ける": "Rescue Fuma", "ボスは {}": "Boss: {}", "帰る 所は {}": "Way home: {}", "下を おすと きちへ 帰る": "Press Down there to go to the base", "下を おす！": "Press Down!", "カギが いる": "Needs a key", "ろうは {}": "Cell: {}", "ろうを あけて {}を 助ける": "Open it and free {}", "{}は {}": "{}: {}", "この 部屋に ある": "In this room",
+  "{} の のぼり": "{}: go up", "{} の くだり": "{}: go down", "中の のぼり": "Stairs up", "中の くだり": "Stairs down", "ここ．{}まで かいだん #": "Here. {}: # stairs", "左．{}まで かいだん #": "Left. {}: # stairs", "右．{}まで かいだん #": "Right. {}: # stairs", "ここ": "here", "左": "left", "右": "right", "道を さがしている": "Finding the way", "体力": "HP",
+  "たおれた": "Down", "げんきな 人へ": "Healthiest", "ひとつ 前へ": "Previous", "武器 中": "Weapon", "下＋A": "Down+A", "まだ": "Not yet", "ビッグバイパー": "Vic Viper", "ツインビー": "TwinBee", "✓{}": "✓{}",
+  "使った 時間": "Time used", "ダメージ": "Damage", "やられた": "Downs", "こうたい #回": "Swaps #", "ぜんぶで {}": "Total {}", "もう一度で 消える": "Tap again", "記録を 消す": "Erase record"
+};

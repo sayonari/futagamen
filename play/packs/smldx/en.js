@@ -1,0 +1,10 @@
+window.DS_EN = {
+  "コース": "Course", "アイテムだな": "Item shelf", "ワールド": "World", "ビラブト おうこく": "Birabuto Kingdom", "ミューダ おうこく": "Muda Kingdom", "イーストン おうこく": "Easton Kingdom", "チャイ おうこく": "Chai Kingdom", "#-#　{}": "#-# {}",
+  "キノコ": "Mushroom", "フラワー": "Flower", "ハート": "Heart", "スター": "Star", "{} から スタート！": "Starting from {}!", "スーパーマリオランド": "Super Mario Land", "さいこう #": "Best #", "コイン #": "Coins #", "# 点": "# pts",
+  "ぜんたい": "Whole", "ちかく": "Close", "カラー": "Color", "しろくろ": "Mono", "絵と 表を 用意しています…": "Preparing pictures and tables…", "START を おすと コースの 全体図が 出ます": "Press START to see the whole course", "「ワールド」で はじめる所を えらべます": "Choose where to begin under \"World\"",
+  "土管の中の 部屋": "Room inside the pipe", "土管の中の 部屋．出口も 土管": "A room inside the pipe. Leave by pipe, too", "ミスしても ここから": "You restart here",
+  "ゲームの とちゅうで": "During play only", "のりものの 間は できません": "Not while riding", "いまは できません": "Not right now", "たなが いっぱい": "The shelf is full", "フラワーを 持っていません": "You have no Flower", "さきに フラワーを しまってね": "Store the Flower first", "大きく なっていません": "You are not big", "マリオの 数が たりません": "Not enough lives", "もう 大きいよ": "Already big", "もう 持っているよ": "Already have it", "大きく なってから": "Get big first", "もう いっぱい": "Already full", "もう ひかっているよ": "Already shining",
+  "ちいさい": "Small", "おおきい": "Super", "スーパー": "Super-", "ボール": "ball", "マリオ": "Mario", "むてき！": "Invincible!", "ゲーム中に つかえます": "Usable during play", "しまう": "Store", "マリオ 1人ぶん": "One life", "たなの アイテムを さわると，その場で 使えます": "Touch an item on the shelf to use it at once", "電源を 切っても のこるので，つぎに 遊ぶ時にも 使えます": "Items stay here even after you turn the power off",
+  "おおきくなった！": "Grew big!", "スーパーボールが うてる！": "Superballs ready!", "マリオが 1人 ふえた！": "One more Mario!", "むてきだ！ はしれ！": "Invincible! Run!", "{}を たなに しまった": "Stored the {}",
+  "START を おすと {} から！": "START begins at {}!", "行ったことの ある コースから はじめられます": "Begin from any course you have reached", "コースは タイトル画面で えらべます": "Choose a course on the title screen", "さいこう # 点　　ミス # 回　　いちばん 先 #-#": "Best # pts    Misses #    Furthest #-#", "？": "?"
+};

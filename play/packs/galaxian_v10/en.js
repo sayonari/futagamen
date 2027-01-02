@@ -1,0 +1,23 @@
+window.DS_EN = {
+  "面": "Stage",
+  "最近のゲーム": "Recent games",
+  "まだありません": "None yet",
+  "残機": "Lives",
+  "自己ベスト": "Best",
+  "記録について": "About records",
+  "撃った数": "Shots",
+  "倒した数": "Kills",
+  "命中率": "Hit rate",
+  "残りの敵": "Foes left",
+  "命中": "Hits",
+  "編隊レーダー": "Formation",
+  "残っている敵の並び（飛んでいる敵も消えるまで数える）": "Enemies left (divers count until gone)",
+  "残り": "Left",
+  "通算 # 機 / # 発　ベスト #%": "Total # kills / # shots  Best #%",
+  "通算 # 機 / # 発　ベスト −": "Total # kills / # shots  Best -",
+  "最高到達 # 面": "Best stage #",
+  "最高到達 −": "Best stage -",
+  "撃った数は自機の弾の発射を，倒した数は編隊の減りを下画面が数えた値です（ゲームは数えていません）．面と残機はゲームの番地": "This panel counts shots fired and enemies lost from the formation. Stage and lives come from game memory.",
+  "# 面　# 機": "Stage #  # kills",
+  "# 面　# 機 / # 発（#%）　ミス #": "Stage #  # kills / # shots (#%)  Miss #"
+};

@@ -1,0 +1,8 @@
+window.DS_EN = {
+  "あそぶ": "Play", "きろく": "Records", "ホールド": "Hold", "から": "Empty", "ここを タッチ！": "Tap here!", "つぎまで まってね": "Wait for next", "ゲーム中に つかえます": "Use in a game", "パズルでは つかえません": "Not in Puzzle",
+  "とくてん": "Score", "レベル": "Level", "ステージ": "Stage", "のこりの 列": "Lines left", "のこりの てもち": "Pieces left", "けした 列": "Lines", "テトリス": "Tetris", "長い棒が 来ない": "No I for", "おいた 数": "Placed", "つぎ": "Next", "あと": "left",
+  "いま おとすと": "If dropped", "# 列 そろう！": "# lines!", "#列 そろう！": "# lines!", "そろわない": "No lines", "ばくだん #つ 点火": "# bombs lit", "ばくだん なし": "No bombs", "高さ #": "Height #", "すきま #": "Gaps #",
+  "3つ先まで 見えます": "Shows 3 ahead", "じゅんばん どおり": "Fixed order", "さきよみ：入": "Look: on", "さきよみ：切": "Look: off", "ポーズ中": "Paused", "おしまい": "Game over", "おてほんの えんぎ": "Demo", "1人用を えらんでね": "Pick 1 Player",
+  "1人で 遊んでいる時に つかえます": "Works in 1-player games", "ポーズ中は できません": "Not while paused", "つぎの ブロックまで まってね": "Wait for the next piece", "いまは できません": "Not right now", "このブロックは しまえません": "Can't hold this piece", "ちゃくち寸前は できません": "Too close to landing", "つぎが とくべつな ブロックなので できません": "The next piece is special", "上が つまって だせません": "No room at the top", "できませんでした": "It didn't work", "テトリス！": "TETRIS!", "この遊び方では つかいません": "Not used in this mode", "つぎの ブロックから 6つ先まで": "Six ahead from the next piece", "ゲームの ならびのまま": "The game's own order",
+  "さいこう点": "Best scores", "テトリス　エンドレス": "Tetris Endless", "テトリス　スタンダード": "Tetris Standard", "マジカリス　エンドレス": "Magicaliss Endless", "マジカリス　スタンダード": "Magicaliss Standard", "スパークリス　コンテスト": "Sparkliss Contest", "スパークリス　パズル": "Sparkliss Puzzle", "#回": "# plays", "ステージ #": "Stage #", "#回　#列": "# plays, # lines", "さいきん": "Recent", "まだ ありません": "Nothing yet", "#列": "# ln", "これまで": "Total", "# 回": "#"
+};

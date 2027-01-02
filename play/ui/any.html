@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja"><head><script src="../link.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>なんでも帳</title>
+<style>
+:root{--ink:#1d2b3a;--paper:#f4efe2;--line:#d8cfb8;--red:#e4572e;--blue:#2f6f9f;--u:min(calc(100vw/960),calc(100vh/720))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:500 calc(24*var(--u)) sans-serif;touch-action:none}
+#tabs{position:absolute;left:0;right:0;bottom:0;height:calc(84*var(--u));display:flex;background:var(--ink)}
+#tabs button{flex:1;border:0;background:none;color:#b9c3cc;font:700 calc(26*var(--u)) sans-serif}
+#tabs button.on{background:var(--paper);color:var(--ink);box-shadow:inset 0 calc(6*var(--u)) var(--red)}
+section{position:absolute;inset:0 0 calc(84*var(--u)) 0;display:none}section.on{display:block}
+.bar{position:absolute;left:0;right:0;top:0;height:calc(72*var(--u));display:flex;align-items:center;gap:calc(10*var(--u));padding:0 calc(14*var(--u));border-bottom:calc(2*var(--u)) solid var(--line)}
+.bar .sp{flex:1}.b{min-width:calc(56*var(--u));height:calc(56*var(--u));border:calc(3*var(--u)) solid var(--ink);background:#fffdf6;color:var(--ink);font:700 calc(22*var(--u)) sans-serif;padding:0 calc(14*var(--u))}
+.b.on{background:var(--ink);color:#fff}.b:active{background:var(--red);color:#fff}
+canvas{position:absolute;left:0;top:calc(72*var(--u));width:100%;height:calc(100% - 72*var(--u));background:repeating-linear-gradient(var(--paper) 0 calc(38*var(--u)),var(--line) calc(38*var(--u)) calc(40*var(--u)))}
+#time{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:calc(20*var(--u))}
+#cols{display:flex;align-items:center}#clock{font:800 calc(170*var(--u))/1 monospace;letter-spacing:-.04em}#laps{height:calc(190*var(--u));overflow:auto;font:600 calc(26*var(--u)) monospace;touch-action:pan-y}
+#pad{position:absolute;inset:0}#pad i{position:absolute;display:grid;place-content:center;font:800 calc(40*var(--u)) sans-serif;font-style:normal;border:calc(4*var(--u)) solid var(--ink);background:#fffdf6}
+#pad i.on{background:var(--red);color:#fff}#pad .r{border-radius:50%}
+#find{position:absolute;inset:0;padding:calc(12*var(--u)) calc(18*var(--u))}#find p{margin:calc(6*var(--u)) 0 calc(10*var(--u));font-size:calc(21*var(--u));color:#5c6670}
+#find .row{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));margin-bottom:calc(10*var(--u))}#hits{height:calc(390*var(--u));overflow:auto;touch-action:pan-y;border-top:calc(2*var(--u)) solid var(--line)}
+#hits div{display:flex;gap:calc(16*var(--u));align-items:center;padding:calc(7*var(--u)) 0;border-bottom:1px solid var(--line);font:600 calc(26*var(--u)) monospace}#num{min-width:calc(110*var(--u));text-align:center;font:800 calc(34*var(--u)) monospace;align-self:center}
+</style></head><body>
+<section id="s0"><div class="bar"><span id="cols"></span><button class="b" id="undo"></button><span class="sp"></span><button class="b" id="pp">◀</button><b id="pno">1</b><button class="b" id="pn">▶</button><button class="b" id="clr"></button></div><canvas id="cv"></canvas></section>
+<section id="s1"><div id="time"><div id="clock">0:00.0</div><div><button class="b" id="go"></button> <button class="b" id="lap"></button> <button class="b" id="zero"></button></div><div id="laps"></div></div></section>
+<section id="s2"><div id="pad"></div></section>
+<section id="s3"><div id="find"><p id="how"></p><div class="row"><button class="b" data-d="-10">-10</button><button class="b" data-d="-1">-1</button><span id="num">3</span><button class="b" data-d="1">+1</button><button class="b" data-d="10">+10</button><button class="b" data-f="eq"></button><button class="b" data-f="up"></button><button class="b" data-f="dn"></button><button class="b" data-f="same"></button><button class="b" data-f="new"></button></div><div id="hits"></div></div></section>
+<section id="s4"></section>
+<div id="tabs"></div>
+<script src="automap.js"></script>
+<script>
+"use strict";
+const JA = (window.emulink && emulink.lang ? emulink.lang() : navigator.language || "ja").startsWith("ja"), id = new URLSearchParams(location.search).get("id") || "any", $ = (x) => document.getElementById(x), L = window.emulink || {};
+const T = JA ? { tabs: ["メモ", "時計", "ボタン", "数値さがし", "地図"], undo: "もどす", clr: "消す", sure: "ほんとに？", go: "スタート", stop: "ストップ", lap: "ラップ", zero: "ゼロ", how: "残機やお金など，画面に出ている数を合わせて「この数」→ 数が変わったらまた「この数」．候補がしぼれたら右の − ＋ で変えられます．", eq: "この数", up: "ふえた", dn: "へった", same: "同じまま", nw: "はじめから", left: "候補 " }
+  : { tabs: ["Notes", "Clock", "Pad", "Finder", "Map"], undo: "Undo", clr: "Clear", sure: "Sure?", go: "Start", stop: "Stop", lap: "Lap", zero: "Zero", how: "Match a number you see on screen (lives, coins…) and tap “Equals”. When it changes, tap again. Few enough left? Edit it with − ＋.", eq: "Equals", up: "Went up", dn: "Went down", same: "Same", nw: "Restart", left: "Candidates " };
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem("any_" + id + "_" + k)) ?? d; } catch (e) { return d; } }, save = (k, v) => { try { localStorage.setItem("any_" + id + "_" + k, JSON.stringify(v)); } catch (e) {} };
+let tab = +(new URLSearchParams(location.search).get("tab") ?? load("tab", new URLSearchParams(location.search).get("map") === "none" ? 0 : 4));      // 地図にならないと分かっている作品は，メモから始める
+// ---- 自動地図：歩いた所が背景の絵のまま地図になる（lib/automap）．地図にならないゲームでは，自分でメモに切り替わる ----
+let chosen = false; const am = L.automap && window.AutoMap ? AutoMap.start({ root: $("s4"), id, lang: JA ? "ja" : "en", pull: (full) => { const b = L.automap(full); if (!b) return null; const s = atob(b), o = new Uint8Array(s.length); for (let i = 0; i < o.length; i++) o[i] = s.charCodeAt(i); return o; }, command: (op, n) => L.automapDo && L.automapDo(op, n) }) : null;
+if (am) setInterval(() => { if (!chosen && tab === 4 && am.info().verdict > 1) show(0); }, 1000);
+function show(n) { tab = n; save("tab", n); for (let i = 0; i < 5; i++) { $("s" + i).classList.toggle("on", i === n); $("tabs").children[(i + 1) % 5].classList.toggle("on", i === n); } if (n === 0) fit(); if (am) am.show(n === 4); setPad(0); }
+T.tabs.forEach((t, i) => { const b = document.createElement("button"); b.textContent = t; b.onclick = () => { chosen = true; show(i); }; $("tabs")[i === 4 ? "prepend" : "append"](b); });
+// ---- 手書きメモ：線の点の並びで覚える（画面の大きさが変わっても描き直せる） ----
+const cv = $("cv"), g = cv.getContext("2d"), COL = ["#1d2b3a", "#e4572e", "#2f6f9f", "#3d8b4f", "#f4efe2"]; let col = 0, page = load("page", 0), ink = load("ink", {}), cur = null;
+const lines = () => ink[page] || (ink[page] = []);
+COL.forEach((c, i) => { const b = document.createElement("button"); b.className = "b"; b.style.cssText = "background:" + c + ";margin-right:.3em"; b.textContent = i === 4 ? "◻" : ""; b.onclick = () => { col = i; mark(); }; $("cols").append(b); });
+function mark() { [...$("cols").children].forEach((b, i) => b.style.outline = i === col ? "4px solid #e4572e" : "none"); $("pno").textContent = page + 1; }
+function stroke(s) { const w = cv.width / 1000; g.globalCompositeOperation = s.c === 4 ? "destination-out" : "source-over"; g.strokeStyle = COL[s.c]; g.lineWidth = (s.c === 4 ? 40 : 6) * w; g.lineCap = g.lineJoin = "round"; g.beginPath(); for (let i = 0; i < s.p.length; i += 2) i ? g.lineTo(s.p[i] * w, s.p[i + 1] * w) : g.moveTo(s.p[0] * w, s.p[1] * w); if (s.p.length === 2) g.lineTo(s.p[0] * w + .1, s.p[1] * w); g.stroke(); }
+function fit() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; if (!r.width) return; cv.width = r.width * d; cv.height = r.height * d; lines().forEach(stroke); mark(); }
+const pos = (e) => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 1000), Math.round((e.clientY - r.top) / r.width * 1000)]; };
+cv.onpointerdown = (e) => { cv.setPointerCapture(e.pointerId); cur = { c: col, p: pos(e) }; stroke(cur); };
+cv.onpointermove = (e) => { if (!cur) return; const [x, y] = pos(e), n = cur.p.length; if (Math.abs(x - cur.p[n - 2]) + Math.abs(y - cur.p[n - 1]) < 3) return; cur.p.push(x, y); stroke({ c: cur.c, p: cur.p.slice(n - 2) }); };
+cv.onpointerup = cv.onpointercancel = () => { if (cur) { lines().push(cur); cur = null; save("ink", ink); } };
+$("undo").textContent = T.undo; $("undo").onclick = () => { lines().pop(); save("ink", ink); fit(); };
+$("clr").textContent = T.clr; $("clr").onclick = (e) => { const b = e.target; if (b.textContent === T.sure) { ink[page] = []; save("ink", ink); fit(); b.textContent = T.clr; } else { b.textContent = T.sure; setTimeout(() => b.textContent = T.clr, 2000); } };
+const turn = (d) => { page = Math.max(0, Math.min(19, page + d)); save("page", page); fit(); }; $("pp").onclick = () => turn(-1); $("pn").onclick = () => turn(1);
+// ---- 時計：ゲームのコマ数で測る（中断中は止まる） ----
+let frame = 0, base = 0, run = false, acc = 0, laps = [];
+const fmt = (f) => { const t = f / 60.0988, m = Math.floor(t / 60); return m + ":" + String((t % 60).toFixed(1)).padStart(4, "0"); }, now = () => acc + (run ? frame - base : 0);
+function clock() { $("clock").textContent = fmt(now()); $("go").textContent = run ? T.stop : T.go; }
+$("lap").textContent = T.lap; $("zero").textContent = T.zero; $("go").onclick = () => { if (run) acc = now(); else base = frame; run = !run; clock(); }; $("zero").onclick = () => { acc = 0; base = frame; laps = []; $("laps").textContent = ""; clock(); };
+$("lap").onclick = () => { laps.push(now()); const d = document.createElement("div"); d.textContent = laps.length + "   " + fmt(now()) + "   +" + fmt(now() - (laps[laps.length - 2] || 0)); $("laps").prepend(d); };
+// ---- 画面上のボタン：指がすべっても追いかける ----
+const PAD = [["◀", 64, 40, 230, 130, 130], ["▶", 128, 300, 230, 130, 130], ["▲", 16, 170, 100, 130, 130], ["▼", 32, 170, 360, 130, 130], ["B", 1, 560, 270, 160, 160, 1], ["A", 256, 750, 180, 160, 160, 1], ["SELECT", 4, 300, 535, 170, 70], ["START", 8, 500, 535, 170, 70]], fingers = {}; let sent = 0;
+PAD.forEach((p) => { const i = document.createElement("i"); i.textContent = p[0]; if (p[6]) i.className = "r"; i.style.cssText = `left:calc(${p[2]}*var(--u));top:calc(${p[3]}*var(--u));width:calc(${p[4]}*var(--u));height:calc(${p[5]}*var(--u))` + (p[4] > 165 ? ";font-size:calc(24*var(--u))" : ""); $("pad").append(i); });
+function setPad(m) { [...$("pad").children].forEach((e, i) => e.classList.toggle("on", !!(m & PAD[i][1]))); if (m !== sent) { if (m & ~sent && L.buzz) L.buzz(8); sent = m; if (L.pad) L.pad(m); } }
+function touch(e, on) {
+  if (on) { const u = Math.min(innerWidth / 960, innerHeight / 720), x = e.clientX / u, y = e.clientY / u; let m = 0; const dx = x - 235, dy = y - 295; if (Math.hypot(dx, dy) < 230 && Math.hypot(dx, dy) > 28) { if (Math.abs(dx) > Math.abs(dy) * .45) m |= dx < 0 ? 64 : 128; if (Math.abs(dy) > Math.abs(dx) * .45) m |= dy < 0 ? 16 : 32; } else for (const p of PAD.slice(4)) if (x > p[2] - 18 && x < p[2] + p[4] + 18 && y > p[3] - 18 && y < p[3] + p[5] + 18) m |= p[1]; fingers[e.pointerId] = m; } else delete fingers[e.pointerId];
+  setPad(Object.values(fingers).reduce((a, b) => a | b, 0));
+}
+$("pad").onpointerdown = (e) => touch(e, true); $("pad").onpointermove = (e) => { if (e.pointerId in fingers) touch(e, true); }; $("pad").onpointerup = $("pad").onpointercancel = $("pad").onpointerleave = (e) => touch(e, false);
+// ---- 数値さがし：本体 RAM（$0000〜）とカートリッジ RAM（$6000〜）から，条件に合う番地をしぼる ----
+let want = 3, cand = null, prev = null;
+const mem = () => { if (!L.peek) return null; const a = atob(L.peek(0, 0x800)), b = atob(L.peek(0x6000, 0x2000)), o = new Uint8Array(0x2800); for (let i = 0; i < 0x800; i++) o[i] = a.charCodeAt(i); for (let i = 0; i < 0x2000; i++) o[0x800 + i] = b.charCodeAt(i); return o; }, addr = (i) => i < 0x800 ? i : 0x5800 + i;
+const bcd = (n) => Math.floor(n / 10) * 16 + n % 10;      // 10進の桁ごとに持つゲームもある
+function find(k) { const m = mem(); if (!m) return; if (k === "new" || !cand) { cand = Array.from(m.keys()); } if (k !== "new") cand = cand.filter((i) => k === "eq" ? m[i] === want || m[i] === want - 1 || m[i] === bcd(want) : prev && (k === "up" ? m[i] > prev[i] : k === "dn" ? m[i] < prev[i] : m[i] === prev[i])); prev = m; hits(); }
+function hits() { const h = $("hits"); h.textContent = ""; const n = document.createElement("div"); n.textContent = T.left + (cand ? cand.length : "-"); h.append(n); if (!cand || cand.length > 40) return; cand.forEach((i) => { const d = document.createElement("div"), a = document.createElement("span"), v = document.createElement("b"); a.textContent = "$" + addr(i).toString(16).toUpperCase().padStart(4, "0"); v.dataset.i = i; v.style.minWidth = "4em"; d.append(a, v); [-1, 1].forEach((s) => { const b = document.createElement("button"); b.className = "b"; b.textContent = s < 0 ? "−" : "＋"; b.onclick = () => { const m = mem(); if (L.writes) L.writes(JSON.stringify([[addr(i), m[i] + s & 255]])); }; d.append(b); }); h.append(d); }); live(); }
+function live() { if (tab !== 3 || !cand || cand.length > 40) return; const m = mem(); if (m) document.querySelectorAll("#hits b").forEach((e) => e.textContent = m[e.dataset.i]); }
+$("how").textContent = T.how; document.querySelectorAll("[data-f]").forEach((b) => { b.textContent = { eq: T.eq, up: T.up, dn: T.dn, same: T.same, new: T.nw }[b.dataset.f]; b.onclick = () => find(b.dataset.f); });
+document.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { want = Math.max(0, Math.min(255, want + +b.dataset.d)); $("num").textContent = want; });
+window.updateData = (b64) => { try { const v = JSON.parse(atob(b64)).values; if (v._frame < frame) base += v._frame - frame; frame = v._frame; clock(); live(); } catch (e) {} };
+if (!am) { $("tabs").children[0].style.display = "none"; if (tab === 4) tab = 0; }
+addEventListener("resize", fit); clock(); hits(); show(tab);
+</script></body></html>

@@ -1,0 +1,13 @@
+window.DS_EN = {
+  "編隊": "Radar", "チャレンジ": "Bonus", "ねらい方": "Tactics", "きろく": "Records",
+  "チャレンジングステージの 道": "Challenging Stage paths", "じぶんの最高": "Your best", "ステージ -": "Stage -", "ステージ #": "Stage #", "はじめよう": "Let's go",
+  "上の画面で START を押すと，ここが戦場のレーダーになる": "Press START and this becomes your battle radar", "デュアルの作り方は「ねらい方」へ": "How to get a dual fighter: see Tactics", "さっきのゲーム": "Last game", "命中率": "Hit rate",
+  "よーい…": "Get ready...", "ビームを出すボスに 注目": "Watch for the boss with the beam", "この面 --": "Stage --", "この面 #%": "Stage #%", "# / # 発": "# / # shots", "チャレンジまで": "Bonus stage in", "# 面": "#", "あと # 面": "in #", "1機ふえるまで": "1UP in", "チャレンジ中": "Bonus stage!",
+  "第#波　{}から": "Wave #: {}", "上": "top", "左": "left", "右": "right", "上・左": "top, left", "上・右": "top, right", "左・右": "left & right", "左・上": "left, top", "右・上": "right, top", "右・左": "left & right", "{}から": "From {}", "とちゅうで 撃つほど 楽になる": "Shoot them on the way in",
+  "のこり": "Left", "ステージ # クリア！": "Stage # clear!", "つぎの面へ": "On to the next", "トラクタービーム！": "Tractor beam!", "入って 取り返せば デュアル": "Get caught, win it back = dual", "さいごの1機．よけよう": "Last ship! Dodge it", "つかまった！": "Captured!", "ボスを うたずに 見送る": "Don't shoot the boss. Let it go",
+  "まだ 撃たない！": "Hold your fire!", "編隊にいる時に 倒すと 仲間は 敵になる": "Kill it in formation and your ship turns enemy", "いま 撃て！": "Shoot now!", "赤い仲間に 当てないように": "Careful not to hit the red ship", "取り返した！": "Rescued!", "合体するまで 待とう": "Wait until you dock", "敵になった仲間": "Rogue fighter", "撃つと 1000点": "Worth 1000 points", "やられた…": "Ship lost...", "すぐに 立て直そう": "Shake it off", "デュアルファイター！": "Dual fighter!",
+  "命中": "Hits", "第#波": "Wave #", "この波 あと #": "# left", "波をえらぶ": "Pick a wave", "つぎは ステージ #": "Next: stage #", "ステージ 3・7・11…": "Stages 3, 7, 11...", "4面ごと": "Every 4", "8機 倒すと # 点": "All 8: # pts", "40機 ぜんぶで 10000 点": "All 40: 10000 points", "ステージ # の最高": "Best, stage #", "まだ": "None",
+  "とんでいる時は 高い": "Worth more in flight", "飛行中": "Flying", "ハチ": "Bee", "チョウ": "Butterfly", "ボス": "Boss", "ボスは 護衛つきで 飛ぶ時が ねらい目": "Best target: a boss diving with escorts", "デュアルファイターの作り方": "How to get a dual fighter",
+  "ビームに わざと 入る．残機が 1つ以上 ある時に": "Fly into the beam on purpose, with a ship in reserve", "捕虜をつれたボスは，飛んできた時だけ 撃つ．2発で 倒せる": "Shoot the captor only while it is diving. Two hits kill it", "合体して 弾が2列に．体も 2機ぶんに なるので 弾に注意": "Two rows of shots! But you are twice as wide", "編隊で 止まっている時に ボスを倒すと，仲間は 敵になって 飛んでくる": "Kill the boss in formation and your ship attacks you",
+  "やられた #": "Lost #", "デュアル": "Dual", "パーフェクト": "Perfect", "ステージ 3 が さいしょ": "The first is stage 3", "得点": "Score", "ステージ": "Stage", "当／撃": "Hit/Shot", "ミス": "Lost", "遊んだゲームが ここに ならびます": "Your games will be listed here", "もう一度で 消す": "Tap again", "記録を消す": "Erase"
+};
